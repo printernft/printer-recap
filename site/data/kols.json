@@ -1,0 +1,4145 @@
+{
+ "meta": {
+  "builtAt": "2026-12-10T21:16:33.836Z",
+  "source": "CoinGecko API: onchain wallet pnl, balances, trades, transfers (Solana)",
+  "kolList": "Kolscan KOL leaderboard, Solana, monthly, read 2026-12-10"
+ },
+ "recaps": [
+  {
+   "rank": 1,
+   "summary": {
+    "name": "slingoor",
+    "address": "5YRgrP3mjGzrzirYYN5HAQH19cTYREYwGxW6XRJQUzij",
+    "realized": 5621386.694350122,
+    "unrealized": -1956436.7838448377,
+    "tokens": 12277,
+    "winRate": null,
+    "perCoin": 457.87950593386995,
+    "medianTradeUsd": 5.589785847929886,
+    "tradesPerHour": 8.476990856623473,
+    "fastestSecs": 1,
+    "holdingsUsd": 306878.983685521,
+    "holdingsCount": 153,
+    "printerHolder": false,
+    "bestToken": {
+     "symbol": "TOAD",
+     "usd": 93318.41107889911,
+     "address": "A13oRB9FFaiUjfi6LdCg6p9ka1u8SfGkUFs4SKvPpump",
+     "logo": "https://coin-images.coingecko.com/coins/images/102175460/large/2d6kj21foqb3982ba85mr71cf04r.?1786371694"
+    },
+    "worstToken": null,
+    "bag": {
+     "symbol": "TOAD",
+     "usd": -58697.54270469577,
+     "address": "A13oRB9FFaiUjfi6LdCg6p9ka1u8SfGkUFs4SKvPpump"
+    },
+    "freebies": 93,
+    "linked": [
+     {
+      "address": "62Q9eeDY3eM8A5CnprBGYMPShdBjAzdpBdr71QHsS8dS",
+      "n": 4,
+      "in": 2,
+      "out": 2,
+      "first": "2026-12-10T18:04:56Z",
+      "last": "2026-12-10T18:05:34Z",
+      "txs": [
+       {
+        "tx": "2NQu8HzhEgbS4o7UzE1eJea8wR3biuCihom39QgMYayx21R5ofx5W239D2ZX4KG77FaPexAG4MtES2iJtVyZnHht",
+        "dir": "in",
+        "symbol": "USDC",
+        "amount": 66.91,
+        "at": "2026-12-10T18:05:34Z"
+       },
+       {
+        "tx": "43tSyBhqHyeUAtV6KAiV1fBCEoYY2PWUNkfinRkh8qP1FWuLp3yTSScSdMfKfy16TLNcxP1aUW4bVSjcgGusqNMm",
+        "dir": "out",
+        "symbol": "USDC",
+        "amount": 100,
+        "at": "2026-12-10T18:05:21Z"
+       },
+       {
+        "tx": "3YP1NetYpUVS9csxAHMnT5gqbx6mYykBkMtkvcRYAz7G53rK4Zynsr72yAcp9fHoV1WiG1imoQY5nnTAt1nVedu7",
+        "dir": "in",
+        "symbol": "USDC",
+        "amount": 122.82,
+        "at": "2026-12-10T18:05:12Z"
+       },
+       {
+        "tx": "3XBebPojHV2KqpWdWNo8yRppmQooDQ3fkKCob7DArbWb3gZBFueX6Y3r8iZBzRYZEfW7DHjUAYjVcDwYkiqKq3Fw",
+        "dir": "out",
+        "symbol": "USDC",
+        "amount": 100,
+        "at": "2026-12-10T18:04:56Z"
+       }
+      ]
+     }
+    ],
+    "sample": {
+     "trades": 1000,
+     "tradesWindow": {
+      "first": "2026-12-05T21:30:07Z",
+      "last": "2026-12-10T19:28:06Z"
+     },
+     "transfers": 1200,
+     "transfersWindow": {
+      "first": "2026-12-08T18:50:05Z",
+      "last": "2026-12-10T20:09:21Z"
+     }
+    },
+    "style": [
+     0.8178255258088557,
+     0.5323397324111998,
+     0.16377426026103134,
+     0.32555682053960294,
+     0.9397940008672038
+    ],
+    "persona": "whale",
+    "twin": {
+     "name": "West",
+     "address": "JDd3hy3gQn2V982mi1zqhNqUw1GfV2UL6g76STojCJPN",
+     "score": 91
+    },
+    "pfp": "/assets/pfp/5YRgrP3mjGzrzirYYN5HAQH19cTYREYwGxW6XRJQUzij.webp",
+    "x": "slingoorio",
+    "followers": 591984,
+    "username": "slingoor"
+   },
+   "cards": [
+    {
+     "kind": "cover",
+     "big": "slingoor's year, printed.",
+     "label": "fresh off Lil Printer. brrr."
+    },
+    {
+     "kind": "persona",
+     "big": "slingoor is the whale.",
+     "stat": "Whale",
+     "label": "when you buy, the chart notices.",
+     "scene": "whale"
+    },
+    {
+     "kind": "pnl",
+     "tone": "up",
+     "big": "money printer go brrr",
+     "stat": "+$5.62M",
+     "label": "realized profit, all time"
+    },
+    {
+     "kind": "coins",
+     "big": "bro wyd",
+     "stat": "12,277",
+     "label": "different coins traded"
+    },
+    {
+     "kind": "best",
+     "big": "the one that printed",
+     "stat": "+$93.3K",
+     "label": "on $TOAD",
+     "token": "A13oRB9FFaiUjfi6LdCg6p9ka1u8SfGkUFs4SKvPpump",
+     "symbol": "TOAD",
+     "logo": "https://coin-images.coingecko.com/coins/images/102175460/large/2d6kj21foqb3982ba85mr71cf04r.?1786371694"
+    },
+    {
+     "kind": "bag",
+     "tone": "down",
+     "big": "brrr plz hold",
+     "stat": "-$58.7K",
+     "label": "still down on $TOAD",
+     "token": "A13oRB9FFaiUjfi6LdCg6p9ka1u8SfGkUFs4SKvPpump",
+     "symbol": "TOAD",
+     "logo": "https://coin-images.coingecko.com/coins/images/102175460/large/2d6kj21foqb3982ba85mr71cf04r.?1786371694"
+    },
+    {
+     "kind": "speed",
+     "big": "in and out in 1 second.",
+     "stat": "brrr.",
+     "label": "fastest round trip we saw"
+    },
+    {
+     "kind": "free",
+     "big": "devs sent slingoor free coins",
+     "stat": "93",
+     "label": "coins sent in, unasked, in the transfers we read"
+    },
+    {
+     "kind": "twin",
+     "big": "slingoor trades like West",
+     "stat": "91%",
+     "label": "style match with a top KOL"
+    },
+    {
+     "kind": "final",
+     "big": "idek what to say.",
+     "label": "printed at printer.fyi/recap"
+    }
+   ]
+  },
+  {
+   "rank": 2,
+   "summary": {
+    "name": "decu",
+    "address": "4vw54BmAogeRV3vPKWyFet5yf8DTLcREzdSzx4rw9Ud9",
+    "realized": 3450675.0564010306,
+    "unrealized": -47120.90894149483,
+    "tokens": 50769,
+    "winRate": null,
+    "perCoin": 67.96815096616106,
+    "medianTradeUsd": 119.66971697839602,
+    "tradesPerHour": 38.83662725468197,
+    "fastestSecs": 2,
+    "holdingsUsd": 53036.1504636163,
+    "holdingsCount": 15137,
+    "printerHolder": false,
+    "bestToken": {
+     "symbol": "FLAME",
+     "usd": 85242.59217040194,
+     "address": "BivtZFQ5mVdjMM3DQ8vxzvhKKiVs27fz1YUF8bRFdKKc",
+     "logo": "https://assets.geckoterminal.com/2vqjso6zdjh06rvm6n1l0dpds1xr"
+    },
+    "worstToken": null,
+    "bag": {
+     "symbol": "XBT",
+     "usd": -21.179702368250314,
+     "address": "A8YHuvQBMAxXoZAZE72FyC8B7jKHo8RJyByXRRffpump"
+    },
+    "freebies": 29,
+    "linked": [],
+    "sample": {
+     "trades": 1000,
+     "tradesWindow": {
+      "first": "2026-12-09T18:28:23Z",
+      "last": "2026-12-10T20:13:19Z"
+     },
+     "transfers": 1200,
+     "transfersWindow": {
+      "first": "2026-12-10T18:03:55Z",
+      "last": "2026-12-10T20:14:01Z"
+     }
+    },
+    "style": [
+     0.941121432680921,
+     0.36772971654487385,
+     0.41631965882591926,
+     0.5334275206711907,
+     0.9045757490560675
+    ],
+    "persona": "whale",
+    "twin": {
+     "name": "ban",
+     "address": "EqiFgyNw6kgrmYstWyrP8VjKhka7XEmKTZzHSmwpr1Zb",
+     "score": 94
+    },
+    "pfp": "/assets/pfp/4vw54BmAogeRV3vPKWyFet5yf8DTLcREzdSzx4rw9Ud9.webp",
+    "x": "notdecu",
+    "followers": 413908,
+    "username": "notdecu"
+   },
+   "cards": [
+    {
+     "kind": "cover",
+     "big": "decu's year, printed.",
+     "label": "fresh off Lil Printer. brrr."
+    },
+    {
+     "kind": "persona",
+     "big": "decu is the whale.",
+     "stat": "Whale",
+     "label": "when you buy, the chart notices.",
+     "scene": "whale"
+    },
+    {
+     "kind": "pnl",
+     "tone": "up",
+     "big": "money printer go brrr",
+     "stat": "+$3.45M",
+     "label": "realized profit, all time"
+    },
+    {
+     "kind": "coins",
+     "big": "bro wyd",
+     "stat": "50,769",
+     "label": "different coins traded"
+    },
+    {
+     "kind": "best",
+     "big": "the one that printed",
+     "stat": "+$85.2K",
+     "label": "on $FLAME",
+     "token": "BivtZFQ5mVdjMM3DQ8vxzvhKKiVs27fz1YUF8bRFdKKc",
+     "symbol": "FLAME",
+     "logo": "https://assets.geckoterminal.com/2vqjso6zdjh06rvm6n1l0dpds1xr"
+    },
+    {
+     "kind": "speed",
+     "big": "in and out in 2 seconds.",
+     "stat": "brrr.",
+     "label": "fastest round trip we saw"
+    },
+    {
+     "kind": "free",
+     "big": "devs sent decu free coins",
+     "stat": "29",
+     "label": "coins sent in, unasked, in the transfers we read"
+    },
+    {
+     "kind": "twin",
+     "big": "decu trades like ban",
+     "stat": "94%",
+     "label": "style match with a top KOL"
+    },
+    {
+     "kind": "final",
+     "big": "idek what to say.",
+     "label": "printed at printer.fyi/recap"
+    }
+   ]
+  },
+  {
+   "rank": 3,
+   "summary": {
+    "name": "trunoest",
+    "address": "ardinRsN1mNYVeoJWTBsWeYeXvuR9UUDGMsCDKpb6AT",
+    "realized": 1505721.6959759023,
+    "unrealized": -23884.07350045701,
+    "tokens": 25548,
+    "winRate": null,
+    "perCoin": 58.936969468291146,
+    "medianTradeUsd": 114.65417862339804,
+    "tradesPerHour": 7.037008802125177,
+    "fastestSecs": 2,
+    "holdingsUsd": 32252.9849217019,
+    "holdingsCount": 1038,
+    "printerHolder": false,
+    "bestToken": {
+     "symbol": "SPCX",
+     "usd": 18967.55600152021,
+     "address": "SPCXxcqXj6e5dJDVNovHN8744zkbhM2bYudU45BimGb",
+     "logo": "https://coin-images.coingecko.com/coins/images/102173747/large/HbrI04tM_400x400.jpg?1781237061"
+    },
+    "worstToken": null,
+    "bag": {
+     "symbol": "FLYWHEEL",
+     "usd": -76.46348906102212,
+     "address": "Hiog5ybjwPKa2bENQTyK9yNMEjUdUX9SStdRVRHLpump"
+    },
+    "freebies": 81,
+    "linked": [],
+    "sample": {
+     "trades": 1000,
+     "tradesWindow": {
+      "first": "2026-12-04T22:04:44Z",
+      "last": "2026-12-10T20:11:05Z"
+     },
+     "transfers": 1200,
+     "transfersWindow": {
+      "first": "2026-12-09T15:36:38Z",
+      "last": "2026-12-10T20:11:05Z"
+     }
+    },
+    "style": [
+     0.8814747812622008,
+     0.35553895607537456,
+     0.41263226571843015,
+     0.30169814798902583,
+     0.9045757490560675
+    ],
+    "persona": "degen",
+    "twin": {
+     "name": "Megga",
+     "address": "H31vEBxSJk1nQdUN11qZgZyhScyShhscKhvhZZU3dQoU",
+     "score": 95
+    },
+    "pfp": "/assets/pfp/ardinRsN1mNYVeoJWTBsWeYeXvuR9UUDGMsCDKpb6AT.webp",
+    "x": "trunoest",
+    "followers": 395914,
+    "username": "trunoest"
+   },
+   "cards": [
+    {
+     "kind": "cover",
+     "big": "trunoest's year, printed.",
+     "label": "fresh off Lil Printer. brrr."
+    },
+    {
+     "kind": "persona",
+     "big": "trunoest is the degen.",
+     "stat": "Degen",
+     "label": "if it launched, you touched it.",
+     "scene": "coinrain"
+    },
+    {
+     "kind": "pnl",
+     "tone": "up",
+     "big": "money printer go brrr",
+     "stat": "+$1.51M",
+     "label": "realized profit, all time"
+    },
+    {
+     "kind": "coins",
+     "big": "bro wyd",
+     "stat": "25,548",
+     "label": "different coins traded"
+    },
+    {
+     "kind": "best",
+     "big": "the one that printed",
+     "stat": "+$19.0K",
+     "label": "on $SPCX",
+     "token": "SPCXxcqXj6e5dJDVNovHN8744zkbhM2bYudU45BimGb",
+     "symbol": "SPCX",
+     "logo": "https://coin-images.coingecko.com/coins/images/102173747/large/HbrI04tM_400x400.jpg?1781237061"
+    },
+    {
+     "kind": "speed",
+     "big": "in and out in 2 seconds.",
+     "stat": "brrr.",
+     "label": "fastest round trip we saw"
+    },
+    {
+     "kind": "free",
+     "big": "devs sent trunoest free coins",
+     "stat": "81",
+     "label": "coins sent in, unasked, in the transfers we read"
+    },
+    {
+     "kind": "twin",
+     "big": "trunoest trades like Megga",
+     "stat": "95%",
+     "label": "style match with a top KOL"
+    },
+    {
+     "kind": "final",
+     "big": "idek what to say.",
+     "label": "printed at printer.fyi/recap"
+    }
+   ]
+  },
+  {
+   "rank": 4,
+   "summary": {
+    "name": "Wugi",
+    "address": "862TYSvRYoiHAK3F3WwTRYAfuGiQaGdxedN9AGvRGWo2",
+    "realized": 591598.1944946975,
+    "unrealized": -174198.07262554523,
+    "tokens": 618,
+    "winRate": null,
+    "perCoin": 957.2786318684425,
+    "medianTradeUsd": 314.6842146801955,
+    "tradesPerHour": 1.0452169120978496,
+    "fastestSecs": 1,
+    "holdingsUsd": 525.156461507836,
+    "holdingsCount": 6007,
+    "printerHolder": false,
+    "bestToken": {
+     "symbol": "兔斯基",
+     "usd": 4089.703841500976,
+     "address": "1eT1vJTWnHep8EzdKYAH9znRhQMkEsGoPbR6GsUTuzk",
+     "logo": "https://assets.geckoterminal.com/ev1isuaowctuc6vwimkz0chpk4kv"
+    },
+    "worstToken": null,
+    "bag": null,
+    "freebies": 16,
+    "linked": [
+     {
+      "address": "9UmZwQ7BuurQnukdkUQCV6pBfYN6Ab5Sd9N1q9ftQMa2",
+      "n": 24,
+      "in": 13,
+      "out": 11,
+      "first": "2026-12-04T08:48:27Z",
+      "last": "2026-12-10T15:00:49Z",
+      "txs": [
+       {
+        "tx": "49FDHj6oX33njcTSsnq6kfkzv5vbSQ38u2FnTdNNvpTNVUgLSB7DVWhPWficcBCVzcoFUy3NtkpyMMZyiLrL4Gwj",
+        "dir": "out",
+        "symbol": "SOL",
+        "amount": 25,
+        "at": "2026-12-10T15:00:49Z"
+       },
+       {
+        "tx": "51GB9DbPBB3VqdRewiDzP3meJ4VqDF6gCmuhWGvccTHXxMchAhw6a6XSZh57wNewcEfvzWEfbsEFDXks2a5bxmyo",
+        "dir": "in",
+        "symbol": "SOL",
+        "amount": 1.5,
+        "at": "2026-12-10T14:59:17Z"
+       },
+       {
+        "tx": "43HFFTzVihDwuhgaVZrcHfnbvq6HnAGNy5nUgcqyaH5xJKqCCkcquxfLZX2isx2RUMzDLck3rG4zJFXZ5wNYWmjy",
+        "dir": "out",
+        "symbol": "SOL",
+        "amount": 1,
+        "at": "2026-12-10T10:38:29Z"
+       },
+       {
+        "tx": "tHuJ54gStrUsHmhL6nLnpKAj8zqZDc68cz3XpKfHwnoXx6TNo3pydLNRQbz8ZkHoEGVRjNt9eCZhmDni7DRifhv",
+        "dir": "in",
+        "symbol": "SOL",
+        "amount": 14,
+        "at": "2026-12-10T10:38:06Z"
+       },
+       {
+        "tx": "4bRCuY13KYcmf5DChmEeCbttotzkt4prME7iYtpbQZchGj65fHSysVNaYNjZtJVk9598qn6eam17EB5k6mo8gwMZ",
+        "dir": "out",
+        "symbol": "SOL",
+        "amount": 20,
+        "at": "2026-12-10T10:28:18Z"
+       },
+       {
+        "tx": "YomyLu4SLqEcxkDfA8UPEWS5MQWxosDkjSzdQez9HvWnr695fDXXNrfJ4jUAYhjT59JG86C88eW4AVxbMXJFhG8",
+        "dir": "in",
+        "symbol": "SOL",
+        "amount": 1,
+        "at": "2026-12-09T15:26:00Z"
+       }
+      ]
+     },
+     {
+      "address": "4DbVb4NYbnrpg2SqWV6VXHdN8QBu2FgebEboyXtnVMwn",
+      "n": 15,
+      "in": 1,
+      "out": 14,
+      "first": "2026-12-04T11:00:57Z",
+      "last": "2026-12-10T13:49:56Z",
+      "txs": [
+       {
+        "tx": "52Co4GBEJ4Qx5L6111jj1uVjWZ5pB73CdVXET9Z5HhBfVDATeYxoqTwFgpUchFu7ha12BLQGeFEDu4LCymWartXy",
+        "dir": "out",
+        "symbol": "SOL",
+        "amount": 4.7,
+        "at": "2026-12-10T13:49:56Z"
+       },
+       {
+        "tx": "5epSaw82XzshrfUSZyryuNfhVVEQxw2dCSqRUED977mJRLAafP8fJ3mbZRhktBZqW6wSE4nrfX7oBBz9CVSp8RGR",
+        "dir": "out",
+        "symbol": "SOL",
+        "amount": 9.5,
+        "at": "2026-12-10T12:45:01Z"
+       },
+       {
+        "tx": "4pdj1ixRpkZwf1Uz9QbqgscC3BqP9qoTP5Bnw5qk1QdFCv9CksmETfpsxQN47SQQS25M9WHf8v2xgxUDSxcj7q89",
+        "dir": "out",
+        "symbol": "SOL",
+        "amount": 6.6,
+        "at": "2026-12-10T07:04:18Z"
+       },
+       {
+        "tx": "2r3EWe9ry5CYEbPvVZmYbZmyoQpP76RBWQ9Y3BGj3yiZr1u72RCAAzoEyWFFcLLv8V2Nn5LrqMsDPhYSB4NPNih",
+        "dir": "out",
+        "symbol": "SOL",
+        "amount": 9,
+        "at": "2026-12-09T15:31:11Z"
+       },
+       {
+        "tx": "3cm9PFgef9wS7w5gWpVBLdsKNHWyi17NbJoXcSf1HNdAozFmCHbtYX9C2h7aszDnoXekYECZuM5jCKx4g18aSF6Q",
+        "dir": "out",
+        "symbol": "SOL",
+        "amount": 7.7,
+        "at": "2026-12-09T10:29:12Z"
+       },
+       {
+        "tx": "46hnmiPru9KxwGnkX4wt1k5s93ijV7RMS31GX7xhkEChgb68YbKCD7V5d7CdCEx9VQGqh5U6hbBkvVHc3XixTX1u",
+        "dir": "in",
+        "symbol": "SOL",
+        "amount": 1,
+        "at": "2026-12-08T17:00:05Z"
+       }
+      ]
+     },
+     {
+      "address": "3xz4A99MVCsknoEfk3nHr1XpuyXXBkoTg2rpjQrsye99",
+      "n": 3,
+      "in": 1,
+      "out": 2,
+      "first": "2026-12-06T10:53:23Z",
+      "last": "2026-12-10T13:49:08Z",
+      "txs": [
+       {
+        "tx": "51JNJwJVTMBygi4GmwiYQsTWV3wvj4LKAap5bwCYRd2ppUoAvPuqBripM1DDUkaNLeMWhZC1QjNttL8hgfotqvKB",
+        "dir": "in",
+        "symbol": "SOL",
+        "amount": 0.164786063,
+        "at": "2026-12-10T13:49:08Z"
+       },
+       {
+        "tx": "5SDv2F1ei5rKPVwzXBQjRbaQMQbcpsBCyNrokEKBs3C8xQXWUpE4vCZgvzi7ogfy2G9ZyXHGGSdVKtfPMNB9Gea7",
+        "dir": "out",
+        "symbol": "SOL",
+        "amount": 0.044444445,
+        "at": "2026-12-08T07:36:01Z"
+       },
+       {
+        "tx": "3SCqmMVsoWUeEqQmcvnBBckTDoyTN2zPcsd7D2tNdZcz8NUAcoGHWbWTkAu5P6tNJTJKboXYSwvHJuPR8R4ZHVvx",
+        "dir": "out",
+        "symbol": "SOL",
+        "amount": 0.044444445,
+        "at": "2026-12-06T10:53:23Z"
+       }
+      ]
+     },
+     {
+      "address": "GVd5KzpG9qJYjP2VbndPUYBHmNX8WQz199N9mkWLbrLX",
+      "n": 2,
+      "in": 1,
+      "out": 1,
+      "first": "2026-12-10T08:18:45Z",
+      "last": "2026-12-10T10:20:42Z",
+      "txs": [
+       {
+        "tx": "4fJSYYkChJw9Ms9EYyopZcUhViDN1EmfAe5f5H3NusFNUTq8XziHNQxPWpPhhFLEd6Uc8a91xC92PPcAAGKpSRBF",
+        "dir": "in",
+        "symbol": "SOL",
+        "amount": 3.814372118,
+        "at": "2026-12-10T10:20:42Z"
+       },
+       {
+        "tx": "49atVQegB9MJev1VefooWxLEBPK59T7CQT1MvXpCYtB6Lr1DRUVHcQKLzf9xKtegfuUvxp1kgJGFxDW1ARVY5j3T",
+        "dir": "out",
+        "symbol": "SOL",
+        "amount": 4,
+        "at": "2026-12-10T08:18:45Z"
+       }
+      ]
+     },
+     {
+      "address": "HtUppRakbGSK88kfcuzKvZ2h4LZRpu8HhzvkUuG4BvFD",
+      "n": 2,
+      "in": 1,
+      "out": 1,
+      "first": "2026-12-05T16:20:00Z",
+      "last": "2026-12-05T17:16:48Z",
+      "txs": [
+       {
+        "tx": "4MrZto25gXW3APgsjesb35SZ5H5CPfP4ovi6NafZamZshhFcLT15xiu5NVLVi8JuG6ZijbPxAhifSZS1JAjauVXZ",
+        "dir": "in",
+        "symbol": "SOL",
+        "amount": 16.235303474,
+        "at": "2026-12-05T17:16:48Z"
+       },
+       {
+        "tx": "2PLn5boLbvrKAj7YEtTVy7DQX1jwGvuJHe5giYacihYB8DAGtfLbHawLxcxQN476di35AB6unXaYNxahobbjAUR6",
+        "dir": "out",
+        "symbol": "SOL",
+        "amount": 28.22599103,
+        "at": "2026-12-05T16:20:00Z"
+       }
+      ]
+     },
+     {
+      "address": "GTQiVupVGcVJwGV53wMPu7UnLSE665bjbfEtCm5oVbDF",
+      "n": 21,
+      "in": 0,
+      "out": 0,
+      "hidden": true,
+      "score": 1
+     },
+     {
+      "address": "5Vti6WaozsxRjmeYByJ3WkfQWZQKMo6uowAJrf8GVy5u",
+      "n": 21,
+      "in": 0,
+      "out": 0,
+      "hidden": true,
+      "score": 1
+     }
+    ],
+    "sample": {
+     "trades": 157,
+     "tradesWindow": {
+      "first": "2026-12-04T08:47:23Z",
+      "last": "2026-12-10T14:59:52Z"
+     },
+     "transfers": 1067,
+     "transfersWindow": {
+      "first": "2026-12-03T22:08:07Z",
+      "last": "2026-12-10T18:48:40Z"
+     }
+    },
+    "style": [
+     0.5583381298040236,
+     0.596298360832177,
+     0.4998505732370546,
+     0.10357979176423952,
+     0.9397940008672038
+    ],
+    "persona": "discoverer",
+    "twin": {
+     "name": "gr3g",
+     "address": "J23qr98GjGJJqKq9CBEnyRhHbmkaVxtTJNNxKu597wsA",
+     "score": 92
+    },
+    "extracted": {
+     "usd": 5745,
+     "coins": 42,
+     "wallets": 2,
+     "sells": [
+      {
+       "token": "6tobGTv2DcKMiFULs5snCKJiZ59qpHwMKum4a27ppump",
+       "wallet": "GTQiVupVGcVJwGV53wMPu7UnLSE665bjbfEtCm5oVbDF",
+       "sellUsd": 190,
+       "secsAfterKolBuy": 12,
+       "kolBuyTx": "4efnmJQpa54RcvYdVwDekR3bnTzPFXxdTuQPLfJxxUqFoJqxAfJqiZYLtQHU7CEYw1EnKK47AMnBRvz4RcG1ZaQB",
+       "sellTx": "4WkVvsAu9SgqKN3mNunAkK3q5RryWWnpqJpdFohmMdmU9WCzEccG3689PwYZo6xTbbkbTRPTfA5Ndp7JpQ2ndXsi"
+      },
+      {
+       "token": "6sBeSehMJ2tGF9YF8wAJ17pd9FbBsGgTgzorUCJPpump",
+       "wallet": "GTQiVupVGcVJwGV53wMPu7UnLSE665bjbfEtCm5oVbDF",
+       "sellUsd": 143,
+       "secsAfterKolBuy": 9,
+       "kolBuyTx": "5MFxbogtcfx5ro63bW4K56jiZPe4qT4KkFSVAHV238Vaatw1wzDGLvHTeurvdRX4Z8tPLucYDWDCXg2gA3c6JiVQ",
+       "sellTx": "sJ9284i6HLQ2arGg1BAnKteFj3ZzZgK175eBaRKK8LhTpbC3KCmLeCCPqF6vjHsm8BNYQTKNBagxzPn2PyAeXBr"
+      },
+      {
+       "token": "FPGBFNciqsG3DfeWqpCYo78DDC8aU8jpTWUwiYx9pump",
+       "wallet": "GTQiVupVGcVJwGV53wMPu7UnLSE665bjbfEtCm5oVbDF",
+       "sellUsd": 217,
+       "secsAfterKolBuy": 17,
+       "kolBuyTx": "67oNKPhJFTPwQyeEDo542WboBC6KJ23DmEyJbaoFFxBDeWzHqmejkQG5rnudgKAbkwSEpwkDDQZsdDGjUiKFMQ8q",
+       "sellTx": "5ujwspYp18cwFEcYyaY6SaET3YHdBpgPLaLJF6o6LE8aMB2vMCnba1no3N3Gq9JYxuTZroKr97Dgm36R3Pp5dMGK"
+      },
+      {
+       "token": "2adySPr7DXF66M7hpXqkB9eGsAkXB5Doy8F4uEeGpump",
+       "wallet": "GTQiVupVGcVJwGV53wMPu7UnLSE665bjbfEtCm5oVbDF",
+       "sellUsd": 104,
+       "secsAfterKolBuy": 13,
+       "kolBuyTx": "2XvrvsegWv9yHxFQy4AG4LQmuBpwidjRVHhzPobkSd13aoVMRFeGCXbxTUsWK8pVmedKfLQEzq3h8EdzpChQ9qV4",
+       "sellTx": "2hTNj6wHYXqKpveAsBLa86ZMxNEPK8FmqPH252iA2a7CDqgL3LyBEdZx7WHjtyxShNV11S1h9s3WJkRJ99o9v1it"
+      },
+      {
+       "token": "BwYN4sBpQqy5hMi8bFTXewRPwtVzioALeRt4rRADpump",
+       "wallet": "GTQiVupVGcVJwGV53wMPu7UnLSE665bjbfEtCm5oVbDF",
+       "sellUsd": 153,
+       "secsAfterKolBuy": 9,
+       "kolBuyTx": "2Nkh9iMBxkH4Fd1MR58A7xnQVTVneSQprKN8pf9CnNp9wBvZChmeHvyPjuW1Xd7aYXkYNjZYodXFq8dKiMbQDaBC",
+       "sellTx": "4cYCaB78XA1SuXa57cwL6ccCvLvd8pgXBMczSghAFhhbEJThExHQxbHHScr4rChsNSh9DgfkDzd1ChA2TBMC46Ym"
+      },
+      {
+       "token": "AkGwC2eap3mx2xrehzhDucByxx4kpiR9Msv3vqj2pump",
+       "wallet": "GTQiVupVGcVJwGV53wMPu7UnLSE665bjbfEtCm5oVbDF",
+       "sellUsd": 130,
+       "secsAfterKolBuy": 8,
+       "kolBuyTx": "3kgZdVWGgktv9sBtcpk2RUNi5uStumphJASY44DPgrUCuqqEV9qC2XPXiAHkfF9P2c9t2L8SaXv5RnQfm1siLMib",
+       "sellTx": "4oEou38Dp9MfHv81FnNHop7nt1J2zwyUKmM7DZs9TPRGBaSvT1wWeFDFRvyrz5mU6vV1oAaJcbz64tGwJR4nw8VU"
+      },
+      {
+       "token": "FspYLPwMKVGpjsAvk3nuRhotodHNzgVLRbsEfQbjpump",
+       "wallet": "GTQiVupVGcVJwGV53wMPu7UnLSE665bjbfEtCm5oVbDF",
+       "sellUsd": 103,
+       "secsAfterKolBuy": 8,
+       "kolBuyTx": "33Q49GfJA4rAfrsczp3H3pPBXp5r4cYTqSnvZyHJEVE6tsdsK3qArQxZ9PE8592x5A8dj3UcH5RNGV43BoJAyHs5",
+       "sellTx": "Vo5tq7YHRMP3zd1rZyXNu8sNzbUn5Fu78c8AvSF1LwyP7qXL2JJ71nruDj8CeGuCr3p4Cm2DVNekhq3aeRSYFbn"
+      },
+      {
+       "token": "6SHxVCicE5AAoFWgEKT5xdKzZr8zBre3rPHxdeGYpump",
+       "wallet": "GTQiVupVGcVJwGV53wMPu7UnLSE665bjbfEtCm5oVbDF",
+       "sellUsd": 144,
+       "secsAfterKolBuy": 11,
+       "kolBuyTx": "5s6pGvQbqKepqfr83dr4ELWWRGHiPBYtvdZX7hAHuJoW28BTS9f2JWtxrV1mq52aPdywcZtuLp8vMiof4W5W8yzJ",
+       "sellTx": "4UiRroQ239QUFBkQNrRzThwD6Mt2nE6HKRY8Wye7HkA5gMWq8TMggjC15QSdWgNZuTKtZ6kiHSbU6Z6zUarUUZUX"
+      },
+      {
+       "token": "9CSY12E9bz3ToLNUEP6aBWRg8q6aqH6iX5PWpWkxpump",
+       "wallet": "GTQiVupVGcVJwGV53wMPu7UnLSE665bjbfEtCm5oVbDF",
+       "sellUsd": 120,
+       "secsAfterKolBuy": 11,
+       "kolBuyTx": "5SDv2F1ei5rKPVwzXBQjRbaQMQbcpsBCyNrokEKBs3C8xQXWUpE4vCZgvzi7ogfy2G9ZyXHGGSdVKtfPMNB9Gea7",
+       "sellTx": "uJo7oGuuhnz1BRDpF21bVfhsew34rkBN31ba5ucAPy6CtkrfsnJPVWR9JATTAop6ntCK6n7VeAWPpQtVuJWEYrX"
+      },
+      {
+       "token": "3hRenf1RD3SHdQbeU2H8orStBreWucLF9Gqcirv8pump",
+       "wallet": "GTQiVupVGcVJwGV53wMPu7UnLSE665bjbfEtCm5oVbDF",
+       "sellUsd": 108,
+       "secsAfterKolBuy": 42,
+       "kolBuyTx": "3AmSmrCbzeshXDpmV5ecugdSFsd3UfzbnMEvNkqq1wiUkcCX1t7kmSRDnb7XDQhCAEnBbqCUyhWvu9NFQ4ZsTjHL",
+       "sellTx": "38Gh9SF7oQAChThWMBZwVcdpTaXjuztbpKMcbYzot1Wceh4zB7pFiGSpbNhCZfrC4gHZXr7nutsj46qhFs6F8NZx"
+      },
+      {
+       "token": "BWnU9J6uKbD4duUEEzwSm2BUi1ryjZ32zZGB62aupump",
+       "wallet": "GTQiVupVGcVJwGV53wMPu7UnLSE665bjbfEtCm5oVbDF",
+       "sellUsd": 152,
+       "secsAfterKolBuy": 10,
+       "kolBuyTx": "5iaQtTsZxE9PZFotNHKRc7FWvmFmm7SDZyRpTCMA8arFRvRGYZrkCKnxUNEFHb2XcyF6oLHsAHPDckxe8oJywxfX",
+       "sellTx": "32kWRhyxTHJvhhJrAMNQyGkety6yrx7YPZSC3sx5xo5WhPn8Aim4eYfZhXWtqNemorqfWP7bZ6DZUvsHWdbs6bCR"
+      },
+      {
+       "token": "EJyiQw7yFwus2yEd4URAdCM1BAJoMwk4aGwmCkwCpump",
+       "wallet": "GTQiVupVGcVJwGV53wMPu7UnLSE665bjbfEtCm5oVbDF",
+       "sellUsd": 133,
+       "secsAfterKolBuy": 10,
+       "kolBuyTx": "4xSqQGFBYRPLucxHMbZnYAwJT9p2CaZVaVrnrXho7JfrcBgzNjTd2PZ53ckp44r9SVjdMXD2gPc2T8jTy28Dbbsz",
+       "sellTx": "46T6e4oXZ31vB3WwT4RbDGVozzN2qiaRFrKrzRdBqt33pkEYe4gF6cDZWPP4bQJWLPVzAVPEdYXFkafZTVn8T8nw"
+      }
+     ],
+     "events": [
+      [
+       "2026-12-10T14:59:57Z",
+       190
+      ],
+      [
+       "2026-12-10T12:38:46Z",
+       143
+      ],
+      [
+       "2026-12-10T10:27:18Z",
+       217
+      ],
+      [
+       "2026-12-10T06:57:12Z",
+       104
+      ],
+      [
+       "2026-12-09T15:28:13Z",
+       153
+      ],
+      [
+       "2026-12-09T10:24:57Z",
+       130
+      ],
+      [
+       "2026-12-08T16:56:08Z",
+       103
+      ],
+      [
+       "2026-12-08T11:03:59Z",
+       144
+      ],
+      [
+       "2026-12-08T07:36:12Z",
+       120
+      ],
+      [
+       "2026-12-07T12:41:09Z",
+       108
+      ],
+      [
+       "2026-12-07T09:28:42Z",
+       152
+      ],
+      [
+       "2026-12-07T08:05:49Z",
+       133
+      ],
+      [
+       "2026-12-07T07:03:38Z",
+       140
+      ],
+      [
+       "2026-12-06T11:52:19Z",
+       226
+      ],
+      [
+       "2026-12-06T10:53:32Z",
+       117
+      ],
+      [
+       "2026-12-06T07:33:18Z",
+       133
+      ],
+      [
+       "2026-12-06T06:38:07Z",
+       120
+      ],
+      [
+       "2026-12-05T17:18:34Z",
+       196
+      ],
+      [
+       "2026-12-05T16:18:33Z",
+       128
+      ],
+      [
+       "2026-12-04T10:53:30Z",
+       131
+      ],
+      [
+       "2026-12-04T08:48:16Z",
+       78
+      ],
+      [
+       "2026-12-10T14:59:57Z",
+       177
+      ],
+      [
+       "2026-12-10T12:38:46Z",
+       135
+      ],
+      [
+       "2026-12-10T10:27:18Z",
+       204
+      ],
+      [
+       "2026-12-10T06:57:12Z",
+       95
+      ],
+      [
+       "2026-12-09T15:28:13Z",
+       141
+      ],
+      [
+       "2026-12-09T10:24:57Z",
+       121
+      ],
+      [
+       "2026-12-08T16:56:08Z",
+       97
+      ],
+      [
+       "2026-12-08T11:03:59Z",
+       140
+      ],
+      [
+       "2026-12-08T07:36:12Z",
+       113
+      ],
+      [
+       "2026-12-07T12:41:09Z",
+       104
+      ],
+      [
+       "2026-12-07T09:28:42Z",
+       140
+      ],
+      [
+       "2026-12-07T08:05:49Z",
+       122
+      ],
+      [
+       "2026-12-07T07:03:38Z",
+       132
+      ],
+      [
+       "2026-12-06T11:52:19Z",
+       209
+      ],
+      [
+       "2026-12-06T10:53:32Z",
+       109
+      ],
+      [
+       "2026-12-06T07:33:18Z",
+       127
+      ],
+      [
+       "2026-12-06T06:38:07Z",
+       110
+      ],
+      [
+       "2026-12-05T17:18:34Z",
+       181
+      ],
+      [
+       "2026-12-05T16:18:33Z",
+       124
+      ],
+      [
+       "2026-12-04T10:53:30Z",
+       125
+      ],
+      [
+       "2026-12-04T08:48:16Z",
+       73
+      ]
+     ]
+    },
+    "pfp": "/assets/pfp/862TYSvRYoiHAK3F3WwTRYAfuGiQaGdxedN9AGvRGWo2.webp",
+    "x": "xWugi_wara",
+    "followers": 7289,
+    "username": "wugi"
+   },
+   "cards": [
+    {
+     "kind": "cover",
+     "big": "Wugi's year, printed.",
+     "label": "fresh off Lil Printer. brrr."
+    },
+    {
+     "kind": "persona",
+     "big": "Wugi is the discoverer.",
+     "stat": "Discoverer",
+     "label": "first in. every time.",
+     "scene": "explorer"
+    },
+    {
+     "kind": "pnl",
+     "tone": "up",
+     "big": "money printer go brrr",
+     "stat": "+$592K",
+     "label": "realized profit, all time"
+    },
+    {
+     "kind": "coins",
+     "big": "bro wyd",
+     "stat": "618",
+     "label": "different coins traded"
+    },
+    {
+     "kind": "best",
+     "big": "the one that printed",
+     "stat": "+$4.1K",
+     "label": "on $兔斯基",
+     "token": "1eT1vJTWnHep8EzdKYAH9znRhQMkEsGoPbR6GsUTuzk",
+     "symbol": "兔斯基",
+     "logo": "https://assets.geckoterminal.com/ev1isuaowctuc6vwimkz0chpk4kv"
+    },
+    {
+     "kind": "speed",
+     "big": "in and out in 1 second.",
+     "stat": "brrr.",
+     "label": "fastest round trip we saw"
+    },
+    {
+     "kind": "free",
+     "big": "devs sent Wugi free coins",
+     "stat": "16",
+     "label": "coins sent in, unasked, in the transfers we read"
+    },
+    {
+     "kind": "twin",
+     "big": "Wugi trades like gr3g",
+     "stat": "92%",
+     "label": "style match with a top KOL"
+    },
+    {
+     "kind": "final",
+     "big": "idek what to say.",
+     "label": "printed at printer.fyi/recap"
+    }
+   ]
+  },
+  {
+   "rank": 5,
+   "summary": {
+    "name": "gr3g",
+    "address": "J23qr98GjGJJqKq9CBEnyRhHbmkaVxtTJNNxKu597wsA",
+    "realized": 3221100.948914917,
+    "unrealized": -699791.6672264042,
+    "tokens": 4005,
+    "winRate": null,
+    "perCoin": 804.2698998539119,
+    "medianTradeUsd": 176.81850171416792,
+    "tradesPerHour": 0.6994430983236904,
+    "fastestSecs": 1,
+    "holdingsUsd": 315693.218212852,
+    "holdingsCount": 7267,
+    "printerHolder": false,
+    "bestToken": {
+     "symbol": "PENGUIN",
+     "usd": 249490.56192296764,
+     "address": "8Jx8AAHj86wbQgUTjGuj6GTTL5Ps3cqxKRTvpaJApump",
+     "logo": "https://coin-images.coingecko.com/coins/images/71738/large/pxj105e7lnk78m1rao0mub8oosl3.?1769124404"
+    },
+    "worstToken": null,
+    "bag": {
+     "symbol": "GOR",
+     "usd": -72456.1385296442,
+     "address": "71Jvq4Epe2FCJ7JFSF7jLXdNk1Wy4Bhqd9iL6bEFELvg"
+    },
+    "freebies": 335,
+    "linked": [],
+    "sample": {
+     "trades": 104,
+     "tradesWindow": {
+      "first": "2026-12-03T22:48:00Z",
+      "last": "2026-12-10T03:29:23Z"
+     },
+     "transfers": 1200,
+     "transfersWindow": {
+      "first": "2026-12-05T18:54:18Z",
+      "last": "2026-12-10T20:15:02Z"
+     }
+    },
+    "style": [
+     0.7205421889915116,
+     0.5811882931845198,
+     0.44999538931821165,
+     0.07676887595964196,
+     0.9397940008672038
+    ],
+    "persona": "whale",
+    "twin": {
+     "name": "Wugi",
+     "address": "862TYSvRYoiHAK3F3WwTRYAfuGiQaGdxedN9AGvRGWo2",
+     "score": 92
+    },
+    "pfp": "/assets/pfp/J23qr98GjGJJqKq9CBEnyRhHbmkaVxtTJNNxKu597wsA.webp",
+    "x": "gr3gor14n",
+    "followers": 522606,
+    "username": "gr3gg"
+   },
+   "cards": [
+    {
+     "kind": "cover",
+     "big": "gr3g's year, printed.",
+     "label": "fresh off Lil Printer. brrr."
+    },
+    {
+     "kind": "persona",
+     "big": "gr3g is the whale.",
+     "stat": "Whale",
+     "label": "when you buy, the chart notices.",
+     "scene": "whale"
+    },
+    {
+     "kind": "pnl",
+     "tone": "up",
+     "big": "money printer go brrr",
+     "stat": "+$3.22M",
+     "label": "realized profit, all time"
+    },
+    {
+     "kind": "coins",
+     "big": "bro wyd",
+     "stat": "4,005",
+     "label": "different coins traded"
+    },
+    {
+     "kind": "best",
+     "big": "the one that printed",
+     "stat": "+$249K",
+     "label": "on $PENGUIN",
+     "token": "8Jx8AAHj86wbQgUTjGuj6GTTL5Ps3cqxKRTvpaJApump",
+     "symbol": "PENGUIN",
+     "logo": "https://coin-images.coingecko.com/coins/images/71738/large/pxj105e7lnk78m1rao0mub8oosl3.?1769124404"
+    },
+    {
+     "kind": "bag",
+     "tone": "down",
+     "big": "brrr plz hold",
+     "stat": "-$72.5K",
+     "label": "still down on $GOR",
+     "token": "71Jvq4Epe2FCJ7JFSF7jLXdNk1Wy4Bhqd9iL6bEFELvg",
+     "symbol": "GOR",
+     "logo": "https://coin-images.coingecko.com/coins/images/66756/large/gor.jpg?1750505363"
+    },
+    {
+     "kind": "speed",
+     "big": "in and out in 1 second.",
+     "stat": "brrr.",
+     "label": "fastest round trip we saw"
+    },
+    {
+     "kind": "free",
+     "big": "devs sent gr3g free coins",
+     "stat": "335",
+     "label": "coins sent in, unasked, in the transfers we read"
+    },
+    {
+     "kind": "twin",
+     "big": "gr3g trades like Wugi",
+     "stat": "92%",
+     "label": "style match with a top KOL"
+    },
+    {
+     "kind": "final",
+     "big": "idek what to say.",
+     "label": "printed at printer.fyi/recap"
+    }
+   ]
+  },
+  {
+   "rank": 6,
+   "summary": {
+    "name": "Hermes",
+    "address": "5dzH7gh5FjtrxUwtfBufJyTBA4fyCUGheZsdYQsE9vag",
+    "realized": 240704.46283141535,
+    "unrealized": -118626.52983738408,
+    "tokens": 1998,
+    "winRate": null,
+    "perCoin": 120.4727041198275,
+    "medianTradeUsd": 194.52212971810525,
+    "tradesPerHour": 0.33798902787470625,
+    "fastestSecs": 6,
+    "holdingsUsd": 5393.59514053659,
+    "holdingsCount": 4232,
+    "printerHolder": false,
+    "bestToken": {
+     "symbol": "SOL",
+     "usd": 33314.304182375694,
+     "address": "jk1T35eWK41MBMM8AWoYVaNbjHEEQzMDetTsfnqpump",
+     "logo": "https://coin-images.coingecko.com/coins/images/71760/large/SOL_%282200_x_2200_px%29_%28400_x_400_px%29_%282%29_%282%29.png?1769237770"
+    },
+    "worstToken": null,
+    "bag": {
+     "symbol": "FTR",
+     "usd": -7570.018341576595,
+     "address": "DFMt2FyLpB6ekPNAzVErLXgpSnJ9CRf1VnxBAkTLpump"
+    },
+    "freebies": 23,
+    "linked": [
+     {
+      "address": "2ZUoHEPcN7bsSXw6YTj85CMrU8xNtcYNGiSMXPLomaa2",
+      "n": 5,
+      "in": 3,
+      "out": 2,
+      "first": "2026-12-05T13:41:33Z",
+      "last": "2026-12-05T16:02:35Z",
+      "txs": [
+       {
+        "tx": "3Ux9VGjVXfM3aZRVS1eLSNuPxwvofi9EKZjSQwDHV148gUvLWVJQGbts8KXZHju81UCMtFFMpt6tJ4FFUXawtMw1",
+        "dir": "in",
+        "symbol": "USDC",
+        "amount": 499.101735,
+        "at": "2026-12-05T16:02:35Z"
+       },
+       {
+        "tx": "4XPe8cowhiRKMxpiV8UP5GddJVuHgYpshSm3fKCHYmP2My3FMGBzjNW8CR6L6XjcBfA4Jaf9pN3vY98Jneei54M6",
+        "dir": "in",
+        "symbol": "USDC",
+        "amount": 89.757735,
+        "at": "2026-12-05T14:07:28Z"
+       },
+       {
+        "tx": "5EzZY7vPgVAHXRnxZmJf5Qm7gPam8XxezX8QpWj2fZKGtuWybWy9VwwaARRN3f7W1EMudLyB4tjwjMwcoNY6irNF",
+        "dir": "in",
+        "symbol": "USDC",
+        "amount": 1793.300017,
+        "at": "2026-12-05T13:54:53Z"
+       },
+       {
+        "tx": "31yEnghnergiif8hc5onjDS3U2potbc6tBgYw137oWmtxdRst6AdgZa2o935iXFzcjxZ6MDfjWd9TTCzdn3apg88",
+        "dir": "out",
+        "symbol": "USDC",
+        "amount": 1823,
+        "at": "2026-12-05T13:42:55Z"
+       },
+       {
+        "tx": "3xMZuY8ajFKh7KbRQ6GxhzCDSE7XnypTsTPwU5Ldk92PNgascAmTMjeziuRjyhgrTbsZHk4aqR9L1YwAPx6k7TXQ",
+        "dir": "out",
+        "symbol": "USDC",
+        "amount": 100,
+        "at": "2026-12-05T13:41:33Z"
+       }
+      ]
+     },
+     {
+      "address": "HBQ2TC2gmX9qeNuCsY9gRTk9hiZLRZaKhvHGj2ZbVoWB",
+      "n": 4,
+      "in": 2,
+      "out": 2,
+      "first": "2026-12-04T18:38:54Z",
+      "last": "2026-12-10T06:18:13Z",
+      "txs": [
+       {
+        "tx": "28VA21P5A75zYZrAyp318LhthzZiMoUoZmC1KXu7VXyp11PEDLg3YCZsX798dF2DQwi3ZDVUiX9bbG1iBPR69Xtj",
+        "dir": "out",
+        "symbol": "SOL",
+        "amount": 0.049867699,
+        "at": "2026-12-10T06:18:13Z"
+       },
+       {
+        "tx": "3teF57jrEt4Zad6BXsxwgAs5cHmvt18h7QS9L8EfmYJzUdkwdHRJm9MBYhfoEdjcVkMWhYKjvVpmXgJdJ4jfafCd",
+        "dir": "in",
+        "symbol": "SOL",
+        "amount": 0.05,
+        "at": "2026-12-10T06:18:13Z"
+       },
+       {
+        "tx": "5cpn7w5bGLDg2ijzcYmQyDXJ9T4poBhwdtHkM5BUNsgohEx5LBBW8QsQYvFps5BjZy3KPwh3dwWQFNu3uGYrpurS",
+        "dir": "out",
+        "symbol": "SOL",
+        "amount": 0.031089,
+        "at": "2026-12-04T18:38:54Z"
+       },
+       {
+        "tx": "3tpKct1L9qARtpSwQ9UuAM34Z4j8H1HBu4rQAgZk2YHeCbXAvp4kYZ1jgAA8wm1zoSQvcx8aB2ZUMp5L1Hc7wrBm",
+        "dir": "in",
+        "symbol": "SOL",
+        "amount": 0.05,
+        "at": "2026-12-04T18:38:54Z"
+       }
+      ]
+     },
+     {
+      "address": "G5GFpTfMFPU31nmXzu5C7198RqXiVC49ToUA1h5pGyph",
+      "n": 4,
+      "in": 2,
+      "out": 2,
+      "first": "2026-12-05T12:58:15Z",
+      "last": "2026-12-06T03:45:36Z",
+      "txs": [
+       {
+        "tx": "2oxqeh2A1CkyBpgcgWFU2FjtLcSW1xjyYaZCopqastQtCfWv6qq8SKAmU4X4LRrPz8iiJFbHDR836MudRguME7f7",
+        "dir": "out",
+        "symbol": "SOL",
+        "amount": 0.043620605,
+        "at": "2026-12-06T03:45:36Z"
+       },
+       {
+        "tx": "2DHmqhjLqmt5HxDfuenSxy78WJVHwPADQa173hKzDVNfd6iZLJFZ1bnRfVXBprCyRYErPz8mKrQ9uMa9z5h9pCd1",
+        "dir": "in",
+        "symbol": "SOL",
+        "amount": 0.05,
+        "at": "2026-12-06T03:45:36Z"
+       },
+       {
+        "tx": "XDGKrAJKUa3uux6u9pgkDxk9EJA2TsppiGcpLthuzaQN5SSZSqYxmG4jeqYWRnCAEiQfBuaxeBSmhEEALCEpWSA",
+        "dir": "out",
+        "symbol": "SOL",
+        "amount": 0.05,
+        "at": "2026-12-05T12:58:15Z"
+       },
+       {
+        "tx": "4B13oh2KNhqNtt9HimeDvdhTCFArNJq7hrLrG9WFAi7mzFGpGca3MygcBSxkeqB7hbjYisL3kK8zAZABpWQbRYHL",
+        "dir": "in",
+        "symbol": "SOL",
+        "amount": 0.05,
+        "at": "2026-12-05T12:58:15Z"
+       }
+      ]
+     },
+     {
+      "address": "5o5r42pbTaueV25CHESbtzRJqTX1bLtM3zsT11emcVPq",
+      "n": 2,
+      "in": 1,
+      "out": 1,
+      "first": "2026-12-05T12:59:00Z",
+      "last": "2026-12-05T12:59:36Z",
+      "txs": [
+       {
+        "tx": "AfqQXEA2oz4qozSP8rYN112tQeQNf2mUjCeCRLL8TGRGNvdXskMNTEKbsvUj9GK6hGWYTaaQzWHyTP8yXv6kBEC",
+        "dir": "in",
+        "symbol": "USDC",
+        "amount": 10.00188,
+        "at": "2026-12-05T12:59:36Z"
+       },
+       {
+        "tx": "2PftthDmLvHDfDRcVEoeSSjuw2WVSBGvksrRj3uWxboV5nCdpH8RLjKet6LNS4h1s12vH6btDfp8pk2VAS8d1P3X",
+        "dir": "out",
+        "symbol": "USDC",
+        "amount": 10.001879,
+        "at": "2026-12-05T12:59:00Z"
+       }
+      ]
+     }
+    ],
+    "sample": {
+     "trades": 30,
+     "tradesWindow": {
+      "first": "2026-12-03T23:01:14Z",
+      "last": "2026-12-07T15:46:51Z"
+     },
+     "transfers": 630,
+     "transfersWindow": {
+      "first": "2026-12-03T20:33:55Z",
+      "last": "2026-12-10T19:11:09Z"
+     }
+    },
+    "style": [
+     0.6601625588236233,
+     0.4168957398964426,
+     0.4582391838252004,
+     0.04215085067731594,
+     0.8309803919971486
+    ],
+    "persona": "fisherman",
+    "twin": {
+     "name": "Schoen",
+     "address": "5hAgYC8TJCcEZV7LTXAzkTrm7YL29YXyQQJPCNrG84zM",
+     "score": 92
+    },
+    "pfp": "/assets/pfp/5dzH7gh5FjtrxUwtfBufJyTBA4fyCUGheZsdYQsE9vag.webp",
+    "x": "coinsolmaxi",
+    "followers": 140907,
+    "username": "hermes"
+   },
+   "cards": [
+    {
+     "kind": "cover",
+     "big": "Hermes's year, printed.",
+     "label": "fresh off Lil Printer. brrr."
+    },
+    {
+     "kind": "persona",
+     "big": "Hermes is the fisherman.",
+     "stat": "Fisherman",
+     "label": "you wait. and wait. the bag will bite back.",
+     "scene": "fishing"
+    },
+    {
+     "kind": "pnl",
+     "tone": "up",
+     "big": "money printer go brrr",
+     "stat": "+$241K",
+     "label": "realized profit, all time"
+    },
+    {
+     "kind": "coins",
+     "big": "bro wyd",
+     "stat": "1,998",
+     "label": "different coins traded"
+    },
+    {
+     "kind": "best",
+     "big": "the one that printed",
+     "stat": "+$33.3K",
+     "label": "on $SOL",
+     "token": "jk1T35eWK41MBMM8AWoYVaNbjHEEQzMDetTsfnqpump",
+     "symbol": "SOL",
+     "logo": "https://coin-images.coingecko.com/coins/images/71760/large/SOL_%282200_x_2200_px%29_%28400_x_400_px%29_%282%29_%282%29.png?1769237770"
+    },
+    {
+     "kind": "bag",
+     "tone": "down",
+     "big": "brrr plz hold",
+     "stat": "-$7.6K",
+     "label": "still down on $FTR",
+     "token": "DFMt2FyLpB6ekPNAzVErLXgpSnJ9CRf1VnxBAkTLpump",
+     "symbol": "FTR",
+     "logo": "https://assets.geckoterminal.com/bnwfqrcqstr22g9vxvx80qzniu6b"
+    },
+    {
+     "kind": "speed",
+     "big": "in and out in 6 seconds.",
+     "stat": "brrr.",
+     "label": "fastest round trip we saw"
+    },
+    {
+     "kind": "free",
+     "big": "devs sent Hermes free coins",
+     "stat": "23",
+     "label": "coins sent in, unasked, in the transfers we read"
+    },
+    {
+     "kind": "twin",
+     "big": "Hermes trades like Schoen",
+     "stat": "92%",
+     "label": "style match with a top KOL"
+    },
+    {
+     "kind": "final",
+     "big": "idek what to say.",
+     "label": "printed at printer.fyi/recap"
+    }
+   ]
+  },
+  {
+   "rank": 7,
+   "summary": {
+    "name": "Mitch",
+    "address": "4Be9CvxqHW6BYiRAxW9Q3xu1ycTMWaL5z8NX4HR3ha7t",
+    "realized": 1628286.866747133,
+    "unrealized": -1295027.7731887808,
+    "tokens": 3824,
+    "winRate": null,
+    "perCoin": 425.80723502801595,
+    "medianTradeUsd": 1983.1956490029836,
+    "tradesPerHour": 0.4826168558405577,
+    "fastestSecs": null,
+    "holdingsUsd": 311019.345355234,
+    "holdingsCount": 3727,
+    "printerHolder": false,
+    "bestToken": {
+     "symbol": "DOLAN",
+     "usd": 276226.97059219354,
+     "address": "4YK1njyeCkBuXG6phNtidJWKCbBhB659iwGkUJx98P5Z",
+     "logo": "https://coin-images.coingecko.com/coins/images/36033/large/dolannew200x200trans.png?1729470815"
+    },
+    "worstToken": null,
+    "bag": {
+     "symbol": "wDOG",
+     "usd": -36237.67055494194,
+     "address": "GYKmdfcUmZVrqfcH1g579BGjuzSRijj3LBuwv79rpump"
+    },
+    "freebies": 55,
+    "linked": [
+     {
+      "address": "62Q9eeDY3eM8A5CnprBGYMPShdBjAzdpBdr71QHsS8dS",
+      "n": 16,
+      "in": 8,
+      "out": 8,
+      "first": "2026-12-09T16:20:23Z",
+      "last": "2026-12-09T16:22:17Z",
+      "txs": [
+       {
+        "tx": "4YSN9gMofMBY8sk46iEfVJFVAutyDhZR34YZgkDnvjzBs2qZv7msPp2aANazHDypeukpKDpTz6mPJZMk5Jfg7Ho4",
+        "dir": "in",
+        "symbol": "USDC",
+        "amount": 493.2,
+        "at": "2026-12-09T16:22:17Z"
+       },
+       {
+        "tx": "3NtST4ev73Na2Px5mSYGAN6jr893eP2aQ3bVzWHvhVSvWcMDhWXBff4z6FNNWxMVcnTyqiCQFS4rArR51ugmiUCx",
+        "dir": "out",
+        "symbol": "USDC",
+        "amount": 500,
+        "at": "2026-12-09T16:22:09Z"
+       },
+       {
+        "tx": "2E7fpAjGoUuRmHK9w4kUbRE3m46SCPgBGA6C4YkrWkKCA9wxriJh9maiApfD3XGnhr6q91pakuvmrsTaSZsXL9Fg",
+        "dir": "in",
+        "symbol": "USDC",
+        "amount": 480,
+        "at": "2026-12-09T16:22:05Z"
+       },
+       {
+        "tx": "2FUZqf7oME3kibUULiDez8JWxDRjBsvGiGQaTosZUrCRuNnDpVwYGjb4TzV95Lgo8JgYZpyy3xyQZSxJVCAsD7Hn",
+        "dir": "out",
+        "symbol": "USDC",
+        "amount": 500,
+        "at": "2026-12-09T16:21:48Z"
+       },
+       {
+        "tx": "26UhWAeWKnHGARWQMHgCfDbuihFpRLxHP7B7ExJgSzm6FByRoreGML9zrPmuV6A6qawqiXEGkgRUCYVc2QDDC5QD",
+        "dir": "in",
+        "symbol": "USDC",
+        "amount": 400,
+        "at": "2026-12-09T16:21:43Z"
+       },
+       {
+        "tx": "5YzLntyTkpH3rbbiUyXFq6mTqrr3w56PVqYReYuTQyv32DdzjDsLYjHCB4toUaFbDT5VtgzR3hmW4V3Bu2w123tF",
+        "dir": "out",
+        "symbol": "USDC",
+        "amount": 500,
+        "at": "2026-12-09T16:21:35Z"
+       }
+      ]
+     }
+    ],
+    "sample": {
+     "trades": 3,
+     "tradesWindow": {
+      "first": "2026-12-05T11:34:35Z",
+      "last": "2026-12-05T17:47:33Z"
+     },
+     "transfers": 740,
+     "transfersWindow": {
+      "first": "2026-12-03T20:29:38Z",
+      "last": "2026-12-10T19:12:54Z"
+     }
+    },
+    "style": [
+     0.7165262878979273,
+     0.5260463545526006,
+     0.6595168985931789,
+     0.0570096444329426,
+     0.3
+    ],
+    "persona": "fisherman",
+    "twin": {
+     "name": "LJC",
+     "address": "6HJetMbdHBuk3mLUainxAPpBpWzDgYbHGTS2TqDAUSX2",
+     "score": 92
+    },
+    "pfp": "/assets/pfp/4Be9CvxqHW6BYiRAxW9Q3xu1ycTMWaL5z8NX4HR3ha7t.webp",
+    "x": null,
+    "followers": 487898,
+    "username": "mitch"
+   },
+   "cards": [
+    {
+     "kind": "cover",
+     "big": "Mitch's year, printed.",
+     "label": "fresh off Lil Printer. brrr."
+    },
+    {
+     "kind": "persona",
+     "big": "Mitch is the fisherman.",
+     "stat": "Fisherman",
+     "label": "you wait. and wait. the bag will bite back.",
+     "scene": "fishing"
+    },
+    {
+     "kind": "pnl",
+     "tone": "up",
+     "big": "money printer go brrr",
+     "stat": "+$1.63M",
+     "label": "realized profit, all time"
+    },
+    {
+     "kind": "coins",
+     "big": "bro wyd",
+     "stat": "3,824",
+     "label": "different coins traded"
+    },
+    {
+     "kind": "best",
+     "big": "the one that printed",
+     "stat": "+$276K",
+     "label": "on $DOLAN",
+     "token": "4YK1njyeCkBuXG6phNtidJWKCbBhB659iwGkUJx98P5Z",
+     "symbol": "DOLAN",
+     "logo": "https://coin-images.coingecko.com/coins/images/36033/large/dolannew200x200trans.png?1729470815"
+    },
+    {
+     "kind": "bag",
+     "tone": "down",
+     "big": "brrr plz hold",
+     "stat": "-$36.2K",
+     "label": "still down on $wDOG",
+     "token": "GYKmdfcUmZVrqfcH1g579BGjuzSRijj3LBuwv79rpump",
+     "symbol": "wDOG",
+     "logo": "https://coin-images.coingecko.com/coins/images/39596/large/wdog-logo.png?1723037567"
+    },
+    {
+     "kind": "free",
+     "big": "devs sent Mitch free coins",
+     "stat": "55",
+     "label": "coins sent in, unasked, in the transfers we read"
+    },
+    {
+     "kind": "twin",
+     "big": "Mitch trades like LJC",
+     "stat": "92%",
+     "label": "style match with a top KOL"
+    },
+    {
+     "kind": "final",
+     "big": "idek what to say.",
+     "label": "printed at printer.fyi/recap"
+    }
+   ]
+  },
+  {
+   "rank": 8,
+   "summary": {
+    "name": "LJC",
+    "address": "6HJetMbdHBuk3mLUainxAPpBpWzDgYbHGTS2TqDAUSX2",
+    "realized": 1197502.1380847965,
+    "unrealized": -580499.3942763084,
+    "tokens": 4047,
+    "winRate": null,
+    "perCoin": 295.8987245082275,
+    "medianTradeUsd": 14913.929288549358,
+    "tradesPerHour": 0.1811548622468235,
+    "fastestSecs": null,
+    "holdingsUsd": 1049121.22522271,
+    "holdingsCount": 5507,
+    "printerHolder": false,
+    "bestToken": {
+     "symbol": "STONK",
+     "usd": 211995.73052779376,
+     "address": "6GmAFSYs4gk3FDao5FzzySQpPZaWsa4rUJHacpMpUNgx",
+     "logo": "https://coin-images.coingecko.com/coins/images/102175239/large/tscmgapqpfx5j4hu8gbs3aj85s7a.?1785895603"
+    },
+    "worstToken": null,
+    "bag": {
+     "symbol": "LOOM",
+     "usd": -11910.865482053803,
+     "address": "CB1YQfUzgsnaCd93cZLdiX1uASW7utWBaYMUsvcwNUBV"
+    },
+    "freebies": 22,
+    "linked": [],
+    "sample": {
+     "trades": 2,
+     "tradesWindow": {
+      "first": "2026-12-05T00:23:55Z",
+      "last": "2026-12-05T11:26:20Z"
+     },
+     "transfers": 818,
+     "transfersWindow": {
+      "first": "2026-12-03T20:25:55Z",
+      "last": "2026-12-10T19:48:47Z"
+     }
+    },
+    "style": [
+     0.7214481007663485,
+     0.4945216663698466,
+     0.834724239743899,
+     0.02410228069196563,
+     0.3
+    ],
+    "persona": "whale",
+    "twin": {
+     "name": "Mitch",
+     "address": "4Be9CvxqHW6BYiRAxW9Q3xu1ycTMWaL5z8NX4HR3ha7t",
+     "score": 92
+    },
+    "pfp": "/assets/pfp/6HJetMbdHBuk3mLUainxAPpBpWzDgYbHGTS2TqDAUSX2.webp",
+    "x": "OnlyLJC",
+    "followers": 198681,
+    "username": "onlyljc"
+   },
+   "cards": [
+    {
+     "kind": "cover",
+     "big": "LJC's year, printed.",
+     "label": "fresh off Lil Printer. brrr."
+    },
+    {
+     "kind": "persona",
+     "big": "LJC is the whale.",
+     "stat": "Whale",
+     "label": "when you buy, the chart notices.",
+     "scene": "whale"
+    },
+    {
+     "kind": "pnl",
+     "tone": "up",
+     "big": "money printer go brrr",
+     "stat": "+$1.20M",
+     "label": "realized profit, all time"
+    },
+    {
+     "kind": "coins",
+     "big": "bro wyd",
+     "stat": "4,047",
+     "label": "different coins traded"
+    },
+    {
+     "kind": "best",
+     "big": "the one that printed",
+     "stat": "+$212K",
+     "label": "on $STONK",
+     "token": "6GmAFSYs4gk3FDao5FzzySQpPZaWsa4rUJHacpMpUNgx",
+     "symbol": "STONK",
+     "logo": "https://coin-images.coingecko.com/coins/images/102175239/large/tscmgapqpfx5j4hu8gbs3aj85s7a.?1785895603"
+    },
+    {
+     "kind": "bag",
+     "tone": "down",
+     "big": "brrr plz hold",
+     "stat": "-$11.9K",
+     "label": "still down on $LOOM",
+     "token": "CB1YQfUzgsnaCd93cZLdiX1uASW7utWBaYMUsvcwNUBV",
+     "symbol": "LOOM",
+     "logo": "https://coin-images.coingecko.com/coins/images/102176814/large/py06q25yq8stxt5wkkfwl77jsp8o.?1788774792"
+    },
+    {
+     "kind": "free",
+     "big": "devs sent LJC free coins",
+     "stat": "22",
+     "label": "coins sent in, unasked, in the transfers we read"
+    },
+    {
+     "kind": "twin",
+     "big": "LJC trades like Mitch",
+     "stat": "92%",
+     "label": "style match with a top KOL"
+    },
+    {
+     "kind": "final",
+     "big": "idek what to say.",
+     "label": "printed at printer.fyi/recap"
+    }
+   ]
+  },
+  {
+   "rank": 9,
+   "summary": {
+    "name": "ban",
+    "address": "EqiFgyNw6kgrmYstWyrP8VjKhka7XEmKTZzHSmwpr1Zb",
+    "realized": 1592518.457802133,
+    "unrealized": -640046.0305411151,
+    "tokens": 30219,
+    "winRate": null,
+    "perCoin": 52.69924411139127,
+    "medianTradeUsd": 29.629750172430516,
+    "tradesPerHour": 27.974636329727712,
+    "fastestSecs": 1,
+    "holdingsUsd": 21772.1346725748,
+    "holdingsCount": 5221,
+    "printerHolder": false,
+    "bestToken": {
+     "symbol": "TTWO",
+     "usd": 35436.55008329849,
+     "address": "TTWofwAge91oFhZs7kpQdyrVRkmevgM88xijGvQFbKo",
+     "logo": "https://coin-images.coingecko.com/coins/images/102175225/large/backpack_securities.png?1788858675"
+    },
+    "worstToken": null,
+    "bag": {
+     "symbol": "MEMIPEDE",
+     "usd": -822.8782674329542,
+     "address": "6LLNiWXRZp8hn5oTFTHEo8ERbJS3QJfHSKhnTCqipump"
+    },
+    "freebies": 15,
+    "linked": [
+     {
+      "address": "69yWbLTQ6noXsMhgsLRE8q8C34uU8rQp7iDKHKavAfkr",
+      "n": 2,
+      "in": 1,
+      "out": 1,
+      "first": "2026-12-10T07:27:02Z",
+      "last": "2026-12-10T07:32:09Z",
+      "txs": [
+       {
+        "tx": "4WvhVtNwpNNwA6N6rd7gUHnuLjshDXTgkvsGWKTWQnfuPsCGfUsnfgboTnZVaDPuuHQQ85MKz8qQmMRmBmnkoftX",
+        "dir": "in",
+        "symbol": "SOL",
+        "amount": 33.702114237,
+        "at": "2026-12-10T07:32:09Z"
+       },
+       {
+        "tx": "3ARUjRjhhSPysTSrpr4V5XWyLVDqX54cvfUqmM1uVauL7cNM3eyHKprX3WcZaoaYe4nf9CfwXdbBP3D2zgVNEPg8",
+        "dir": "out",
+        "symbol": "SOL",
+        "amount": 34.596842202,
+        "at": "2026-12-10T07:27:02Z"
+       }
+      ]
+     }
+    ],
+    "sample": {
+     "trades": 1000,
+     "tradesWindow": {
+      "first": "2026-12-09T08:31:04Z",
+      "last": "2026-12-10T20:15:52Z"
+     },
+     "transfers": 1200,
+     "transfersWindow": {
+      "first": "2026-12-10T06:30:36Z",
+      "last": "2026-12-10T20:15:52Z"
+     }
+    },
+    "style": [
+     0.8960588920006012,
+     0.34599363449349707,
+     0.29722869091092385,
+     0.48733933123191053,
+     0.9397940008672038
+    ],
+    "persona": "degen",
+    "twin": {
+     "name": "Limfork.eth",
+     "address": "BQVz7fQ1WsQmSTMY3umdPEPPTm1sdcBcX9sP7o6kPRmB",
+     "score": 96
+    },
+    "pfp": "/assets/pfp/EqiFgyNw6kgrmYstWyrP8VjKhka7XEmKTZzHSmwpr1Zb.webp",
+    "x": "Ban_Val",
+    "followers": 177460,
+    "username": "banval"
+   },
+   "cards": [
+    {
+     "kind": "cover",
+     "big": "ban's year, printed.",
+     "label": "fresh off Lil Printer. brrr."
+    },
+    {
+     "kind": "persona",
+     "big": "ban is the degen.",
+     "stat": "Degen",
+     "label": "if it launched, you touched it.",
+     "scene": "coinrain"
+    },
+    {
+     "kind": "pnl",
+     "tone": "up",
+     "big": "money printer go brrr",
+     "stat": "+$1.59M",
+     "label": "realized profit, all time"
+    },
+    {
+     "kind": "coins",
+     "big": "bro wyd",
+     "stat": "30,219",
+     "label": "different coins traded"
+    },
+    {
+     "kind": "best",
+     "big": "the one that printed",
+     "stat": "+$35.4K",
+     "label": "on $TTWO",
+     "token": "TTWofwAge91oFhZs7kpQdyrVRkmevgM88xijGvQFbKo",
+     "symbol": "TTWO",
+     "logo": "https://coin-images.coingecko.com/coins/images/102175225/large/backpack_securities.png?1788858675"
+    },
+    {
+     "kind": "bag",
+     "tone": "down",
+     "big": "brrr plz hold",
+     "stat": "-$823",
+     "label": "still down on $MEMIPEDE",
+     "token": "6LLNiWXRZp8hn5oTFTHEo8ERbJS3QJfHSKhnTCqipump",
+     "symbol": "MEMIPEDE",
+     "logo": "https://coin-images.coingecko.com/coins/images/102174753/large/agxok12clrlxpt7lwn3o9vcj976r.?1784783426"
+    },
+    {
+     "kind": "speed",
+     "big": "in and out in 1 second.",
+     "stat": "brrr.",
+     "label": "fastest round trip we saw"
+    },
+    {
+     "kind": "free",
+     "big": "devs sent ban free coins",
+     "stat": "15",
+     "label": "coins sent in, unasked, in the transfers we read"
+    },
+    {
+     "kind": "twin",
+     "big": "ban trades like Limfork.eth",
+     "stat": "96%",
+     "label": "style match with a top KOL"
+    },
+    {
+     "kind": "final",
+     "big": "idek what to say.",
+     "label": "printed at printer.fyi/recap"
+    }
+   ]
+  },
+  {
+   "rank": 10,
+   "summary": {
+    "name": "Sheep",
+    "address": "78N177fzNJpp8pG49xDv1efYcTMSzo9tPTKEA9mAVkh2",
+    "realized": 968859.2898449443,
+    "unrealized": -318478.8807998885,
+    "tokens": 11886,
+    "winRate": null,
+    "perCoin": 81.5126442743517,
+    "medianTradeUsd": 1.39057067900155,
+    "tradesPerHour": 21.657652671411295,
+    "fastestSecs": 1,
+    "holdingsUsd": 1824.94886279499,
+    "holdingsCount": 174,
+    "printerHolder": false,
+    "bestToken": {
+     "symbol": "SPYx",
+     "usd": 14140.644520780432,
+     "address": "XsoCS1TfEyfFhfvj8EtZ528L3CaKBDBRqRapnBbDF2W",
+     "logo": "https://coin-images.coingecko.com/coins/images/66695/large/Ticker_SPX__Company_Name_SP500__size_200x200_2x.png?1750266819"
+    },
+    "worstToken": null,
+    "bag": {
+     "symbol": "Rudi",
+     "usd": -20035.343619686762,
+     "address": "Hc2CZzfiuBuSjTg6mpUByHVryy5e4yu8L7L4vtppump"
+    },
+    "freebies": 1,
+    "linked": [
+     {
+      "address": "A3WySdFfsNLNyRQABzfV5wAo1Y9fo2Kgrmuug7fTfBxL",
+      "n": 3,
+      "in": 2,
+      "out": 1,
+      "first": "2026-12-10T17:34:47Z",
+      "last": "2026-12-10T19:29:39Z",
+      "txs": [
+       {
+        "tx": "XMyrgfSgMMmkCCyJLtFeBUAPfa8hydvjgiX83bS9Mcb4ax8kJPA4UwYjB9qDuR4eDxJmPQed8y8qv4ooxSn3Sqc",
+        "dir": "out",
+        "symbol": "SOL",
+        "amount": 8.432600319,
+        "at": "2026-12-10T19:29:39Z"
+       },
+       {
+        "tx": "2BHRuGtWWE7xkJcB62ASQ65hZLw6hbsmnFk5BJVQBtXfemvGFZFWvKN2tQtp9s3oHtzbdu6GVwEhnMF4ckHLGsKd",
+        "dir": "in",
+        "symbol": "SOL",
+        "amount": 1.2,
+        "at": "2026-12-10T18:41:41Z"
+       },
+       {
+        "tx": "37HiDcrXFKNNcX49SbLWGeKYEuduttKUwY2LyeSqxsCX15oY1Y3Uor18F1yc11b2sp7ksR2rYRzzzU4fGPHqaspv",
+        "dir": "in",
+        "symbol": "SOL",
+        "amount": 1.2,
+        "at": "2026-12-10T17:34:47Z"
+       }
+      ]
+     },
+     {
+      "address": "7seMnr5bm97DtYjCd1iVo5Qer4T8cTqzbWFe3wwTLs4j",
+      "n": 3,
+      "in": 2,
+      "out": 1,
+      "first": "2026-12-10T17:34:47Z",
+      "last": "2026-12-10T19:29:39Z",
+      "txs": [
+       {
+        "tx": "XMyrgfSgMMmkCCyJLtFeBUAPfa8hydvjgiX83bS9Mcb4ax8kJPA4UwYjB9qDuR4eDxJmPQed8y8qv4ooxSn3Sqc",
+        "dir": "out",
+        "symbol": "SOL",
+        "amount": 8.432600319,
+        "at": "2026-12-10T19:29:39Z"
+       },
+       {
+        "tx": "2BHRuGtWWE7xkJcB62ASQ65hZLw6hbsmnFk5BJVQBtXfemvGFZFWvKN2tQtp9s3oHtzbdu6GVwEhnMF4ckHLGsKd",
+        "dir": "in",
+        "symbol": "SOL",
+        "amount": 2,
+        "at": "2026-12-10T18:41:41Z"
+       },
+       {
+        "tx": "37HiDcrXFKNNcX49SbLWGeKYEuduttKUwY2LyeSqxsCX15oY1Y3Uor18F1yc11b2sp7ksR2rYRzzzU4fGPHqaspv",
+        "dir": "in",
+        "symbol": "SOL",
+        "amount": 2,
+        "at": "2026-12-10T17:34:47Z"
+       }
+      ]
+     },
+     {
+      "address": "BYDfWynaQkjDV6j2H4j8HKuteJ4S9u2pFghCsLBoGNr9",
+      "n": 3,
+      "in": 2,
+      "out": 1,
+      "first": "2026-12-10T17:34:47Z",
+      "last": "2026-12-10T19:29:39Z",
+      "txs": [
+       {
+        "tx": "XMyrgfSgMMmkCCyJLtFeBUAPfa8hydvjgiX83bS9Mcb4ax8kJPA4UwYjB9qDuR4eDxJmPQed8y8qv4ooxSn3Sqc",
+        "dir": "out",
+        "symbol": "SOL",
+        "amount": 8.432600319,
+        "at": "2026-12-10T19:29:39Z"
+       },
+       {
+        "tx": "2BHRuGtWWE7xkJcB62ASQ65hZLw6hbsmnFk5BJVQBtXfemvGFZFWvKN2tQtp9s3oHtzbdu6GVwEhnMF4ckHLGsKd",
+        "dir": "in",
+        "symbol": "SOL",
+        "amount": 2,
+        "at": "2026-12-10T18:41:41Z"
+       },
+       {
+        "tx": "37HiDcrXFKNNcX49SbLWGeKYEuduttKUwY2LyeSqxsCX15oY1Y3Uor18F1yc11b2sp7ksR2rYRzzzU4fGPHqaspv",
+        "dir": "in",
+        "symbol": "SOL",
+        "amount": 2,
+        "at": "2026-12-10T17:34:47Z"
+       }
+      ]
+     },
+     {
+      "address": "Bci7oAnXHv7F5B7845HN93Jue644Lr3cERuLTdMpQPPJ",
+      "n": 24,
+      "in": 0,
+      "out": 0,
+      "hidden": true,
+      "score": 0.69
+     },
+     {
+      "address": "2V2DAzkkYLUWABmQQCifk7HdvBofMDisvvRD5JG9F4jD",
+      "n": 29,
+      "in": 0,
+      "out": 0,
+      "hidden": true,
+      "score": 0.69
+     },
+     {
+      "address": "GXeHnciN5bMZ7Gfp1AoXqvUNWPp9YkXVciaosYHoRYRR",
+      "n": 19,
+      "in": 0,
+      "out": 0,
+      "hidden": true,
+      "score": 0.67
+     }
+    ],
+    "sample": {
+     "trades": 1000,
+     "tradesWindow": {
+      "first": "2026-12-08T21:07:31Z",
+      "last": "2026-12-10T19:17:54Z"
+     },
+     "transfers": 1200,
+     "transfersWindow": {
+      "first": "2026-12-10T15:08:47Z",
+      "last": "2026-12-10T19:29:39Z"
+     }
+    },
+    "style": [
+     0.8150144525412237,
+     0.3833041010258869,
+     0.07570031769225058,
+     0.4517383050101862,
+     0.9397940008672038
+    ],
+    "persona": "fisherman",
+    "twin": {
+     "name": "Emmyk",
+     "address": "7QBQLNXfCHNhuCsvzBWH3kMMh6NAiKyZSfb1NYjfVXNi",
+     "score": 91
+    },
+    "extracted": {
+     "usd": 2658,
+     "coins": 61,
+     "wallets": 3,
+     "sells": [
+      {
+       "token": "2hPRscuLNyPxSjsxsfPvbLvMRGmNhbPVn93YoW2Jpump",
+       "wallet": "Bci7oAnXHv7F5B7845HN93Jue644Lr3cERuLTdMpQPPJ",
+       "sellUsd": 28,
+       "secsAfterKolBuy": 565,
+       "kolBuyTx": "2GxtNcS4zzyt34khD3nkxG7bnPVsjd2JexC4MbBJirrjACKozqpYyYdiKGMD911uPuJGSTgr2aQnAZ1NxjfNewab",
+       "sellTx": "2kCEnt62zZqJRYzrph9zyJpYykcZsuDfBBQwG1t5FwuLbqXSNKWmurEh21rjX6uHthnPCTjF9KNoKqcp4Ptes43o"
+      },
+      {
+       "token": "4AdnJV6W6UbMUogoqaX8sNFxpMEbYVZnxcLarPF6pump",
+       "wallet": "Bci7oAnXHv7F5B7845HN93Jue644Lr3cERuLTdMpQPPJ",
+       "sellUsd": 33,
+       "secsAfterKolBuy": 197,
+       "kolBuyTx": "RRX43o88UZJP44R8E1YiVLwTw9Dtu4vXMfCpNwHsoko5aYDhu6jMZohQobqJuBYKtLSmaR2kJ2TSQGYaTpvABaG",
+       "sellTx": "4ZSY3L3jdoU8AJhC4tYd5cMh2Kc5qSPjkLjxrkagEuRhDzCY4WD8LFjTRPoy7pau87m6DL38ThB2kfpKwoi7iVhg"
+      },
+      {
+       "token": "GNyZgLCsDnf32RKUfW2mYpMwpff6ipeg2oCBgqRFpump",
+       "wallet": "Bci7oAnXHv7F5B7845HN93Jue644Lr3cERuLTdMpQPPJ",
+       "sellUsd": 15,
+       "secsAfterKolBuy": 779,
+       "kolBuyTx": "2FG1ApNvJXPaim6zhpchzRW427SY88dzZNChLE7ChTHRXo2uk51ac2gih6setKS9xcvExUZT6PZQ8XjLWP1BArAP",
+       "sellTx": "w2VitrcBmQce4Rtpr4pNZ37M5jRPhX7nKm2312YynWkDPRW61uoQiHcnaLBGx6VLsS6ygMsaEMQ9JyPR59nXa9R"
+      },
+      {
+       "token": "9vFu2DLFCNgbHHVjQK9VUA6j5TRCMs77RQPv6FAupump",
+       "wallet": "Bci7oAnXHv7F5B7845HN93Jue644Lr3cERuLTdMpQPPJ",
+       "sellUsd": 19,
+       "secsAfterKolBuy": 1164,
+       "kolBuyTx": "5tujH58pawcfWzPrJ2qYWTZV4ru7aqgeFpr9LNp2yxysWyCUXksiokLQXCNzidzS2DuLArd16f5XqrZ2Y2C7BF7e",
+       "sellTx": "2eaUg5WKbGkmqtaXsdsh7UP5fUsdyGHQbPw2p3PBedEbgy4ryudp7LgMoG6PQVZ4WDi6mSfe1frBixXrANU1cj14"
+      },
+      {
+       "token": "J5cQLKnZR1jLd11TQArw2WRn38AyPVvZmUcsCitnpump",
+       "wallet": "Bci7oAnXHv7F5B7845HN93Jue644Lr3cERuLTdMpQPPJ",
+       "sellUsd": 27,
+       "secsAfterKolBuy": 63,
+       "kolBuyTx": "5G8CPsY4fhqzSyH7Ypumx1N3FGQMLFZTJYQJvjgKjf1MKAysgAjQRHbHYujVizBYb9is9Njp6yctWRPPzX2TpYA4",
+       "sellTx": "4RKaokagTvYXSSjMR9gydSEPX5x9myKrr3RbqgyAay8Dx5NNt3z36qLnvmwHpHZVtDtuvM7rF4noQawWPGMPEkdq"
+      },
+      {
+       "token": "FvrUvVt2qaRJAAHg4x3P2rR9tY9fcjtTLyWcKfUdpump",
+       "wallet": "Bci7oAnXHv7F5B7845HN93Jue644Lr3cERuLTdMpQPPJ",
+       "sellUsd": 64,
+       "secsAfterKolBuy": 66,
+       "kolBuyTx": "1bzch4KfT6EfkJANx78tX784SG84BdBMHucaZML3NaYu2wjwm7CRatne31e9bzxeiiaLoyKD5F52wXi2Q8zpW2t",
+       "sellTx": "4wA4t8yhFN5bz7VFfzraS95wmC5h8QpvWcAfC7nj4mSZ11EbLCrCdXPqYSKKsrgr9D6LmRWjL5tX5nqj8TCfvrMM"
+      },
+      {
+       "token": "41Vv3eAkajth9bMSXAZwwf4cchaFEfqKzaYuLLHTpump",
+       "wallet": "Bci7oAnXHv7F5B7845HN93Jue644Lr3cERuLTdMpQPPJ",
+       "sellUsd": 23,
+       "secsAfterKolBuy": 263,
+       "kolBuyTx": "3MWH3nRTekgA11jEuNqNAECSNUkZVm2Tbnh5ZsJaeY2BNTwKj5BVMxEeRBi8qBD26iZ97WJR5fDyVCUU3qEzBA7d",
+       "sellTx": "2mkNy9ieqiuZXRsARrjC9AVu8Xi25um98kAT5n4uNL7EAVdGrpDUcSAL5SA253qkY5FXSAZFsrAf443Awp4qwQ8f"
+      },
+      {
+       "token": "JBqH1xR1mBLhHzkxr8GbaTWYpni5WLSCpdYvGsABpump",
+       "wallet": "Bci7oAnXHv7F5B7845HN93Jue644Lr3cERuLTdMpQPPJ",
+       "sellUsd": 35,
+       "secsAfterKolBuy": 169,
+       "kolBuyTx": "4K2EVWttFxJqgk7r7N5uAT2kA2eZXzd4y3gE2Fk5XdKiNwme2NkLNnmECAJtEnSGzSgA1joQCzegjbzYNw5Rwyax",
+       "sellTx": "rLbNqc6wLabCHVddBaNqYiGAx82dW2Jdf3wr2c76wrnmSdJVyt4AXEQBZfxphSQNemnAkSmkBCv3Epzro4RSm3S"
+      },
+      {
+       "token": "8pdkpoPwT7PVnnR1MwPNb5wwNYcz2muQTcdxykoQpump",
+       "wallet": "Bci7oAnXHv7F5B7845HN93Jue644Lr3cERuLTdMpQPPJ",
+       "sellUsd": 32,
+       "secsAfterKolBuy": 32,
+       "kolBuyTx": "58RdUteayPp3HaydDR4DbAYgVxj1gV1ypWZ4ftcqQb1dEW5PsG1h5ZApt5X9WaaahiPoBrgD2c5drq19QEFyhYQx",
+       "sellTx": "rXwQeT6zm3thU1hz773ZoMzd6nnMn5RLFbV8REWC8sSh5Q99oNt1phFYMshZWEayBMdgsVDtPLvxmdUneWjLSmH"
+      },
+      {
+       "token": "3PQVNiwEyUoQKFRuiQSy73bQ1yjSMgUTuvL7LXUupump",
+       "wallet": "Bci7oAnXHv7F5B7845HN93Jue644Lr3cERuLTdMpQPPJ",
+       "sellUsd": 42,
+       "secsAfterKolBuy": 53,
+       "kolBuyTx": "5P8YRNHn2j7nK5T5RZgqRAqtpib4CsJXwm4N8KpEkFLnKMwfnj9fG9Zq1wW7mfsVZjXoXHcCU2Czo6QMtGxoPaww",
+       "sellTx": "35bg3oXCTzYTGdrGxCaeSBUsKBon9SUZ35HHTDeMjuqJpbZ8Fuj1zQi78hzBfAZshTWLGcjFXtRXUwqCgKXh3rjE"
+      },
+      {
+       "token": "4VaP8op8ecKAQ9AuhgDX4prxZXVguDNxnfGTLA1upump",
+       "wallet": "Bci7oAnXHv7F5B7845HN93Jue644Lr3cERuLTdMpQPPJ",
+       "sellUsd": 46,
+       "secsAfterKolBuy": 17,
+       "kolBuyTx": "3io3rF2E7AFQsz27xHT3ixxb14bzUjUuRLAE1oapRKtcnMpzLoUdphMSpB3yzL861ssUDHveRfFsjxLodyhFoihW",
+       "sellTx": "2hf5h5fiQJdY7h5EvHFKAJLzqb2rCVLjNUjv3k7s18socG6aBmA5ntuA9yNUjwDFMuVx4T44bmuFtWBT7i9mAfdd"
+      },
+      {
+       "token": "Cu9rFGCw7ZhD3e9jdZFr4Tpy291fRjMmKxyouatUpump",
+       "wallet": "Bci7oAnXHv7F5B7845HN93Jue644Lr3cERuLTdMpQPPJ",
+       "sellUsd": 21,
+       "secsAfterKolBuy": 388,
+       "kolBuyTx": "3eHKApg8dPLSooRWsGXa9MxA6MaSQDsmXUdiaAKwFGuWGZobVuuvXydQefPdiRLczad2Z8Ge6eGNuLd13dgXh9Bb",
+       "sellTx": "5XX22ugwdFb44D4cQanjD5D4SWqnK3vJ5BVsCc3ctwwKBerhPJsoMBmQyDvq2A4ZstA7RBxt9qwZvHkv6R5Dku1y"
+      }
+     ],
+     "events": [
+      [
+       "2026-12-10T18:19:13Z",
+       28
+      ],
+      [
+       "2026-12-10T17:52:24Z",
+       33
+      ],
+      [
+       "2026-12-10T17:13:04Z",
+       15
+      ],
+      [
+       "2026-12-10T15:31:20Z",
+       19
+      ],
+      [
+       "2026-12-10T15:04:34Z",
+       27
+      ],
+      [
+       "2026-12-10T14:58:24Z",
+       64
+      ],
+      [
+       "2026-12-10T13:31:33Z",
+       23
+      ],
+      [
+       "2026-12-10T13:12:41Z",
+       35
+      ],
+      [
+       "2026-12-10T12:41:07Z",
+       32
+      ],
+      [
+       "2026-12-10T12:36:11Z",
+       42
+      ],
+      [
+       "2026-12-09T15:14:50Z",
+       46
+      ],
+      [
+       "2026-12-09T14:58:29Z",
+       21
+      ],
+      [
+       "2026-12-09T14:52:55Z",
+       24
+      ],
+      [
+       "2026-12-09T14:52:55Z",
+       24
+      ],
+      [
+       "2026-12-09T14:38:35Z",
+       29
+      ],
+      [
+       "2026-12-09T14:31:30Z",
+       46
+      ],
+      [
+       "2026-12-09T14:31:30Z",
+       52
+      ],
+      [
+       "2026-12-09T14:14:07Z",
+       53
+      ],
+      [
+       "2026-12-09T13:42:11Z",
+       47
+      ],
+      [
+       "2026-12-09T13:36:02Z",
+       40
+      ],
+      [
+       "2026-12-10T19:15:47Z",
+       110
+      ],
+      [
+       "2026-12-10T18:45:29Z",
+       51
+      ],
+      [
+       "2026-12-10T18:45:29Z",
+       52
+      ],
+      [
+       "2026-12-10T18:19:13Z",
+       39
+      ],
+      [
+       "2026-12-10T17:52:24Z",
+       29
+      ],
+      [
+       "2026-12-10T15:35:39Z",
+       41
+      ],
+      [
+       "2026-12-10T15:04:33Z",
+       29
+      ],
+      [
+       "2026-12-10T14:59:35Z",
+       37
+      ],
+      [
+       "2026-12-10T13:31:33Z",
+       26
+      ],
+      [
+       "2026-12-10T13:12:46Z",
+       21
+      ],
+      [
+       "2026-12-10T12:41:07Z",
+       24
+      ],
+      [
+       "2026-12-10T12:36:11Z",
+       46
+      ],
+      [
+       "2026-12-10T12:32:06Z",
+       60
+      ],
+      [
+       "2026-12-09T17:30:22Z",
+       199
+      ],
+      [
+       "2026-12-09T15:22:16Z",
+       88
+      ],
+      [
+       "2026-12-09T15:15:05Z",
+       38
+      ],
+      [
+       "2026-12-09T14:58:29Z",
+       22
+      ],
+      [
+       "2026-12-09T14:52:55Z",
+       39
+      ],
+      [
+       "2026-12-09T14:38:35Z",
+       29
+      ],
+      [
+       "2026-12-09T14:31:30Z",
+       60
+      ],
+      [
+       "2026-12-09T14:31:30Z",
+       74
+      ],
+      [
+       "2026-12-09T14:14:12Z",
+       40
+      ],
+      [
+       "2026-12-09T13:56:11Z",
+       77
+      ],
+      [
+       "2026-12-09T13:42:11Z",
+       57
+      ],
+      [
+       "2026-12-09T13:36:02Z",
+       53
+      ],
+      [
+       "2026-12-10T19:16:48Z",
+       40
+      ],
+      [
+       "2026-12-10T18:19:13Z",
+       30
+      ],
+      [
+       "2026-12-10T17:52:24Z",
+       32
+      ],
+      [
+       "2026-12-10T17:13:04Z",
+       17
+      ],
+      [
+       "2026-12-10T15:31:20Z",
+       73
+      ],
+      [
+       "2026-12-10T15:04:33Z",
+       36
+      ],
+      [
+       "2026-12-10T13:31:30Z",
+       37
+      ],
+      [
+       "2026-12-10T13:12:41Z",
+       45
+      ],
+      [
+       "2026-12-10T12:41:07Z",
+       27
+      ],
+      [
+       "2026-12-10T12:35:53Z",
+       66
+      ],
+      [
+       "2026-12-09T15:14:50Z",
+       41
+      ],
+      [
+       "2026-12-09T14:58:19Z",
+       28
+      ],
+      [
+       "2026-12-09T14:52:55Z",
+       30
+      ],
+      [
+       "2026-12-09T14:52:55Z",
+       31
+      ],
+      [
+       "2026-12-09T14:14:07Z",
+       41
+      ],
+      [
+       "2026-12-09T13:42:11Z",
+       43
+      ]
+     ]
+    },
+    "pfp": "/assets/pfp/78N177fzNJpp8pG49xDv1efYcTMSzo9tPTKEA9mAVkh2.webp",
+    "x": "imsheepsol",
+    "followers": 140833,
+    "username": "sheep"
+   },
+   "cards": [
+    {
+     "kind": "cover",
+     "big": "Sheep's year, printed.",
+     "label": "fresh off Lil Printer. brrr."
+    },
+    {
+     "kind": "persona",
+     "big": "Sheep is the fisherman.",
+     "stat": "Fisherman",
+     "label": "you wait. and wait. the bag will bite back.",
+     "scene": "fishing"
+    },
+    {
+     "kind": "pnl",
+     "tone": "up",
+     "big": "money printer go brrr",
+     "stat": "+$969K",
+     "label": "realized profit, all time"
+    },
+    {
+     "kind": "coins",
+     "big": "bro wyd",
+     "stat": "11,886",
+     "label": "different coins traded"
+    },
+    {
+     "kind": "best",
+     "big": "the one that printed",
+     "stat": "+$14.1K",
+     "label": "on $SPYx",
+     "token": "XsoCS1TfEyfFhfvj8EtZ528L3CaKBDBRqRapnBbDF2W",
+     "symbol": "SPYx",
+     "logo": "https://coin-images.coingecko.com/coins/images/66695/large/Ticker_SPX__Company_Name_SP500__size_200x200_2x.png?1750266819"
+    },
+    {
+     "kind": "bag",
+     "tone": "down",
+     "big": "brrr plz hold",
+     "stat": "-$20.0K",
+     "label": "still down on $Rudi",
+     "token": "Hc2CZzfiuBuSjTg6mpUByHVryy5e4yu8L7L4vtppump",
+     "symbol": "Rudi",
+     "logo": "https://assets.geckoterminal.com/77zbpq745alpccxb38029ye8t818"
+    },
+    {
+     "kind": "speed",
+     "big": "in and out in 1 second.",
+     "stat": "brrr.",
+     "label": "fastest round trip we saw"
+    },
+    {
+     "kind": "twin",
+     "big": "Sheep trades like Emmyk",
+     "stat": "91%",
+     "label": "style match with a top KOL"
+    },
+    {
+     "kind": "final",
+     "big": "idek what to say.",
+     "label": "printed at printer.fyi/recap"
+    }
+   ]
+  },
+  {
+   "rank": 11,
+   "summary": {
+    "name": "Schoen",
+    "address": "5hAgYC8TJCcEZV7LTXAzkTrm7YL29YXyQQJPCNrG84zM",
+    "realized": 1249622.947615955,
+    "unrealized": -377978.7723668454,
+    "tokens": 9215,
+    "winRate": null,
+    "perCoin": 135.60748210699458,
+    "medianTradeUsd": 181.828365418303,
+    "tradesPerHour": 1.6343956905321793,
+    "fastestSecs": 2,
+    "holdingsUsd": 214577.824075364,
+    "holdingsCount": 7239,
+    "printerHolder": false,
+    "bestToken": {
+     "symbol": "Grandma",
+     "usd": 49070.3188887636,
+     "address": "axUxN2q4AWzHaU6LXmjqQh7KEjaXDPKScjmzwEBpump",
+     "logo": "https://coin-images.coingecko.com/coins/images/71639/large/600x600.jpg?1768642694"
+    },
+    "worstToken": null,
+    "bag": {
+     "symbol": "ANSEM",
+     "usd": -20312.58554027904,
+     "address": "9cRCn9rGT8V2imeM2BaKs13yhMEais3ruM3rPvTGpump"
+    },
+    "freebies": 29,
+    "linked": [],
+    "sample": {
+     "trades": 245,
+     "tradesWindow": {
+      "first": "2026-12-03T20:25:57Z",
+      "last": "2026-12-10T02:20:06Z"
+     },
+     "transfers": 1200,
+     "transfersWindow": {
+      "first": "2026-12-08T20:45:55Z",
+      "last": "2026-12-10T19:39:47Z"
+     }
+    },
+    "style": [
+     0.7929084932158273,
+     0.427094897334391,
+     0.4524087152915624,
+     0.140227002421728,
+     0.9045757490560675
+    ],
+    "persona": "fisherman",
+    "twin": {
+     "name": "gr3g",
+     "address": "J23qr98GjGJJqKq9CBEnyRhHbmkaVxtTJNNxKu597wsA",
+     "score": 92
+    },
+    "pfp": "/assets/pfp/5hAgYC8TJCcEZV7LTXAzkTrm7YL29YXyQQJPCNrG84zM.webp",
+    "x": "Schoen_xyz",
+    "followers": 519480,
+    "username": "schoen"
+   },
+   "cards": [
+    {
+     "kind": "cover",
+     "big": "Schoen's year, printed.",
+     "label": "fresh off Lil Printer. brrr."
+    },
+    {
+     "kind": "persona",
+     "big": "Schoen is the fisherman.",
+     "stat": "Fisherman",
+     "label": "you wait. and wait. the bag will bite back.",
+     "scene": "fishing"
+    },
+    {
+     "kind": "pnl",
+     "tone": "up",
+     "big": "money printer go brrr",
+     "stat": "+$1.25M",
+     "label": "realized profit, all time"
+    },
+    {
+     "kind": "coins",
+     "big": "bro wyd",
+     "stat": "9,215",
+     "label": "different coins traded"
+    },
+    {
+     "kind": "best",
+     "big": "the one that printed",
+     "stat": "+$49.1K",
+     "label": "on $Grandma",
+     "token": "axUxN2q4AWzHaU6LXmjqQh7KEjaXDPKScjmzwEBpump",
+     "symbol": "Grandma",
+     "logo": "https://coin-images.coingecko.com/coins/images/71639/large/600x600.jpg?1768642694"
+    },
+    {
+     "kind": "bag",
+     "tone": "down",
+     "big": "brrr plz hold",
+     "stat": "-$20.3K",
+     "label": "still down on $ANSEM",
+     "token": "9cRCn9rGT8V2imeM2BaKs13yhMEais3ruM3rPvTGpump",
+     "symbol": "ANSEM",
+     "logo": "https://coin-images.coingecko.com/coins/images/102174035/large/IMG_9497.jpeg?1782005339"
+    },
+    {
+     "kind": "speed",
+     "big": "in and out in 2 seconds.",
+     "stat": "brrr.",
+     "label": "fastest round trip we saw"
+    },
+    {
+     "kind": "free",
+     "big": "devs sent Schoen free coins",
+     "stat": "29",
+     "label": "coins sent in, unasked, in the transfers we read"
+    },
+    {
+     "kind": "twin",
+     "big": "Schoen trades like gr3g",
+     "stat": "92%",
+     "label": "style match with a top KOL"
+    },
+    {
+     "kind": "final",
+     "big": "idek what to say.",
+     "label": "printed at printer.fyi/recap"
+    }
+   ]
+  },
+  {
+   "rank": 12,
+   "summary": {
+    "name": "Megga",
+    "address": "H31vEBxSJk1nQdUN11qZgZyhScyShhscKhvhZZU3dQoU",
+    "realized": 1531674.026619135,
+    "unrealized": -672985.2027911635,
+    "tokens": 19297,
+    "winRate": null,
+    "perCoin": 79.37368640820516,
+    "medianTradeUsd": 81.95484694277437,
+    "tradesPerHour": 14.089633552114034,
+    "fastestSecs": 1,
+    "holdingsUsd": 11563.9110816797,
+    "holdingsCount": 7542,
+    "printerHolder": false,
+    "bestToken": {
+     "symbol": "Jane",
+     "usd": 33817.851994716584,
+     "address": "9pJWJdpPebyANys45eetpemLJo8yTz4n5B9zbpYw9ZMr",
+     "logo": "https://assets.geckoterminal.com/mgj1nl2193icfn3cd9rhpgggsekw"
+    },
+    "worstToken": null,
+    "bag": {
+     "symbol": "gork",
+     "usd": -906.0424375783365,
+     "address": "38PgzpJYu2HkiYvV8qePFakB8tuobPdGm2FFEn7Dpump"
+    },
+    "freebies": 10,
+    "linked": [],
+    "sample": {
+     "trades": 1000,
+     "tradesWindow": {
+      "first": "2026-12-07T21:16:51Z",
+      "last": "2026-12-10T20:15:18Z"
+     },
+     "transfers": 1200,
+     "transfersWindow": {
+      "first": "2026-12-10T14:17:52Z",
+      "last": "2026-12-10T20:15:18Z"
+     }
+    },
+    "style": [
+     0.8571024604132488,
+     0.3810227776148729,
+     0.38376835327160236,
+     0.39289289772446373,
+     0.9397940008672038
+    ],
+    "persona": "speedrunner",
+    "twin": {
+     "name": "Limfork.eth",
+     "address": "BQVz7fQ1WsQmSTMY3umdPEPPTm1sdcBcX9sP7o6kPRmB",
+     "score": 97
+    },
+    "pfp": "/assets/pfp/H31vEBxSJk1nQdUN11qZgZyhScyShhscKhvhZZU3dQoU.webp",
+    "x": "Megga",
+    "followers": 153110,
+    "username": "megga"
+   },
+   "cards": [
+    {
+     "kind": "cover",
+     "big": "Megga's year, printed.",
+     "label": "fresh off Lil Printer. brrr."
+    },
+    {
+     "kind": "persona",
+     "big": "Megga is the speedrunner.",
+     "stat": "Speedrunner",
+     "label": "in, out, gone. Lil Printer can't keep up.",
+     "scene": "breathless"
+    },
+    {
+     "kind": "pnl",
+     "tone": "up",
+     "big": "money printer go brrr",
+     "stat": "+$1.53M",
+     "label": "realized profit, all time"
+    },
+    {
+     "kind": "coins",
+     "big": "bro wyd",
+     "stat": "19,297",
+     "label": "different coins traded"
+    },
+    {
+     "kind": "best",
+     "big": "the one that printed",
+     "stat": "+$33.8K",
+     "label": "on $Jane",
+     "token": "9pJWJdpPebyANys45eetpemLJo8yTz4n5B9zbpYw9ZMr",
+     "symbol": "Jane",
+     "logo": "https://assets.geckoterminal.com/mgj1nl2193icfn3cd9rhpgggsekw"
+    },
+    {
+     "kind": "bag",
+     "tone": "down",
+     "big": "brrr plz hold",
+     "stat": "-$906",
+     "label": "still down on $gork",
+     "token": "38PgzpJYu2HkiYvV8qePFakB8tuobPdGm2FFEn7Dpump",
+     "symbol": "gork",
+     "logo": "https://coin-images.coingecko.com/coins/images/55463/large/gork-logo.jpg?1746178959"
+    },
+    {
+     "kind": "speed",
+     "big": "in and out in 1 second.",
+     "stat": "brrr.",
+     "label": "fastest round trip we saw"
+    },
+    {
+     "kind": "free",
+     "big": "devs sent Megga free coins",
+     "stat": "10",
+     "label": "coins sent in, unasked, in the transfers we read"
+    },
+    {
+     "kind": "twin",
+     "big": "Megga trades like Limfork.eth",
+     "stat": "97%",
+     "label": "style match with a top KOL"
+    },
+    {
+     "kind": "final",
+     "big": "idek what to say.",
+     "label": "printed at printer.fyi/recap"
+    }
+   ]
+  },
+  {
+   "rank": 13,
+   "summary": {
+    "name": "Prop",
+    "address": "3JD7zrZVXfGozgaSrnn3GzAcGsHCM5ATazX8EqwJqZWY",
+    "realized": 1334576.055834039,
+    "unrealized": -452530.20109528734,
+    "tokens": 31030,
+    "winRate": null,
+    "perCoin": 43.00921868624038,
+    "medianTradeUsd": 171.6589430060113,
+    "tradesPerHour": 13.539993756558436,
+    "fastestSecs": 1,
+    "holdingsUsd": 3116.09565260169,
+    "holdingsCount": 44,
+    "printerHolder": false,
+    "bestToken": {
+     "symbol": "DCTY",
+     "usd": 35046.58971680328,
+     "address": "9hjBLBrc7WZW2H8UQvBAvG5WiTZotXUv2Bdcn4f4pump",
+     "logo": "https://coin-images.coingecko.com/coins/images/102180382/large/dacity.jpg?1795304644"
+    },
+    "worstToken": null,
+    "bag": {
+     "symbol": "SYRN",
+     "usd": -117.4489565325867,
+     "address": "AePXzH7Hd2xEUPtdAJneXJVf5YRrdN4MiyhFRFz4pump"
+    },
+    "freebies": 35,
+    "linked": [
+     {
+      "address": "BdABuK53gHSbc4rC2WMcSEwpsAsaA55sqQWx56kYM22P",
+      "n": 4,
+      "in": 2,
+      "out": 2,
+      "first": "2026-12-09T21:12:41Z",
+      "last": "2026-12-10T18:46:35Z",
+      "txs": [
+       {
+        "tx": "4BMU4V4r39ymMMow1sfB9tGwPvPcpand3tfHHMtMisrETyZMUQc1uChkkVRK5huLmohiMkoJe85sFVhqo2E7hy1Z",
+        "dir": "in",
+        "symbol": "SOL",
+        "amount": 0.01,
+        "at": "2026-12-10T18:46:35Z"
+       },
+       {
+        "tx": "325uxXjF9FzfrKLyyx83qruaVNuDyZy7Q4WDacSQgEFuARwRpymzWPAo2f3Jjg65Y22RQzhu93nimq2UNaeP9NW9",
+        "dir": "out",
+        "symbol": "SOL",
+        "amount": 2.08,
+        "at": "2026-12-10T18:46:20Z"
+       },
+       {
+        "tx": "4rUqq8WUzfkkmdALQQajMQpncvYnhYswFDnxjy1uzcEJkh2EhuMEJuFNdjinngxCpVhABCE4EEpvpgWM4Y48uzru",
+        "dir": "out",
+        "symbol": "SOL",
+        "amount": 43.7,
+        "at": "2026-12-10T17:37:21Z"
+       },
+       {
+        "tx": "32tFhPck7MZ7evhu9Hh8zP6ye1VLrqT7v62yKxeVKvTeHkkb1S8YP3fUnsDFCRJasozLJyBF5ebvr1Z5V9aCFT4n",
+        "dir": "in",
+        "symbol": "SOL",
+        "amount": 11.27,
+        "at": "2026-12-09T21:12:41Z"
+       }
+      ]
+     }
+    ],
+    "sample": {
+     "trades": 1000,
+     "tradesWindow": {
+      "first": "2026-12-07T16:52:19Z",
+      "last": "2026-12-10T18:43:38Z"
+     },
+     "transfers": 1200,
+     "transfersWindow": {
+      "first": "2026-12-09T20:46:25Z",
+      "last": "2026-12-10T19:30:41Z"
+     }
+    },
+    "style": [
+     0.8983591542627183,
+     0.328708731684566,
+     0.44743781557859574,
+     0.38752140667931906,
+     0.9397940008672038
+    ],
+    "persona": "degen",
+    "twin": {
+     "name": "Megga",
+     "address": "H31vEBxSJk1nQdUN11qZgZyhScyShhscKhvhZZU3dQoU",
+     "score": 96
+    },
+    "pfp": "/assets/pfp/3JD7zrZVXfGozgaSrnn3GzAcGsHCM5ATazX8EqwJqZWY.webp",
+    "x": "solprop2",
+    "followers": 134927,
+    "username": "solpropp"
+   },
+   "cards": [
+    {
+     "kind": "cover",
+     "big": "Prop's year, printed.",
+     "label": "fresh off Lil Printer. brrr."
+    },
+    {
+     "kind": "persona",
+     "big": "Prop is the degen.",
+     "stat": "Degen",
+     "label": "if it launched, you touched it.",
+     "scene": "coinrain"
+    },
+    {
+     "kind": "pnl",
+     "tone": "up",
+     "big": "money printer go brrr",
+     "stat": "+$1.33M",
+     "label": "realized profit, all time"
+    },
+    {
+     "kind": "coins",
+     "big": "bro wyd",
+     "stat": "31,030",
+     "label": "different coins traded"
+    },
+    {
+     "kind": "best",
+     "big": "the one that printed",
+     "stat": "+$35.0K",
+     "label": "on $DCTY",
+     "token": "9hjBLBrc7WZW2H8UQvBAvG5WiTZotXUv2Bdcn4f4pump",
+     "symbol": "DCTY",
+     "logo": "https://coin-images.coingecko.com/coins/images/102180382/large/dacity.jpg?1795304644"
+    },
+    {
+     "kind": "bag",
+     "tone": "down",
+     "big": "brrr plz hold",
+     "stat": "-$117",
+     "label": "still down on $SYRN",
+     "token": "AePXzH7Hd2xEUPtdAJneXJVf5YRrdN4MiyhFRFz4pump",
+     "symbol": "SYRN",
+     "logo": "https://assets.geckoterminal.com/76djfrejs2qhwfqu2fg3iud2e7xm"
+    },
+    {
+     "kind": "speed",
+     "big": "in and out in 1 second.",
+     "stat": "brrr.",
+     "label": "fastest round trip we saw"
+    },
+    {
+     "kind": "free",
+     "big": "devs sent Prop free coins",
+     "stat": "35",
+     "label": "coins sent in, unasked, in the transfers we read"
+    },
+    {
+     "kind": "twin",
+     "big": "Prop trades like Megga",
+     "stat": "96%",
+     "label": "style match with a top KOL"
+    },
+    {
+     "kind": "final",
+     "big": "idek what to say.",
+     "label": "printed at printer.fyi/recap"
+    }
+   ]
+  },
+  {
+   "rank": 14,
+   "summary": {
+    "name": "West",
+    "address": "JDd3hy3gQn2V982mi1zqhNqUw1GfV2UL6g76STojCJPN",
+    "realized": 10569295.904831849,
+    "unrealized": -1707636.1412614873,
+    "tokens": 33729,
+    "winRate": null,
+    "perCoin": 313.3593022275149,
+    "medianTradeUsd": 46.597366688514825,
+    "tradesPerHour": 9.316022782851272,
+    "fastestSecs": 1,
+    "holdingsUsd": 46605.5639273384,
+    "holdingsCount": 108,
+    "printerHolder": false,
+    "bestToken": {
+     "symbol": "MELANIA",
+     "usd": 814081.6847897925,
+     "address": "FUAfBo2jgks6gB4Z4LfZkqSZgzNucisEHqnNebaRxM1P",
+     "logo": "https://coin-images.coingecko.com/coins/images/53775/large/melania-meme.png?1737329885"
+    },
+    "worstToken": null,
+    "bag": {
+     "symbol": "KURUMI",
+     "usd": -7099.752494100542,
+     "address": "wWD5YPRADYeDipvY7tLxGyMgNpPxycmWFfphEpopump"
+    },
+    "freebies": 12,
+    "linked": [],
+    "sample": {
+     "trades": 1000,
+     "tradesWindow": {
+      "first": "2026-12-06T08:07:00Z",
+      "last": "2026-12-10T19:27:31Z"
+     },
+     "transfers": 1200,
+     "transfersWindow": {
+      "first": "2026-12-09T17:04:16Z",
+      "last": "2026-12-10T19:47:35Z"
+     }
+    },
+    "style": [
+     0.9056032682378403,
+     0.49948526322278664,
+     0.3355165852319888,
+     0.33783743086758067,
+     0.9397940008672038
+    ],
+    "persona": "whale",
+    "twin": {
+     "name": "Megga",
+     "address": "H31vEBxSJk1nQdUN11qZgZyhScyShhscKhvhZZU3dQoU",
+     "score": 93
+    },
+    "pfp": "/assets/pfp/JDd3hy3gQn2V982mi1zqhNqUw1GfV2UL6g76STojCJPN.webp",
+    "x": null,
+    "followers": 18609,
+    "username": "westlicia"
+   },
+   "cards": [
+    {
+     "kind": "cover",
+     "big": "West's year, printed.",
+     "label": "fresh off Lil Printer. brrr."
+    },
+    {
+     "kind": "persona",
+     "big": "West is the whale.",
+     "stat": "Whale",
+     "label": "when you buy, the chart notices.",
+     "scene": "whale"
+    },
+    {
+     "kind": "pnl",
+     "tone": "up",
+     "big": "money printer go brrr",
+     "stat": "+$10.6M",
+     "label": "realized profit, all time"
+    },
+    {
+     "kind": "coins",
+     "big": "bro wyd",
+     "stat": "33,729",
+     "label": "different coins traded"
+    },
+    {
+     "kind": "best",
+     "big": "the one that printed",
+     "stat": "+$814K",
+     "label": "on $MELANIA",
+     "token": "FUAfBo2jgks6gB4Z4LfZkqSZgzNucisEHqnNebaRxM1P",
+     "symbol": "MELANIA",
+     "logo": "https://coin-images.coingecko.com/coins/images/53775/large/melania-meme.png?1737329885"
+    },
+    {
+     "kind": "bag",
+     "tone": "down",
+     "big": "brrr plz hold",
+     "stat": "-$7.1K",
+     "label": "still down on $KURUMI",
+     "token": "wWD5YPRADYeDipvY7tLxGyMgNpPxycmWFfphEpopump",
+     "symbol": "KURUMI",
+     "logo": "https://assets.geckoterminal.com/m21j4476q14odxu51qgdjyxmdf16"
+    },
+    {
+     "kind": "speed",
+     "big": "in and out in 1 second.",
+     "stat": "brrr.",
+     "label": "fastest round trip we saw"
+    },
+    {
+     "kind": "free",
+     "big": "devs sent West free coins",
+     "stat": "12",
+     "label": "coins sent in, unasked, in the transfers we read"
+    },
+    {
+     "kind": "twin",
+     "big": "West trades like Megga",
+     "stat": "93%",
+     "label": "style match with a top KOL"
+    },
+    {
+     "kind": "final",
+     "big": "idek what to say.",
+     "label": "printed at printer.fyi/recap"
+    }
+   ]
+  },
+  {
+   "rank": 15,
+   "summary": {
+    "name": "Limfork.eth",
+    "address": "BQVz7fQ1WsQmSTMY3umdPEPPTm1sdcBcX9sP7o6kPRmB",
+    "realized": 1591374.0905487095,
+    "unrealized": -179534.91301377726,
+    "tokens": 23510,
+    "winRate": null,
+    "perCoin": 67.68924247336068,
+    "medianTradeUsd": 59.41563193079378,
+    "tradesPerHour": 20.021912871309155,
+    "fastestSecs": 1,
+    "holdingsUsd": 82640.7073211638,
+    "holdingsCount": 11103,
+    "printerHolder": false,
+    "bestToken": {
+     "symbol": "SURGE",
+     "usd": 56549.45070617498,
+     "address": "3z2tRjNuQjoq6UDcw4zyEPD1Eb5KXMPYb4GWFzVT1DPg",
+     "logo": "https://coin-images.coingecko.com/coins/images/70506/large/Surge.png?1762263132"
+    },
+    "worstToken": null,
+    "bag": {
+     "symbol": "TripleT",
+     "usd": -68187.31117469791,
+     "address": "J8PSdNP3QewKq2Z1JJJFDMaqF7KcaiJhR7gbr5KZpump"
+    },
+    "freebies": 6,
+    "linked": [],
+    "sample": {
+     "trades": 1000,
+     "tradesWindow": {
+      "first": "2026-12-08T16:26:42Z",
+      "last": "2026-12-10T18:23:25Z"
+     },
+     "transfers": 1200,
+     "transfersWindow": {
+      "first": "2026-12-10T16:07:14Z",
+      "last": "2026-12-10T19:42:02Z"
+     }
+    },
+    "style": [
+     0.874254220297517,
+     0.36737774537325313,
+     0.3562298644889119,
+     0.4408907439173307,
+     0.9397940008672038
+    ],
+    "persona": "degen",
+    "twin": {
+     "name": "Megga",
+     "address": "H31vEBxSJk1nQdUN11qZgZyhScyShhscKhvhZZU3dQoU",
+     "score": 97
+    },
+    "pfp": "/assets/pfp/BQVz7fQ1WsQmSTMY3umdPEPPTm1sdcBcX9sP7o6kPRmB.webp",
+    "x": "Limfork",
+    "followers": 414398,
+    "username": "limfork"
+   },
+   "cards": [
+    {
+     "kind": "cover",
+     "big": "Limfork.eth's year, printed.",
+     "label": "fresh off Lil Printer. brrr."
+    },
+    {
+     "kind": "persona",
+     "big": "Limfork.eth is the degen.",
+     "stat": "Degen",
+     "label": "if it launched, you touched it.",
+     "scene": "coinrain"
+    },
+    {
+     "kind": "pnl",
+     "tone": "up",
+     "big": "money printer go brrr",
+     "stat": "+$1.59M",
+     "label": "realized profit, all time"
+    },
+    {
+     "kind": "coins",
+     "big": "bro wyd",
+     "stat": "23,510",
+     "label": "different coins traded"
+    },
+    {
+     "kind": "best",
+     "big": "the one that printed",
+     "stat": "+$56.5K",
+     "label": "on $SURGE",
+     "token": "3z2tRjNuQjoq6UDcw4zyEPD1Eb5KXMPYb4GWFzVT1DPg",
+     "symbol": "SURGE",
+     "logo": "https://coin-images.coingecko.com/coins/images/70506/large/Surge.png?1762263132"
+    },
+    {
+     "kind": "bag",
+     "tone": "down",
+     "big": "brrr plz hold",
+     "stat": "-$68.2K",
+     "label": "still down on $TripleT",
+     "token": "J8PSdNP3QewKq2Z1JJJFDMaqF7KcaiJhR7gbr5KZpump",
+     "symbol": "TripleT",
+     "logo": "https://coin-images.coingecko.com/coins/images/102172342/large/TripleT.png?1772991763"
+    },
+    {
+     "kind": "speed",
+     "big": "in and out in 1 second.",
+     "stat": "brrr.",
+     "label": "fastest round trip we saw"
+    },
+    {
+     "kind": "free",
+     "big": "devs sent Limfork.eth free coins",
+     "stat": "6",
+     "label": "coins sent in, unasked, in the transfers we read"
+    },
+    {
+     "kind": "twin",
+     "big": "Limfork.eth trades like Megga",
+     "stat": "97%",
+     "label": "style match with a top KOL"
+    },
+    {
+     "kind": "final",
+     "big": "idek what to say.",
+     "label": "printed at printer.fyi/recap"
+    }
+   ]
+  },
+  {
+   "rank": 16,
+   "summary": {
+    "name": "xander",
+    "address": "B3wagQZiZU2hKa5pUCj6rrdhWsX3Q6WfTTnki9PjwzMh",
+    "realized": 2326016.8310086206,
+    "unrealized": 21217420.24759435,
+    "tokens": 9548,
+    "winRate": null,
+    "perCoin": 243.61299026064313,
+    "medianTradeUsd": 96.23788318437737,
+    "tradesPerHour": 2.5786544713207338,
+    "fastestSecs": 68,
+    "holdingsUsd": 12639.8729127792,
+    "holdingsCount": 2562,
+    "printerHolder": false,
+    "bestToken": {
+     "symbol": "CHARLIE",
+     "usd": 130394.57260203669,
+     "address": "CsKfV8ePhQWiyQxNJwXhKZHcmUyNWBkHFGrkZGdJpump",
+     "logo": "https://assets.geckoterminal.com/9fpipdn2bjovzvhbsbh7tt5lfm6g"
+    },
+    "worstToken": null,
+    "bag": {
+     "symbol": "Tate",
+     "usd": -81819.74697549127,
+     "address": "LX2mJPsutHkUc6iXNFgumSC6LVKyc66xpy2zDTZpump"
+    },
+    "freebies": 6,
+    "linked": [],
+    "sample": {
+     "trades": 13,
+     "tradesWindow": {
+      "first": "2026-12-06T14:44:30Z",
+      "last": "2026-12-06T19:46:59Z"
+     },
+     "transfers": 150,
+     "transfersWindow": {
+      "first": "2026-12-04T00:58:04Z",
+      "last": "2026-12-10T19:54:18Z"
+     }
+    },
+    "style": [
+     0.7959915786681331,
+     0.47769590333540374,
+     0.39756709918409383,
+     0.18457325603938793,
+     0.632230181852549
+    ],
+    "persona": "fisherman",
+    "twin": {
+     "name": "Hermes",
+     "address": "5dzH7gh5FjtrxUwtfBufJyTBA4fyCUGheZsdYQsE9vag",
+     "score": 87
+    },
+    "pfp": "/assets/pfp/B3wagQZiZU2hKa5pUCj6rrdhWsX3Q6WfTTnki9PjwzMh.webp",
+    "x": "xandereef",
+    "followers": 134926,
+    "username": "xander"
+   },
+   "cards": [
+    {
+     "kind": "cover",
+     "big": "xander's year, printed.",
+     "label": "fresh off Lil Printer. brrr."
+    },
+    {
+     "kind": "persona",
+     "big": "xander is the fisherman.",
+     "stat": "Fisherman",
+     "label": "you wait. and wait. the bag will bite back.",
+     "scene": "fishing"
+    },
+    {
+     "kind": "pnl",
+     "tone": "up",
+     "big": "money printer go brrr",
+     "stat": "+$2.33M",
+     "label": "realized profit, all time"
+    },
+    {
+     "kind": "coins",
+     "big": "bro wyd",
+     "stat": "9,548",
+     "label": "different coins traded"
+    },
+    {
+     "kind": "best",
+     "big": "the one that printed",
+     "stat": "+$130K",
+     "label": "on $CHARLIE",
+     "token": "CsKfV8ePhQWiyQxNJwXhKZHcmUyNWBkHFGrkZGdJpump",
+     "symbol": "CHARLIE",
+     "logo": "https://assets.geckoterminal.com/9fpipdn2bjovzvhbsbh7tt5lfm6g"
+    },
+    {
+     "kind": "bag",
+     "tone": "down",
+     "big": "brrr plz hold",
+     "stat": "-$81.8K",
+     "label": "still down on $Tate",
+     "token": "LX2mJPsutHkUc6iXNFgumSC6LVKyc66xpy2zDTZpump",
+     "symbol": "Tate",
+     "logo": "https://coin-images.coingecko.com/coins/images/51123/large/Tate_Terminal.png?1730179826"
+    },
+    {
+     "kind": "speed",
+     "big": "in and out in 1 min.",
+     "stat": "brrr.",
+     "label": "fastest round trip we saw"
+    },
+    {
+     "kind": "free",
+     "big": "devs sent xander free coins",
+     "stat": "6",
+     "label": "coins sent in, unasked, in the transfers we read"
+    },
+    {
+     "kind": "twin",
+     "big": "xander trades like Hermes",
+     "stat": "87%",
+     "label": "style match with a top KOL"
+    },
+    {
+     "kind": "final",
+     "big": "idek what to say.",
+     "label": "printed at printer.fyi/recap"
+    }
+   ]
+  },
+  {
+   "rank": 17,
+   "summary": {
+    "name": "Emmyk",
+    "address": "7QBQLNXfCHNhuCsvzBWH3kMMh6NAiKyZSfb1NYjfVXNi",
+    "realized": 438825.41873677814,
+    "unrealized": -98691.88555976567,
+    "tokens": 4001,
+    "winRate": null,
+    "perCoin": 109.67893495045692,
+    "medianTradeUsd": 12.130649797636337,
+    "tradesPerHour": 41.099174591576954,
+    "fastestSecs": 1,
+    "holdingsUsd": 11699.8190547789,
+    "holdingsCount": 94,
+    "printerHolder": false,
+    "bestToken": {
+     "symbol": "hSOL",
+     "usd": 3103.553015197793,
+     "address": "he1iusmfkpAdwvxLNGV8Y1iSbj4rUy6yMhEA3fotn9A",
+     "logo": "https://coin-images.coingecko.com/coins/images/37480/large/solana.png?1714472253"
+    },
+    "worstToken": null,
+    "bag": {
+     "symbol": "PENNY",
+     "usd": -1477.1344582277618,
+     "address": "8fWsV1u1SYcN358tSA6dyTjfpmaQTziftcHwKBFSpump"
+    },
+    "freebies": 15,
+    "linked": [],
+    "sample": {
+     "trades": 1000,
+     "tradesWindow": {
+      "first": "2026-12-09T19:42:51Z",
+      "last": "2026-12-10T20:02:44Z"
+     },
+     "transfers": 1200,
+     "transfersWindow": {
+      "first": "2026-12-10T17:35:01Z",
+      "last": "2026-12-10T20:07:59Z"
+     }
+    },
+    "style": [
+     0.7204554168600386,
+     0.40881299426551215,
+     0.22365724371820028,
+     0.5414245270058914,
+     0.9397940008672038
+    ],
+    "persona": "speedrunner",
+    "twin": {
+     "name": "ban",
+     "address": "EqiFgyNw6kgrmYstWyrP8VjKhka7XEmKTZzHSmwpr1Zb",
+     "score": 91
+    },
+    "pfp": "/assets/pfp/7QBQLNXfCHNhuCsvzBWH3kMMh6NAiKyZSfb1NYjfVXNi.webp",
+    "x": "_emmaonchain_",
+    "followers": 116857,
+    "username": "Emmyk"
+   },
+   "cards": [
+    {
+     "kind": "cover",
+     "big": "Emmyk's year, printed.",
+     "label": "fresh off Lil Printer. brrr."
+    },
+    {
+     "kind": "persona",
+     "big": "Emmyk is the speedrunner.",
+     "stat": "Speedrunner",
+     "label": "in, out, gone. Lil Printer can't keep up.",
+     "scene": "breathless"
+    },
+    {
+     "kind": "pnl",
+     "tone": "up",
+     "big": "money printer go brrr",
+     "stat": "+$439K",
+     "label": "realized profit, all time"
+    },
+    {
+     "kind": "coins",
+     "big": "bro wyd",
+     "stat": "4,001",
+     "label": "different coins traded"
+    },
+    {
+     "kind": "best",
+     "big": "the one that printed",
+     "stat": "+$3.1K",
+     "label": "on $hSOL",
+     "token": "he1iusmfkpAdwvxLNGV8Y1iSbj4rUy6yMhEA3fotn9A",
+     "symbol": "hSOL",
+     "logo": "https://coin-images.coingecko.com/coins/images/37480/large/solana.png?1714472253"
+    },
+    {
+     "kind": "bag",
+     "tone": "down",
+     "big": "brrr plz hold",
+     "stat": "-$1.5K",
+     "label": "still down on $PENNY",
+     "token": "8fWsV1u1SYcN358tSA6dyTjfpmaQTziftcHwKBFSpump",
+     "symbol": "PENNY",
+     "logo": "https://assets.geckoterminal.com/cqmxgqt0lvlw1dwbtf3r14j5zk5o"
+    },
+    {
+     "kind": "speed",
+     "big": "in and out in 1 second.",
+     "stat": "brrr.",
+     "label": "fastest round trip we saw"
+    },
+    {
+     "kind": "free",
+     "big": "devs sent Emmyk free coins",
+     "stat": "15",
+     "label": "coins sent in, unasked, in the transfers we read"
+    },
+    {
+     "kind": "twin",
+     "big": "Emmyk trades like ban",
+     "stat": "91%",
+     "label": "style match with a top KOL"
+    },
+    {
+     "kind": "final",
+     "big": "idek what to say.",
+     "label": "printed at printer.fyi/recap"
+    }
+   ]
+  },
+  {
+   "rank": 18,
+   "summary": {
+    "name": "Shawty",
+    "address": "387FRwow6MKDhSwuMULhKjqeXuxoBY4BbbaSntdk9LaH",
+    "realized": 276697.12242973514,
+    "unrealized": -91937.00042657822,
+    "tokens": 9157,
+    "winRate": null,
+    "perCoin": 30.217005834851495,
+    "medianTradeUsd": 59.32430959926038,
+    "tradesPerHour": 11.713602420811167,
+    "fastestSecs": 2,
+    "holdingsUsd": 5209.39492086121,
+    "holdingsCount": 62,
+    "printerHolder": false,
+    "bestToken": {
+     "symbol": "MEME COIN",
+     "usd": 2148.047226679267,
+     "address": "9jmDC6hjfsXTs72xj8muCmP6ZJDkfsyUF6KvZRrvTLR1",
+     "logo": "https://assets.geckoterminal.com/kn9x1djkvhdjojip5idv8df7hmff"
+    },
+    "worstToken": null,
+    "bag": {
+     "symbol": "BULLET",
+     "usd": -116.76110014413683,
+     "address": "7zcxgNKawVgaVwkRZCZiS1yNcyTMUU6tjBbChtUJpump"
+    },
+    "freebies": 5,
+    "linked": [
+     {
+      "address": "3pSaSmMTfds773Xdzka4q4K4ygxLFoQFZQwtB88nKpWa",
+      "n": 62,
+      "in": 0,
+      "out": 0,
+      "hidden": true,
+      "score": 1
+     },
+     {
+      "address": "2tKLCD5FjMophWPL2q6RSNFtjE9JKmhMLk7TPUJNNRt1",
+      "n": 63,
+      "in": 0,
+      "out": 0,
+      "hidden": true,
+      "score": 1
+     }
+    ],
+    "sample": {
+     "trades": 1000,
+     "tradesWindow": {
+      "first": "2026-12-07T06:56:18Z",
+      "last": "2026-12-10T20:18:33Z"
+     },
+     "transfers": 1200,
+     "transfersWindow": {
+      "first": "2026-12-10T08:28:05Z",
+      "last": "2026-12-10T20:18:33Z"
+     }
+    },
+    "style": [
+     0.7923601278383356,
+     0.29887824911260114,
+     0.35609847203759926,
+     0.3680895420232572,
+     0.9045757490560675
+    ],
+    "persona": "speedrunner",
+    "twin": {
+     "name": "Megga",
+     "address": "H31vEBxSJk1nQdUN11qZgZyhScyShhscKhvhZZU3dQoU",
+     "score": 95
+    },
+    "extracted": {
+     "usd": 7590,
+     "coins": 121,
+     "wallets": 2,
+     "sells": [
+      {
+       "token": "4wUCsyFmgRSkkH81ihnyFXCAaveWotuhGuciZyCypump",
+       "wallet": "3pSaSmMTfds773Xdzka4q4K4ygxLFoQFZQwtB88nKpWa",
+       "sellUsd": 114,
+       "secsAfterKolBuy": 5,
+       "kolBuyTx": "4tTvo3Yfy9proLxvjJGazhuAcvZpkkqVMiqPjA8HULuiDqD8S67kLHdpV7f88yoTBoR22PxFmCmhjejrXLiV2Wp7",
+       "sellTx": "44UvMVnUgFS6U9985RiLz1EptURidTHVe7kPXhT3vVaht2c1XeZfkYyvMU5dVr2fSGt7hKCfze8m8mqt6xKTcKJE"
+      },
+      {
+       "token": "Hz2BGjPMTPn86WLiSRAyDsireot1W1bxo2VrLA5wpump",
+       "wallet": "3pSaSmMTfds773Xdzka4q4K4ygxLFoQFZQwtB88nKpWa",
+       "sellUsd": 53,
+       "secsAfterKolBuy": 36,
+       "kolBuyTx": "3BenszLdynCDcQCrqjk66R8gLdRc8oHbc8ar62BW8YWjF2dgKS4pcmvYNFvJLSMri5Bpgry35pYhBcz31oo9KaNK",
+       "sellTx": "3uBxtatC7YYBhbkoh33XnhFpZknSW8oUMs1JvbQjgKsrJJ45BecWkmEaWCdEubdnk7YoDaq5UPNzkms3ViyhtysT"
+      },
+      {
+       "token": "5mxQGXzbJuacTSZ34Dr4trjTQTUH44uhYoCAwJdqxNgS",
+       "wallet": "3pSaSmMTfds773Xdzka4q4K4ygxLFoQFZQwtB88nKpWa",
+       "sellUsd": 42,
+       "secsAfterKolBuy": 58,
+       "kolBuyTx": "3386y1v3pDPrmz9wBN98NzaaSfmsMfT6f4pdFH1rfpybaVB3vUUjiBGKgccwgW5irWZMbhoLQ4vqW9kwfGaykiao",
+       "sellTx": "4kiZVk4SLvqwW2VBcxsG33ooJHnZjoJeG445bqGAcsdGPDsnUHDgjZAzrhqD7Jh8UYHLRk3xcNTbp9Ka5eua5vmf"
+      },
+      {
+       "token": "G4NHVX3jrsAQjHgT3d6wPaq5mEHEbYprjRri5XY3pump",
+       "wallet": "3pSaSmMTfds773Xdzka4q4K4ygxLFoQFZQwtB88nKpWa",
+       "sellUsd": 38,
+       "secsAfterKolBuy": 86,
+       "kolBuyTx": "5Je5a4Rhdya2JWbcnDv3tMvHYFNcF7QP8Um8DnSm6NT4zEiNLEt2xCctaDoJsqziVjZw7qtnDNHe3Q4PQUk5owDd",
+       "sellTx": "41izjZLFgV5QJkcuDgaGKcLRjvrQm4vZtYWvrzmbqm68dgAsXGdgmaz7U4FVU1EsRGEAUrW36zEgRDriLA7sUtgt"
+      },
+      {
+       "token": "A22Bj3p3FBxdYXMiqSkMJhZjAWZHC5yAR3cX4v7Qpump",
+       "wallet": "3pSaSmMTfds773Xdzka4q4K4ygxLFoQFZQwtB88nKpWa",
+       "sellUsd": 73,
+       "secsAfterKolBuy": 21,
+       "kolBuyTx": "2EBPzdeppv8ynvo7QuJb5FCxExbboNCogJp6r9nuChe8tYgvidZ1rWJY7MzjbxRNcPh2H6vX5F6PYmZGUFDm8VWf",
+       "sellTx": "cJuX1dx7x5iNPcDoCrFmJSLx1jPAhNhyvSPTRm8dMFQEnswES8wXyHf4jFxoJf7HotPQXFx8EDiVxxKp8zC4xKq"
+      },
+      {
+       "token": "9fXJHbXP3e9whGG9wgxfueLBiV39aX6AwphchRGUpump",
+       "wallet": "3pSaSmMTfds773Xdzka4q4K4ygxLFoQFZQwtB88nKpWa",
+       "sellUsd": 44,
+       "secsAfterKolBuy": 29,
+       "kolBuyTx": "4tfA8rfER3qr9KdKrapRJL9cStoGDdDsHU1qWYJRMDYqcw1VHjFWjdAsfiKVGhMat3zj6s4grKnmkET4vjPebXif",
+       "sellTx": "65b4ixVqEcU3kYasQgEGrPZ1N6ua2aPkEwp4gGbtfNCX4WFyAUjkEtGBDVzdkGxKmfkRedFTat5QsGDmoeqBd92v"
+      },
+      {
+       "token": "qK7RLD4nHfmottvYTZJU2WiM686wZMTxW5RmmUcpump",
+       "wallet": "3pSaSmMTfds773Xdzka4q4K4ygxLFoQFZQwtB88nKpWa",
+       "sellUsd": 77,
+       "secsAfterKolBuy": 45,
+       "kolBuyTx": "5a4Tt93Gu2x3VxMsa3wqCkSjYaqwZCHDoLjkXftC3RoEtn753CcQcTgcnsZX4U21DV3iJCegbfmLLjhYSZE4emQD",
+       "sellTx": "5bmZFeQdDxDKzLKzGDdbbPwCaTmEhfidSMiafnveARPW4oQaC2nniEyWi1KUJFDp5K4hiam3P33JTov9v8S9Vpp8"
+      },
+      {
+       "token": "Xs8S1uUs1zvS2p7iwtsG3b6fkhpvmwz4GYU3gWAmWHZ",
+       "wallet": "3pSaSmMTfds773Xdzka4q4K4ygxLFoQFZQwtB88nKpWa",
+       "sellUsd": 48,
+       "secsAfterKolBuy": 9,
+       "kolBuyTx": "37btXQhuSGVUvfFPWwuy1d9mtZEPj5gNRopjUCBuSC3Cs1vvBANCei1BqBdvufFFfQYwnt8PtFjHg35e3iFDWmCK",
+       "sellTx": "2LtEaEjBxvah1Kx4HL7PYZ8NVmRZE75Mcg7nwNVa2QmuP4oR6qBokXWxZvfFtwStzbt7fmJCpw2PtJASEdVbu79b"
+      },
+      {
+       "token": "6T4h5ZLQoV1yr6Pi3AMaGY6qTvCGvZxtMbnYjM6ipump",
+       "wallet": "3pSaSmMTfds773Xdzka4q4K4ygxLFoQFZQwtB88nKpWa",
+       "sellUsd": 49,
+       "secsAfterKolBuy": 9,
+       "kolBuyTx": "37btXQhuSGVUvfFPWwuy1d9mtZEPj5gNRopjUCBuSC3Cs1vvBANCei1BqBdvufFFfQYwnt8PtFjHg35e3iFDWmCK",
+       "sellTx": "2LtEaEjBxvah1Kx4HL7PYZ8NVmRZE75Mcg7nwNVa2QmuP4oR6qBokXWxZvfFtwStzbt7fmJCpw2PtJASEdVbu79b"
+      },
+      {
+       "token": "5uBJKYjsYhYPft4Wki8wyDrQGD4FABMXT8z7f6fqpump",
+       "wallet": "3pSaSmMTfds773Xdzka4q4K4ygxLFoQFZQwtB88nKpWa",
+       "sellUsd": 55,
+       "secsAfterKolBuy": 25,
+       "kolBuyTx": "4yLrz6SfknNFUgjZ49ihwjPzETzacqboFS4QcPmqpHQjU7DDGdaH9bY5TjY4kCeSrsnDCTt1PC2sEEcsiktUKnTv",
+       "sellTx": "47PvecZ4xBGfsyHicYAqLQ2aAA42P5HJTGVKHY9DRkkxfUT4ANuyswiyvzATaYLt1uuPZVc2TtndC6xrWkxcdx4p"
+      },
+      {
+       "token": "2nqydUcqtaLQobucTgESiCpAUKishk5BN2hGMQTQpump",
+       "wallet": "3pSaSmMTfds773Xdzka4q4K4ygxLFoQFZQwtB88nKpWa",
+       "sellUsd": 33,
+       "secsAfterKolBuy": 201,
+       "kolBuyTx": "5K2ZeLxznTgptyT5dZdAZtYCoxPznN5ctmBbNPXQ2qjsMFZeqebR41thgBcSkD5EDLtZpMtXeW4EABGajQfHCv6v",
+       "sellTx": "4oGYncsQUU9oZ5MZqxb2vfLhMPVWnzhREE4TjpY9VdY9zcHoHtmxkGLBH7jqW9p9fSQgoboT5jxfYEovt7t5GTyr"
+      },
+      {
+       "token": "7oNHpoGBx4L2EkyeXUw85apm5g8hZ5ceyacihBhiYobq",
+       "wallet": "3pSaSmMTfds773Xdzka4q4K4ygxLFoQFZQwtB88nKpWa",
+       "sellUsd": 59,
+       "secsAfterKolBuy": 170,
+       "kolBuyTx": "32bWBfo7116bsacu75nXK8eFFrwb5NP644FgnZwFv2h7PxANrhXKvP8kJMUJV6bfGmC1Wswxwqis3JvSg5Hq67Du",
+       "sellTx": "21wP85obJqAhivCrnF8tJJu8N1F9GagAxbBGGqGsUYDv3KTr4suuWBdWj59sdL3r8dPBJ4VSb9sHvoQHaHxh8g1Q"
+      }
+     ],
+     "events": [
+      [
+       "2026-12-10T20:18:28Z",
+       114
+      ],
+      [
+       "2026-12-10T20:14:18Z",
+       53
+      ],
+      [
+       "2026-12-10T20:09:46Z",
+       42
+      ],
+      [
+       "2026-12-10T20:07:28Z",
+       38
+      ],
+      [
+       "2026-12-10T20:04:25Z",
+       73
+      ],
+      [
+       "2026-12-10T20:03:02Z",
+       44
+      ],
+      [
+       "2026-12-10T19:58:31Z",
+       77
+      ],
+      [
+       "2026-12-10T19:47:29Z",
+       48
+      ],
+      [
+       "2026-12-10T19:47:29Z",
+       49
+      ],
+      [
+       "2026-12-10T19:45:58Z",
+       55
+      ],
+      [
+       "2026-12-10T19:43:37Z",
+       33
+      ],
+      [
+       "2026-12-10T19:38:38Z",
+       59
+      ],
+      [
+       "2026-12-10T19:33:59Z",
+       60
+      ],
+      [
+       "2026-12-10T19:33:59Z",
+       62
+      ],
+      [
+       "2026-12-10T12:43:58Z",
+       189
+      ],
+      [
+       "2026-12-10T19:25:37Z",
+       61
+      ],
+      [
+       "2026-12-10T12:58:05Z",
+       67
+      ],
+      [
+       "2026-12-10T12:56:42Z",
+       35
+      ],
+      [
+       "2026-12-10T12:50:31Z",
+       59
+      ],
+      [
+       "2026-12-10T12:48:36Z",
+       61
+      ],
+      [
+       "2026-12-10T12:43:58Z",
+       73
+      ],
+      [
+       "2026-12-10T12:42:21Z",
+       79
+      ],
+      [
+       "2026-12-10T12:40:34Z",
+       64
+      ],
+      [
+       "2026-12-10T12:38:54Z",
+       55
+      ],
+      [
+       "2026-12-10T12:33:51Z",
+       61
+      ],
+      [
+       "2026-12-10T12:29:54Z",
+       46
+      ],
+      [
+       "2026-12-10T12:09:52Z",
+       40
+      ],
+      [
+       "2026-12-10T12:01:31Z",
+       43
+      ],
+      [
+       "2026-12-10T11:57:07Z",
+       72
+      ],
+      [
+       "2026-12-10T11:49:16Z",
+       26
+      ],
+      [
+       "2026-12-10T11:46:00Z",
+       62
+      ],
+      [
+       "2026-12-10T11:44:11Z",
+       52
+      ],
+      [
+       "2026-12-10T11:29:36Z",
+       80
+      ],
+      [
+       "2026-12-10T10:59:39Z",
+       79
+      ],
+      [
+       "2026-12-10T10:56:42Z",
+       66
+      ],
+      [
+       "2026-12-10T10:50:54Z",
+       51
+      ],
+      [
+       "2026-12-10T10:41:23Z",
+       63
+      ],
+      [
+       "2026-12-10T10:39:03Z",
+       70
+      ],
+      [
+       "2026-12-10T10:33:10Z",
+       66
+      ],
+      [
+       "2026-12-10T10:28:49Z",
+       62
+      ],
+      [
+       "2026-12-10T10:17:51Z",
+       104
+      ],
+      [
+       "2026-12-10T10:27:16Z",
+       59
+      ],
+      [
+       "2026-12-10T10:17:51Z",
+       47
+      ],
+      [
+       "2026-12-10T10:14:42Z",
+       64
+      ],
+      [
+       "2026-12-10T10:11:40Z",
+       80
+      ],
+      [
+       "2026-12-10T10:09:55Z",
+       60
+      ],
+      [
+       "2026-12-10T10:05:56Z",
+       128
+      ],
+      [
+       "2026-12-10T10:03:25Z",
+       93
+      ],
+      [
+       "2026-12-10T09:44:53Z",
+       43
+      ],
+      [
+       "2026-12-10T09:31:53Z",
+       56
+      ],
+      [
+       "2026-12-10T09:18:35Z",
+       57
+      ],
+      [
+       "2026-12-10T09:12:16Z",
+       72
+      ],
+      [
+       "2026-12-10T09:09:02Z",
+       66
+      ],
+      [
+       "2026-12-10T08:59:20Z",
+       31
+      ],
+      [
+       "2026-12-10T08:51:25Z",
+       68
+      ],
+      [
+       "2026-12-10T08:50:48Z",
+       61
+      ],
+      [
+       "2026-12-10T08:39:39Z",
+       80
+      ],
+      [
+       "2026-12-10T08:35:07Z",
+       28
+      ],
+      [
+       "2026-12-10T08:33:43Z",
+       67
+      ],
+      [
+       "2026-12-10T08:29:39Z",
+       68
+      ],
+      [
+       "2026-12-10T20:18:28Z",
+       103
+      ],
+      [
+       "2026-12-10T20:09:46Z",
+       37
+      ],
+      [
+       "2026-12-10T20:07:28Z",
+       32
+      ],
+      [
+       "2026-12-10T20:04:25Z",
+       64
+      ],
+      [
+       "2026-12-10T20:03:02Z",
+       45
+      ],
+      [
+       "2026-12-10T19:58:31Z",
+       81
+      ],
+      [
+       "2026-12-10T19:47:29Z",
+       50
+      ],
+      [
+       "2026-12-10T19:47:29Z",
+       51
+      ],
+      [
+       "2026-12-10T19:45:58Z",
+       57
+      ],
+      [
+       "2026-12-10T19:43:37Z",
+       39
+      ],
+      [
+       "2026-12-10T19:38:38Z",
+       55
+      ],
+      [
+       "2026-12-10T19:33:59Z",
+       55
+      ],
+      [
+       "2026-12-10T19:33:59Z",
+       56
+      ],
+      [
+       "2026-12-10T12:43:58Z",
+       191
+      ],
+      [
+       "2026-12-10T19:25:37Z",
+       63
+      ],
+      [
+       "2026-12-10T12:58:05Z",
+       60
+      ],
+      [
+       "2026-12-10T12:56:42Z",
+       33
+      ],
+      [
+       "2026-12-10T12:50:31Z",
+       56
+      ],
+      [
+       "2026-12-10T12:48:36Z",
+       56
+      ],
+      [
+       "2026-12-10T12:43:58Z",
+       75
+      ],
+      [
+       "2026-12-10T12:42:21Z",
+       70
+      ],
+      [
+       "2026-12-10T12:40:34Z",
+       55
+      ],
+      [
+       "2026-12-10T12:38:54Z",
+       72
+      ],
+      [
+       "2026-12-10T12:33:51Z",
+       60
+      ],
+      [
+       "2026-12-10T12:29:54Z",
+       46
+      ],
+      [
+       "2026-12-10T12:09:52Z",
+       43
+      ],
+      [
+       "2026-12-10T12:01:31Z",
+       35
+      ],
+      [
+       "2026-12-10T11:57:07Z",
+       71
+      ],
+      [
+       "2026-12-10T11:49:16Z",
+       28
+      ],
+      [
+       "2026-12-10T11:46:00Z",
+       54
+      ],
+      [
+       "2026-12-10T11:44:11Z",
+       52
+      ],
+      [
+       "2026-12-10T11:29:36Z",
+       82
+      ],
+      [
+       "2026-12-10T10:59:39Z",
+       71
+      ],
+      [
+       "2026-12-10T10:56:42Z",
+       59
+      ],
+      [
+       "2026-12-10T10:50:54Z",
+       53
+      ],
+      [
+       "2026-12-10T10:41:23Z",
+       67
+      ],
+      [
+       "2026-12-10T10:39:03Z",
+       61
+      ],
+      [
+       "2026-12-10T10:33:10Z",
+       56
+      ],
+      [
+       "2026-12-10T10:28:49Z",
+       51
+      ],
+      [
+       "2026-12-10T10:17:51Z",
+       105
+      ],
+      [
+       "2026-12-10T10:27:16Z",
+       60
+      ],
+      [
+       "2026-12-10T10:17:51Z",
+       47
+      ],
+      [
+       "2026-12-10T10:14:42Z",
+       52
+      ],
+      [
+       "2026-12-10T10:11:40Z",
+       73
+      ],
+      [
+       "2026-12-10T10:09:55Z",
+       59
+      ],
+      [
+       "2026-12-10T10:05:56Z",
+       112
+      ],
+      [
+       "2026-12-10T10:03:25Z",
+       82
+      ],
+      [
+       "2026-12-10T09:44:53Z",
+       39
+      ],
+      [
+       "2026-12-10T09:31:53Z",
+       58
+      ],
+      [
+       "2026-12-10T09:18:35Z",
+       48
+      ],
+      [
+       "2026-12-10T09:12:16Z",
+       64
+      ],
+      [
+       "2026-12-10T09:09:02Z",
+       58
+      ],
+      [
+       "2026-12-10T08:59:20Z",
+       29
+      ],
+      [
+       "2026-12-10T08:51:25Z",
+       66
+      ],
+      [
+       "2026-12-10T08:50:48Z",
+       64
+      ],
+      [
+       "2026-12-10T08:39:39Z",
+       80
+      ],
+      [
+       "2026-12-10T08:35:07Z",
+       36
+      ],
+      [
+       "2026-12-10T08:33:43Z",
+       63
+      ],
+      [
+       "2026-12-10T08:29:39Z",
+       61
+      ],
+      [
+       "2026-12-10T08:01:32Z",
+       107
+      ],
+      [
+       "2026-12-10T07:57:15Z",
+       61
+      ]
+     ]
+    },
+    "pfp": "/assets/pfp/387FRwow6MKDhSwuMULhKjqeXuxoBY4BbbaSntdk9LaH.webp",
+    "x": "sh4vwty",
+    "followers": 172275,
+    "username": "sh4vwty"
+   },
+   "cards": [
+    {
+     "kind": "cover",
+     "big": "Shawty's year, printed.",
+     "label": "fresh off Lil Printer. brrr."
+    },
+    {
+     "kind": "persona",
+     "big": "Shawty is the speedrunner.",
+     "stat": "Speedrunner",
+     "label": "in, out, gone. Lil Printer can't keep up.",
+     "scene": "breathless"
+    },
+    {
+     "kind": "pnl",
+     "tone": "up",
+     "big": "money printer go brrr",
+     "stat": "+$277K",
+     "label": "realized profit, all time"
+    },
+    {
+     "kind": "coins",
+     "big": "bro wyd",
+     "stat": "9,157",
+     "label": "different coins traded"
+    },
+    {
+     "kind": "best",
+     "big": "the one that printed",
+     "stat": "+$2.1K",
+     "label": "on $MEME COIN",
+     "token": "9jmDC6hjfsXTs72xj8muCmP6ZJDkfsyUF6KvZRrvTLR1",
+     "symbol": "MEME COIN",
+     "logo": "https://assets.geckoterminal.com/kn9x1djkvhdjojip5idv8df7hmff"
+    },
+    {
+     "kind": "bag",
+     "tone": "down",
+     "big": "brrr plz hold",
+     "stat": "-$117",
+     "label": "still down on $BULLET",
+     "token": "7zcxgNKawVgaVwkRZCZiS1yNcyTMUU6tjBbChtUJpump",
+     "symbol": "BULLET",
+     "logo": "https://assets.geckoterminal.com/99g7pjyzwfjchufdc7v17phsm47e"
+    },
+    {
+     "kind": "speed",
+     "big": "in and out in 2 seconds.",
+     "stat": "brrr.",
+     "label": "fastest round trip we saw"
+    },
+    {
+     "kind": "free",
+     "big": "devs sent Shawty free coins",
+     "stat": "5",
+     "label": "coins sent in, unasked, in the transfers we read"
+    },
+    {
+     "kind": "twin",
+     "big": "Shawty trades like Megga",
+     "stat": "95%",
+     "label": "style match with a top KOL"
+    },
+    {
+     "kind": "final",
+     "big": "idek what to say.",
+     "label": "printed at printer.fyi/recap"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,305 @@
+// printer.fyi front end. Routes: /, /w/<wallet>, /t/printer, /status, /log
+const main = document.getElementById('main');
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const B58 = /^[1-9A-HJ-NP-Za-km-z]{32,44}$/;
+const PRINTER_MINT = '3e6to4qrHByU19Sij9DVKPB4AQD5RuyhH2Sj2ESLpump';
+const PER_NFT = 25000;
+
+const fmt = {
+  big(n) {
+    if (n == null || Number.isNaN(n)) return '-';
+    const a = Math.abs(n);
+    if (a >= 1e9) return (n / 1e9).toFixed(2).replace(/\.?0+$/, '') + 'B';
+    if (a >= 1e6) return (n / 1e6).toFixed(2).replace(/\.?0+$/, '') + 'M';
+    if (a >= 1e4) return (n / 1e3).toFixed(1).replace(/\.0$/, '') + 'K';
+    return Math.round(n).toLocaleString('en-US');
+  },
+  int: n => n == null ? '-' : Number(n).toLocaleString('en-US'),
+  sol: n => n == null ? '-' : (n >= 100 ? n.toFixed(0) : n >= 1 ? n.toFixed(1) : n.toFixed(3)) + ' SOL',
+  usd(n) {
+    if (n == null) return '-';
+    if (n >= 1) return '$' + n.toFixed(2);
+    const s = n.toFixed(12); const m = s.match(/^0\.(0*)(\d{3})/);
+    return m ? '$0.' + m[1] + m[2] : '$' + n.toPrecision(3);
+  },
+  date: iso => iso ? new Date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) : '-',
+  dateY: iso => iso ? new Date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : '-',
+  time: iso => iso ? new Date(iso).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }) : '-',
+  short: a => a.slice(0, 4) + '...' + a.slice(-4),
+};
+const chip = (src, at) => src === 'live' ? `<span class="chip live">Live${at ? ' · ' + esc(fmt.time(at)) : ''}</span>`
+  : src === 'recorded' ? `<span class="chip rec">Recorded ${esc(fmt.date(at))}</span>`
+  : src === 'soon' ? '<span class="chip soon">Coming soon</span>'
+  : src === 'through' ? `<span class="chip rec">Verified through ${esc(fmt.date(at))}</span>`
+  : '<span class="chip sample">Sample</span>';
+
+let overviewP = null;
+function overview() {
+  if (!overviewP) overviewP = fetch('/api/overview').then(r => r.ok ? r.json() : Promise.reject(r)).catch(e => { overviewP = null; throw e; });
+  return overviewP;
+}
+
+// ---------- shared blocks ----------
+function statsBlock(o) {
+  const r = o.rewards, s = o.snapshot || {};
+  return `<dl class="stats">
+    <div class="stat"><dt>$Printer paid to holders</dt><dd>${fmt.big(r.printerPaid)}</dd></div>
+    <div class="stat"><dt>Reward transfers</dt><dd>${fmt.int(r.transfers)}</dd></div>
+    <div class="stat"><dt>Wallets paid</dt><dd>${fmt.int(r.wallets)}</dd></div>
+    <div class="stat"><dt>Tokens paid out</dt><dd>${fmt.int(r.tokensPaidIn)}<small>picked by holders</small></dd></div>
+    <div class="stat"><dt>NFTs in this hour's check</dt><dd>${fmt.int(s.nfts)}<small>${fmt.int(s.holders)} holders</small></dd></div>
+    <div class="stat"><dt>$Printer price</dt><dd>${fmt.usd(o.price.usd)}<small>${esc(o.price.via)}</small></dd></div>
+  </dl>`;
+}
+
+function statusRows(o, full) {
+  const s = o.snapshot || {}, st = o.settlement || {};
+  const behind = st.unassignedHours > 0;
+  const rows = [
+    `<li><span class="dot ${s.saved ? 'ok' : 'warn'}"></span><span class="what"><b>Hourly holder check</b><span>${fmt.int(s.nfts)} NFTs, ${fmt.int(s.holders)} holders counted at ${esc(fmt.time(s.hourAt))}</span></span><span class="val ${s.saved ? 'ok' : 'warn'}">${s.saved ? 'Saved' : 'Late'}</span></li>`,
+    `<li><span class="dot ${behind ? 'warn' : 'ok'}"></span><span class="what"><b>Holder reward payouts</b><span>${behind ? `${fmt.int(st.unassignedHours)} hours waiting since ${esc(fmt.date(st.firstUnassignedHour))}. Last payment ${esc(fmt.date(o.rewards.lastPaymentAt))}.` : 'Every hour is paid.'}</span></span><span class="val ${behind ? 'warn' : 'ok'}">${behind ? 'Behind' : 'On time'}</span></li>`,
+    ...o.sites.map(x => `<li><span class="dot ${x.ok ? 'ok' : 'bad'}"></span><span class="what"><b>${esc(x.name)}</b><span>${esc(new URL(x.url).host)}</span></span><span class="val ${x.ok ? 'ok' : ''}">${x.ok ? 'Up · ' + x.ms + ' ms' : 'Not answering'}</span></li>`),
+  ];
+  return `<ul class="rows">${full ? rows.join('') : rows.join('')}</ul>`;
+}
+
+const APPS = [
+  { name: 'Printer Launch', host: 'printerlaunch.com', url: 'https://printerlaunch.com/', text: 'Launch a coin or NFT collection on Solana with holder rewards built in.', img: '/assets/printer-icon.svg' },
+  { name: 'Printer World', host: 'printer.world', url: 'https://printer.world/', text: 'Islands, minigames and friends in your browser. No wallet needed to play.', img: '/assets/world-icon.png' },
+  { name: 'Trade', host: 'trade.printer.fyi', url: 'https://trade.printer.fyi/', text: 'Trade Printer coins. 0.5% fee, 0.25% for holders.', svg: '<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>' },
+  { name: 'Printer NFTs', host: 'printerlaunch.com/nft', url: 'https://printerlaunch.com/nft', text: 'The original Printer collection. Every NFT earns hourly.', img: '/assets/nft-0607.png' },
+  { name: 'Shillrr', host: 'printerlaunch.com/shillrr', url: '/shillrr', text: 'Prize campaigns any Solana project can run, by Printer.', svg: '<path d="M4 10v4h3l6 4V6L7 10zM17 9a4 4 0 0 1 0 6"/>', soon: true },
+  { name: 'Shop', host: 'shop.printer.world', url: 'https://shop.printer.world/', text: 'Printer World merch.', svg: '<path d="M5 8h14l-1 12H6zM9 8a3 3 0 0 1 6 0"/>' },
+];
+function appsBlock() {
+  return `<ul class="rows apps">${APPS.map(a => {
+    const ic = a.img ? `<span class="app-ic"><img src="${a.img}" alt="" width="40" height="40"></span>` : `<span class="app-ic"><svg viewBox="0 0 24 24" aria-hidden="true">${a.svg}</svg></span>`;
+    const body = `${ic}<span class="what"><b>${esc(a.name)}</b><span>${esc(a.text)}</span></span>`;
+    return `<li>${a.url ? `<a class="app" href="${a.url}">${body}</a>` : `<span class="app">${body}</span>`}${a.soon ? chip('soon') : `<span class="host">${esc(a.host)}</span>`}</li>`;
+  }).join('')}</ul>`;
+}
+
+// One-stop links: the official destinations listed on today's printer.fyi.
+const ICON = {
+  trade: '<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>',
+  tg: '<path d="M21 4 3 11l6 2 2 6 3-4 5 4z"/><path d="m9 13 8-6"/>',
+  discord: '<path d="M7 7c3-1.4 7-1.4 10 0l2 9c-1.6 1.4-3.2 2-5 2l-1-2h-2l-1 2c-1.8 0-3.4-.6-5-2z"/><circle cx="9.5" cy="12.5" r="1"/><circle cx="14.5" cy="12.5" r="1"/>',
+  x: '<path d="M5 4l14 16M19 4 5 20"/>',
+  launch: '<path d="m5 19 5-5m-5 0-2 7 7-2M9 14C9 7 15 3 21 3c0 6-4 12-11 12M14 4l6 6"/>',
+  world: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
+  shill: '<path d="M4 10v4h3l6 4V6L7 10zM17 9a4 4 0 0 1 0 6"/>',
+  copy: '<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/>',
+};
+const svg = k => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICON[k]}</svg>`;
+const QUICK = [
+  { k: 'trade', name: 'Buy $Printer', sub: 'trade.printer.fyi', url: 'https://trade.printer.fyi/', main: true },
+  { k: 'tg', name: 'Telegram', sub: 't.me/printerstreet', url: 'https://t.me/printerstreet' },
+  { k: 'discord', name: 'Discord', sub: 'Holders verify here', url: 'https://discord.gg/6V6NwzPXZK' },
+  { k: 'x', name: 'X', sub: '@printer_launch', url: 'https://x.com/printer_launch' },
+  { k: 'launch', name: 'Launch', sub: 'printerlaunch.com', url: 'https://printerlaunch.com/' },
+  { k: 'world', name: 'Play World', sub: 'printer.world', url: 'https://printer.world/' },
+  { k: 'shill', name: 'Shillrr', sub: 'Coming soon', url: '/shillrr' },
+];
+const caCard = () => `<div class="ca-card">
+      <div class="ca-text"><span class="ca-label">$Printer address</span><code class="ca-addr" data-copy="${PRINTER_MINT}" data-copy-label="$Printer address">${PRINTER_MINT}</code></div>
+      <button class="btn ca-copy" type="button" data-copy="${PRINTER_MINT}" data-copy-label="$Printer address">${svg('copy')}<span>Copy address</span></button>
+    </div>`;
+function quickBlock() {
+  return `<section class="onestop" aria-label="$Printer address and official links">
+    ${caCard()}
+    <div class="quick">${QUICK.map(q => `<a class="qbtn${q.main ? ' main' : ''}" href="${q.url}">${svg(q.k)}<span><b>${esc(q.name)}</b><small>${esc(q.sub)}</small></span></a>`).join('')}</div>
+  </section>`;
+}
+
+function shillrrCards(d) {
+  return d.campaigns.map(c => {
+    const when = c.state === 'paid' ? 'Paid out' : c.closesIn === 0 ? 'Ends today' : c.closesIn == null ? '' : `${c.closesIn} day${c.closesIn === 1 ? '' : 's'} left`;
+    const tag = c.state === 'paid' ? '<span class="chip live">Paid</span>' : c.state === 'open' ? '<span class="chip soon">Open</span>' : `<span class="chip">${esc(c.state)}</span>`;
+    return `<li class="camp${d.source === 'sample' ? ' is-sample' : ''}">
+      <div class="camp-top"><span class="camp-cat">${esc(c.category || 'Campaign')}</span>${tag}</div>
+      <h3>${esc(c.title)}</h3><p class="camp-proj">by ${esc(c.project)}</p>
+      <dl class="camp-meta"><div><dt>Prize pool</dt><dd>${esc(c.prize || '-')}</dd></div><div><dt>Entries</dt><dd>${fmt.int(c.entrants)}</dd></div><div><dt>${c.state === 'paid' ? 'Status' : 'Time'}</dt><dd>${esc(when)}</dd></div></dl>
+    </li>`;
+  }).join('');
+}
+
+// Coming soon: Lil Printer in his builder hat over a plain placeholder, for the parts still being built.
+const soon = (title, text, { size = '', rows = 3 } = {}) => `<div class="wip ${size}">
+  <div class="soon-ghost" aria-hidden="true">${'<span></span>'.repeat(rows)}</div>
+  <div class="soon-card"><img src="/assets/lil-printer-builder.webp" alt="" width="120" height="129" loading="lazy">
+    <div><p class="soon-kicker">Coming soon</p><h3>${esc(title)}</h3><p>${esc(text)}</p></div></div>
+</div>`;
+
+// From the release records (only shipped changes).
+const LOG = [
+  { d: '2026-12-09', tag: '', what: 'printer.fyi', text: 'New printer.fyi: one-tap $Printer address, live holder reward numbers and a wallet lookup.' },
+  { d: '2026-12-08', tag: 'launch', what: 'Launch', text: 'printerlaunch.com is now the one main address. Old links forward to the same page.' },
+  { d: '2026-12-08', tag: 'world', what: 'World', text: 'Wallet holdings load faster and stay steady across the island.' },
+  { d: '2026-11-15', tag: '', what: 'printer.fyi', text: 'New directory: Launch, World and the original NFTs in one place.' },
+  { d: '2026-11-14', tag: 'world', what: 'World', text: 'The player guide is live, with places, controls and the map.' },
+  { d: '2026-11-08', tag: 'world', what: 'World', text: 'The skyline view page is live at printer.world/view.' },
+  { d: '2026-10-23', tag: 'rewards', what: 'Rewards', text: 'Holders build their own reward basket: up to 5 of 24 tokens, picked in the Print Room.' },
+];
+const logBlock = n => `<ol class="log">${LOG.slice(0, n).map(e => `<li><time datetime="${e.d}">${esc(fmt.dateY(e.d + 'T12:00:00Z'))}</time><span class="tag ${e.tag}">${esc(e.what)}</span><p>${esc(e.text)}</p></li>`).join('')}</ol>`;
+
+// ---------- pages ----------
+async function home() {
+  if (!/^\/(recap|coin)\//.test(location.pathname)) document.title = 'Printer.fyi | Printer Recap 2026 and the public record for Printer';
+  main.innerHTML = `
+  ${quickBlock()}
+  <section class="sec" aria-labelledby="h-rewards"><div class="sec-head"><h2 id="h-rewards">Holder rewards</h2><span data-chip></span><a class="more" href="/t/printer" data-link>$Printer page</a></div><div data-stats class="loading">Reading the reward record...</div></section>
+  <div class="cols sec">
+    <section aria-labelledby="h-status"><div class="sec-head"><h2 id="h-status">Status</h2></div>${soon('Live status', 'Every Printer app and every hourly payout, checked live in one place.', { rows: 4 })}</section>
+    <section aria-labelledby="h-apps"><div class="sec-head"><h2 id="h-apps">The Printer apps</h2></div><div class="panel">${appsBlock()}</div></section>
+  </div>
+  <section class="sec shillrr" id="shillrr" aria-labelledby="h-shillrr" tabindex="-1">
+    <div class="shill-head">
+      <div><h2 id="h-shillrr" class="shill-word"><span class="sw"><span>Shill</span><span class="rr">rr</span></span><small>by Printer</small></h2><p>Projects put up a prize pool. People make memes, clips, art, threads and gameplay. The best entries get paid in public.</p></div>
+    </div>
+    ${soon('Shillrr is being built', 'Start a campaign, follow the entries and see every payout here. Opening at printerlaunch.com/shillrr.', { size: 'wide', rows: 3 })}
+  </section>
+  <section class="sec" aria-labelledby="h-launches"><div class="sec-head"><h2 id="h-launches">Launches</h2><a class="more" href="https://printerlaunch.com/explore">Explore on printerlaunch.com</a></div>
+    ${soon('A page for every launch', 'Every coin and collection launched on Printer gets its own page: price, holder rewards and receipts. $Printer has its page already.', { size: 'wide', rows: 3 })}
+    <p class="sec-note">See it on <a href="/t/printer" data-link>$Printer's page</a>.</p>
+  </section>
+  <section class="sec" aria-labelledby="h-log"><div class="sec-head"><h2 id="h-log">What changed</h2><a class="more" href="/log" data-link>Full changelog</a></div>${logBlock(4)}</section>`;
+
+  try {
+    const o = await overview();
+    main.querySelector('[data-stats]').outerHTML = statsBlock(o) + `<p class="sec-note">Totals from printerlaunch.com's reward record (checked ${esc(fmt.date(o.checkedAt))} ${esc(fmt.time(o.checkedAt))}). Price from ${esc(o.price.via)}.</p>`;
+    main.querySelector('[data-chip]').outerHTML = chip(o.source, o.checkedAt);
+  } catch {
+    main.querySelector('[data-stats]').innerHTML = '<p class="empty">The reward record did not answer. Try again in a minute.</p>';
+  }
+}
+
+async function walletPage(addr) {
+  document.title = 'Wallet ' + fmt.short(addr) + ' | Printer.fyi';
+  main.innerHTML = `<p class="crumbs"><a href="/" data-link>printer.fyi</a> / Wallet</p>
+  <div class="page-head"><div><h1>Wallet ${esc(fmt.short(addr))}</h1><p class="sub"><span class="addr">${esc(addr)}</span> <button class="copy" type="button" data-copy="${esc(addr)}">Copy</button></p></div>
+  <div class="actions"><a class="btn ghost sm" href="https://solscan.io/account/${esc(addr)}">Solscan</a><a class="btn sm" href="https://trade.printer.fyi/">Trade</a></div></div>
+  <div data-body><p class="loading">Reading the chain and the reward record...</p></div>`;
+  let w;
+  try {
+    const r = await fetch('/api/wallet/' + encodeURIComponent(addr));
+    w = await r.json();
+    if (!r.ok) throw Error(w.error);
+  } catch (e) {
+    main.querySelector('[data-body]').innerHTML = `<p class="empty">${esc(e.message || 'A public source did not answer. Try again in a minute.')}</p>`;
+    return;
+  }
+  const rw = w.rewards;
+  main.querySelector('[data-body]').innerHTML = `
+  <section class="sec" aria-labelledby="h-hold"><div class="sec-head"><h2 id="h-hold">Holdings</h2></div>
+    ${soon('Your holdings', '$Printer, Printer NFTs and how many of them are earning, read live from the chain.', { size: 'small', rows: 2 })}
+  </section>
+  <section class="sec" aria-labelledby="h-earned"><div class="sec-head"><h2 id="h-earned">Rewards received</h2>${chip('through', rw.through)}</div>
+    ${rw.none ? `<div class="panel"><p class="empty"><b>No holder rewards on record for this wallet.</b> Hold an original Printer NFT and ${fmt.int(PER_NFT)} $Printer to start earning every hour.</p></div>`
+      : `<dl class="stats four"><div class="stat"><dt>$Printer received</dt><dd>${fmt.big(rw.printer)}</dd></div><div class="stat"><dt>Reward transfers</dt><dd>${fmt.int(rw.transfers)}</dd></div><div class="stat"><dt>Verified through</dt><dd>${esc(fmt.date(rw.through))}</dd></div><div class="stat"><dt>Receipts</dt><dd><a class="dd-link" href="https://solscan.io/account/${esc(addr)}#transfers">On Solscan</a></dd></div></dl>`}
+    <p class="sec-note">From the public reward leaderboard on printerlaunch.com. It is verified through ${esc(fmt.dateY(rw.through))}; later payments show once the record catches up.</p>
+  </section>
+  <div class="cols sec">
+    <section aria-labelledby="h-world"><div class="sec-head"><h2 id="h-world">In Printer World</h2></div>${soon('Your World', 'Characters, Ink, land and packs for this wallet.', { size: 'small', rows: 2 })}</section>
+    <section aria-labelledby="h-camp"><div class="sec-head"><h2 id="h-camp">Shillrr campaigns</h2></div>${soon('Your campaigns', 'Campaigns this wallet joined or funded, and what it won.', { size: 'small', rows: 2 })}</section>
+  </div>`;
+}
+
+async function tokenPage() {
+  document.title = '$Printer | Printer.fyi';
+  main.innerHTML = `<p class="crumbs"><a href="/" data-link>printer.fyi</a> / Launches / $Printer</p>
+  <div class="page-head"><span class="app-ic big"><img src="/assets/printer-icon.svg" alt="" width="56" height="56"></span>
+    <div><h1>$Printer</h1><p class="sub">The Printer coin on Solana. Original Printer NFT holders earn every hour.</p></div>
+    <div class="actions"><a class="btn ghost sm" href="https://printerlaunch.com/nft">Printer NFTs</a><a class="btn sm" href="https://trade.printer.fyi/">Trade $Printer</a></div></div>
+  <div class="sec">${caCard()}</div>
+  <section class="sec" aria-labelledby="h-num"><div class="sec-head"><h2 id="h-num">Numbers</h2><span data-chip></span></div><div data-stats class="loading">Reading...</div></section>
+  <div class="cols sec">
+    <section aria-labelledby="h-how"><div class="sec-head"><h2 id="h-how">How holder rewards work</h2></div><div class="panel explain">
+      <p><b>Hold an original Printer NFT and 25,000 $Printer</b> in the same wallet. Each NFT needs its own 25,000.</p>
+      <p><b>Every hour</b> Printer counts the holders and pays the reward basket each holder picked: up to 5 tokens.</p>
+      <p><b>Every payment is a public transfer.</b> Look up any wallet here to see what it received.</p>
+    </div></section>
+    <section aria-labelledby="h-rec"><div class="sec-head"><h2 id="h-rec">Receipts</h2></div><div class="panel"><ul class="rows">
+      <li><span class="what"><b>Coin address</b><span class="addr">${PRINTER_MINT}</span></span><button class="copy" type="button" data-copy="${PRINTER_MINT}" data-copy-label="$Printer address">Copy</button></li>
+      <li><span class="what"><b>Reward wallet</b><span>Every payout leaves from here</span></span><a class="copy" href="https://solscan.io/account/8GD42uhcsNKjFHueswYKHxvirnBRiKQfK5zWJHvGWaBF">Solscan</a></li>
+      <li><span class="what"><b>A top earning holder</b><span>From the public leaderboard</span></span><button class="copy" type="button" data-try>Look up</button></li>
+    </ul></div></section>
+  </div>`;
+  try {
+    const o = await overview(); const r = o.rewards;
+    main.querySelector('[data-chip]').outerHTML = chip(o.source, o.checkedAt);
+    main.querySelector('[data-stats]').outerHTML = `<dl class="stats four">
+      <div class="stat"><dt>Price</dt><dd>${fmt.usd(o.price.usd)}<small>${esc(o.price.via)}</small></dd></div>
+      <div class="stat"><dt>Paid to holders</dt><dd>${fmt.big(r.printerPaid)}<small>$Printer, plus ${fmt.int(r.tokensPaidIn - 1)} other tokens</small></dd></div>
+      <div class="stat"><dt>Wallets paid</dt><dd>${fmt.int(r.wallets)}<small>${fmt.int(r.transfers)} transfers</small></dd></div>
+      <div class="stat"><dt>Spent buying rewards</dt><dd>${fmt.sol(r.solSpent)}<small>verified through ${esc(fmt.date(r.solSpentThrough))}</small></dd></div>
+    </dl>`;
+  } catch { main.querySelector('[data-stats]').innerHTML = '<p class="empty">The reward record did not answer.</p>'; }
+}
+
+function statusPage() {
+  document.title = 'Status | Printer.fyi';
+  main.innerHTML = `<p class="crumbs"><a href="/" data-link>printer.fyi</a> / Status</p><div class="page-head"><div><h1>Status</h1><p class="sub">Is everything working? One place to check.</p></div></div>
+  <section class="sec">${soon('Live status', 'Every Printer app and every hourly payout, checked live in one place.', { size: 'wide', rows: 5 })}</section>`;
+}
+
+function logPage() {
+  document.title = 'Changelog | Printer.fyi';
+  main.innerHTML = `<p class="crumbs"><a href="/" data-link>printer.fyi</a> / Changelog</p><div class="page-head"><div><h1>Changelog</h1><p class="sub">Everything that shipped across Launch, World, Trade and rewards, newest first.</p></div></div>
+  <section class="sec">${logBlock(LOG.length)}</section>`;
+}
+
+// ---------- copy ----------
+let toastTimer;
+async function copyText(text, label) {
+  let ok = false;
+  try { await navigator.clipboard.writeText(text); ok = true; } catch {
+    const t = document.createElement('textarea'); t.value = text; t.setAttribute('readonly', ''); t.style.cssText = 'position:fixed;opacity:0';
+    document.body.append(t); t.select(); try { ok = document.execCommand('copy'); } catch {} t.remove();
+  }
+  const toast = document.querySelector('[data-toast]');
+  toast.innerHTML = ok ? `<b>Copied</b> ${esc(label)}<span>${esc(text.length > 20 ? fmt.short(text) : text)}</span>` : 'Could not copy. Press and hold the address to copy it.';
+  toast.hidden = false; toast.classList.add('on');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => { toast.classList.remove('on'); setTimeout(() => toast.hidden = true, 200); }, 1800);
+}
+
+// ---------- router ----------
+function route() {
+  const p = location.pathname.replace(/\/+$/, '') || '/';
+  document.querySelectorAll('[data-nav]').forEach(a => a.toggleAttribute('aria-current', false));
+  const nav = document.querySelector(`[data-nav="${p.slice(1)}"]`); if (nav) nav.setAttribute('aria-current', 'page');
+  const isHome = p === '/' || /^\/(recap|coin|kol)\//.test(p) || ['/recap', '/kols', '/top-kols', '/coins', '/map', '/ecosystem', '/shillrr'].includes(p);
+  document.getElementById('recap')?.classList.toggle('off', !isHome);
+  document.querySelector('[data-eco-head]')?.classList.toggle('off', !isHome);
+  if (isHome) return home();
+  if (p.startsWith('/w/')) return walletPage(decodeURIComponent(p.slice(3)));
+  if (p.toLowerCase() === '/t/printer') return tokenPage();
+  if (p === '/status') return statusPage();
+  if (p === '/log') return logPage();
+  document.title = 'Not found | Printer.fyi';
+  main.innerHTML = `<div class="page-head"><div><h1>Nothing here yet</h1><p class="sub">Only $Printer has a page in this mockup. <a href="/" data-link>Back to printer.fyi</a></p></div></div>`;
+}
+function go(path) { history.pushState(null, '', path); route(); if (path === '/') { scrollTo(0, 0); return; } main.focus({ preventScroll: true }); scrollTo(0, 0); }
+
+document.addEventListener('click', async e => {
+  const a = e.target.closest('a[data-link]');
+  if (a && !e.metaKey && !e.ctrlKey && !e.shiftKey) { e.preventDefault(); return go(a.getAttribute('href')); }
+  const cp = e.target.closest('[data-copy]');
+  if (cp) { copyText(cp.dataset.copy, cp.dataset.copyLabel || 'Address'); return; }
+  if (e.target.closest('[data-try]')) {
+    const r = await fetch('/api/top-wallet').then(r => r.ok ? r.json() : null).catch(() => null);
+    if (r?.wallet) go('/w/' + r.wallet);
+  }
+});
+document.addEventListener('submit', e => {
+  const f = e.target.closest('[data-search]'); if (!f) return;
+  e.preventDefault();
+  const q = f.q.value.trim().replace(/^\$/, '');
+  f.parentElement.querySelector('.form-error')?.remove();
+  if (B58.test(q)) { f.q.value = ''; return go('/w/' + q); }
+  if (q.toLowerCase() === 'printer') { f.q.value = ''; return go('/t/printer'); }
+  const msg = 'Paste a Solana wallet address, or type $Printer. Other launches get pages in the release.';
+  if (f.classList.contains('lookup')) f.insertAdjacentHTML('afterend', `<p class="form-error" role="alert">${msg}</p>`);
+  else { f.q.setCustomValidity(msg); f.q.reportValidity(); f.q.addEventListener('input', () => f.q.setCustomValidity(''), { once: true }); }
+});
+addEventListener('popstate', route);
+route();

@@ -1,0 +1,15 @@
+{
+  "name": "printer-recap",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "KOL intelligence for Solana memecoins, and your year printed by Lil Printer. Coingecko API x Solana.",
+  "scripts": {
+    "start": "node server.mjs",
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4.143.1"
+  }
+}

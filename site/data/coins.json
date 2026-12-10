@@ -1,0 +1,3680 @@
+{
+ "meta": {
+  "builtAt": "2026-12-10T20:39:56.980Z",
+  "minKols": 2,
+  "source": "CoinGecko API: KOL trades, tokens/multi, pool hourly OHLCV"
+ },
+ "summary": {
+  "coins": 24,
+  "down90": 14,
+  "medianFromPeak": -0.9173604417028108,
+  "kolBuyUsd": 33538,
+  "kolSellUsd": 28851,
+  "firstOut": [
+   {
+    "name": "decu",
+    "n": 3
+   },
+   {
+    "name": "Prop",
+    "n": 2
+   },
+   {
+    "name": "Limfork.eth",
+    "n": 2
+   },
+   {
+    "name": "Schoen",
+    "n": 2
+   },
+   {
+    "name": "Megga",
+    "n": 1
+   },
+   {
+    "name": "gr3g",
+    "n": 1
+   },
+   {
+    "name": "Wugi",
+    "n": 1
+   }
+  ],
+  "windows": [
+   {
+    "name": "slingoor",
+    "first": "2026-12-05T21:30:07Z",
+    "last": "2026-12-10T19:28:06Z",
+    "n": 1000
+   },
+   {
+    "name": "decu",
+    "first": "2026-12-09T18:28:23Z",
+    "last": "2026-12-10T20:13:19Z",
+    "n": 1000
+   },
+   {
+    "name": "trunoest",
+    "first": "2026-12-04T22:04:44Z",
+    "last": "2026-12-10T20:11:05Z",
+    "n": 1000
+   },
+   {
+    "name": "Wugi",
+    "first": "2026-12-04T08:47:23Z",
+    "last": "2026-12-10T14:59:52Z",
+    "n": 157
+   },
+   {
+    "name": "gr3g",
+    "first": "2026-12-03T22:48:00Z",
+    "last": "2026-12-10T03:29:23Z",
+    "n": 104
+   },
+   {
+    "name": "Hermes",
+    "first": "2026-12-03T23:01:14Z",
+    "last": "2026-12-07T15:46:51Z",
+    "n": 30
+   },
+   {
+    "name": "Mitch",
+    "first": "2026-12-05T11:34:35Z",
+    "last": "2026-12-05T17:47:33Z",
+    "n": 3
+   },
+   {
+    "name": "LJC",
+    "first": "2026-12-05T00:23:55Z",
+    "last": "2026-12-05T11:26:20Z",
+    "n": 2
+   },
+   {
+    "name": "ban",
+    "first": "2026-12-09T08:31:04Z",
+    "last": "2026-12-10T20:15:52Z",
+    "n": 1000
+   },
+   {
+    "name": "Sheep",
+    "first": "2026-12-08T21:07:31Z",
+    "last": "2026-12-10T19:17:54Z",
+    "n": 1000
+   },
+   {
+    "name": "Schoen",
+    "first": "2026-12-03T20:25:57Z",
+    "last": "2026-12-10T02:20:06Z",
+    "n": 245
+   },
+   {
+    "name": "Megga",
+    "first": "2026-12-07T21:16:51Z",
+    "last": "2026-12-10T20:15:18Z",
+    "n": 1000
+   },
+   {
+    "name": "Prop",
+    "first": "2026-12-07T16:52:19Z",
+    "last": "2026-12-10T18:43:38Z",
+    "n": 1000
+   },
+   {
+    "name": "West",
+    "first": "2026-12-06T08:07:00Z",
+    "last": "2026-12-10T19:27:31Z",
+    "n": 1000
+   },
+   {
+    "name": "Limfork.eth",
+    "first": "2026-12-08T16:26:42Z",
+    "last": "2026-12-10T18:23:25Z",
+    "n": 1000
+   },
+   {
+    "name": "xander",
+    "first": "2026-12-06T14:44:30Z",
+    "last": "2026-12-06T19:46:59Z",
+    "n": 13
+   },
+   {
+    "name": "Emmyk",
+    "first": "2026-12-09T19:42:51Z",
+    "last": "2026-12-10T20:02:44Z",
+    "n": 1000
+   },
+   {
+    "name": "Shawty",
+    "first": "2026-12-07T06:56:18Z",
+    "last": "2026-12-10T20:18:33Z",
+    "n": 1000
+   }
+  ]
+ },
+ "coins": [
+  {
+   "address": "EcsLAe33GeuuGiizys8jdHLzsgQKhg4pvbyFMzMucXtK",
+   "symbol": "bbCоin",
+   "name": "Bibicоin",
+   "image": "https://assets.geckoterminal.com/3zkp13pvj1e5nminfpjms0mja5a4",
+   "price": 0.000001665409332,
+   "fdv": 1665.4093324873,
+   "liquidity": 1317.4613276895357,
+   "launchpad": {
+    "graduation_percentage": 0.26,
+    "completed": false,
+    "completed_at": null,
+    "migrated_destination_pool_address": null
+   },
+   "peak": 0.000016992059307705603,
+   "peakAt": "2026-12-10T15:00:00.000Z",
+   "spark": [
+    [
+     1796914800,
+     0.000014423470797189639
+    ],
+    [
+     1796918400,
+     0.0000016682631811291905
+    ],
+    [
+     1796922000,
+     0.0000016654093324872673
+    ]
+   ],
+   "fromPeak": -0.9019889642661049,
+   "dead": true,
+   "kolCount": 4,
+   "buyUsd": 755.7289292052992,
+   "sellUsd": 440.46438859805346,
+   "firstIn": {
+    "name": "Prop",
+    "address": "3JD7zrZVXfGozgaSrnn3GzAcGsHCM5ATazX8EqwJqZWY",
+    "at": "2026-12-10T15:59:21Z",
+    "price": 0.000004874403088357653,
+    "tx": "5BYMxV3Jn7QPCS7SmdKPFmyTftcrcZqgcxGPieU8z6wnAQvMXwKoTZQoism4k18bywnRGMvk8QpJdwr27QuBAdy6"
+   },
+   "rankedCount": 4,
+   "pool": "5CVXrD3DyZyG9A8oi2UNZFyNTMrMkf34aDTfASrvDMbP",
+   "firstOut": {
+    "name": "Limfork.eth",
+    "address": "BQVz7fQ1WsQmSTMY3umdPEPPTm1sdcBcX9sP7o6kPRmB",
+    "at": "2026-12-10T16:00:08Z",
+    "tx": "4bKk4p4TgegAUPMtZfLQmN7dRp268gVThUEsLoLfH3d2coVTCgpsjtt8283aZxTQRd7Mjqr2v8vvaSKWqh8UGLgP"
+   },
+   "boughtAfterFirstOut": [],
+   "kols": [
+    {
+     "name": "Prop",
+     "address": "3JD7zrZVXfGozgaSrnn3GzAcGsHCM5ATazX8EqwJqZWY",
+     "firstBuy": "2026-12-10T15:59:21Z",
+     "firstBuyPrice": 0.000004874403088357653,
+     "buyUsd": 231,
+     "sellUsd": 91,
+     "firstSell": "2026-12-10T16:00:21Z",
+     "firstBuyTx": "5BYMxV3Jn7QPCS7SmdKPFmyTftcrcZqgcxGPieU8z6wnAQvMXwKoTZQoism4k18bywnRGMvk8QpJdwr27QuBAdy6",
+     "firstSellTx": "3oA2KUgCGbBPTQSumSR1zk2R2uvGTB3TjWhxnykpS5mrrHahSBd5XrrnMJywVad4DJocfGs2M3LNvYn7Hxy7QKDN",
+     "net": -141
+    },
+    {
+     "name": "Megga",
+     "address": "H31vEBxSJk1nQdUN11qZgZyhScyShhscKhvhZZU3dQoU",
+     "firstBuy": "2026-12-10T15:59:26Z",
+     "firstBuyPrice": 0.000006750725965655331,
+     "buyUsd": 134,
+     "sellUsd": 110,
+     "firstSell": "2026-12-10T16:00:24Z",
+     "firstBuyTx": "2HQeVFeSjdUzRF6iSq8E1WmZ1txBdi45iQjWqtAaMksTmQbB3LupgPcVvJnxQxktKZYL88RbcLw9KMAfwB33aFcU",
+     "firstSellTx": "5zpNNcjvY4s98FPKfGSUT16dQUziDBc8JrR6DFpvq9p4WzPgTBfrEoKbFAC95iqWCMsVBXJ2bn4KdL8WWp9w4syv",
+     "net": -24
+    },
+    {
+     "name": "decu",
+     "address": "4vw54BmAogeRV3vPKWyFet5yf8DTLcREzdSzx4rw9Ud9",
+     "firstBuy": "2026-12-10T15:59:54Z",
+     "firstBuyPrice": 0.000012463844879662021,
+     "buyUsd": 303,
+     "sellUsd": 151,
+     "firstSell": "2026-12-10T16:00:21Z",
+     "firstBuyTx": "38k7FZprDoX9Ke6ycLbMBsGMZjW2ccrgPRCifi37S2uD1UpPUtT6szHRZBBPb6xbWBx1CTBJZhRvY8Qbz9tcWuH2",
+     "firstSellTx": "38X8PGJHBkx6EYuRykHDM7NwpvvZPUy5uTJERvDjJmnyhonEd2rxRuVTuzGJcv34ckzXVu5RSXSAUp8yHBLjww5L",
+     "net": -153
+    },
+    {
+     "name": "Limfork.eth",
+     "address": "BQVz7fQ1WsQmSTMY3umdPEPPTm1sdcBcX9sP7o6kPRmB",
+     "firstBuy": "2026-12-10T16:00:07Z",
+     "firstBuyPrice": 0.000012155219954788756,
+     "buyUsd": 87,
+     "sellUsd": 89,
+     "firstSell": "2026-12-10T16:00:08Z",
+     "firstBuyTx": "2MWCXBzQYHAzeR3jgcJoNVV8WazWLdB2XkvKHDH4bJSXCAR89ZXvy8p5vNv2YyTAPLiKJDmCMEhyF6qN1UfJHQWf",
+     "firstSellTx": "4bKk4p4TgegAUPMtZfLQmN7dRp268gVThUEsLoLfH3d2coVTCgpsjtt8283aZxTQRd7Mjqr2v8vvaSKWqh8UGLgP",
+     "net": 2
+    }
+   ]
+  },
+  {
+   "address": "6F8axQ5z6LWrWHYfryMSMKnSarZEX675LXsHN6hBpump",
+   "symbol": "STIMMY",
+   "name": "The Solana Stimmy",
+   "image": "https://assets.geckoterminal.com/qwg8kxlewtkgjl4q5tvbgjo85xxg",
+   "price": 0.0000017836442,
+   "fdv": 1781.3465678604,
+   "liquidity": 1348.1764254843054,
+   "launchpad": {
+    "graduation_percentage": 4.7,
+    "completed": false,
+    "completed_at": null,
+    "migrated_destination_pool_address": null
+   },
+   "peak": 0.000014185802345648038,
+   "peakAt": "2026-12-09T20:00:00.000Z",
+   "spark": [
+    [
+     1796846400,
+     0.000003224902429684862
+    ],
+    [
+     1796850000,
+     0.000001861392315519035
+    ],
+    [
+     1796857200,
+     0.0000018677349620765103
+    ],
+    [
+     1796860800,
+     0.0000018531150201752396
+    ],
+    [
+     1796868000,
+     0.0000018406262791849032
+    ],
+    [
+     1796922000,
+     0.0000017836442002451442
+    ]
+   ],
+   "fromPeak": -0.8742655398305904,
+   "dead": false,
+   "kolCount": 4,
+   "buyUsd": 663.6909875673531,
+   "sellUsd": 635.8859495886891,
+   "firstIn": {
+    "name": "Megga",
+    "address": "H31vEBxSJk1nQdUN11qZgZyhScyShhscKhvhZZU3dQoU",
+    "at": "2026-12-09T20:54:25Z",
+    "price": 0.000009561319463374749,
+    "tx": "3ARvYDJTkkB3AvWCNLDiHPwFtj71U7J3gtfyN1avWz6Vx38HaWqko9XoC1ADJe6tRaGpXBufxxKqfqdVCCkyqMYS"
+   },
+   "rankedCount": 4,
+   "pool": "5kC1agm7qxY6BDyzSUdhsukBserhwZuyEzDB9Bzhcuzf",
+   "firstOut": {
+    "name": "decu",
+    "address": "4vw54BmAogeRV3vPKWyFet5yf8DTLcREzdSzx4rw9Ud9",
+    "at": "2026-12-09T20:54:42Z",
+    "tx": "454KqPMFsE1kvr18Gymc6gbEgWmGochMmLNHUJqQuX1YBcxDUASFVPUfWnvtiYLkwcfrAH171615nH5DUddaqJK4"
+   },
+   "boughtAfterFirstOut": [
+    "Emmyk"
+   ],
+   "kols": [
+    {
+     "name": "Megga",
+     "address": "H31vEBxSJk1nQdUN11qZgZyhScyShhscKhvhZZU3dQoU",
+     "firstBuy": "2026-12-09T20:54:25Z",
+     "firstBuyPrice": 0.000009561319463374749,
+     "buyUsd": 84,
+     "sellUsd": 58,
+     "firstSell": "2026-12-09T20:54:42Z",
+     "firstBuyTx": "3ARvYDJTkkB3AvWCNLDiHPwFtj71U7J3gtfyN1avWz6Vx38HaWqko9XoC1ADJe6tRaGpXBufxxKqfqdVCCkyqMYS",
+     "firstSellTx": "53YZRR6LZcMqBCBPoAWptfxTNudb3zx6AxDGLhKRgAEyoRbDXaagvJgTKJBr6VcQLLyCwvBmeiFuX74AkKqJDWcL",
+     "net": -26
+    },
+    {
+     "name": "Prop",
+     "address": "3JD7zrZVXfGozgaSrnn3GzAcGsHCM5ATazX8EqwJqZWY",
+     "firstBuy": "2026-12-09T20:54:25Z",
+     "firstBuyPrice": 0.000009323927721134813,
+     "buyUsd": 181,
+     "sellUsd": 115,
+     "firstSell": "2026-12-09T20:54:43Z",
+     "firstBuyTx": "4otTtc1yB1Emyvgd4YDWKhb3Tfisdeg8spBuJmDKKQ4XpSN4taHSa16vtVRYskzZBBpxtvkoHvLXbWSHnhV1DASy",
+     "firstSellTx": "cUmCLtPjR5oTozM2A1YkZakxBeTS7oWnQP4qacuqKy9nm18CWSpgzMhacJsco5LsPENm2B14EBQSn1wLCJLFPpG",
+     "net": -66
+    },
+    {
+     "name": "decu",
+     "address": "4vw54BmAogeRV3vPKWyFet5yf8DTLcREzdSzx4rw9Ud9",
+     "firstBuy": "2026-12-09T20:54:28Z",
+     "firstBuyPrice": 0.000009656843393551328,
+     "buyUsd": 393,
+     "sellUsd": 284,
+     "firstSell": "2026-12-09T20:54:42Z",
+     "firstBuyTx": "3bWrNJn8JemKLAKN6QhJxgZSUBcBLLxm3B42nvbao4yFZtmkL5DynGaBcviT68HJbKoiTUNW7a51PFXHKKUdixw7",
+     "firstSellTx": "454KqPMFsE1kvr18Gymc6gbEgWmGochMmLNHUJqQuX1YBcxDUASFVPUfWnvtiYLkwcfrAH171615nH5DUddaqJK4",
+     "net": -109
+    },
+    {
+     "name": "Emmyk",
+     "address": "7QBQLNXfCHNhuCsvzBWH3kMMh6NAiKyZSfb1NYjfVXNi",
+     "firstBuy": "2026-12-09T21:02:50Z",
+     "firstBuyPrice": 0.0000046883459938887865,
+     "buyUsd": 5,
+     "sellUsd": 178,
+     "firstSell": "2026-12-09T21:03:22Z",
+     "firstBuyTx": "dQoJokDpisofFa6Ho96PkRbUMu8WRYjFERjeHiUQ6budFMFK4A6m8hYgb18EjtYXaBj3xTLpisJ5URsXacrQYNe",
+     "firstSellTx": "5tT9TexJEVV16wDuQs7tTR8LY9EmCnFUQgxTjdwX84h2cB9CPhDoou4MBnq5gqEtoWunBUxJtEnXUe2W4jnJe1vL",
+     "net": 173
+    }
+   ]
+  },
+  {
+   "address": "BBMpZ9mse6hiG2SyWVBSgZFwNqRQSoZ8PaarMzvZpump",
+   "symbol": "QNTS",
+   "name": "Quantiss",
+   "image": "https://assets.geckoterminal.com/a8l3vvkudon1jm8h5bz5agc0va38",
+   "price": 0.0003960499928,
+   "fdv": 395626.166305994,
+   "liquidity": 21822.22162777591,
+   "launchpad": {
+    "graduation_percentage": 100,
+    "completed": true,
+    "completed_at": "2026-12-09T21:04:14.000Z",
+    "migrated_destination_pool_address": "GtdLqCa8hM3brCRbuJRGU1yM7Hyt7dvjv6n3oUayqZf1"
+   },
+   "peak": 0.004792498906827665,
+   "peakAt": "2026-12-09T21:00:00.000Z",
+   "spark": [
+    [
+     1796850000,
+     0.00032806610794384306
+    ],
+    [
+     1796853600,
+     0.0007134081192024749
+    ],
+    [
+     1796857200,
+     0.000735768122389816
+    ],
+    [
+     1796860800,
+     0.0007305362306677645
+    ],
+    [
+     1796864400,
+     0.0006769557398264759
+    ],
+    [
+     1796868000,
+     0.0005046061315157925
+    ],
+    [
+     1796871600,
+     0.0005824199026761718
+    ],
+    [
+     1796875200,
+     0.0006169794635034374
+    ],
+    [
+     1796878800,
+     0.0005478345681988105
+    ],
+    [
+     1796882400,
+     0.000576085178299694
+    ],
+    [
+     1796886000,
+     0.00063920873427865
+    ],
+    [
+     1796889600,
+     0.0006373126574624263
+    ],
+    [
+     1796893200,
+     0.0007162938147687506
+    ],
+    [
+     1796896800,
+     0.0005687628812369665
+    ],
+    [
+     1796900400,
+     0.0007066695887565297
+    ],
+    [
+     1796904000,
+     0.0006229150546490783
+    ],
+    [
+     1796907600,
+     0.0005091055724276701
+    ],
+    [
+     1796911200,
+     0.0004924709843355517
+    ],
+    [
+     1796914800,
+     0.0004980042672270634
+    ],
+    [
+     1796918400,
+     0.000556243344386481
+    ],
+    [
+     1796922000,
+     0.0004664571156558892
+    ],
+    [
+     1796925600,
+     0.0004537917415374029
+    ],
+    [
+     1796929200,
+     0.0004026988727887847
+    ],
+    [
+     1796932800,
+     0.00040228143323566126
+    ]
+   ],
+   "fromPeak": -0.9173604417028108,
+   "dead": true,
+   "kolCount": 3,
+   "buyUsd": 3246.318726414676,
+   "sellUsd": 2913.8487961607507,
+   "firstIn": {
+    "name": "Prop",
+    "address": "3JD7zrZVXfGozgaSrnn3GzAcGsHCM5ATazX8EqwJqZWY",
+    "at": "2026-12-09T21:06:31Z",
+    "price": 0.00253135474831752,
+    "tx": "1CbMNTiLUDNQF4cdZbeoYVXHwkcmgz6tCNTqw8DphJFPTCZQe2qWrFMEMeTWPktCbx4o9j86kcszWM75WEsFDxu"
+   },
+   "rankedCount": 3,
+   "pool": "GtdLqCa8hM3brCRbuJRGU1yM7Hyt7dvjv6n3oUayqZf1",
+   "firstOut": {
+    "name": "Prop",
+    "address": "3JD7zrZVXfGozgaSrnn3GzAcGsHCM5ATazX8EqwJqZWY",
+    "at": "2026-12-09T21:11:07Z",
+    "tx": "2waWDiiqUzeNGp38y9WL9sqcFUJzsYzRNHLuaV3PXTAioxAPx4L5unyCkv6da3M3w5qDAmnyT7JTrooHKzZLsNSp"
+   },
+   "boughtAfterFirstOut": [
+    "decu"
+   ],
+   "kols": [
+    {
+     "name": "Prop",
+     "address": "3JD7zrZVXfGozgaSrnn3GzAcGsHCM5ATazX8EqwJqZWY",
+     "firstBuy": "2026-12-09T21:06:31Z",
+     "firstBuyPrice": 0.00253135474831752,
+     "buyUsd": 1838,
+     "sellUsd": 1427,
+     "firstSell": "2026-12-09T21:11:07Z",
+     "firstBuyTx": "1CbMNTiLUDNQF4cdZbeoYVXHwkcmgz6tCNTqw8DphJFPTCZQe2qWrFMEMeTWPktCbx4o9j86kcszWM75WEsFDxu",
+     "firstSellTx": "2waWDiiqUzeNGp38y9WL9sqcFUJzsYzRNHLuaV3PXTAioxAPx4L5unyCkv6da3M3w5qDAmnyT7JTrooHKzZLsNSp",
+     "net": -411
+    },
+    {
+     "name": "Megga",
+     "address": "H31vEBxSJk1nQdUN11qZgZyhScyShhscKhvhZZU3dQoU",
+     "firstBuy": "2026-12-09T21:07:35Z",
+     "firstBuyPrice": 0.002444387973578295,
+     "buyUsd": 1224,
+     "sellUsd": 1279,
+     "firstSell": "2026-12-09T21:11:32Z",
+     "firstBuyTx": "3zvVD4SpGMmaKiwpfZaV3tEPs1ny3EbdEH5CBMFAMxhENpisqE2WqUrcx8drqLViGfJV6W3M8QaGCPvSAQDobt9P",
+     "firstSellTx": "2ztLCao5mH3HQseoLHkbgwpraZ81HrUmLr4YPDz1G4TUSUF2JERsbTEicMu6ZVaZNFieL9FpFGirKyUiBNzxMZ5t",
+     "net": 55
+    },
+    {
+     "name": "decu",
+     "address": "4vw54BmAogeRV3vPKWyFet5yf8DTLcREzdSzx4rw9Ud9",
+     "firstBuy": "2026-12-09T21:14:01Z",
+     "firstBuyPrice": 0.002270401853723367,
+     "buyUsd": 184,
+     "sellUsd": 208,
+     "firstSell": "2026-12-09T21:14:41Z",
+     "firstBuyTx": "2fPgd9KemMFqmmBPfVenubx5TcHYMmU7Gr1PuT6z8uZjtCWArJk74vzTjH8Nz9N5HkjoKUjLNGDFGCiXody1qsVh",
+     "firstSellTx": "2DGpERLXsCgnWLiCoB4wqKZfASofJGKnK1fD9chuqHKVm8AALtiLzTFye9AcChZ1VFev19BMUsQmRWkWhiy6yNpa",
+     "net": 24
+    }
+   ]
+  },
+  {
+   "address": "BEnUdHcyvkaSAYa2sD3Q7PLvxwQ1BUYMZrjeNgeLwfBT",
+   "symbol": "401k",
+   "name": "Buy and retire",
+   "image": "https://assets.geckoterminal.com/x5jiepzqy2tuxdgonxzkziji4yjb",
+   "price": 0.000001617490969,
+   "fdv": 1578.8815367625,
+   "liquidity": 1320.61220804561,
+   "launchpad": {
+    "graduation_percentage": 100,
+    "completed": true,
+    "completed_at": "2026-12-08T17:22:09.000Z",
+    "migrated_destination_pool_address": "BAQNYSd2LD1VKZ4oCQtsd4WkNNkGFPARDq9jX3Bykfne"
+   },
+   "peak": 0.0000771902198294656,
+   "peakAt": "2026-12-08T17:00:00.000Z",
+   "spark": [
+    [
+     1796749200,
+     0.0000155436016633563
+    ],
+    [
+     1796752800,
+     0.0000055490449501442924
+    ],
+    [
+     1796756400,
+     0.0000021964355614075846
+    ],
+    [
+     1796760000,
+     0.000002103775512522749
+    ],
+    [
+     1796763600,
+     0.000002103585611646398
+    ],
+    [
+     1796767200,
+     0.0000018686404632252408
+    ],
+    [
+     1796770800,
+     0.0000017419224247673098
+    ],
+    [
+     1796774400,
+     0.000001703877570856291
+    ],
+    [
+     1796778000,
+     0.0000016402298748149786
+    ],
+    [
+     1796781600,
+     0.0000015646471500354851
+    ],
+    [
+     1796785200,
+     0.0000016497169696649337
+    ],
+    [
+     1796792400,
+     0.000001682147328586974
+    ],
+    [
+     1796799600,
+     0.0000016143293246858782
+    ],
+    [
+     1796803200,
+     0.0000017690621516328977
+    ],
+    [
+     1796806800,
+     0.0000016069887504740639
+    ],
+    [
+     1796810400,
+     0.0000016160137300916
+    ],
+    [
+     1796814000,
+     0.0000016765627902651856
+    ],
+    [
+     1796817600,
+     0.0000017129223544159363
+    ],
+    [
+     1796821200,
+     0.0000017213856897206648
+    ],
+    [
+     1796824800,
+     0.0000021964111938909415
+    ],
+    [
+     1796832000,
+     0.0000021783373109346
+    ],
+    [
+     1796835600,
+     0.000002316011002515585
+    ],
+    [
+     1796839200,
+     0.000002307667872331249
+    ],
+    [
+     1796842800,
+     0.000002220886824430604
+    ],
+    [
+     1796846400,
+     0.0000021280172345593016
+    ],
+    [
+     1796850000,
+     0.0000020172582368290117
+    ],
+    [
+     1796853600,
+     0.00000195555248572686
+    ],
+    [
+     1796868000,
+     0.0000018914508479533783
+    ],
+    [
+     1796886000,
+     0.0000018361849089236011
+    ],
+    [
+     1796893200,
+     0.000001955681996404251
+    ],
+    [
+     1796896800,
+     0.00000170179160714336
+    ],
+    [
+     1796900400,
+     0.0000016483391197055866
+    ],
+    [
+     1796907600,
+     0.0000016596569421507459
+    ],
+    [
+     1796914800,
+     0.0000016244662322659599
+    ],
+    [
+     1796929200,
+     0.000001617490968637048
+    ]
+   ],
+   "fromPeak": -0.9790453897841789,
+   "dead": true,
+   "kolCount": 3,
+   "buyUsd": 1616.3524931014106,
+   "sellUsd": 1563.5098232029486,
+   "firstIn": {
+    "name": "Megga",
+    "address": "H31vEBxSJk1nQdUN11qZgZyhScyShhscKhvhZZU3dQoU",
+    "at": "2026-12-08T17:20:38Z",
+    "price": 0.000006901487771263371,
+    "tx": "5jX488tpyDdx3Hvo6C6EQTkGBjoqzSzzUPJXYif9TAzB8qQ1zFNkbcSDUWyZerXoa5KYLx9XEFP8ya78tJehwrwQ"
+   },
+   "rankedCount": 3,
+   "pool": "BAQNYSd2LD1VKZ4oCQtsd4WkNNkGFPARDq9jX3Bykfne",
+   "firstOut": {
+    "name": "Prop",
+    "address": "3JD7zrZVXfGozgaSrnn3GzAcGsHCM5ATazX8EqwJqZWY",
+    "at": "2026-12-08T17:22:17Z",
+    "tx": "4ztY9uWQfo7Q1CcLf1n79m7Lht62yN14RjCDAUi2AYHUyRMmSLtC5z42NTe1HwXXRCksbRdrgzvbjp1BRyik2Bvn"
+   },
+   "boughtAfterFirstOut": [
+    "Limfork.eth"
+   ],
+   "kols": [
+    {
+     "name": "Megga",
+     "address": "H31vEBxSJk1nQdUN11qZgZyhScyShhscKhvhZZU3dQoU",
+     "firstBuy": "2026-12-08T17:20:38Z",
+     "firstBuyPrice": 0.000006901487771263371,
+     "buyUsd": 146,
+     "sellUsd": 540,
+     "firstSell": "2026-12-08T17:30:41Z",
+     "firstBuyTx": "5jX488tpyDdx3Hvo6C6EQTkGBjoqzSzzUPJXYif9TAzB8qQ1zFNkbcSDUWyZerXoa5KYLx9XEFP8ya78tJehwrwQ",
+     "firstSellTx": "39ibiRoF9HngSoqGk3Tiy1mesaQKvWiABtPpbZVW6XhpdUSo1UYc2UsVrPavAk7XJoeStSj4WNvwQsGUwoW55wC",
+     "net": 393
+    },
+    {
+     "name": "Prop",
+     "address": "3JD7zrZVXfGozgaSrnn3GzAcGsHCM5ATazX8EqwJqZWY",
+     "firstBuy": "2026-12-08T17:20:44Z",
+     "firstBuyPrice": 0.00000893763808353709,
+     "buyUsd": 146,
+     "sellUsd": 452,
+     "firstSell": "2026-12-08T17:22:17Z",
+     "firstBuyTx": "vPL3YbvoEqHLpQcat4uiWNtkqxkLrvDQVRYmR1kXVU2rk3GuL4gwd23odsTaGnrgr5qqczjeoGBVaY4LcZmyd22",
+     "firstSellTx": "4ztY9uWQfo7Q1CcLf1n79m7Lht62yN14RjCDAUi2AYHUyRMmSLtC5z42NTe1HwXXRCksbRdrgzvbjp1BRyik2Bvn",
+     "net": 305
+    },
+    {
+     "name": "Limfork.eth",
+     "address": "BQVz7fQ1WsQmSTMY3umdPEPPTm1sdcBcX9sP7o6kPRmB",
+     "firstBuy": "2026-12-08T17:23:47Z",
+     "firstBuyPrice": 0.000039310851558072966,
+     "buyUsd": 1324,
+     "sellUsd": 572,
+     "firstSell": "2026-12-08T17:30:10Z",
+     "firstBuyTx": "3ve3LFbQRYoMwzAcPoMuVDseYvj4q5bTqzbQmCuS4DdfzKmggigwCnYDs2cvppVLTHQcvVDhqdjbHSdVXZU29iPW",
+     "firstSellTx": "5iwSdkErDCej5LmDVn5nnLX2Q8PR2rSp8ba6X9q2MpiPUbGHkSxaH1d8VtiRcAZEeifGefyEG7Za63ov8WGXbD9r",
+     "net": -752
+    }
+   ]
+  },
+  {
+   "address": "8Ee3wD9Pht1TMQHofHkkgjF1vNpdZ51N3qYxhuD9DHM9",
+   "symbol": "401k",
+   "name": "401kat",
+   "image": "https://assets.geckoterminal.com/x2qoonrmbuo56udzko7fbfxz1dj0",
+   "price": 0.000001377472422,
+   "fdv": 1250.7897145813,
+   "liquidity": 674.0585771540888,
+   "launchpad": {
+    "graduation_percentage": 100,
+    "completed": true,
+    "completed_at": "2026-12-08T15:57:36.000Z",
+    "migrated_destination_pool_address": "7TwAH6S2sT9RRUkGFb6Cp6RSk5XnVYjJafDcaGQzMT1j"
+   },
+   "peak": 0.00002440594025547134,
+   "peakAt": "2026-12-08T15:00:00.000Z",
+   "spark": [
+    [
+     1796742000,
+     0.000012448012849900956
+    ],
+    [
+     1796745600,
+     0.0000026819477162211234
+    ],
+    [
+     1796749200,
+     0.0000031620358626875195
+    ],
+    [
+     1796752800,
+     0.0000024928578451088896
+    ],
+    [
+     1796756400,
+     0.000002242112307961858
+    ],
+    [
+     1796760000,
+     0.0000019984198320084895
+    ],
+    [
+     1796763600,
+     0.000001596090118403904
+    ],
+    [
+     1796767200,
+     0.0000015750250207974469
+    ],
+    [
+     1796774400,
+     0.0000015162578551029531
+    ],
+    [
+     1796778000,
+     0.000001499874644787541
+    ],
+    [
+     1796781600,
+     0.0000014961722470876567
+    ],
+    [
+     1796785200,
+     0.0000014809347944277318
+    ],
+    [
+     1796788800,
+     0.0000014734140474181418
+    ],
+    [
+     1796792400,
+     0.0000014668584441552384
+    ],
+    [
+     1796796000,
+     0.0000014616733226076433
+    ],
+    [
+     1796803200,
+     0.00000148750895932163
+    ],
+    [
+     1796806800,
+     0.0000015019187793530317
+    ],
+    [
+     1796817600,
+     0.0000014943088704308562
+    ],
+    [
+     1796821200,
+     0.0000015300765109254158
+    ],
+    [
+     1796828400,
+     0.0000015387589247208806
+    ],
+    [
+     1796832000,
+     0.0000015450906947979404
+    ],
+    [
+     1796835600,
+     0.0000017024512893184116
+    ],
+    [
+     1796860800,
+     0.00000168438102067915
+    ],
+    [
+     1796864400,
+     0.0000015860119794085717
+    ],
+    [
+     1796868000,
+     0.0000014910930143701772
+    ],
+    [
+     1796871600,
+     0.0000014671889525780213
+    ],
+    [
+     1796904000,
+     0.0000014413021082487548
+    ],
+    [
+     1796911200,
+     0.000001451701960777124
+    ],
+    [
+     1796914800,
+     0.0000014133025238967
+    ],
+    [
+     1796925600,
+     0.0000013774724218492426
+    ]
+   ],
+   "fromPeak": -0.9435599527171997,
+   "dead": true,
+   "kolCount": 3,
+   "buyUsd": 743.0568179499683,
+   "sellUsd": 313.169605755008,
+   "firstIn": {
+    "name": "Megga",
+    "address": "H31vEBxSJk1nQdUN11qZgZyhScyShhscKhvhZZU3dQoU",
+    "at": "2026-12-08T15:26:00Z",
+    "price": 0.0000031916814058348256,
+    "tx": "2yrA8NGYqwEaaqpxM6F23KyZQJVbf3RnANULDpYGi5SB9t5FdYe4oWwXSqJGHN7auo7TYY5V3kYg9CUShEqbbPQC"
+   },
+   "rankedCount": 2,
+   "pool": "7TwAH6S2sT9RRUkGFb6Cp6RSk5XnVYjJafDcaGQzMT1j",
+   "firstOut": {
+    "name": "trunoest",
+    "address": "ardinRsN1mNYVeoJWTBsWeYeXvuR9UUDGMsCDKpb6AT",
+    "at": "2026-12-08T15:27:04Z",
+    "tx": "KMu9Dt1kJsiU7W5v6L4hnS4sarMC1jBRCGGjYWqbYtpHihCwzWnWq8GR11ZWdAPPLKcB4wBSdE4CxPLSuMRMxMY"
+   },
+   "boughtAfterFirstOut": [],
+   "kols": [
+    {
+     "name": "Megga",
+     "address": "H31vEBxSJk1nQdUN11qZgZyhScyShhscKhvhZZU3dQoU",
+     "firstBuy": "2026-12-08T15:26:00Z",
+     "firstBuyPrice": 0.0000031916814058348256,
+     "buyUsd": 281,
+     "sellUsd": 124,
+     "firstSell": "2026-12-08T15:27:10Z",
+     "firstBuyTx": "2yrA8NGYqwEaaqpxM6F23KyZQJVbf3RnANULDpYGi5SB9t5FdYe4oWwXSqJGHN7auo7TYY5V3kYg9CUShEqbbPQC",
+     "firstSellTx": "2ozWDVi1ieihbCBGKVzMZNdjHqkqfvEAcAus5Q7oSX4UuP6u6M12cJQKgGz1bMSkrYo1872CX75WJm1VxALNfJkB",
+     "net": -158
+    },
+    {
+     "name": "trunoest",
+     "address": "ardinRsN1mNYVeoJWTBsWeYeXvuR9UUDGMsCDKpb6AT",
+     "firstBuy": "2026-12-08T15:26:55Z",
+     "firstBuyPrice": 0.000007408529808580734,
+     "buyUsd": 173,
+     "sellUsd": 189,
+     "firstSell": "2026-12-08T15:27:04Z",
+     "firstBuyTx": "4Njwitnn42aGMPtcJdd8Re1yXmxwNYLeUc5BpDZHZqyjRhosvgCVuSrFR73x49xzv2DYN7SYXdznGUXRm2eX3zo9",
+     "firstSellTx": "KMu9Dt1kJsiU7W5v6L4hnS4sarMC1jBRCGGjYWqbYtpHihCwzWnWq8GR11ZWdAPPLKcB4wBSdE4CxPLSuMRMxMY",
+     "net": 17
+    },
+    {
+     "name": "Limfork.eth",
+     "address": "BQVz7fQ1WsQmSTMY3umdPEPPTm1sdcBcX9sP7o6kPRmB",
+     "firstBuy": "2026-12-08T17:17:39Z",
+     "firstBuyPrice": 0.00000330486018514078,
+     "buyUsd": 289,
+     "sellUsd": 583,
+     "firstSell": "2026-12-08T17:22:32Z",
+     "firstBuyTx": "aUHDLcJdCY61cpQ98AyyXsbdSB8biyL4ieNV2uLLF6SDizagghVK8dsW5RcsJB9DbSwZHFQnCaguu5sakPJL2DZ",
+     "firstSellTx": "2jJmbbkRtQbxQyiTP2U4xdcjJqakXP3dHzHzPcQgDF77EwqUoRDtEiiB1SRyTaw1riTjK6v9UDP5jCChpwGnvwJd",
+     "net": 294
+    }
+   ]
+  },
+  {
+   "address": "HyqD2h4a4tKgLnMeQEtDtf8CRkYpzjk7wetoVcAhpump",
+   "symbol": "RUNEBELL",
+   "name": "RUNEBELL",
+   "image": "https://assets.geckoterminal.com/drgounx1657edy0gk6aym87yhfni",
+   "price": 0.000008789034869,
+   "fdv": 8789.0348685093,
+   "liquidity": 3074.300814906733,
+   "launchpad": {
+    "graduation_percentage": 100,
+    "completed": true,
+    "completed_at": "2026-12-10T08:41:03.000Z",
+    "migrated_destination_pool_address": "96TBj77oDjYxmZ6JrB8S7JHyuucKb1GVbDXFUBMUxHMa"
+   },
+   "peak": 0.00005714117755472744,
+   "peakAt": "2026-12-10T13:00:00.000Z",
+   "spark": [
+    [
+     1796889600,
+     0.00001241206686815269
+    ],
+    [
+     1796893200,
+     0.000020739751062131124
+    ],
+    [
+     1796896800,
+     0.000034088526909098814
+    ],
+    [
+     1796900400,
+     0.00005324185784422607
+    ],
+    [
+     1796904000,
+     0.000048186740435282066
+    ],
+    [
+     1796907600,
+     0.00004151217026585489
+    ],
+    [
+     1796911200,
+     0.00003375967438074233
+    ],
+    [
+     1796914800,
+     0.000009247403705002345
+    ],
+    [
+     1796918400,
+     0.000010800658706107802
+    ],
+    [
+     1796922000,
+     0.0000113008659810031
+    ],
+    [
+     1796925600,
+     0.000008590793860839156
+    ],
+    [
+     1796929200,
+     0.000006355012876542371
+    ],
+    [
+     1796932800,
+     0.000008789034868509344
+    ]
+   ],
+   "fromPeak": -0.846187368809783,
+   "dead": false,
+   "kolCount": 3,
+   "buyUsd": 655.723284767751,
+   "sellUsd": 779.4880807629308,
+   "firstIn": {
+    "name": "Shawty",
+    "address": "387FRwow6MKDhSwuMULhKjqeXuxoBY4BbbaSntdk9LaH",
+    "at": "2026-12-10T07:59:22Z",
+    "price": 0.0000027100481839869385,
+    "tx": "7LdVQRtmisFuuAx6dLKH3kXXkm6Jnu5iyb3XZEoeTgKf94Mb5dDAvcaMxTDY4omvYYHYJGZUhvmtA5WVPtWax9c"
+   },
+   "rankedCount": 3,
+   "pool": "96TBj77oDjYxmZ6JrB8S7JHyuucKb1GVbDXFUBMUxHMa",
+   "firstOut": {
+    "name": "Shawty",
+    "address": "387FRwow6MKDhSwuMULhKjqeXuxoBY4BbbaSntdk9LaH",
+    "at": "2026-12-10T08:09:05Z",
+    "tx": "24XvVNW2SLKXUeGD6jZtEKWCVXSsghP9m6TW8PkSNZ781CLzii1fwf1aqzkf5Eh8L7qZHPaRcL8VEgR931SohrsD"
+   },
+   "boughtAfterFirstOut": [],
+   "kols": [
+    {
+     "name": "Shawty",
+     "address": "387FRwow6MKDhSwuMULhKjqeXuxoBY4BbbaSntdk9LaH",
+     "firstBuy": "2026-12-10T07:59:22Z",
+     "firstBuyPrice": 0.0000027100481839869385,
+     "buyUsd": 154,
+     "sellUsd": 274,
+     "firstSell": "2026-12-10T08:09:05Z",
+     "firstBuyTx": "7LdVQRtmisFuuAx6dLKH3kXXkm6Jnu5iyb3XZEoeTgKf94Mb5dDAvcaMxTDY4omvYYHYJGZUhvmtA5WVPtWax9c",
+     "firstSellTx": "24XvVNW2SLKXUeGD6jZtEKWCVXSsghP9m6TW8PkSNZ781CLzii1fwf1aqzkf5Eh8L7qZHPaRcL8VEgR931SohrsD",
+     "net": 120
+    },
+    {
+     "name": "ban",
+     "address": "EqiFgyNw6kgrmYstWyrP8VjKhka7XEmKTZzHSmwpr1Zb",
+     "firstBuy": "2026-12-10T08:00:09Z",
+     "firstBuyPrice": 0.000006931840264545777,
+     "buyUsd": 149,
+     "sellUsd": 168,
+     "firstSell": "2026-12-10T15:49:04Z",
+     "firstBuyTx": "51LLPVMaC9tMsrJj2TVokLHYrMWSSzhx5iZTfaMsKyzBrtWMjtfBwnJDrunMnD4YFeq5gd6GSLFca9BTvy6J1E3J",
+     "firstSellTx": "4R32M3rjXrdfZhjm65XD4jji4c5PUAUWwtoKin9L9ApRFiLSSWjgyPsdQrM7CTfWWtgbAW8MYoTJ7Gy9HNRuBR3V",
+     "net": 18
+    },
+    {
+     "name": "Limfork.eth",
+     "address": "BQVz7fQ1WsQmSTMY3umdPEPPTm1sdcBcX9sP7o6kPRmB",
+     "firstBuy": "2026-12-10T08:01:34Z",
+     "firstBuyPrice": 0.000008520472101185642,
+     "buyUsd": 353,
+     "sellUsd": 338,
+     "firstSell": "2026-12-10T08:22:48Z",
+     "firstBuyTx": "5m2Jv2UrY9L2w84C8dWiEJvucvmyQERpmaMj7uz6X7z4D6SVEuKz92xVUUyspKwZgVb4ZcUuZfcr3PPhB8r59Wqv",
+     "firstSellTx": "3EoeYBqSTnNkheh9hFnVr2hPGUkqF2TvahwWAy3rDnQpMYhCSP8xm38JZwGfF4jTw98tCjskj1iSzd5eCieyWJD2",
+     "net": -14
+    }
+   ]
+  },
+  {
+   "address": "FA3FWgnnmYTbhwBvUCq5pN1971KCsM2pLEdtTxmvgPrf",
+   "symbol": "SI",
+   "name": "Satoshi Inu",
+   "image": "https://assets.geckoterminal.com/t1vydxbmbw2moyef7klx3tn9wxn1",
+   "price": 0.000002910777873,
+   "fdv": 2910.7778732416,
+   "liquidity": 2308.4687928750527,
+   "launchpad": {
+    "graduation_percentage": 0,
+    "completed": false,
+    "completed_at": null,
+    "migrated_destination_pool_address": null
+   },
+   "peak": 0.000010094402251180839,
+   "peakAt": "2026-12-10T00:00:00.000Z",
+   "spark": [
+    [
+     1796860800,
+     0.000003075214358454471
+    ],
+    [
+     1796864400,
+     0.0000029976391908358487
+    ],
+    [
+     1796871600,
+     0.0000030041649438610276
+    ],
+    [
+     1796914800,
+     0.0000029136369074154914
+    ],
+    [
+     1796929200,
+     0.0000029107778732416376
+    ]
+   ],
+   "fromPeak": -0.7116443549037786,
+   "dead": false,
+   "kolCount": 3,
+   "buyUsd": 611.6083199508017,
+   "sellUsd": 609.8947088621196,
+   "firstIn": {
+    "name": "decu",
+    "address": "4vw54BmAogeRV3vPKWyFet5yf8DTLcREzdSzx4rw9Ud9",
+    "at": "2026-12-10T00:06:04Z",
+    "price": 0.0000051978771182055385,
+    "tx": "2rQHTypc9v4Rb7CSPbLVHZjCKh8WpQox7emrZ4Mku8CyJmZX5uuVSu9qzmpdEW72Yw6752TixfwKNMc4Ftq6TgZo"
+   },
+   "rankedCount": 3,
+   "pool": "6utzLC44CckjsYYNi6G8LyZnkRy72oGL2aP9xCjzpSbX",
+   "firstOut": {
+    "name": "decu",
+    "address": "4vw54BmAogeRV3vPKWyFet5yf8DTLcREzdSzx4rw9Ud9",
+    "at": "2026-12-10T00:07:02Z",
+    "tx": "4PLThbAoYmwNktp7LZfTPL5z3V3kHhG7HMRv6qhFtADWfWR4SMTMmnQg475fNYtr1Uuc2kEiqSWX63daUSWJ1kv5"
+   },
+   "boughtAfterFirstOut": [
+    "Emmyk"
+   ],
+   "kols": [
+    {
+     "name": "decu",
+     "address": "4vw54BmAogeRV3vPKWyFet5yf8DTLcREzdSzx4rw9Ud9",
+     "firstBuy": "2026-12-10T00:06:04Z",
+     "firstBuyPrice": 0.0000051978771182055385,
+     "buyUsd": 319,
+     "sellUsd": 333,
+     "firstSell": "2026-12-10T00:07:02Z",
+     "firstBuyTx": "2rQHTypc9v4Rb7CSPbLVHZjCKh8WpQox7emrZ4Mku8CyJmZX5uuVSu9qzmpdEW72Yw6752TixfwKNMc4Ftq6TgZo",
+     "firstSellTx": "4PLThbAoYmwNktp7LZfTPL5z3V3kHhG7HMRv6qhFtADWfWR4SMTMmnQg475fNYtr1Uuc2kEiqSWX63daUSWJ1kv5",
+     "net": 14
+    },
+    {
+     "name": "trunoest",
+     "address": "ardinRsN1mNYVeoJWTBsWeYeXvuR9UUDGMsCDKpb6AT",
+     "firstBuy": "2026-12-10T00:07:02Z",
+     "firstBuyPrice": 0.000005358051236698065,
+     "buyUsd": 120,
+     "sellUsd": 112,
+     "firstSell": "2026-12-10T00:07:32Z",
+     "firstBuyTx": "BhVpa8KhThKVq97VyPKxBbpXhn1pkGBdNAy2jxdLjuP6UtVE5H7sxhWhUjM5RSX2cJi8czxQq1KzuAD3CKR2trV",
+     "firstSellTx": "2Jv6DPEMV6p1hpuTjnNz3qcZWqMb2QJupkCjchHoXBBQD4Y9QKRUVpvAVyPG6HcTgsPSNq2YPjVMpDwfnoAFnozR",
+     "net": -9
+    },
+    {
+     "name": "Emmyk",
+     "address": "7QBQLNXfCHNhuCsvzBWH3kMMh6NAiKyZSfb1NYjfVXNi",
+     "firstBuy": "2026-12-10T00:07:33Z",
+     "firstBuyPrice": 0.000004883232286772679,
+     "buyUsd": 172,
+     "sellUsd": 165,
+     "firstSell": "2026-12-10T00:07:41Z",
+     "firstBuyTx": "5LrRqmReYuH4bE7JZvE8Rx9DF9kvmPb5MnPwAvwDcbz8FhYFcFdSC98iR8YucH9n2uPYY5hN9ibLJkbcCAJBuzSv",
+     "firstSellTx": "5BcXACJMLpuXsLuZHLWvvC1JgYDFshqJUQSzTd8WqCom4Ah4SN2duCKXppiMvTmxVMYWMtnRsgQT4TmN3hF1oDe3",
+     "net": -7
+    }
+   ]
+  },
+  {
+   "address": "28f5iZ2saL6HhREWdDfBGe3VvLWH4GuAiXE9Z6pipump",
+   "symbol": "moin",
+   "name": "meme + coin =",
+   "image": "https://assets.geckoterminal.com/2z8ugmfizoemitmyo8mepp74xzdm",
+   "price": 0.000001691053636,
+   "fdv": 1690.9146204618,
+   "liquidity": 1340.9204009171956,
+   "launchpad": {
+    "graduation_percentage": 0.02,
+    "completed": false,
+    "completed_at": null,
+    "migrated_destination_pool_address": null
+   },
+   "peak": 0.000010229700241295568,
+   "peakAt": "2026-12-09T23:00:00.000Z",
+   "spark": [
+    [
+     1796857200,
+     0.000006246151525462708
+    ],
+    [
+     1796860800,
+     0.000001731991245341419
+    ],
+    [
+     1796875200,
+     0.0000017048272889015332
+    ],
+    [
+     1796900400,
+     0.0000017262241081166348
+    ],
+    [
+     1796904000,
+     0.000001715995630868196
+    ],
+    [
+     1796911200,
+     0.0000017043102081646724
+    ],
+    [
+     1796918400,
+     0.0000017289379587842861
+    ],
+    [
+     1796922000,
+     0.0000016910536361260086
+    ]
+   ],
+   "fromPeak": -0.834691770422216,
+   "dead": false,
+   "kolCount": 3,
+   "buyUsd": 599.8970748918744,
+   "sellUsd": 670.4555663894797,
+   "firstIn": {
+    "name": "decu",
+    "address": "4vw54BmAogeRV3vPKWyFet5yf8DTLcREzdSzx4rw9Ud9",
+    "at": "2026-12-09T23:51:58Z",
+    "price": 0.000005038639072534334,
+    "tx": "5jRqXdtBReKi7W4Dp7JK2aLcMzPtzwbFa68GxfMXfMsWwdPDTT2LehZ5PN6JY1FEF7k4SE2hWXQFpuSNHVkU8xxn"
+   },
+   "rankedCount": 3,
+   "pool": "HWaMF3nsVYquWxFwgZBq8A8pU7ceha7r2hCVD7ZDsXx1",
+   "firstOut": {
+    "name": "decu",
+    "address": "4vw54BmAogeRV3vPKWyFet5yf8DTLcREzdSzx4rw9Ud9",
+    "at": "2026-12-09T23:52:10Z",
+    "tx": "2nJMyLMaxVrcnFX1tk31dibmdRqVFMMesZQT46SEefKFFkb4HgrSR9p7Ldyg8CjREBiZKBPnCAVVd2VDKBTMJ8LT"
+   },
+   "boughtAfterFirstOut": [
+    "ban",
+    "Emmyk"
+   ],
+   "kols": [
+    {
+     "name": "decu",
+     "address": "4vw54BmAogeRV3vPKWyFet5yf8DTLcREzdSzx4rw9Ud9",
+     "firstBuy": "2026-12-09T23:51:58Z",
+     "firstBuyPrice": 0.000005038639072534334,
+     "buyUsd": 184,
+     "sellUsd": 183,
+     "firstSell": "2026-12-09T23:52:10Z",
+     "firstBuyTx": "5jRqXdtBReKi7W4Dp7JK2aLcMzPtzwbFa68GxfMXfMsWwdPDTT2LehZ5PN6JY1FEF7k4SE2hWXQFpuSNHVkU8xxn",
+     "firstSellTx": "2nJMyLMaxVrcnFX1tk31dibmdRqVFMMesZQT46SEefKFFkb4HgrSR9p7Ldyg8CjREBiZKBPnCAVVd2VDKBTMJ8LT",
+     "net": 0
+    },
+    {
+     "name": "ban",
+     "address": "EqiFgyNw6kgrmYstWyrP8VjKhka7XEmKTZzHSmwpr1Zb",
+     "firstBuy": "2026-12-09T23:56:47Z",
+     "firstBuyPrice": 0.000009028620588173067,
+     "buyUsd": 183,
+     "sellUsd": 154,
+     "firstSell": "2026-12-09T23:57:51Z",
+     "firstBuyTx": "23hH6QFyfCbt72smZze7iVBHSRrujvjk5dcdELhVWQYz1AcSFU4Jyz9mKQDufVWVagY9ZvrQaaRqGRFnBpxbbGUy",
+     "firstSellTx": "3vuj8XfZQPPrcvXaa7xjf1PzeXPGhsjirUYpNEjEjLgfxXBSoJwouKPnnqNtdu237jvurYjdQuKJ8fDQdcnZR31g",
+     "net": -29
+    },
+    {
+     "name": "Emmyk",
+     "address": "7QBQLNXfCHNhuCsvzBWH3kMMh6NAiKyZSfb1NYjfVXNi",
+     "firstBuy": "2026-12-10T00:02:19Z",
+     "firstBuyPrice": 0.0000053106956605158005,
+     "buyUsd": 233,
+     "sellUsd": 333,
+     "firstSell": "2026-12-10T00:02:26Z",
+     "firstBuyTx": "3MKuqbKuGTMrQUEtb8NUgGzgNve3PTXqskMMEK7gDCqUnx3udtyyoSa7CjLkDTBrtBM6n1KwUEqmNG7RZgykJaBB",
+     "firstSellTx": "KaEyttdjeEmwpVg5TCxvh54r69jGkAvycP3LvXtFJyxBwCdRDV1GNZDJjtCuAfPWtxkkBB3kGDonRYJtRgCMTHE",
+     "net": 100
+    }
+   ]
+  },
+  {
+   "address": "6m9fZqxJnnUGG8teZejFrTDBdPEA1j6nAafPoAPRpump",
+   "symbol": "PE=PE",
+   "name": "PE=PE",
+   "image": "https://assets.geckoterminal.com/b8tk064da8qx5nfslhas5xndihtz",
+   "price": 0.000003127106592,
+   "fdv": 3127.1065914967,
+   "liquidity": 2458.0802330290553,
+   "launchpad": {
+    "graduation_percentage": 0.94,
+    "completed": false,
+    "completed_at": null,
+    "migrated_destination_pool_address": null
+   },
+   "peak": 0.00001968721647974755,
+   "peakAt": "2026-12-09T20:00:00.000Z",
+   "spark": [
+    [
+     1796846400,
+     0.0000036142451173340623
+    ],
+    [
+     1796850000,
+     0.0000034165489720041674
+    ],
+    [
+     1796853600,
+     0.0000032967036121470713
+    ],
+    [
+     1796857200,
+     0.0000032585902370689037
+    ],
+    [
+     1796860800,
+     0.000003202125301490056
+    ],
+    [
+     1796868000,
+     0.0000031826659971408817
+    ],
+    [
+     1796878800,
+     0.000003119607038467237
+    ],
+    [
+     1796882400,
+     0.000003180434190218219
+    ],
+    [
+     1796889600,
+     0.000003193146143951328
+    ],
+    [
+     1796896800,
+     0.000003105748492325693
+    ],
+    [
+     1796907600,
+     0.0000031717316267182397
+    ],
+    [
+     1796914800,
+     0.0000031271065915230072
+    ]
+   ],
+   "fromPeak": -0.8411605523199845,
+   "dead": false,
+   "kolCount": 3,
+   "buyUsd": 580.927769850314,
+   "sellUsd": 587.8443955736134,
+   "firstIn": {
+    "name": "Megga",
+    "address": "H31vEBxSJk1nQdUN11qZgZyhScyShhscKhvhZZU3dQoU",
+    "at": "2026-12-09T20:31:49Z",
+    "price": 0.00000946310193959013,
+    "tx": "3ZjThxRiKaNmHyjkUd4cpfcXBJN6u6y8csEa7GYUeGZ1DwZ6zEDyCgmekfyZcJj2Lqk5Ce9cv1fptaxkk1gcFsSQ"
+   },
+   "rankedCount": 3,
+   "pool": "EuJFHtFUhJXTuRnVkCBHtEnuQ772NR7ZbcTf3BuPfQQM",
+   "firstOut": {
+    "name": "Megga",
+    "address": "H31vEBxSJk1nQdUN11qZgZyhScyShhscKhvhZZU3dQoU",
+    "at": "2026-12-09T20:32:28Z",
+    "tx": "4JTppwKZMNDCRLCSu6x9dnbKJccEXkXnQ4yVYEf4o46hK7s9DT7qDuCHT82wjrYAMv3o7JoY5eMQPhEKwpAAMDht"
+   },
+   "boughtAfterFirstOut": [],
+   "kols": [
+    {
+     "name": "Megga",
+     "address": "H31vEBxSJk1nQdUN11qZgZyhScyShhscKhvhZZU3dQoU",
+     "firstBuy": "2026-12-09T20:31:49Z",
+     "firstBuyPrice": 0.00000946310193959013,
+     "buyUsd": 184,
+     "sellUsd": 180,
+     "firstSell": "2026-12-09T20:32:28Z",
+     "firstBuyTx": "3ZjThxRiKaNmHyjkUd4cpfcXBJN6u6y8csEa7GYUeGZ1DwZ6zEDyCgmekfyZcJj2Lqk5Ce9cv1fptaxkk1gcFsSQ",
+     "firstSellTx": "4JTppwKZMNDCRLCSu6x9dnbKJccEXkXnQ4yVYEf4o46hK7s9DT7qDuCHT82wjrYAMv3o7JoY5eMQPhEKwpAAMDht",
+     "net": -4
+    },
+    {
+     "name": "Prop",
+     "address": "3JD7zrZVXfGozgaSrnn3GzAcGsHCM5ATazX8EqwJqZWY",
+     "firstBuy": "2026-12-09T20:31:58Z",
+     "firstBuyPrice": 0.000013308636010163298,
+     "buyUsd": 101,
+     "sellUsd": 82,
+     "firstSell": "2026-12-09T20:32:46Z",
+     "firstBuyTx": "5DaPa3qefv94XNLFhhLPnUERYGSW7m6SqhDhELapocjf7T4EUz14eE5ZLeR1KQ4uqUSm34c7wZUduL8WnDRqwzcc",
+     "firstSellTx": "5bReyLrcbmFXrDrRufRKCFwd6rQ2W23sfMuyHo4jn7aB7mSXUcy4bXdyYh88EjcXm79EdqkGBUtxrW1WiejcSVY2",
+     "net": -19
+    },
+    {
+     "name": "Schoen",
+     "address": "5hAgYC8TJCcEZV7LTXAzkTrm7YL29YXyQQJPCNrG84zM",
+     "firstBuy": "2026-12-09T20:32:18Z",
+     "firstBuyPrice": 0.000010191841933900016,
+     "buyUsd": 296,
+     "sellUsd": 325,
+     "firstSell": "2026-12-09T20:33:25Z",
+     "firstBuyTx": "29APiqKsQQ3WPVT6EF3c8RcKf4PXtb7dbMCrPoVqcEjAN9G1D95Brbq9uFYZRmrrDxUbUUEpVSUCk96LueWGnp1R",
+     "firstSellTx": "iuRqdCJ3MmSuiRVCe35vbi9MigvvM35ESUWzUVoPehfrD4rgVUgEpns7mYkAErgMGt5PUA7PrqYeAYR1hHn9iKc",
+     "net": 29
+    }
+   ]
+  },
+  {
+   "address": "eMEiRyWAcyoHS2B8R78ZPYTqTW5Fa5fam1oHhGnpump",
+   "symbol": "42069K",
+   "name": "Buy And Retire",
+   "image": "https://assets.geckoterminal.com/1wan0dlnin8u6uuh7g4and389lr1",
+   "price": 0.000001275396956,
+   "fdv": 1202.7029775317,
+   "liquidity": 507.36401272704927,
+   "launchpad": {
+    "graduation_percentage": 100,
+    "completed": true,
+    "completed_at": "2026-12-08T17:40:12.000Z",
+    "migrated_destination_pool_address": "CBC9CcGtNNPeditXX2Z8KpSfGfRuZZjQpHxwXhr9bt6F"
+   },
+   "peak": 0.000031352478556916914,
+   "peakAt": "2026-12-08T17:00:00.000Z",
+   "spark": [
+    [
+     1796749200,
+     0.000020890887010097634
+    ],
+    [
+     1796752800,
+     0.0000016307317716788273
+    ],
+    [
+     1796756400,
+     0.0000014054715613416954
+    ],
+    [
+     1796760000,
+     0.000001377965890688268
+    ],
+    [
+     1796763600,
+     0.0000013261270069935506
+    ],
+    [
+     1796767200,
+     0.000001316170892835346
+    ],
+    [
+     1796770800,
+     0.0000013161070555364686
+    ],
+    [
+     1796774400,
+     0.0000013395611632542917
+    ],
+    [
+     1796778000,
+     0.0000013358870545338673
+    ],
+    [
+     1796781600,
+     0.0000013008523213253003
+    ],
+    [
+     1796788800,
+     0.0000013704393812057043
+    ],
+    [
+     1796792400,
+     0.0000013533703065963033
+    ],
+    [
+     1796796000,
+     0.0000013469191396660242
+    ],
+    [
+     1796799600,
+     0.0000013350320687009015
+    ],
+    [
+     1796806800,
+     0.0000013351588105351489
+    ],
+    [
+     1796810400,
+     0.000001328847646781925
+    ],
+    [
+     1796817600,
+     0.0000013461369976002018
+    ],
+    [
+     1796821200,
+     0.000001453405626496207
+    ],
+    [
+     1796824800,
+     0.0000013703758404536828
+    ],
+    [
+     1796832000,
+     0.00000138909816240479
+    ],
+    [
+     1796842800,
+     0.0000013602270380685232
+    ],
+    [
+     1796850000,
+     0.0000013618575468455305
+    ],
+    [
+     1796857200,
+     0.0000013635338754786987
+    ],
+    [
+     1796889600,
+     0.0000013325077866472744
+    ],
+    [
+     1796893200,
+     0.00000130222091799492
+    ],
+    [
+     1796925600,
+     0.000001285670401867374
+    ],
+    [
+     1796929200,
+     0.000001275396956136946
+    ]
+   ],
+   "fromPeak": -0.9593206976065812,
+   "dead": true,
+   "kolCount": 3,
+   "buyUsd": 574.5729357153537,
+   "sellUsd": 848.8049518783298,
+   "firstIn": {
+    "name": "Prop",
+    "address": "3JD7zrZVXfGozgaSrnn3GzAcGsHCM5ATazX8EqwJqZWY",
+    "at": "2026-12-08T17:38:52Z",
+    "price": 0.000012788529373506263,
+    "tx": "3oKWMXPzx68d1BEqPH6mEfuvyU6Hkwd1wtpPdU4HsxexZoan95arinnvG32VyZCjURnkZfH1i9jBHRKRUyHgcmR5"
+   },
+   "rankedCount": 3,
+   "pool": "CBC9CcGtNNPeditXX2Z8KpSfGfRuZZjQpHxwXhr9bt6F",
+   "firstOut": {
+    "name": "Limfork.eth",
+    "address": "BQVz7fQ1WsQmSTMY3umdPEPPTm1sdcBcX9sP7o6kPRmB",
+    "at": "2026-12-08T17:39:54Z",
+    "tx": "4XSDMGpqBaVtHPHmPd4vJfygBbZ8tmZMtWZUorXqXdcDnQ4q8kFDgpx1oiPyp8nzUHSck5tdpN72DTgi4y9pTDXC"
+   },
+   "boughtAfterFirstOut": [
+    "Megga"
+   ],
+   "kols": [
+    {
+     "name": "Prop",
+     "address": "3JD7zrZVXfGozgaSrnn3GzAcGsHCM5ATazX8EqwJqZWY",
+     "firstBuy": "2026-12-08T17:38:52Z",
+     "firstBuyPrice": 0.000012788529373506263,
+     "buyUsd": 315,
+     "sellUsd": 426,
+     "firstSell": "2026-12-08T17:41:11Z",
+     "firstBuyTx": "3oKWMXPzx68d1BEqPH6mEfuvyU6Hkwd1wtpPdU4HsxexZoan95arinnvG32VyZCjURnkZfH1i9jBHRKRUyHgcmR5",
+     "firstSellTx": "35U622hcsVAX764Eq12nvBASpeS7d7bZURZrgoNKL8K1bjWbm8XsrLZLQfuGaDe81TpDGmJQvTByGxCbS3ytNJKP",
+     "net": 110
+    },
+    {
+     "name": "Limfork.eth",
+     "address": "BQVz7fQ1WsQmSTMY3umdPEPPTm1sdcBcX9sP7o6kPRmB",
+     "firstBuy": "2026-12-08T17:39:54Z",
+     "firstBuyPrice": 0.00001791558191767274,
+     "buyUsd": 190,
+     "sellUsd": 190,
+     "firstSell": "2026-12-08T17:39:54Z",
+     "firstBuyTx": "4J7RKXMHfvBf9uxbk7gvTwgJ6UDDR7XQZWu2f2ThinJUkMSh9xfbmNzTaRB9t99HQ6eJ9D4wE6qV7kaSofvDuh4y",
+     "firstSellTx": "4XSDMGpqBaVtHPHmPd4vJfygBbZ8tmZMtWZUorXqXdcDnQ4q8kFDgpx1oiPyp8nzUHSck5tdpN72DTgi4y9pTDXC",
+     "net": -1
+    },
+    {
+     "name": "Megga",
+     "address": "H31vEBxSJk1nQdUN11qZgZyhScyShhscKhvhZZU3dQoU",
+     "firstBuy": "2026-12-08T17:44:57Z",
+     "firstBuyPrice": 0.000021909385729816543,
+     "buyUsd": 69,
+     "sellUsd": 233,
+     "firstSell": "2026-12-08T17:54:18Z",
+     "firstBuyTx": "4Hn2pvBRWs7Y9HkyuPncuYXHj2pQAFKWRAM2PUFcMrYJZMECF7VtAnodez7KVeUxQzBPbFtL4zEtAyk4JZ6P8G94",
+     "firstSellTx": "2p1z93KtcFWgKFfG9sdPCMd114mfoZijjao1MQTnPuXfGzGnebaaoVEpgebTbLAqvhXYuJx9EUwfU2t1gifyotWU",
+     "net": 164
+    }
+   ]
+  },
+  {
+   "address": "TownffxXfWGkJnYwsaA8UASh4bP5jkpcotpLDW2bu1Z",
+   "symbol": "Rocky",
+   "name": "Infinite Rocky",
+   "image": "https://assets.geckoterminal.com/n5g3777h8619qp856f2r13lgblx7",
+   "price": 0.000001432282354,
+   "fdv": 1389.5692944742,
+   "liquidity": 1231.9403881462515,
+   "launchpad": {
+    "graduation_percentage": 100,
+    "completed": true,
+    "completed_at": "2026-12-09T20:35:42.000Z",
+    "migrated_destination_pool_address": "HrEb7u6qb9eAPUcK2onR6aLth42GvCrWcBpzmvWshGoC"
+   },
+   "peak": 0.00005629546773954193,
+   "peakAt": "2026-12-09T20:00:00.000Z",
+   "spark": [
+    [
+     1796846400,
+     0.000012924712850549318
+    ],
+    [
+     1796850000,
+     0.000004958601450101638
+    ],
+    [
+     1796853600,
+     0.0000023652529796273565
+    ],
+    [
+     1796857200,
+     0.000002556751569011613
+    ],
+    [
+     1796860800,
+     0.0000026286363113517997
+    ],
+    [
+     1796864400,
+     0.000002230949403949965
+    ],
+    [
+     1796868000,
+     0.0000021431986169994054
+    ],
+    [
+     1796871600,
+     0.000002045956680886336
+    ],
+    [
+     1796875200,
+     0.0000020654302051897955
+    ],
+    [
+     1796878800,
+     0.000002082937316231245
+    ],
+    [
+     1796882400,
+     0.000002059579334463887
+    ],
+    [
+     1796886000,
+     0.0000016437292470382462
+    ],
+    [
+     1796889600,
+     0.0000015783779707012524
+    ],
+    [
+     1796893200,
+     0.000001577097793566378
+    ],
+    [
+     1796896800,
+     0.0000016056655512881013
+    ],
+    [
+     1796900400,
+     0.000001589780241260069
+    ],
+    [
+     1796904000,
+     0.000001582411988971991
+    ],
+    [
+     1796907600,
+     0.000001578225171875512
+    ],
+    [
+     1796911200,
+     0.0000015943520256683205
+    ],
+    [
+     1796914800,
+     0.0000015439877024565868
+    ],
+    [
+     1796918400,
+     0.0000015401101890946315
+    ],
+    [
+     1796922000,
+     0.0000015799748254876652
+    ],
+    [
+     1796925600,
+     0.0000015799845425701546
+    ],
+    [
+     1796929200,
+     0.0000014088641898340744
+    ],
+    [
+     1796932800,
+     0.000001432282354375777
+    ]
+   ],
+   "fromPeak": -0.9745577679427653,
+   "dead": true,
+   "kolCount": 3,
+   "buyUsd": 331.06456933785523,
+   "sellUsd": 628.8869145844304,
+   "firstIn": {
+    "name": "Megga",
+    "address": "H31vEBxSJk1nQdUN11qZgZyhScyShhscKhvhZZU3dQoU",
+    "at": "2026-12-09T20:28:49Z",
+    "price": 0.000006721252087832343,
+    "tx": "3P1gsHNYYgFqV2yWkJRQScTmkXMWi3aAiZL1SpwY4qR2yUxjF5raQCNiY4uR7fM4CTKQv8pPU8dzxpCz3kbbFkMd"
+   },
+   "rankedCount": 3,
+   "pool": "HrEb7u6qb9eAPUcK2onR6aLth42GvCrWcBpzmvWshGoC",
+   "firstOut": {
+    "name": "Megga",
+    "address": "H31vEBxSJk1nQdUN11qZgZyhScyShhscKhvhZZU3dQoU",
+    "at": "2026-12-09T20:29:06Z",
+    "tx": "3hXBZkufc1xGfycgqZPPdvUx5U4w3FmQrFxAF6mF7Z5eyojzexMFKPuVGm6QgfamytDgRSD6D4W7v9NAsM3ShGNR"
+   },
+   "boughtAfterFirstOut": [
+    "Emmyk"
+   ],
+   "kols": [
+    {
+     "name": "Megga",
+     "address": "H31vEBxSJk1nQdUN11qZgZyhScyShhscKhvhZZU3dQoU",
+     "firstBuy": "2026-12-09T20:28:49Z",
+     "firstBuyPrice": 0.000006721252087832343,
+     "buyUsd": 84,
+     "sellUsd": 83,
+     "firstSell": "2026-12-09T20:29:06Z",
+     "firstBuyTx": "3P1gsHNYYgFqV2yWkJRQScTmkXMWi3aAiZL1SpwY4qR2yUxjF5raQCNiY4uR7fM4CTKQv8pPU8dzxpCz3kbbFkMd",
+     "firstSellTx": "3hXBZkufc1xGfycgqZPPdvUx5U4w3FmQrFxAF6mF7Z5eyojzexMFKPuVGm6QgfamytDgRSD6D4W7v9NAsM3ShGNR",
+     "net": -1
+    },
+    {
+     "name": "decu",
+     "address": "4vw54BmAogeRV3vPKWyFet5yf8DTLcREzdSzx4rw9Ud9",
+     "firstBuy": "2026-12-09T20:28:53Z",
+     "firstBuyPrice": 0.000009160838630858729,
+     "buyUsd": 181,
+     "sellUsd": 102,
+     "firstSell": "2026-12-09T20:29:13Z",
+     "firstBuyTx": "4WMULFH3WBYhfrkzJo3ej5BLKqmmrgZN8BYequ16tJUzv1CUtzDsqvTo5WxX2uaE59Xv5MyMsiM5haoEVwUTUGSH",
+     "firstSellTx": "4sGPTK67nPRXiatJezTeKDedKKAbS6df8nscrRw4CfmBm4NfZSsJf3jrBLHTjTa5ugtrtsttLdZxuFiWRi7ycekV",
+     "net": -79
+    },
+    {
+     "name": "Emmyk",
+     "address": "7QBQLNXfCHNhuCsvzBWH3kMMh6NAiKyZSfb1NYjfVXNi",
+     "firstBuy": "2026-12-09T20:35:59Z",
+     "firstBuyPrice": 0.00002623380174697066,
+     "buyUsd": 66,
+     "sellUsd": 444,
+     "firstSell": "2026-12-09T20:36:57Z",
+     "firstBuyTx": "2vTBvFrMZZ8BWAQsX976HAsktNYG1JzdRt8V5fKCKEpCpaP44EJ4L8apX8W5BAEpGPJX8KBuVca3SxwT4qbHq3sf",
+     "firstSellTx": "24NHiHXHQgULxa7afvXwcGFRyZB5VkF8nCGmY8KUSPE7swh45FDXBHdewge6Wz6kf3N5dMMPjZ8EiqFSK3TUMMf6",
+     "net": 378
+    }
+   ]
+  },
+  {
+   "address": "7MBPgGTfE5nMY5fEujQaoCqyVeRSNCnE3Co6Et71ETCH",
+   "symbol": "RUNES",
+   "name": "Runes Coin",
+   "image": "https://assets.geckoterminal.com/ymk0hnel0sn4jnv9ktw99i8d0mkp",
+   "price": 0.0001375169775,
+   "fdv": 67872.4393932859,
+   "liquidity": 16435.960796566967,
+   "launchpad": {
+    "graduation_percentage": 100,
+    "completed": true,
+    "completed_at": "2026-12-10T00:28:16.000Z",
+    "migrated_destination_pool_address": "4iXxs5GVgoxxpfbX8XcDwG1je9D5xmg1CRwVxKBdSEeN"
+   },
+   "peak": 0.000817402047964523,
+   "peakAt": "2026-12-10T00:00:00.000Z",
+   "spark": [
+    [
+     1796860800,
+     0.00037518985949324215
+    ],
+    [
+     1796864400,
+     0.0003926109046847614
+    ],
+    [
+     1796868000,
+     0.00021862222611176993
+    ],
+    [
+     1796871600,
+     0.0001231110760236384
+    ],
+    [
+     1796875200,
+     0.00011337250831597175
+    ],
+    [
+     1796878800,
+     0.00012095382031802804
+    ],
+    [
+     1796882400,
+     0.0001158545818442211
+    ],
+    [
+     1796886000,
+     0.00010773577446138517
+    ],
+    [
+     1796889600,
+     0.00010097151728975986
+    ],
+    [
+     1796893200,
+     0.00004707982432152155
+    ],
+    [
+     1796896800,
+     0.00006168956437032494
+    ],
+    [
+     1796900400,
+     0.0000688162784992662
+    ],
+    [
+     1796904000,
+     0.00005566263033212364
+    ],
+    [
+     1796907600,
+     0.00005598890822391629
+    ],
+    [
+     1796911200,
+     0.00007549640409076642
+    ],
+    [
+     1796914800,
+     0.00008539900777794376
+    ],
+    [
+     1796918400,
+     0.00010095015996057642
+    ],
+    [
+     1796922000,
+     0.00011274977891611237
+    ],
+    [
+     1796925600,
+     0.00012826415113961363
+    ],
+    [
+     1796929200,
+     0.00013754757778517047
+    ],
+    [
+     1796932800,
+     0.00013751697753951108
+    ]
+   ],
+   "fromPeak": -0.8317633558143855,
+   "dead": false,
+   "kolCount": 2,
+   "buyUsd": 5235.687032972908,
+   "sellUsd": 954.6335740287611,
+   "firstIn": {
+    "name": "West",
+    "address": "JDd3hy3gQn2V982mi1zqhNqUw1GfV2UL6g76STojCJPN",
+    "at": "2026-12-10T00:31:58Z",
+    "price": 0.0004916331567475379,
+    "tx": "QjggTNzKBHi8D3vEqz3k2cJRcidWjD2PUdbCPaAtUbXNqQA9cxkC3pSponGESnGTPH6ghY7XXt2QnLL5A9BuaZZ"
+   },
+   "rankedCount": 2,
+   "pool": "4iXxs5GVgoxxpfbX8XcDwG1je9D5xmg1CRwVxKBdSEeN",
+   "firstOut": {
+    "name": "West",
+    "address": "JDd3hy3gQn2V982mi1zqhNqUw1GfV2UL6g76STojCJPN",
+    "at": "2026-12-10T00:43:45Z",
+    "tx": "2dXMhMaEaYhKBY6tcKczd5SodkFM4nkHMTbAnLTKAxgW2YaUGU1JQUFeoi4odMgUe8dGg2SXPz4rVzSv6rVZke9E"
+   },
+   "boughtAfterFirstOut": [],
+   "kols": [
+    {
+     "name": "West",
+     "address": "JDd3hy3gQn2V982mi1zqhNqUw1GfV2UL6g76STojCJPN",
+     "firstBuy": "2026-12-10T00:31:58Z",
+     "firstBuyPrice": 0.0004916331567475379,
+     "buyUsd": 996,
+     "sellUsd": 955,
+     "firstSell": "2026-12-10T00:43:45Z",
+     "firstBuyTx": "QjggTNzKBHi8D3vEqz3k2cJRcidWjD2PUdbCPaAtUbXNqQA9cxkC3pSponGESnGTPH6ghY7XXt2QnLL5A9BuaZZ",
+     "firstSellTx": "2dXMhMaEaYhKBY6tcKczd5SodkFM4nkHMTbAnLTKAxgW2YaUGU1JQUFeoi4odMgUe8dGg2SXPz4rVzSv6rVZke9E",
+     "net": -41
+    },
+    {
+     "name": "ban",
+     "address": "EqiFgyNw6kgrmYstWyrP8VjKhka7XEmKTZzHSmwpr1Zb",
+     "firstBuy": "2026-12-10T00:38:48Z",
+     "firstBuyPrice": 0.0006641965387103519,
+     "buyUsd": 4240,
+     "sellUsd": 0,
+     "firstSell": null,
+     "firstBuyTx": "34zk3cniuyVPzBPZzC6ks2CHgAc6GEseFgF8o4FPCm5b9eUb5yeJsGmVr6hiHKov7ShPuLFQn6May1oPXBZpLQQv",
+     "firstSellTx": null,
+     "net": -4240
+    }
+   ]
+  },
+  {
+   "address": "2uin5vkWvGf8zMqrFRmFkPjKfMphLKjJDiw1KDTWpump",
+   "symbol": "PUMPCHAN",
+   "name": "Pumpchan",
+   "image": "https://assets.geckoterminal.com/sc6jx3lbnhwspcllh42tlwqc2dvu",
+   "price": 0.00005342475839,
+   "fdv": 52731.3360648308,
+   "liquidity": 11928.05946390555,
+   "launchpad": {
+    "graduation_percentage": 100,
+    "completed": true,
+    "completed_at": "2026-12-10T17:22:27.000Z",
+    "migrated_destination_pool_address": "CZteCfBNqcGfiv5QWtJSnMPr5eqvp85ZMML93UkMTXaN"
+   },
+   "peak": 0.00024560216832950565,
+   "peakAt": "2026-12-10T17:00:00.000Z",
+   "spark": [
+    [
+     1796922000,
+     0.00019189924337834947
+    ],
+    [
+     1796925600,
+     0.00009406604594329964
+    ],
+    [
+     1796929200,
+     0.00006773591388470054
+    ],
+    [
+     1796932800,
+     0.000053789494794423766
+    ]
+   ],
+   "fromPeak": -0.7824744025943449,
+   "dead": false,
+   "kolCount": 2,
+   "buyUsd": 2535.2186172994184,
+   "sellUsd": 3092.086265371117,
+   "firstIn": {
+    "name": "Limfork.eth",
+    "address": "BQVz7fQ1WsQmSTMY3umdPEPPTm1sdcBcX9sP7o6kPRmB",
+    "at": "2026-12-10T17:22:45Z",
+    "price": 0.00007390701297474093,
+    "tx": "4E3jNddXT1iVssk8K9yU14PpCQPm6domnnjLrU892fuVdojZfPQYqMmZ9jhZusSQdRuxH9T6zkghbNrAbqLr5Jh4"
+   },
+   "rankedCount": 2,
+   "pool": "CZteCfBNqcGfiv5QWtJSnMPr5eqvp85ZMML93UkMTXaN",
+   "firstOut": {
+    "name": "decu",
+    "address": "4vw54BmAogeRV3vPKWyFet5yf8DTLcREzdSzx4rw9Ud9",
+    "at": "2026-12-10T17:23:41Z",
+    "tx": "AV1MBbvdm49D4bTcgT1w5nqaBEQQ2Lx8ocn3Eywwn7tW1vPPC4hy9LF91ymxKzy5cGw28fvyuXEzhUCVx9FUfbe"
+   },
+   "boughtAfterFirstOut": [],
+   "kols": [
+    {
+     "name": "Limfork.eth",
+     "address": "BQVz7fQ1WsQmSTMY3umdPEPPTm1sdcBcX9sP7o6kPRmB",
+     "firstBuy": "2026-12-10T17:22:45Z",
+     "firstBuyPrice": 0.00007390701297474093,
+     "buyUsd": 2112,
+     "sellUsd": 2551,
+     "firstSell": "2026-12-10T17:24:44Z",
+     "firstBuyTx": "4E3jNddXT1iVssk8K9yU14PpCQPm6domnnjLrU892fuVdojZfPQYqMmZ9jhZusSQdRuxH9T6zkghbNrAbqLr5Jh4",
+     "firstSellTx": "5AqUZqtCkR6ePgqGihksbwZBbDXm1zRDzgjbfdu9tdF1SR5hLREVHivza1B8r29A32i9WG3qrkeSjFuTipVbTftr",
+     "net": 439
+    },
+    {
+     "name": "decu",
+     "address": "4vw54BmAogeRV3vPKWyFet5yf8DTLcREzdSzx4rw9Ud9",
+     "firstBuy": "2026-12-10T17:23:12Z",
+     "firstBuyPrice": 0.00010725672073408052,
+     "buyUsd": 423,
+     "sellUsd": 541,
+     "firstSell": "2026-12-10T17:23:41Z",
+     "firstBuyTx": "3QsAzrt8YHeVqkufCbfxxQG1M5W7UxcGtrxCag9zwdg7c3vsxAjfz74ZZdtqqpXdEcEw5Hw9cEstWywFNVQZxMMs",
+     "firstSellTx": "AV1MBbvdm49D4bTcgT1w5nqaBEQQ2Lx8ocn3Eywwn7tW1vPPC4hy9LF91ymxKzy5cGw28fvyuXEzhUCVx9FUfbe",
+     "net": 118
+    }
+   ]
+  },
+  {
+   "address": "J8PSdNP3QewKq2Z1JJJFDMaqF7KcaiJhR7gbr5KZpump",
+   "symbol": "TripleT",
+   "name": "Tung Tung Tung Sahur",
+   "image": "https://coin-images.coingecko.com/coins/images/102172342/large/TripleT.png?1772991763",
+   "price": 0.002250997036,
+   "fdv": 2250692.29114611,
+   "liquidity": 170505.65470006282,
+   "launchpad": {
+    "graduation_percentage": 100,
+    "completed": true,
+    "completed_at": "2026-07-12T19:44:37.000Z",
+    "migrated_destination_pool_address": "3KFCgJ5R3zshW8hTDbzjSrrKSRYmKvsMfhc4Vo4iddxD"
+   },
+   "peak": 0.003943372545087918,
+   "peakAt": "2026-11-08T01:00:00.000Z",
+   "spark": [
+    [
+     1796814000,
+     0.0016501068665127675
+    ],
+    [
+     1796817600,
+     0.001719665145521272
+    ],
+    [
+     1796821200,
+     0.0017277934532590182
+    ],
+    [
+     1796824800,
+     0.0018251177547155173
+    ],
+    [
+     1796828400,
+     0.001843918439340686
+    ],
+    [
+     1796832000,
+     0.0020651053467118006
+    ],
+    [
+     1796835600,
+     0.00203267954330048
+    ],
+    [
+     1796839200,
+     0.0019416940447218325
+    ],
+    [
+     1796842800,
+     0.002058483640321206
+    ],
+    [
+     1796846400,
+     0.002339118295081014
+    ],
+    [
+     1796850000,
+     0.0021355129096988037
+    ],
+    [
+     1796853600,
+     0.0027342669113107126
+    ],
+    [
+     1796857200,
+     0.002951329339104397
+    ],
+    [
+     1796860800,
+     0.002786042664116731
+    ],
+    [
+     1796864400,
+     0.002717951099792947
+    ],
+    [
+     1796868000,
+     0.0025911242664742526
+    ],
+    [
+     1796871600,
+     0.002514877997819639
+    ],
+    [
+     1796875200,
+     0.0025236324708967062
+    ],
+    [
+     1796878800,
+     0.0024235118697080974
+    ],
+    [
+     1796882400,
+     0.0024928547115191163
+    ],
+    [
+     1796886000,
+     0.0023981248268461542
+    ],
+    [
+     1796889600,
+     0.0023751857605821057
+    ],
+    [
+     1796893200,
+     0.0022065034648517485
+    ],
+    [
+     1796896800,
+     0.002271036037278457
+    ],
+    [
+     1796900400,
+     0.0023197908673363845
+    ],
+    [
+     1796904000,
+     0.0022559992460865178
+    ],
+    [
+     1796907600,
+     0.0022088259843408703
+    ],
+    [
+     1796911200,
+     0.002233417539695888
+    ],
+    [
+     1796914800,
+     0.002216853373484971
+    ],
+    [
+     1796918400,
+     0.002348413543987114
+    ],
+    [
+     1796922000,
+     0.002566588532391963
+    ],
+    [
+     1796925600,
+     0.002358911212887539
+    ],
+    [
+     1796929200,
+     0.002264915117382338
+    ],
+    [
+     1796932800,
+     0.0022509970360093555
+    ]
+   ],
+   "fromPeak": -0.4291695724250132,
+   "dead": false,
+   "kolCount": 2,
+   "buyUsd": 2204.5594276573897,
+   "sellUsd": 0,
+   "firstIn": {
+    "name": "Limfork.eth",
+    "address": "BQVz7fQ1WsQmSTMY3umdPEPPTm1sdcBcX9sP7o6kPRmB",
+    "at": "2026-12-09T16:33:07Z",
+    "price": 0.0019748336612465237,
+    "tx": "UbXtt9bdPjuiWUVbVgE8EaGHZSm57tcnRRZ427nWGoerXwezBDFDceCj9zdNCtBgr3eCDTBFVAtEwAbZEpwGSKV"
+   },
+   "rankedCount": 2,
+   "pool": "3KFCgJ5R3zshW8hTDbzjSrrKSRYmKvsMfhc4Vo4iddxD",
+   "firstOut": null,
+   "boughtAfterFirstOut": [],
+   "kols": [
+    {
+     "name": "Limfork.eth",
+     "address": "BQVz7fQ1WsQmSTMY3umdPEPPTm1sdcBcX9sP7o6kPRmB",
+     "firstBuy": "2026-12-09T16:33:07Z",
+     "firstBuyPrice": 0.0019748336612465237,
+     "buyUsd": 2023,
+     "sellUsd": 0,
+     "firstSell": null,
+     "firstBuyTx": "UbXtt9bdPjuiWUVbVgE8EaGHZSm57tcnRRZ427nWGoerXwezBDFDceCj9zdNCtBgr3eCDTBFVAtEwAbZEpwGSKV",
+     "firstSellTx": null,
+     "net": -2023
+    },
+    {
+     "name": "Schoen",
+     "address": "5hAgYC8TJCcEZV7LTXAzkTrm7YL29YXyQQJPCNrG84zM",
+     "firstBuy": "2026-12-09T20:30:50Z",
+     "firstBuyPrice": 0.002144798396757383,
+     "buyUsd": 182,
+     "sellUsd": 0,
+     "firstSell": null,
+     "firstBuyTx": "az7VtYe1WcAGp4rHFbLufeMbfFxoT95nX99wyRU3VHqxzJCNZWERc8U1MF2Qzgh7C9APzhwgFGfw8o4hBHh8xPr",
+     "firstSellTx": null,
+     "net": -182
+    }
+   ]
+  },
+  {
+   "address": "9bjzgPbgjgmKV7XAf3vaYwwvGDPFPbbR48avTi8Z2bTh",
+   "symbol": "QC",
+   "name": "Quantum Cat",
+   "image": "https://assets.geckoterminal.com/o969838juccugnzao45f33h0qe9d",
+   "price": 0.000001380597448,
+   "fdv": 1334.1442985939,
+   "liquidity": 917.8806899233439,
+   "launchpad": {
+    "graduation_percentage": 100,
+    "completed": true,
+    "completed_at": "2026-12-09T14:11:45.000Z",
+    "migrated_destination_pool_address": "BM1fzZrMgy9rxX7s3kefimgq516KkG4j5Rrx3VTeBSXQ"
+   },
+   "peak": 0.00009740424221948953,
+   "peakAt": "2026-12-09T14:00:00.000Z",
+   "spark": [
+    [
+     1796824800,
+     0.000006268394165969058
+    ],
+    [
+     1796828400,
+     0.0000024768833088064922
+    ],
+    [
+     1796832000,
+     0.000002269865606715246
+    ],
+    [
+     1796835600,
+     0.0000022393931868039136
+    ],
+    [
+     1796839200,
+     0.0000019675926028158372
+    ],
+    [
+     1796842800,
+     0.0000018696250120543674
+    ],
+    [
+     1796846400,
+     0.0000018882272486954572
+    ],
+    [
+     1796850000,
+     0.0000017884513292379403
+    ],
+    [
+     1796853600,
+     0.0000034650492011909233
+    ],
+    [
+     1796857200,
+     0.0000026504372582091654
+    ],
+    [
+     1796860800,
+     0.0000026169280285099946
+    ],
+    [
+     1796864400,
+     0.0000026286363255630695
+    ],
+    [
+     1796868000,
+     0.000002618623803701568
+    ],
+    [
+     1796871600,
+     0.0000026152864670165497
+    ],
+    [
+     1796875200,
+     0.0000027047742750451323
+    ],
+    [
+     1796878800,
+     0.000002598666947542458
+    ],
+    [
+     1796882400,
+     0.0000026527975496526166
+    ],
+    [
+     1796886000,
+     0.0000031626910966400182
+    ],
+    [
+     1796889600,
+     0.0000024514165306173625
+    ],
+    [
+     1796893200,
+     0.0000024526015099817805
+    ],
+    [
+     1796896800,
+     0.0000024354872695396393
+    ],
+    [
+     1796900400,
+     0.0000024047565969435963
+    ],
+    [
+     1796904000,
+     0.0000024499554565094925
+    ],
+    [
+     1796907600,
+     0.000002441134287817828
+    ],
+    [
+     1796911200,
+     0.0000022096710851149862
+    ],
+    [
+     1796914800,
+     0.0000017137037983010281
+    ],
+    [
+     1796918400,
+     0.0000016238217847432984
+    ],
+    [
+     1796922000,
+     0.0000014713911503591656
+    ],
+    [
+     1796925600,
+     0.0000015073882442049272
+    ],
+    [
+     1796932800,
+     0.000001380597447915931
+    ]
+   ],
+   "fromPeak": -0.9858261055520664,
+   "dead": true,
+   "kolCount": 2,
+   "buyUsd": 1918.9168045128324,
+   "sellUsd": 1028.7994582325332,
+   "firstIn": {
+    "name": "Limfork.eth",
+    "address": "BQVz7fQ1WsQmSTMY3umdPEPPTm1sdcBcX9sP7o6kPRmB",
+    "at": "2026-12-09T13:53:09Z",
+    "price": 0.000004321389325283268,
+    "tx": "3w9vmQRsiGpivFFUfuCP8MdmeraTcvgabihcwz374q2McX4BZmv3wbziKY3NDVBrzg5pgukZWSyahYVga5zTtf5F"
+   },
+   "rankedCount": 2,
+   "pool": "BM1fzZrMgy9rxX7s3kefimgq516KkG4j5Rrx3VTeBSXQ",
+   "firstOut": {
+    "name": "Limfork.eth",
+    "address": "BQVz7fQ1WsQmSTMY3umdPEPPTm1sdcBcX9sP7o6kPRmB",
+    "at": "2026-12-09T14:24:14Z",
+    "tx": "2KWuvPyHBdPTphhgRehWven7z4DKEPDwXwiwjSgqahacicSgU7TicmC7R8ZUi2fWqejr8v4U5sM2ae1cKtvcVVtX"
+   },
+   "boughtAfterFirstOut": [],
+   "kols": [
+    {
+     "name": "Limfork.eth",
+     "address": "BQVz7fQ1WsQmSTMY3umdPEPPTm1sdcBcX9sP7o6kPRmB",
+     "firstBuy": "2026-12-09T13:53:09Z",
+     "firstBuyPrice": 0.000004321389325283268,
+     "buyUsd": 383,
+     "sellUsd": 724,
+     "firstSell": "2026-12-09T14:24:14Z",
+     "firstBuyTx": "3w9vmQRsiGpivFFUfuCP8MdmeraTcvgabihcwz374q2McX4BZmv3wbziKY3NDVBrzg5pgukZWSyahYVga5zTtf5F",
+     "firstSellTx": "2KWuvPyHBdPTphhgRehWven7z4DKEPDwXwiwjSgqahacicSgU7TicmC7R8ZUi2fWqejr8v4U5sM2ae1cKtvcVVtX",
+     "net": 341
+    },
+    {
+     "name": "West",
+     "address": "JDd3hy3gQn2V982mi1zqhNqUw1GfV2UL6g76STojCJPN",
+     "firstBuy": "2026-12-09T14:17:33Z",
+     "firstBuyPrice": 0.00004835803528865546,
+     "buyUsd": 1536,
+     "sellUsd": 305,
+     "firstSell": "2026-12-09T14:36:29Z",
+     "firstBuyTx": "5LcpChr94k2i8tGwH7bEG2RMW8UsxWLXaK8NoWSMM9Dz47XXmXpo1ftrF9k1eRX7N5XCAvWVMydbJpWxJxnrwvth",
+     "firstSellTx": "5sZEYdsbhQkNfdXeucjWWUEAjs7sY3DJXHXxXry1DbnR7mAU96h9uw97Qyu5A5TuwkxKfNHjZZXUuRkFrJLFxd4o",
+     "net": -1231
+    }
+   ]
+  },
+  {
+   "address": "CV8u678L71xAv21rGRjnaxvXkHsXvsb99w8z1NCNpump",
+   "symbol": "RUMORS",
+   "name": "Hearing Rumors",
+   "image": "https://assets.geckoterminal.com/62z6sv6734l41asknthss67wbbgx",
+   "price": 0.00002318957373,
+   "fdv": 22516.9425758926,
+   "liquidity": 7767.739464763635,
+   "launchpad": {
+    "graduation_percentage": 100,
+    "completed": true,
+    "completed_at": "2026-12-08T21:46:55.000Z",
+    "migrated_destination_pool_address": "FktzPPXejbQLNhbBQdqJyJbhmwMmcykzzMuLBpk5X7Gb"
+   },
+   "peak": 0.00037375900063818393,
+   "peakAt": "2026-12-08T23:00:00.000Z",
+   "spark": [
+    [
+     1796763600,
+     0.000091835138212251
+    ],
+    [
+     1796767200,
+     0.0001821620805559085
+    ],
+    [
+     1796770800,
+     0.00023874838596663888
+    ],
+    [
+     1796774400,
+     0.0002464708084059324
+    ],
+    [
+     1796778000,
+     0.0002441301911822566
+    ],
+    [
+     1796781600,
+     0.00023793660276236843
+    ],
+    [
+     1796785200,
+     0.0001984642600002171
+    ],
+    [
+     1796788800,
+     0.00011087660533140733
+    ],
+    [
+     1796792400,
+     0.00012289301427512248
+    ],
+    [
+     1796796000,
+     0.00014103590994055904
+    ],
+    [
+     1796799600,
+     0.00013587355542404777
+    ],
+    [
+     1796803200,
+     0.000059445661429227074
+    ],
+    [
+     1796806800,
+     0.000056339280520618274
+    ],
+    [
+     1796810400,
+     0.000058011731466908
+    ],
+    [
+     1796814000,
+     0.000047040049547328836
+    ],
+    [
+     1796817600,
+     0.000051257149934449195
+    ],
+    [
+     1796821200,
+     0.000053751461362510256
+    ],
+    [
+     1796824800,
+     0.00013741617137884123
+    ],
+    [
+     1796828400,
+     0.00013169020062708602
+    ],
+    [
+     1796832000,
+     0.00008785699281462288
+    ],
+    [
+     1796835600,
+     0.00007926291571106477
+    ],
+    [
+     1796839200,
+     0.00010421321687058425
+    ],
+    [
+     1796842800,
+     0.00009859911480125118
+    ],
+    [
+     1796846400,
+     0.00006530032327606374
+    ],
+    [
+     1796850000,
+     0.00004525841826902938
+    ],
+    [
+     1796853600,
+     0.00003114117882540471
+    ],
+    [
+     1796857200,
+     0.00002128907772013147
+    ],
+    [
+     1796860800,
+     0.00002298912423779175
+    ],
+    [
+     1796864400,
+     0.00002461543652711782
+    ],
+    [
+     1796868000,
+     0.000022604205397193325
+    ],
+    [
+     1796871600,
+     0.000019699159766248553
+    ],
+    [
+     1796875200,
+     0.000021825128651967645
+    ],
+    [
+     1796878800,
+     0.000024852981551378803
+    ],
+    [
+     1796882400,
+     0.00002347287452989533
+    ],
+    [
+     1796886000,
+     0.00002015127484618544
+    ],
+    [
+     1796889600,
+     0.000022168484353528353
+    ],
+    [
+     1796893200,
+     0.000023474588707377456
+    ],
+    [
+     1796896800,
+     0.00002271487265303068
+    ],
+    [
+     1796900400,
+     0.000027418176871433004
+    ],
+    [
+     1796904000,
+     0.000022705188393635727
+    ],
+    [
+     1796907600,
+     0.00002027713408796993
+    ],
+    [
+     1796911200,
+     0.00002000181258617791
+    ],
+    [
+     1796914800,
+     0.000017730916104109565
+    ],
+    [
+     1796918400,
+     0.000016267761158867775
+    ],
+    [
+     1796922000,
+     0.00001555337385045155
+    ],
+    [
+     1796925600,
+     0.000022327415026209036
+    ],
+    [
+     1796929200,
+     0.000021077147695079997
+    ],
+    [
+     1796932800,
+     0.000023189573730670534
+    ]
+   ],
+   "fromPeak": -0.9379558119258549,
+   "dead": true,
+   "kolCount": 2,
+   "buyUsd": 1651.1486813630668,
+   "sellUsd": 5564.703678787657,
+   "firstIn": {
+    "name": "gr3g",
+    "address": "J23qr98GjGJJqKq9CBEnyRhHbmkaVxtTJNNxKu597wsA",
+    "at": "2026-12-08T21:46:55Z",
+    "price": 0.00002426094934509557,
+    "tx": "3YFj8cqTho9RWXEnQ2vziJYZV28c8RGAVVpCHXcXcHbMZmC2ayGBKDYtNxwvZtyhs629zRPYtXUtubPMk6pjMZ42"
+   },
+   "rankedCount": 2,
+   "pool": "FktzPPXejbQLNhbBQdqJyJbhmwMmcykzzMuLBpk5X7Gb",
+   "firstOut": {
+    "name": "gr3g",
+    "address": "J23qr98GjGJJqKq9CBEnyRhHbmkaVxtTJNNxKu597wsA",
+    "at": "2026-12-08T23:43:18Z",
+    "tx": "4KiTBYPCmVYmqyoqjCp9wArCWhSBGZo41GPYgpjWYB3aXJ4w6HMzoG1NtwAwuJnPtL4kwi4T5oJ8UD7cxW3CuQgn"
+   },
+   "boughtAfterFirstOut": [
+    "Schoen"
+   ],
+   "kols": [
+    {
+     "name": "gr3g",
+     "address": "J23qr98GjGJJqKq9CBEnyRhHbmkaVxtTJNNxKu597wsA",
+     "firstBuy": "2026-12-08T21:46:55Z",
+     "firstBuyPrice": 0.00002426094934509557,
+     "buyUsd": 409,
+     "sellUsd": 4236,
+     "firstSell": "2026-12-08T23:43:18Z",
+     "firstBuyTx": "3YFj8cqTho9RWXEnQ2vziJYZV28c8RGAVVpCHXcXcHbMZmC2ayGBKDYtNxwvZtyhs629zRPYtXUtubPMk6pjMZ42",
+     "firstSellTx": "4KiTBYPCmVYmqyoqjCp9wArCWhSBGZo41GPYgpjWYB3aXJ4w6HMzoG1NtwAwuJnPtL4kwi4T5oJ8UD7cxW3CuQgn",
+     "net": 3828
+    },
+    {
+     "name": "Schoen",
+     "address": "5hAgYC8TJCcEZV7LTXAzkTrm7YL29YXyQQJPCNrG84zM",
+     "firstBuy": "2026-12-09T15:06:11Z",
+     "firstBuyPrice": 0.0001194617777745927,
+     "buyUsd": 1243,
+     "sellUsd": 1328,
+     "firstSell": "2026-12-09T19:22:59Z",
+     "firstBuyTx": "5jnxZDfvVRoxBadoU7jmHUYNbiVe2ttpeq48epcpjGb9iU1LQyZtvQARD18Yn8QXy8bsCbR5AgAFL52VuyoYJjbJ",
+     "firstSellTx": "3BXx5idjmyMpqyttYJugjugcNvUUECZhUzDyEvYJMpLEw7o669Xxk94XpCFBsU24P6eEsbZqudDXfCqWYKot2ftJ",
+     "net": 86
+    }
+   ]
+  },
+  {
+   "address": "Ee7bXdJtTHtbHGQbQePLGcLKyiF5dVkr3Go62Ptxpump",
+   "symbol": "Mittens",
+   "name": "Mittens",
+   "image": "https://assets.geckoterminal.com/wk9c49ssysjme9x2xtqw757s83n0",
+   "price": 0.00001368441584,
+   "fdv": 13090.5717516281,
+   "liquidity": 3863.094510619721,
+   "launchpad": {
+    "graduation_percentage": 100,
+    "completed": true,
+    "completed_at": "2026-12-09T18:37:49.000Z",
+    "migrated_destination_pool_address": "HkGWFKtPV5nyNLDxmBrp5reJKBj8PbaSN2S4RkuKgDUB"
+   },
+   "peak": 0.000053324997194696405,
+   "peakAt": "2026-12-09T19:00:00.000Z",
+   "spark": [
+    [
+     1796839200,
+     0.000026822589763171298
+    ],
+    [
+     1796842800,
+     0.00002858272868601339
+    ],
+    [
+     1796846400,
+     0.00002518358158732793
+    ],
+    [
+     1796850000,
+     0.00001588452901842826
+    ],
+    [
+     1796853600,
+     0.000014050111042056519
+    ],
+    [
+     1796857200,
+     0.000009355817122657
+    ],
+    [
+     1796860800,
+     0.000008413721518845656
+    ],
+    [
+     1796864400,
+     0.00001038825968373959
+    ],
+    [
+     1796868000,
+     0.00001980804411756592
+    ],
+    [
+     1796871600,
+     0.000012566211787665972
+    ],
+    [
+     1796875200,
+     0.000012596577752979696
+    ],
+    [
+     1796878800,
+     0.000013182744352900504
+    ],
+    [
+     1796882400,
+     0.000011336722701505853
+    ],
+    [
+     1796886000,
+     0.000012290959767289848
+    ],
+    [
+     1796889600,
+     0.000011294972588036635
+    ],
+    [
+     1796893200,
+     0.000009787892397119166
+    ],
+    [
+     1796896800,
+     0.000010891226836708525
+    ],
+    [
+     1796900400,
+     0.000010133588905850705
+    ],
+    [
+     1796904000,
+     0.000009026078849791266
+    ],
+    [
+     1796907600,
+     0.00001094472580845123
+    ],
+    [
+     1796911200,
+     0.000013553305909027205
+    ],
+    [
+     1796914800,
+     0.00002375201826647382
+    ],
+    [
+     1796918400,
+     0.000015664797260363862
+    ],
+    [
+     1796922000,
+     0.000016463408074861484
+    ],
+    [
+     1796925600,
+     0.000017544021864373474
+    ],
+    [
+     1796929200,
+     0.000014692957413493782
+    ],
+    [
+     1796932800,
+     0.000013684415841269991
+    ]
+   ],
+   "fromPeak": -0.7433770921724301,
+   "dead": false,
+   "kolCount": 2,
+   "buyUsd": 1519.0311369668646,
+   "sellUsd": 1373.7443177605571,
+   "firstIn": {
+    "name": "Schoen",
+    "address": "5hAgYC8TJCcEZV7LTXAzkTrm7YL29YXyQQJPCNrG84zM",
+    "at": "2026-12-09T18:44:16Z",
+    "price": 0.000024972680910388275,
+    "tx": "LJcSUSiM4o1wAaiXnbztmbQ9TA6WNFnVtizjCLCQxRW2huTiGs588sfCBYR5f9wNTkfP1J4mo5AdHFRXvytBfta"
+   },
+   "rankedCount": 2,
+   "pool": "HkGWFKtPV5nyNLDxmBrp5reJKBj8PbaSN2S4RkuKgDUB",
+   "firstOut": {
+    "name": "Schoen",
+    "address": "5hAgYC8TJCcEZV7LTXAzkTrm7YL29YXyQQJPCNrG84zM",
+    "at": "2026-12-09T19:12:43Z",
+    "tx": "2ZeNtP7petPtVhGrj9jrfQwsPmJYjGUFjsCTkhVCobayyePhjmH83HwQmE1H2zyiuEihhw72icJGv5Ban6FPSriF"
+   },
+   "boughtAfterFirstOut": [
+    "slingoor"
+   ],
+   "kols": [
+    {
+     "name": "Schoen",
+     "address": "5hAgYC8TJCcEZV7LTXAzkTrm7YL29YXyQQJPCNrG84zM",
+     "firstBuy": "2026-12-09T18:44:16Z",
+     "firstBuyPrice": 0.000024972680910388275,
+     "buyUsd": 487,
+     "sellUsd": 434,
+     "firstSell": "2026-12-09T19:12:43Z",
+     "firstBuyTx": "LJcSUSiM4o1wAaiXnbztmbQ9TA6WNFnVtizjCLCQxRW2huTiGs588sfCBYR5f9wNTkfP1J4mo5AdHFRXvytBfta",
+     "firstSellTx": "2ZeNtP7petPtVhGrj9jrfQwsPmJYjGUFjsCTkhVCobayyePhjmH83HwQmE1H2zyiuEihhw72icJGv5Ban6FPSriF",
+     "net": -53
+    },
+    {
+     "name": "slingoor",
+     "address": "5YRgrP3mjGzrzirYYN5HAQH19cTYREYwGxW6XRJQUzij",
+     "firstBuy": "2026-12-09T19:19:21Z",
+     "firstBuyPrice": 0.00003867930659831784,
+     "buyUsd": 1032,
+     "sellUsd": 940,
+     "firstSell": "2026-12-09T19:19:28Z",
+     "firstBuyTx": "2CHB7kf8D7DuokRCoKFywdSH2G3sWfnw25CEY4WtXvKF1CPprJgtn5iDZKUixsovjEYSFnCyWhR8yw7e7Gzfy6DU",
+     "firstSellTx": "32u7dawoaoyKfxjMEfTewBVkw54Q2NK1McTFtNgw4Rn3cZRZ6cQaZ2FTcT5LNr8xrhZATNfpV5SBvZk9VSzs1xUg",
+     "net": -93
+    }
+   ]
+  },
+  {
+   "address": "GgCNXN9GyG3gqjo9pxczByc998QxD31gK9nXJZfrpump",
+   "symbol": "NEURAWORLD",
+   "name": "neuraworld",
+   "image": "https://assets.geckoterminal.com/tppkt8ahr0e4gxygt1e0i609tba7",
+   "price": 0.000001208442836,
+   "fdv": 1208.4428358191,
+   "liquidity": 975.8792386876082,
+   "launchpad": {
+    "graduation_percentage": 100,
+    "completed": true,
+    "completed_at": "2026-12-10T17:59:46.000Z",
+    "migrated_destination_pool_address": "CU3ibrG1LxLwpCD9R9QxeKyxyLsrVkeKaHuS1ThKEBEc"
+   },
+   "peak": 0.00002790823646088147,
+   "peakAt": "2026-12-10T18:00:00.000Z",
+   "spark": [
+    [
+     1796922000,
+     0.000024830774140630907
+    ],
+    [
+     1796925600,
+     0.0000012416574135945433
+    ],
+    [
+     1796929200,
+     0.0000012255015249328698
+    ],
+    [
+     1796932800,
+     0.0000012084428358191141
+    ]
+   ],
+   "fromPeak": -0.9566994196249607,
+   "dead": true,
+   "kolCount": 2,
+   "buyUsd": 1379.4118937758676,
+   "sellUsd": 1320.2102510205207,
+   "firstIn": {
+    "name": "decu",
+    "address": "4vw54BmAogeRV3vPKWyFet5yf8DTLcREzdSzx4rw9Ud9",
+    "at": "2026-12-10T17:51:09Z",
+    "price": 0.000009645591045171007,
+    "tx": "2Crqqm7XApgidmoziiN4oosc3ZHfjg3afcoa2EKUQjvT8Wnb4dVWsNmh3TQtpakrQtEnCa8gjdmWgCKdUt5RvwgK"
+   },
+   "rankedCount": 2,
+   "pool": "CU3ibrG1LxLwpCD9R9QxeKyxyLsrVkeKaHuS1ThKEBEc",
+   "firstOut": {
+    "name": "Limfork.eth",
+    "address": "BQVz7fQ1WsQmSTMY3umdPEPPTm1sdcBcX9sP7o6kPRmB",
+    "at": "2026-12-10T17:51:45Z",
+    "tx": "4JdtKLVEWd7aKEewSudFSA99jT3mVY3dTQmRf1mu7tFecLzXxZBzP3iiQoJFNDV1XJksvboHR8Fm8fivBK7oYebm"
+   },
+   "boughtAfterFirstOut": [],
+   "kols": [
+    {
+     "name": "decu",
+     "address": "4vw54BmAogeRV3vPKWyFet5yf8DTLcREzdSzx4rw9Ud9",
+     "firstBuy": "2026-12-10T17:51:09Z",
+     "firstBuyPrice": 0.000009645591045171007,
+     "buyUsd": 464,
+     "sellUsd": 336,
+     "firstSell": "2026-12-10T17:52:17Z",
+     "firstBuyTx": "2Crqqm7XApgidmoziiN4oosc3ZHfjg3afcoa2EKUQjvT8Wnb4dVWsNmh3TQtpakrQtEnCa8gjdmWgCKdUt5RvwgK",
+     "firstSellTx": "2e4NFBJhU5feuFwsDtKCesrH7nMcQ7fUUrecL1mwKjNq8n6tik2z1xiExA4LTFAmppthQmfRxYfXSCX6CY3oR9pY",
+     "net": -128
+    },
+    {
+     "name": "Limfork.eth",
+     "address": "BQVz7fQ1WsQmSTMY3umdPEPPTm1sdcBcX9sP7o6kPRmB",
+     "firstBuy": "2026-12-10T17:51:42Z",
+     "firstBuyPrice": 0.000010220377256365928,
+     "buyUsd": 915,
+     "sellUsd": 984,
+     "firstSell": "2026-12-10T17:51:45Z",
+     "firstBuyTx": "2WgKiNMHFfWpwDYHH9K1DpLv7AXgCkGKio2s27THdUFSa1GMicL1bFgm415cdTPKPSHEqbbyr5isP8kQi1TSLame",
+     "firstSellTx": "4JdtKLVEWd7aKEewSudFSA99jT3mVY3dTQmRf1mu7tFecLzXxZBzP3iiQoJFNDV1XJksvboHR8Fm8fivBK7oYebm",
+     "net": 69
+    }
+   ]
+  },
+  {
+   "address": "aQfFnsFT9f2JmjbeKVbmz2vkEAhaHtctm4TJRAMpump",
+   "symbol": "NRLS",
+   "name": "Neuralese.gg",
+   "image": "https://assets.geckoterminal.com/u5a2kz8fcdzp7q0mrccnw9522w1p",
+   "price": 0.000001277929848,
+   "fdv": 1185.2067620421,
+   "liquidity": 1160.2182648900882,
+   "launchpad": {
+    "graduation_percentage": 100,
+    "completed": true,
+    "completed_at": "2026-12-09T22:51:22.000Z",
+    "migrated_destination_pool_address": "KK3ZFB3i22iqu7gY5JG8KNz1pq2UELmXnqJT4QwNxyC"
+   },
+   "peak": 0.00003719246553742862,
+   "peakAt": "2026-12-09T22:00:00.000Z",
+   "spark": [
+    [
+     1796853600,
+     0.000008028129702151827
+    ],
+    [
+     1796857200,
+     0.000002228262925494596
+    ],
+    [
+     1796860800,
+     0.0000018608583916194252
+    ],
+    [
+     1796864400,
+     0.0000017653177221439644
+    ],
+    [
+     1796868000,
+     0.0000017544217986485725
+    ],
+    [
+     1796871600,
+     0.000001747002257310811
+    ],
+    [
+     1796878800,
+     0.0000017490341772293895
+    ],
+    [
+     1796889600,
+     0.0000016760370923760926
+    ],
+    [
+     1796904000,
+     0.0000016322835010397735
+    ],
+    [
+     1796922000,
+     0.000001423887771007581
+    ],
+    [
+     1796925600,
+     0.0000012830021404438634
+    ],
+    [
+     1796929200,
+     0.0000012779298482659477
+    ]
+   ],
+   "fromPeak": -0.9656400878636573,
+   "dead": true,
+   "kolCount": 2,
+   "buyUsd": 1201.5235213994947,
+   "sellUsd": 803.458483619365,
+   "firstIn": {
+    "name": "decu",
+    "address": "4vw54BmAogeRV3vPKWyFet5yf8DTLcREzdSzx4rw9Ud9",
+    "at": "2026-12-09T22:51:53Z",
+    "price": 0.000027689475879736938,
+    "tx": "2SPgwqesjhGQQXrLKFDMZxmhEaMkpks4jN8frK4728n57gNjG9oW68RMucwkdatoJhsyg6EAK1rZipxa2RuuYpL7"
+   },
+   "rankedCount": 2,
+   "pool": "KK3ZFB3i22iqu7gY5JG8KNz1pq2UELmXnqJT4QwNxyC",
+   "firstOut": {
+    "name": "decu",
+    "address": "4vw54BmAogeRV3vPKWyFet5yf8DTLcREzdSzx4rw9Ud9",
+    "at": "2026-12-09T22:53:43Z",
+    "tx": "3TiRhZ8u4nMxkWhw8kRYpMTHQ13LgwjHygiqqyNsf1fMqwQXvaYLcebdaetTXdL4v49m17BLZsJwJA7qvEWJkPdT"
+   },
+   "boughtAfterFirstOut": [],
+   "kols": [
+    {
+     "name": "decu",
+     "address": "4vw54BmAogeRV3vPKWyFet5yf8DTLcREzdSzx4rw9Ud9",
+     "firstBuy": "2026-12-09T22:51:53Z",
+     "firstBuyPrice": 0.000027689475879736938,
+     "buyUsd": 337,
+     "sellUsd": 233,
+     "firstSell": "2026-12-09T22:53:43Z",
+     "firstBuyTx": "2SPgwqesjhGQQXrLKFDMZxmhEaMkpks4jN8frK4728n57gNjG9oW68RMucwkdatoJhsyg6EAK1rZipxa2RuuYpL7",
+     "firstSellTx": "3TiRhZ8u4nMxkWhw8kRYpMTHQ13LgwjHygiqqyNsf1fMqwQXvaYLcebdaetTXdL4v49m17BLZsJwJA7qvEWJkPdT",
+     "net": -104
+    },
+    {
+     "name": "West",
+     "address": "JDd3hy3gQn2V982mi1zqhNqUw1GfV2UL6g76STojCJPN",
+     "firstBuy": "2026-12-09T22:52:05Z",
+     "firstBuyPrice": 0.000027234364103679306,
+     "buyUsd": 864,
+     "sellUsd": 570,
+     "firstSell": "2026-12-09T22:55:02Z",
+     "firstBuyTx": "4z5qvbThtcgEqmt3gFnh6ETBAgAs1ssoSPUBusGYk9uB6VqVNREnT7i3hAFxZkUeyeSgSjUSB4AC6FN5f7Vkac27",
+     "firstSellTx": "39JNWzACFbhTvJPg9B5QiVhvQrBN6Pn6WzKxHJt3R8WXWiKFxCeaRfAMr5puuWrEc4gNiwQXNh7Yqoj4T7W6sjsL",
+     "net": -294
+    }
+   ]
+  },
+  {
+   "address": "6tobGTv2DcKMiFULs5snCKJiZ59qpHwMKum4a27ppump",
+   "symbol": "durio",
+   "name": "durio amudei",
+   "image": "https://assets.geckoterminal.com/2qe7f5q5jgi1upqfboafgkhzt6gr",
+   "price": 0.00001005667434,
+   "fdv": 10034.4284244056,
+   "liquidity": 3423.0341764218756,
+   "launchpad": {
+    "graduation_percentage": 100,
+    "completed": true,
+    "completed_at": "2026-12-10T15:04:33.000Z",
+    "migrated_destination_pool_address": "6oyuQiPzv1Zgsm6A6Mn6o8Y1f6FZZywJidbkJbgwWHJ1"
+   },
+   "peak": 0.00012829801130682323,
+   "peakAt": "2026-12-10T15:00:00.000Z",
+   "spark": [
+    [
+     1796914800,
+     0.00007947870782581119
+    ],
+    [
+     1796918400,
+     0.000015726616637355433
+    ],
+    [
+     1796922000,
+     0.000007280205036784243
+    ],
+    [
+     1796925600,
+     0.000008252850418526277
+    ],
+    [
+     1796929200,
+     0.000013761908760735697
+    ],
+    [
+     1796932800,
+     0.00001005667433852242
+    ]
+   ],
+   "fromPeak": -0.9216147293511076,
+   "dead": true,
+   "kolCount": 2,
+   "buyUsd": 1189.1292480686263,
+   "sellUsd": 2327.6522351134686,
+   "firstIn": {
+    "name": "Wugi",
+    "address": "862TYSvRYoiHAK3F3WwTRYAfuGiQaGdxedN9AGvRGWo2",
+    "at": "2026-12-10T14:59:45Z",
+    "price": 0.000002493653950313967,
+    "tx": "4efnmJQpa54RcvYdVwDekR3bnTzPFXxdTuQPLfJxxUqFoJqxAfJqiZYLtQHU7CEYw1EnKK47AMnBRvz4RcG1ZaQB"
+   },
+   "rankedCount": 2,
+   "pool": "6oyuQiPzv1Zgsm6A6Mn6o8Y1f6FZZywJidbkJbgwWHJ1",
+   "firstOut": {
+    "name": "Wugi",
+    "address": "862TYSvRYoiHAK3F3WwTRYAfuGiQaGdxedN9AGvRGWo2",
+    "at": "2026-12-10T14:59:46Z",
+    "tx": "3CUC3edefG3u87bFjLpQ6SfUmNgeKeCyWfVjhgP6gg7BU1ut9duf8ULpmsX2ZAw9wpEEga7kUutwtBosCvEHKzBP"
+   },
+   "boughtAfterFirstOut": [
+    "decu"
+   ],
+   "kols": [
+    {
+     "name": "Wugi",
+     "address": "862TYSvRYoiHAK3F3WwTRYAfuGiQaGdxedN9AGvRGWo2",
+     "firstBuy": "2026-12-10T14:59:45Z",
+     "firstBuyPrice": 0.000002493653950313967,
+     "buyUsd": 885,
+     "sellUsd": 1987,
+     "firstSell": "2026-12-10T14:59:46Z",
+     "firstBuyTx": "4efnmJQpa54RcvYdVwDekR3bnTzPFXxdTuQPLfJxxUqFoJqxAfJqiZYLtQHU7CEYw1EnKK47AMnBRvz4RcG1ZaQB",
+     "firstSellTx": "3CUC3edefG3u87bFjLpQ6SfUmNgeKeCyWfVjhgP6gg7BU1ut9duf8ULpmsX2ZAw9wpEEga7kUutwtBosCvEHKzBP",
+     "net": 1102
+    },
+    {
+     "name": "decu",
+     "address": "4vw54BmAogeRV3vPKWyFet5yf8DTLcREzdSzx4rw9Ud9",
+     "firstBuy": "2026-12-10T19:18:28Z",
+     "firstBuyPrice": 0.000028308093292484836,
+     "buyUsd": 305,
+     "sellUsd": 341,
+     "firstSell": "2026-12-10T19:18:42Z",
+     "firstBuyTx": "BmrAr7LSVSU2wyR5dh6tNmxWzbgb7BV959mk84YUH6t3uhrPzsTKZbCjt6B3sBgrSduVuEMnADViDDSGTWWhTrW",
+     "firstSellTx": "2sL9GgJUmMLbZ52Hf9uHrAQZ3pHFx1BNJESjh3qk1G5NtfQs8Gn4fZsHrUu1Z6ZPCfp15dhWhRcs3bSXyCsz4LLC",
+     "net": 36
+    }
+   ]
+  },
+  {
+   "address": "7NxdfEykeCzJc6Xipb7pLeG1VprAwdu46BEDA6dKpump",
+   "symbol": "PILLHEADS",
+   "name": "pillheads",
+   "image": "https://assets.geckoterminal.com/n0xg56goajhnaxvl41ms6uhmwzjq",
+   "price": 0.000003034450393,
+   "fdv": 3034.450393,
+   "liquidity": 2427.59518435352,
+   "launchpad": {
+    "graduation_percentage": 0.01,
+    "completed": false,
+    "completed_at": null,
+    "migrated_destination_pool_address": null
+   },
+   "peak": 0.000027923891906781822,
+   "peakAt": "2026-12-08T18:00:00.000Z",
+   "spark": [
+    [
+     1796752800,
+     0.0000030929244479337428
+    ],
+    [
+     1796756400,
+     0.0000031223717013892753
+    ],
+    [
+     1796760000,
+     0.000003034450393395278
+    ]
+   ],
+   "fromPeak": -0.8913313945230167,
+   "dead": false,
+   "kolCount": 2,
+   "buyUsd": 1100.7291107739807,
+   "sellUsd": 993.2492588015419,
+   "firstIn": {
+    "name": "Megga",
+    "address": "H31vEBxSJk1nQdUN11qZgZyhScyShhscKhvhZZU3dQoU",
+    "at": "2026-12-08T18:46:18Z",
+    "price": 0.000014972474416531203,
+    "tx": "3TdFsr7KkHyGKAr7nrK94avsBX2KbVfZRDvtLrF9RyGkQTQpgDAHhQe4HfqYab8bte7RMEGrEJHFPHB1QEo6wbmB"
+   },
+   "rankedCount": 2,
+   "pool": "Bt5uosU9T7g4xR31rWUmtJj2QtzYvgcCZ2nMbKJNjths",
+   "firstOut": {
+    "name": "Limfork.eth",
+    "address": "BQVz7fQ1WsQmSTMY3umdPEPPTm1sdcBcX9sP7o6kPRmB",
+    "at": "2026-12-08T18:46:26Z",
+    "tx": "dr3ewpU3iCeYZttySYZPfca4rrMqEzKVN9tpVUZCwyH79NStH45NhVXZwvkHLfCgH2LBLwTK2b2Mi2s7QmYXBpS"
+   },
+   "boughtAfterFirstOut": [],
+   "kols": [
+    {
+     "name": "Megga",
+     "address": "H31vEBxSJk1nQdUN11qZgZyhScyShhscKhvhZZU3dQoU",
+     "firstBuy": "2026-12-08T18:46:18Z",
+     "firstBuyPrice": 0.000014972474416531203,
+     "buyUsd": 259,
+     "sellUsd": 207,
+     "firstSell": "2026-12-08T18:47:16Z",
+     "firstBuyTx": "3TdFsr7KkHyGKAr7nrK94avsBX2KbVfZRDvtLrF9RyGkQTQpgDAHhQe4HfqYab8bte7RMEGrEJHFPHB1QEo6wbmB",
+     "firstSellTx": "5ENQ5p6gC1RpgWG9jM5VKxj76xfcZXWTkRR2M9vSp9Y9objibY2BkMKsaHC6mRNseikh2QYT84vk229VBJSXJUbW",
+     "net": -52
+    },
+    {
+     "name": "Limfork.eth",
+     "address": "BQVz7fQ1WsQmSTMY3umdPEPPTm1sdcBcX9sP7o6kPRmB",
+     "firstBuy": "2026-12-08T18:46:20Z",
+     "firstBuyPrice": 0.000018755559397049474,
+     "buyUsd": 842,
+     "sellUsd": 786,
+     "firstSell": "2026-12-08T18:46:26Z",
+     "firstBuyTx": "2skyw2yNaY3MHPckmmF51bqtR9gEBWDsVhh7KPLM9HaengQY59MgNFBHZP4vCoNu8Ud5xruinhTV9gdyV8j71Q2m",
+     "firstSellTx": "dr3ewpU3iCeYZttySYZPfca4rrMqEzKVN9tpVUZCwyH79NStH45NhVXZwvkHLfCgH2LBLwTK2b2Mi2s7QmYXBpS",
+     "net": -56
+    }
+   ]
+  },
+  {
+   "address": "4tRE6csJ1nwRWCZ41GHLyFf49comJePogpbCSnaFpump",
+   "symbol": "bob",
+   "name": "fat belly bob",
+   "image": "https://assets.geckoterminal.com/kanrsbmb64d22ji7uew4bssg0ota",
+   "price": 0.000002040942814,
+   "fdv": 1929.3864449955,
+   "liquidity": 1476.9654527283021,
+   "launchpad": {
+    "graduation_percentage": 100,
+    "completed": true,
+    "completed_at": "2026-12-09T16:14:28.000Z",
+    "migrated_destination_pool_address": "CpdDKdL7fp4V1eKKHGkHm5L8WAWSz2BvPZw7hhnjJTJc"
+   },
+   "peak": 0.00003523378387529942,
+   "peakAt": "2026-12-09T16:00:00.000Z",
+   "spark": [
+    [
+     1796832000,
+     0.0000014496728615186353
+    ],
+    [
+     1796835600,
+     0.0000013838745497194415
+    ],
+    [
+     1796839200,
+     0.0000013845343343012372
+    ],
+    [
+     1796846400,
+     0.00000136410106226049
+    ],
+    [
+     1796853600,
+     0.0000013713413395344816
+    ],
+    [
+     1796857200,
+     0.0000013663445976633012
+    ],
+    [
+     1796864400,
+     0.0000013466329242784178
+    ],
+    [
+     1796868000,
+     0.0000013387894122458697
+    ],
+    [
+     1796875200,
+     0.0000013237320009602662
+    ],
+    [
+     1796878800,
+     0.0000013181562928582025
+    ],
+    [
+     1796889600,
+     0.0000012994572889761045
+    ],
+    [
+     1796893200,
+     0.000001285309216867325
+    ],
+    [
+     1796918400,
+     0.000001277295526654502
+    ],
+    [
+     1796922000,
+     0.0000012757400555546766
+    ],
+    [
+     1796925600,
+     0.0000012748588232438626
+    ],
+    [
+     1796929200,
+     0.0000018673555429464051
+    ],
+    [
+     1796932800,
+     0.0000021466646126566454
+    ]
+   ],
+   "fromPeak": -0.9420742653918929,
+   "dead": true,
+   "kolCount": 2,
+   "buyUsd": 1091.4319809851327,
+   "sellUsd": 505.7319989074273,
+   "firstIn": {
+    "name": "Limfork.eth",
+    "address": "BQVz7fQ1WsQmSTMY3umdPEPPTm1sdcBcX9sP7o6kPRmB",
+    "at": "2026-12-09T16:14:41Z",
+    "price": 0.000026319092964574423,
+    "tx": "grVeg8z9eQDGMgCGCuBHqHsG6YTkYuTqYwtBqdwddDKtSxEDwjf8xunYPAdxusGviwQ1P6kz5FEke5af28YWttt"
+   },
+   "rankedCount": 2,
+   "pool": "CpdDKdL7fp4V1eKKHGkHm5L8WAWSz2BvPZw7hhnjJTJc",
+   "firstOut": {
+    "name": "Limfork.eth",
+    "address": "BQVz7fQ1WsQmSTMY3umdPEPPTm1sdcBcX9sP7o6kPRmB",
+    "at": "2026-12-09T16:14:42Z",
+    "tx": "44K21Qm9KVortQWjRJPWFCNkJHEt2crxm56WipTkFk5YV9UuUwFUeJPzWPCjSXrj5S9nEgWoDmoHQUpnJGfUcpQN"
+   },
+   "boughtAfterFirstOut": [
+    "West"
+   ],
+   "kols": [
+    {
+     "name": "Limfork.eth",
+     "address": "BQVz7fQ1WsQmSTMY3umdPEPPTm1sdcBcX9sP7o6kPRmB",
+     "firstBuy": "2026-12-09T16:14:41Z",
+     "firstBuyPrice": 0.000026319092964574423,
+     "buyUsd": 906,
+     "sellUsd": 372,
+     "firstSell": "2026-12-09T16:14:42Z",
+     "firstBuyTx": "grVeg8z9eQDGMgCGCuBHqHsG6YTkYuTqYwtBqdwddDKtSxEDwjf8xunYPAdxusGviwQ1P6kz5FEke5af28YWttt",
+     "firstSellTx": "44K21Qm9KVortQWjRJPWFCNkJHEt2crxm56WipTkFk5YV9UuUwFUeJPzWPCjSXrj5S9nEgWoDmoHQUpnJGfUcpQN",
+     "net": -534
+    },
+    {
+     "name": "West",
+     "address": "JDd3hy3gQn2V982mi1zqhNqUw1GfV2UL6g76STojCJPN",
+     "firstBuy": "2026-12-09T16:27:42Z",
+     "firstBuyPrice": 0.0000041220623695492865,
+     "buyUsd": 185,
+     "sellUsd": 134,
+     "firstSell": "2026-12-09T16:29:21Z",
+     "firstBuyTx": "CUCeq1WgwXrnqjhLT7Jd24VHWA3TVnHbepDzBkZoi346TYAGuNJSPLnS8f4wRw48rBGnDMSb98Hphy82hsLFqUA",
+     "firstSellTx": "2JdJsisJ2eoBPpMFYp5LW4q2AvkeKNQBqiGiPNxe112JG2uYQXu33VNEGp4oDXxPfBCS3ejhmFhffFqidpZFiJtC",
+     "net": -52
+    }
+   ]
+  },
+  {
+   "address": "28zAkNxA9LSK5Jxi4zrNs4QDNoFb5RvrNQEeB7Ujpump",
+   "symbol": "Retail",
+   "name": "Retail",
+   "image": "https://assets.geckoterminal.com/s1rja3l57pkydk9uenyun53ntiyc",
+   "price": 0.000005536717161,
+   "fdv": 5361.593882506,
+   "liquidity": 7962.441274704642,
+   "launchpad": {
+    "graduation_percentage": 100,
+    "completed": true,
+    "completed_at": "2026-12-09T04:27:22.000Z",
+    "migrated_destination_pool_address": "B1ZSDPkDMF6pzKtaPXShqSEkrekBPcPXcSn565cXEMFe"
+   },
+   "peak": 0.0002846605108382954,
+   "peakAt": "2026-12-09T05:00:00.000Z",
+   "spark": [
+    [
+     1796788800,
+     0.00015575808024623165
+    ],
+    [
+     1796792400,
+     0.00016762618273362298
+    ],
+    [
+     1796796000,
+     0.000019886171980701618
+    ],
+    [
+     1796799600,
+     0.000011230415011172539
+    ],
+    [
+     1796803200,
+     0.000013378070632903788
+    ],
+    [
+     1796806800,
+     0.000014574296155216713
+    ],
+    [
+     1796810400,
+     0.000016607160936265957
+    ],
+    [
+     1796814000,
+     0.00001136548347812249
+    ],
+    [
+     1796817600,
+     0.000011256278322186174
+    ],
+    [
+     1796821200,
+     0.000010697037711398687
+    ],
+    [
+     1796824800,
+     0.000010586955950478913
+    ],
+    [
+     1796828400,
+     0.000010437328053350862
+    ],
+    [
+     1796832000,
+     0.000012320196785768964
+    ],
+    [
+     1796835600,
+     0.000013108157862681103
+    ],
+    [
+     1796839200,
+     0.000014231730788616627
+    ],
+    [
+     1796842800,
+     0.000012465385363771879
+    ],
+    [
+     1796846400,
+     0.000012783785809137784
+    ],
+    [
+     1796850000,
+     0.000012134980791113823
+    ],
+    [
+     1796853600,
+     0.000007686140777699858
+    ],
+    [
+     1796857200,
+     0.000008571640218001192
+    ],
+    [
+     1796860800,
+     0.000007041468431390015
+    ],
+    [
+     1796864400,
+     0.000006756835562986222
+    ],
+    [
+     1796868000,
+     0.000007341374401256693
+    ],
+    [
+     1796871600,
+     0.000007072912785583239
+    ],
+    [
+     1796875200,
+     0.000006618566200219587
+    ],
+    [
+     1796878800,
+     0.000006530396826093578
+    ],
+    [
+     1796882400,
+     0.000005390983238365163
+    ],
+    [
+     1796886000,
+     0.000006132693890576112
+    ],
+    [
+     1796889600,
+     0.000006712196163387448
+    ],
+    [
+     1796893200,
+     0.000007184959729559503
+    ],
+    [
+     1796896800,
+     0.000007097932630672809
+    ],
+    [
+     1796900400,
+     0.000007800822796291572
+    ],
+    [
+     1796904000,
+     0.00000665648462640803
+    ],
+    [
+     1796907600,
+     0.00000631027759725372
+    ],
+    [
+     1796911200,
+     0.000007331094831614896
+    ],
+    [
+     1796914800,
+     0.000006696376000902089
+    ],
+    [
+     1796918400,
+     0.000007552912026105531
+    ],
+    [
+     1796922000,
+     0.000007806490799914527
+    ],
+    [
+     1796925600,
+     0.000006513624318968044
+    ],
+    [
+     1796929200,
+     0.000005864434009506855
+    ],
+    [
+     1796932800,
+     0.00000553671716059608
+    ]
+   ],
+   "fromPeak": -0.9805497533019422,
+   "dead": true,
+   "kolCount": 2,
+   "buyUsd": 1068.8308298466736,
+   "sellUsd": 50.83758250620224,
+   "firstIn": {
+    "name": "gr3g",
+    "address": "J23qr98GjGJJqKq9CBEnyRhHbmkaVxtTJNNxKu597wsA",
+    "at": "2026-12-09T04:33:28Z",
+    "price": 0.00009077797745982336,
+    "tx": "2ArFx6xrmHvE4rvAtVxYGr8VAFENaaMNCXEFZeNg6YLSuFa4TCzG55MpqffFza6H8YP4ENsGqPQm1ZRkrqg4mT7T"
+   },
+   "rankedCount": 2,
+   "pool": "B1ZSDPkDMF6pzKtaPXShqSEkrekBPcPXcSn565cXEMFe",
+   "firstOut": {
+    "name": "Shawty",
+    "address": "387FRwow6MKDhSwuMULhKjqeXuxoBY4BbbaSntdk9LaH",
+    "at": "2026-12-09T05:14:37Z",
+    "tx": "Jc5hhhWHkFZTgc6W6gcV3Ef2Pe1UWFr3oGmjhK1qmdcou9qth9QgNU2uXSZdoVSd7b42Vdv6UCVhWLghKqgJaSb"
+   },
+   "boughtAfterFirstOut": [],
+   "kols": [
+    {
+     "name": "gr3g",
+     "address": "J23qr98GjGJJqKq9CBEnyRhHbmkaVxtTJNNxKu597wsA",
+     "firstBuy": "2026-12-09T04:33:28Z",
+     "firstBuyPrice": 0.00009077797745982336,
+     "buyUsd": 1010,
+     "sellUsd": 0,
+     "firstSell": null,
+     "firstBuyTx": "2ArFx6xrmHvE4rvAtVxYGr8VAFENaaMNCXEFZeNg6YLSuFa4TCzG55MpqffFza6H8YP4ENsGqPQm1ZRkrqg4mT7T",
+     "firstSellTx": null,
+     "net": -1010
+    },
+    {
+     "name": "Shawty",
+     "address": "387FRwow6MKDhSwuMULhKjqeXuxoBY4BbbaSntdk9LaH",
+     "firstBuy": "2026-12-09T05:11:42Z",
+     "firstBuyPrice": 0.00022803922486445874,
+     "buyUsd": 59,
+     "sellUsd": 51,
+     "firstSell": "2026-12-09T05:14:37Z",
+     "firstBuyTx": "pzRjr99zheBn1rNKYNHyDYT47byz6d5Y2ibuXBDjwNXTSDxXhpGZ8sTvXUSwV2anUYAGQF38sB6u8iTKZndy3xq",
+     "firstSellTx": "Jc5hhhWHkFZTgc6W6gcV3Ef2Pe1UWFr3oGmjhK1qmdcou9qth9QgNU2uXSZdoVSd7b42Vdv6UCVhWLghKqgJaSb",
+     "net": -8
+    }
+   ]
+  },
+  {
+   "address": "B2BwHn1YudkDCmK5x5znN69GHX2jkCZVRDDnXyYwpump",
+   "symbol": "HOLD",
+   "name": "Hard Fork Oversight And Limited",
+   "image": "https://assets.geckoterminal.com/b3sbebwg56rr28njaqquqdajptt1",
+   "price": 0.000002809876559,
+   "fdv": 2400.3047493014,
+   "liquidity": 2208.428401962074,
+   "launchpad": {
+    "graduation_percentage": null,
+    "completed": false,
+    "completed_at": null,
+    "migrated_destination_pool_address": null
+   },
+   "peak": 0.00007782162785673591,
+   "peakAt": "2026-12-09T21:00:00.000Z",
+   "spark": [
+    [
+     1796850000,
+     0.000007974756498571617
+    ],
+    [
+     1796853600,
+     0.000003244808093561366
+    ],
+    [
+     1796857200,
+     0.0000031544581389986137
+    ],
+    [
+     1796860800,
+     0.0000030841109356226995
+    ],
+    [
+     1796868000,
+     0.000002893103659915684
+    ],
+    [
+     1796922000,
+     0.0000028098765586825585
+    ]
+   ],
+   "fromPeak": -0.9638933721076514,
+   "dead": true,
+   "kolCount": 2,
+   "buyUsd": 1063.1205212928103,
+   "sellUsd": 843.5003607619839,
+   "firstIn": {
+    "name": "Schoen",
+    "address": "5hAgYC8TJCcEZV7LTXAzkTrm7YL29YXyQQJPCNrG84zM",
+    "at": "2026-12-09T21:35:13Z",
+    "price": 0.000042996392283389427,
+    "tx": "9bW8xiUBDfLiryUppTebJe5oa2apF6GbrGpsEZfQQkcrw1jS1qVZeWLtnLJaMc4tLh9R7Be95R7ayZeD4dY4reZ"
+   },
+   "rankedCount": 2,
+   "pool": "ArBQoC8f1mr6cZgcuX5fJGuRUULUDmcuW9GBxwDgxxpC",
+   "firstOut": {
+    "name": "Schoen",
+    "address": "5hAgYC8TJCcEZV7LTXAzkTrm7YL29YXyQQJPCNrG84zM",
+    "at": "2026-12-09T21:35:49Z",
+    "tx": "GEjCqrcyLBbX5vvyB5rJE6u9xy723W9GQJFu5jzfg985H92dDkp1sGAhdJGSnRbVGc45FWhyCqE12u7Lix7DVjt"
+   },
+   "boughtAfterFirstOut": [
+    "ban"
+   ],
+   "kols": [
+    {
+     "name": "Schoen",
+     "address": "5hAgYC8TJCcEZV7LTXAzkTrm7YL29YXyQQJPCNrG84zM",
+     "firstBuy": "2026-12-09T21:35:13Z",
+     "firstBuyPrice": 0.000042996392283389427,
+     "buyUsd": 912,
+     "sellUsd": 745,
+     "firstSell": "2026-12-09T21:35:49Z",
+     "firstBuyTx": "9bW8xiUBDfLiryUppTebJe5oa2apF6GbrGpsEZfQQkcrw1jS1qVZeWLtnLJaMc4tLh9R7Be95R7ayZeD4dY4reZ",
+     "firstSellTx": "GEjCqrcyLBbX5vvyB5rJE6u9xy723W9GQJFu5jzfg985H92dDkp1sGAhdJGSnRbVGc45FWhyCqE12u7Lix7DVjt",
+     "net": -167
+    },
+    {
+     "name": "ban",
+     "address": "EqiFgyNw6kgrmYstWyrP8VjKhka7XEmKTZzHSmwpr1Zb",
+     "firstBuy": "2026-12-09T21:35:51Z",
+     "firstBuyPrice": 0.000023031528195028948,
+     "buyUsd": 151,
+     "sellUsd": 98,
+     "firstSell": "2026-12-09T21:38:56Z",
+     "firstBuyTx": "5Z4zPsAo8JwvRJojkzQN8dzVbwVgG1b3rCFTcxBGU4oXTinCUa1v4uExDW6RvDBeVxpKR2xEvm8kjEc3aYQtivLK",
+     "firstSellTx": "2sM8L4b5zFzhwLKNMLMsXCo4xudtt69n4GDURJNhr2aXXmRQWP6wfd1fH8s1ZCFTtjAeLAHKdDirYxMt68NZQGNo",
+     "net": -52
+    }
+   ]
+  }
+ ]
+}

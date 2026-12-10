@@ -1,0 +1,9 @@
+.env
+.dev.vars
+node_modules/
+.wrangler/
+data/raw/
+data/roster/
+data/community/
+samples/
+*.log
