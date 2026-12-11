@@ -1,4 +1,4 @@
-// KOL profile: printer.fyi/kol/<x handle>. Who they are, their twin, a report card anyone can read in
+// KOL profile: recap.printer.fyi/kol/<x handle>. Who they are, their twin, a report card anyone can read in
 // five seconds, every wallet tied to them with a % match, their callout record, a card maker to share
 // any of it, and the community's comments.
 import { mountComments } from "./community.js";
@@ -23,6 +23,9 @@ function printerType(st) {
   return { name: "Discoverer", scene: "explorer" };
 }
 // Report card: a letter grade from public numbers, with one plain sentence each
+// 26% reads as "about 1 in 4", 70% as "about 7 in 10"
+const inN = (pct) => !pct ? "none of their calls doubled" : pct >= 50 ? `about ${Math.round(pct / 10)} in 10 calls doubled` : `about 1 in ${Math.max(2, Math.round(100 / pct))} calls doubled`;
+const ago = (iso) => { const m = (Date.now() - Date.parse(iso)) / 60e3; return m < 60 ? `${Math.max(1, Math.round(m))} min ago` : m < 48 * 60 ? `${Math.round(m / 60)} h ago` : new Date(iso).toLocaleDateString("en-US", { month: "short", day: "numeric" }); };
 const grade = (v, cuts) => { const L = ["A", "B", "C", "D"]; for (let i = 0; i < cuts.length; i++) if (v >= cuts[i]) return L[i]; return "F"; };
 
 function stats(id, p) {
@@ -37,7 +40,7 @@ function stats(id, p) {
 function reportCard(id, p) {
   const { c, extracted, hidden, perBuyer } = stats(id, p);
   const tiles = [];
-  if (c?.calls) tiles.push({ g: grade(c.twoX ?? 0, [60, 45, 30, 15]), big: `${Math.round(c.twoX ?? 0)}%`, label: "of their calls hit 2x", line: `about ${Math.round((c.twoX ?? 0) / 10)} in 10 calls doubled (${c.calls} calls)` });
+  if (c?.calls) tiles.push({ g: grade(c.twoX ?? 0, [60, 45, 30, 15]), big: `${Math.round(c.twoX ?? 0)}%`, label: "of their calls hit 2x", line: `${inN(c.twoX)} (${c.calls.toLocaleString("en-US")} calls)` });
   if (perBuyer != null) tiles.push({ g: grade(perBuyer, [5, 0, -5, -15]), big: usd(c.tailPnl24h), label: "people who bought after their calls, a day later", line: `${c.tailBuyers.toLocaleString("en-US")} buyers, about ${usd(perBuyer)} each`, bad: c.tailPnl24h < 0 });
   tiles.push({ big: String(id.wallets.length), label: `wallet${id.wallets.length === 1 ? "" : "s"} we can tie to them`, line: hidden ? `${hidden} found by following the money or trading patterns` : "only the ones they list publicly" });
   if (extracted) tiles.push({ big: usd(extracted), label: "their likely linked wallets sold within 30 min after the KOL's wallet bought", line: "estimate: wallets linked to them by trading patterns or money moving", bad: true });
@@ -131,8 +134,8 @@ async function drawSheet(animate) {
 
 async function act(what) {
   const { id } = STATE;
-  const link = `https://printer.fyi/kol/${id.x || id.key}`;
-  const text = `${STATE.customHead || STATE.headline}${id.x ? ` @${id.x}` : ""}\n\nthe on-chain record on printer.fyi:`;
+  const link = `https://recap.printer.fyi/kol/${id.x || id.key}`;
+  const text = `${STATE.customHead || STATE.headline}${id.x ? ` @${id.x}` : ""}\n\nthe on-chain record:`;
   if (what === "replay") return drawSheet(true);
   if (what === "link") { await navigator.clipboard.writeText(link); return flash("Link copied"); }
   const blob = await svgToPng(STATE.svg);
@@ -169,7 +172,7 @@ async function show(key) {
     </div>
     <div class="kp-pers">${PER.map(([p, l]) => `<button type="button" class="pchip" aria-pressed="${p === "allTime"}" data-kp-per="${p}">${l}</button>`).join("")}</div>
     <div class="kp-report" data-kp-report></div>
-    <p class="fine kp-attr">Callout numbers from pump.fun's public stats. Trades, prices and wallets: <a class="cg-attr" href="https://www.coingecko.com/en/api" target="_blank" rel="noopener">Data by CoinGecko API</a>. Linked wallets are estimates, each with its % and transactions.</p>
+    <p class="fine kp-attr">Callout numbers from pump.fun's public stats${id.calloutsAt ? `, updated ${ago(id.calloutsAt)}` : ""}. Trades, prices and wallets: <a class="cg-attr" href="https://www.coingecko.com/en/api" target="_blank" rel="noopener">Data by CoinGecko API</a>. Linked wallets are estimates, each with its % and transactions.</p>
     <h3 class="kp-sub">Make a card</h3>
     <div class="maker" data-maker></div><div class="mk-flash" data-mk-flash role="status"></div>
     <div class="kp-grid">

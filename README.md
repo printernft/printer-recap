@@ -4,7 +4,7 @@
 
 Built for the Long Tail hackathon (Coingecko API x Superteam), **Analytics, Data & Media** track. It lives inside printer.fyi, the public record for the Printer ecosystem on Solana.
 
-**Live:** _link added after deploy_ · **Demo video:** _link added after recording_
+**Live:** https://recap.printer.fyi · **Demo video:** _link added after recording_
 
 ![KOL profile: report card, twin, card maker](docs/kol-profile.png)
 
@@ -71,6 +71,7 @@ node data/pull.mjs              # KOL wallets: pnl, balances, trades, transfers
 node data/profiles.mjs          # pump.fun profile pictures, X handles, followers
 MIN_KOLS=2 TOP=24 node data/coins.mjs
 node data/roster.mjs            # KOL roster + pump.fun callout stats (slow: pump.fun rate-limits)
+MAX_AGE_H=1 node data/refresh-callouts.mjs   # just the callout stats, busiest KOLs first
 node data/crossref.mjs          # % matches
 POOL=5 node data/hidden.mjs --all
 node data/styles.mjs            # trading style and KOL twin

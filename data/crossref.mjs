@@ -110,7 +110,7 @@ for (const id of identities.values()) {
     if (r.username && !id.username) id.username = r.username;
     // the KOL's callout account is the wallet with the most calls, not whichever is listed last
     const calls = (c) => Math.max(0, ...Object.values(c || {}).map((x) => x?.calls || 0));
-    if (r.callouts && calls(r.callouts) > calls(id.callouts)) { id.callouts = r.callouts; id.calloutWallet = w.wallet; }
+    if (r.callouts && calls(r.callouts) > calls(id.callouts)) { id.callouts = r.callouts; id.calloutWallet = w.wallet; id.calloutsAt = r.calloutsAt || null; }
   }
 }
 // every social we can find: Kolscan (X, Telegram, Twitch, Kick), and links in the KOL's own pump.fun bio

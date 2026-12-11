@@ -184,7 +184,9 @@ h1 em { font-style: normal; color: var(--blue); display: inline-block; animation
 .kp-report { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; }
 .rc-tile { position: relative; border: 2px solid var(--ink); border-radius: 14px; padding: 14px 14px 12px; background: var(--paper); display: grid; gap: 2px; text-decoration: none; color: var(--ink); animation: rise .4s cubic-bezier(.16,1,.3,1) both; }
 .rc-tile:nth-child(2) { animation-delay: .05s; } .rc-tile:nth-child(3) { animation-delay: .1s; } .rc-tile:nth-child(4) { animation-delay: .15s; } .rc-tile:nth-child(5) { animation-delay: .2s; }
-.rc-tile b { font-size: 34px; font-weight: 900; letter-spacing: -.02em; line-height: 1.05; }
+.rc-tile { container-type: inline-size; }
+.rc-tile b { font-size: min(34px, 13.5cqi); font-weight: 900; letter-spacing: -.02em; line-height: 1.05; white-space: nowrap; }
+.rc-tile:has(.rc-grade) b, .rc-tile:has(.rc-twin) b { padding-right: 34px; }
 .rc-tile.bad b { color: var(--bad); }
 .rc-tile span { font-weight: 700; font-size: 13px; }
 .rc-tile small { color: var(--muted); font-size: 12px; }
