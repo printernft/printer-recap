@@ -1,7 +1,9 @@
 // Every KOL: the cross-referenced directory. Each person, every wallet tied to them with a % match,
 // and pump.fun's public callout stats with time filters.
-import { gated, lockHtml, lockIcon, me } from "./access.js";
-import { rekt, rektStamp } from "./stamp.js";
+import { identities, lockHtml, lockIcon, me } from "./access.js?v=36e1ecb770";
+import { onView } from "./nav.js?v=36e1ecb770";
+import { localPfps } from "./data.js?v=36e1ecb770";
+import { rekt, rektStamp } from "./stamp.js?v=36e1ecb770";
 const $ = (s, el = document) => el.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const usd = (v) => {
@@ -40,7 +42,7 @@ const SORTS = [
   { id: "tail", label: "Most followers tailing", value: (i, p) => i.callouts?.[p]?.tailBuyers || null, show: (v) => v.toLocaleString("en-US") + " buyers", periods: true },
   { id: "followers", label: "Most followers", value: (i) => i.followers || null, show: (v) => (v >= 1000 ? (v / 1000).toFixed(0) + "K" : v) + " followers" },
 ];
-let sort = SORTS[0], period = "allTime", query = "", limit = 60, DATA = [];
+let sort = SORTS[0], period = "allTime", query = "", limit = 60, DATA = [], PFP = new Map();
 
 function render() {
   const q = query.trim().toLowerCase().replace(/^@/, "");
@@ -65,11 +67,11 @@ function render() {
   $("[data-dir-list]").innerHTML = list.slice(0, limit).map((i, n) => {
     const v = val(i);
     const name = i.names[0] || i.username || (i.x ? "@" + i.x : "unknown");
-    const pfp = i.pfp || i.pumpPfp;
+    const pfp = (i.x && PFP.get(i.x.toLowerCase())) || i.pfp || i.pumpPfp; // the small local picture when kols.json has one
     const c = i.callouts?.[period];
     return `<li class="dir-row">
       <span class="dir-rank">${v == null ? "" : n + 1}</span>
-      ${pfp ? `<img class="dir-pfp" src="${esc(pfp)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : `<span class="dir-pfp none"></span>`}
+      ${pfp ? `<img class="dir-pfp" src="${esc(pfp)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">` : `<span class="dir-pfp none"></span>`}
       <div class="dir-who"><a class="dir-name" href="/kol/${encodeURIComponent(i.x || i.key)}">${esc(name)}</a>${rektStamp(rekt(i), true)}${i.x ? ` <a href="https://x.com/${esc(i.x)}" target="_blank" rel="noopener">@${esc(i.x)}</a>` : ""}
         <div class="dir-soc">${socialsHtml(i.socials)}</div>
         <div class="dir-sub">${i.followers ? `${i.followers.toLocaleString("en-US")} followers · ` : ""}${c?.calls ? `${c.calls} calls, ${Math.round(c.twoX ?? 0)}% hit 2x${c.tailPnl24h != null ? `, followers ${c.tailPnl24h < 0 ? "lost" : "made"} ${usd(Math.abs(c.tailPnl24h))}` : ""}` : "no callouts seen"}</div></div>
@@ -80,8 +82,12 @@ function render() {
   $("[data-dir-more]").hidden = list.length <= limit;
 }
 
+let started = false;
 export async function initDirectory() {
-  const g = await gated("/data/identities.json", "/data/identities-public.json");
+  if (started) return;
+  started = true;
+  const [g, pfps] = await Promise.all([identities(), localPfps()]);
+  PFP = pfps;
   const j = g.data;
   if (!j) return;
   DATA = j.identities;
@@ -96,4 +102,4 @@ export async function initDirectory() {
   $("[data-dir-more]").onclick = () => { limit += 120; render(); };
   render();
 }
-initDirectory();
+onView("kols", initDirectory); // built the first time the KOLs view is shown

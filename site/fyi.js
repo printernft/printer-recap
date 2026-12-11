@@ -1,10 +1,13 @@
 // printer.fyi front end. Routes: /, /w/<wallet>, /t/printer, /status, /log
-import { applyView } from './nav.js';
+import { navigate } from './nav.js?v=36e1ecb770';
+import { identities } from './access.js?v=36e1ecb770';
+import { getJSON } from './data.js?v=36e1ecb770';
 const main = document.getElementById('main');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const B58 = /^[1-9A-HJ-NP-Za-km-z]{32,44}$/;
 const PRINTER_MINT = '3e6to4qrHByU19Sij9DVKPB4AQD5RuyhH2Sj2ESLpump';
 const PER_NFT = 25000;
+const DF = { d: new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric' }), dy: new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric' }), t: new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: '2-digit' }) };
 
 const fmt = {
   big(n) {
@@ -23,9 +26,10 @@ const fmt = {
     const s = n.toFixed(12); const m = s.match(/^0\.(0*)(\d{3})/);
     return m ? '$0.' + m[1] + m[2] : '$' + n.toPrecision(3);
   },
-  date: iso => iso ? new Date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) : '-',
-  dateY: iso => iso ? new Date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : '-',
-  time: iso => iso ? new Date(iso).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }) : '-',
+  // one formatter each (a fresh toLocale call per date costs a lot on phones)
+  date: iso => iso ? DF.d.format(new Date(iso)) : '-',
+  dateY: iso => iso ? DF.dy.format(new Date(iso)) : '-',
+  time: iso => iso ? DF.t.format(new Date(iso)) : '-',
   short: a => a.slice(0, 4) + '...' + a.slice(-4),
 };
 const chip = (src, at) => src === 'live' ? `<span class="chip live">Live${at ? ' · ' + esc(fmt.time(at)) : ''}</span>`
@@ -231,6 +235,7 @@ async function walletPage(addr) {
   <section class="sec" aria-labelledby="h-hold"><div class="sec-head"><h2 id="h-hold">Holdings</h2></div>
     <div data-holdings><p class="loading">Reading this wallet's tokens. Big wallets take a few seconds.</p></div>
   </section>
+  <section class="sec rc ms-embed" data-w-missed></section>
   <section class="sec" aria-labelledby="h-earned"><div class="sec-head"><h2 id="h-earned">Rewards received</h2>${chip('through', rw.through)}</div>
     ${rw.none ? `<div class="panel"><p class="empty"><b>No holder rewards on record for this wallet.</b> Hold an original Printer NFT and ${fmt.int(PER_NFT)} $Printer to start earning every hour.</p></div>`
       : `<dl class="stats four"><div class="stat"><dt>$Printer received</dt><dd>${fmt.big(rw.printer)}</dd></div><div class="stat"><dt>Reward transfers</dt><dd>${fmt.int(rw.transfers)}</dd></div><div class="stat"><dt>Verified through</dt><dd>${esc(fmt.date(rw.through))}</dd></div><div class="stat"><dt>Receipts</dt><dd><a class="dd-link" href="https://solscan.io/account/${esc(addr)}#transfers">On Solscan</a></dd></div></dl>`}
@@ -241,6 +246,7 @@ async function walletPage(addr) {
     <section aria-labelledby="h-camp"><div class="sec-head"><h2 id="h-camp">Shillrr campaigns</h2></div><div data-wshill><p class="loading">Reading Shillrr...</p></div></section>
   </div>`;
   fillShillrr(main.querySelector('[data-wshill]'));
+  import('/missed.js?v=36e1ecb770').then(m => m.mountMissed(main.querySelector('[data-w-missed]'), addr)).catch(() => {});
   const hEl = main.querySelector('[data-holdings]');
   try {
     const h = await getJ('/api/holdings/' + encodeURIComponent(addr));
@@ -313,31 +319,38 @@ async function copyText(text, label) {
 }
 
 // ---------- router ----------
+// nav.js picks the view and sends "fyi:route"; this file owns <main>: the home feed (built once, and only when Home
+// is the view, so other pages never call /api/status, /api/launches ...) and the /w/, /status, /log pages.
+let homeBuilt = false, lastPage = '';
 function route() {
-  route.last = location.pathname;
-  applyView(location.pathname); // pages like /log and /w/ are not sections: show <main> again
   const p = location.pathname.replace(/\/+$/, '') || '/';
+  const view = document.documentElement.dataset.view;
   document.querySelectorAll('[data-nav]').forEach(a => a.toggleAttribute('aria-current', false));
   const nav = document.querySelector(`[data-nav="${p.slice(1)}"]`); if (nav) nav.setAttribute('aria-current', 'page');
-  const isHome = p === '/' || /^\/(recap|coin|kol)\//.test(p) || /^\/t\/[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(p) || /^\/(printer|t\/printer)$/i.test(p) || ['/recap', '/kols', '/top-kols', '/coins', '/map', '/ecosystem', '/shillrr'].includes(p);
+  const isHome = p === '/' || /^\/(recap|missed|coin|kol)\//.test(p) || /^\/t\/[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(p) || /^\/(printer|t\/printer)$/i.test(p) || ['/recap', '/missed', '/kols', '/top-kols', '/coins', '/map', '/ecosystem', '/shillrr'].includes(p);
   document.getElementById('recap')?.classList.toggle('off', !isHome);
   document.querySelector('[data-eco-head]')?.classList.toggle('off', !isHome);
-  if (isHome) return home();
+  if (isHome) {
+    lastPage = '';
+    if (view !== 'home') return;
+    if (!homeBuilt) { homeBuilt = true; return home(); }
+    document.title = 'Printer.fyi | Printer Recap 2026 and the public record for Printer';
+    return;
+  }
+  if (p === lastPage) return; // Back/Forward onto the page already showing
+  lastPage = p;
+  homeBuilt = false; // the pages below replace <main>
   if (p.startsWith('/w/')) return walletPage(decodeURIComponent(p.slice(3)));
-  // $Printer lives in the recap page now: holders, chart, rewards (printerpage.js)
-  const onPrinter = /^\/(printer|t\/printer)$/i.test(p);
-  const pp = document.querySelector('[data-printerpage]'); if (pp && !onPrinter) pp.hidden = true;
-  if (onPrinter) { window.showPrinter?.(); return; }
   if (p === '/status') return statusPage();
   if (p === '/log') return logPage();
   document.title = 'Not found | Printer.fyi';
   main.innerHTML = `<div class="page-head"><div><h1>Nothing here yet</h1><p class="sub"><a href="/" data-link>Back to printer.fyi</a></p></div></div>`;
 }
-function go(path) { history.pushState(null, '', path); route(); if (path === '/') { scrollTo(0, 0); return; } main.focus({ preventScroll: true }); scrollTo(0, 0); }
+function go(path) { if (!navigate(path)) main.focus({ preventScroll: true }); } // <main> pages (view "") get the focus
 
 document.addEventListener('click', async e => {
   const a = e.target.closest('a[data-link]');
-  if (a && !e.metaKey && !e.ctrlKey && !e.shiftKey) { e.preventDefault(); return go(a.getAttribute('href')); }
+  if (a && !e.defaultPrevented && !e.metaKey && !e.ctrlKey && !e.shiftKey) { e.preventDefault(); return go(a.getAttribute('href')); }
   const cp = e.target.closest('[data-copy]');
   if (cp) { copyText(cp.dataset.copy, cp.dataset.copyLabel || 'Address'); return; }
   if (e.target.closest('[data-try]')) {
@@ -349,10 +362,11 @@ document.addEventListener('click', async e => {
 let FIND = null;
 async function finder() {
   if (FIND) return FIND;
-  const [ids, coins] = await Promise.all([fetch('/data/identities-public.json').then(r => r.json()).catch(() => ({ identities: [] })), fetch('/data/coins.json').then(r => r.json()).catch(() => ({ coins: [] }))]);
-  FIND = { ids: ids.identities || [], coins: coins.coins || [] };
+  const [g, coins] = await Promise.all([identities(), getJSON('/data/coins.json')]);
+  FIND = { ids: g.data?.identities || [], coins: coins?.coins || [] };
   return FIND;
 }
+document.getElementById('q-top')?.addEventListener('focus', () => finder(), { once: true });
 document.addEventListener('submit', async e => {
   const f = e.target.closest('[data-search]'); if (!f) return;
   e.preventDefault();
@@ -361,14 +375,14 @@ document.addEventListener('submit', async e => {
     const { ids, coins } = await finder();
     const k = q.toLowerCase().replace(/^@/, '');
     const coin = coins.find(c => c.symbol.toLowerCase() === k);
-    if (coin) { f.q.value = ''; location.href = '/coin/' + coin.address; return; }
+    if (coin) { f.q.value = ''; go('/coin/' + coin.address); return; }
     const kol = ids.find(i => i.x === k || i.key === k) || ids.find(i => i.names.some(n => n.toLowerCase() === k)) || ids.find(i => i.names.some(n => n.toLowerCase().startsWith(k)) || (i.x || '').startsWith(k));
-    if (kol) { f.q.value = ''; location.href = '/kol/' + encodeURIComponent(kol.x || kol.key); return; }
+    if (kol) { f.q.value = ''; go('/kol/' + encodeURIComponent(kol.x || kol.key)); return; }
   }
   if (B58.test(q)) {
     const { ids } = await finder();
     const kol = ids.find(i => i.wallets.some(w => w.wallet === q));
-    if (kol) { f.q.value = ''; location.href = '/kol/' + encodeURIComponent(kol.x || kol.key); return; }
+    if (kol) { f.q.value = ''; go('/kol/' + encodeURIComponent(kol.x || kol.key)); return; }
   }
   f.parentElement.querySelector('.form-error')?.remove();
   if (B58.test(q)) { f.q.value = ''; return go('/w/' + q); }
@@ -377,6 +391,5 @@ document.addEventListener('submit', async e => {
   if (f.classList.contains('lookup')) f.insertAdjacentHTML('afterend', `<p class="form-error" role="alert">${msg}</p>`);
   else { f.q.setCustomValidity(msg); f.q.reportValidity(); f.q.addEventListener('input', () => f.q.setCustomValidity(''), { once: true }); }
 });
-// Back out of the map's full screen stays on /map: no re-render of <main>
-addEventListener('popstate', () => { if (location.pathname === '/map' && route.last === '/map') return applyView('/map'); route(); });
+addEventListener('fyi:route', route);
 route();

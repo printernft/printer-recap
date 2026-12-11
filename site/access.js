@@ -3,6 +3,8 @@
 // Free: recaps, every KOL, report cards, callout records, $Printer, comments.
 // Holder (1M+ $Printer): the found wallets, bubble maps, linked-wallet trades on coin charts.
 // Whale (10M+ $Printer): everything, including the raw scanner evidence and data downloads.
+import { getJSON, v } from "./data.js?v=36e1ecb770";
+import { track } from "./track.js?v=36e1ecb770";
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 export const RANK = { free: 0, holder: 1, whale: 2 };
 export let TIERS = { holder: 1e6, whale: 1e7 };
@@ -14,29 +16,35 @@ let ME, mePromise;
 export function me(refresh = false) {
   if (ME !== undefined && !refresh) return Promise.resolve(ME);
   if (mePromise && !refresh) return mePromise;
-  mePromise = fetch("/api/auth/me" + (refresh ? "?refresh=1" : "")).then((r) => r.json()).then((j) => { if (j.tiers?.holder) TIERS = j.tiers; ME = j.me || null; drawPill(); return ME; }).catch(() => (ME = null));
+  mePromise = fetch("/api/auth/me" + (refresh ? "?refresh=1" : "")).then((r) => r.json()).then((j) => { if (j.tiers?.holder) TIERS = j.tiers; ME = j.me || null; try { localStorage.setItem("fyi-tier", ME?.tier || "free"); } catch {} drawPill(); return ME; }).catch(() => (ME = null));
   return mePromise;
 }
 export const tierOf = (m) => m?.tier || "free";
 
 // fetch a holder-only file; when locked, fall back to its free version
-export async function gated(path, publicPath) {
+async function gatedFetch(path, publicPath) {
   // ask only when this wallet's tier opens the file (no 403s in the console for free visitors)
   const need = /\/data\/hidden\.json$/.test(path) ? "whale" : "holder";
+  // probably a free visitor (last answer): start the free file now instead of after /api/auth/me
+  let guessFree = true;
+  try { guessFree = !/^(holder|whale)$/.test(localStorage.getItem("fyi-tier") || ""); } catch {}
+  if (publicPath && guessFree) getJSON(publicPath);
   const m = await me();
-  if (RANK[tierOf(m)] < RANK[need]) {
-    const data = publicPath ? await fetch(publicPath).then((x) => (x.ok ? x.json() : null)).catch(() => null) : null;
-    return { data, locked: need, need: TIERS[need] };
-  }
-  const r = await fetch(path).catch(() => null);
+  if (RANK[tierOf(m)] < RANK[need]) return { data: publicPath ? await getJSON(publicPath) : null, locked: need, need: TIERS[need] };
+  const r = await fetch(v(path)).catch(() => null);
   if (r?.ok) return { data: await r.json(), locked: null };
   const j = r ? await r.json().catch(() => ({})) : {};
-  if (r?.status === 403 && j.locked) {
-    const data = publicPath ? await fetch(publicPath).then((x) => (x.ok ? x.json() : null)).catch(() => null) : null;
-    return { data, locked: j.locked, need: j.need };
-  }
+  if (r?.status === 403 && j.locked) return { data: publicPath ? await getJSON(publicPath) : null, locked: j.locked, need: j.need };
   return { data: null, locked: null };
 }
+// one fetch per file per page life (sign-in, sign-out and refresh reload the page, so a tier change starts fresh)
+const gcache = new Map();
+export function gated(path, publicPath) {
+  const k = path + "|" + (publicPath || "");
+  if (!gcache.has(k)) gcache.set(k, gatedFetch(path, publicPath).then((r) => { if (!r.data && !r.locked) gcache.delete(k); return r; }));
+  return gcache.get(k);
+}
+export const identities = () => gated("/data/identities.json", "/data/identities-public.json");
 
 export function lockHtml(need, what, { compact = false } = {}) {
   const amt = big(need === "whale" ? TIERS.whale : TIERS.holder);
@@ -115,20 +123,25 @@ async function signWith(o) {
 
 export async function signIn() {
   const list = wallets();
-  if (!list.length) return pickMobile();
+  if (!list.length) { track("signin", "start:no wallet"); return pickMobile(); }
   const pick = list.length === 1 ? list[0] : await choose(list);
-  if (!pick) return;
+  if (!pick) return track("signin", "fail:no pick");
+  track("signin", "start:" + pick.name);
   toast("Check your wallet to sign in…", 8000);
   try {
     const s = await signWith(pick);
     const v = await fetch("/api/auth/verify", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ signedMessage: b64(s.signedMessage), signature: b64(s.signature), token: s.token }) }).then((r) => r.json());
     if (!v.me) throw new Error(v.error || "Sign-in failed.");
     ME = v.me;
+    try { localStorage.setItem("fyi-tier", v.me.tier || "free"); } catch {}
+    track("signin", "success:" + (v.me.tier || "free"));
     toast("Signed in. Loading your access…");
     location.reload();
   } catch (e) {
     const m = String(e?.message || e || "");
-    toast(/reject|cancel|denied|declin|closed|abort/i.test(m) ? "Sign-in cancelled in the wallet." : `Sign-in failed: ${m || "the wallet did not answer"}`, 6000);
+    const cancelled = /reject|cancel|denied|declin|closed|abort/i.test(m);
+    track("signin", "fail:" + (cancelled ? "cancelled" : "error"));
+    toast(cancelled ? "Sign-in cancelled in the wallet." : `Sign-in failed: ${m || "the wallet did not answer"}`, 6000);
     console.warn("Printer sign-in", e);
   }
 }

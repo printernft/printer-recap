@@ -1,4 +1,4 @@
-@font-face { font-family: Geist; src: url('/assets/Geist.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: Geist; src: url('/assets/Geist.woff2?v=36e1ecb770') format('woff2'); font-weight: 100 900; font-display: swap; }
 
 :root {
   color-scheme: light;
@@ -547,3 +547,60 @@ h2 .chain-pill { margin-left: 10px; font-size: 12px; }
 #recap .tk-sum span { background: var(--sunk); border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; font-size: 13px; color: var(--muted); }
 #recap .tk-sum b { color: var(--ink); font-weight: 900; }
 #recap .tokenpage .mono { font-family: ui-monospace, monospace; font-size: 12px; }
+
+/* speed: the view is picked before the first paint (index.html sets html[data-view], nav.js keeps it in step),
+   so hidden sections never lay out or download their art */
+html[data-view="home"] [data-in]:not([data-in~="home"]), html[data-view="recap"] [data-in]:not([data-in~="recap"]),
+html[data-view="missed"] [data-in]:not([data-in~="missed"]), html[data-view="kols"] [data-in]:not([data-in~="kols"]),
+html[data-view="kol"] [data-in]:not([data-in~="kol"]), html[data-view="coins"] [data-in]:not([data-in~="coins"]),
+html[data-view="map"] [data-in]:not([data-in~="map"]), html[data-view="printer"] [data-in]:not([data-in~="printer"]),
+html[data-view="token"] [data-in]:not([data-in~="token"]) { display: none !important; }
+html[data-view=""] #recap, html[data-view=""] .eco-head { display: none; }
+/* long lists: rows off screen skip layout and paint (their size is remembered once seen) */
+.rc .board > .kol, .rc .coin-grid > .coin { content-visibility: auto; contain-intrinsic-size: auto 190px; }
+.rc .dir-list > .dir-row { content-visibility: auto; contain-intrinsic-size: auto 120px; }
+.rc .pp-list > li { content-visibility: auto; contain-intrinsic-size: auto 64px; }
+/* printed sheets: the page's Geist (the card's own font style stays in the exported PNG only) */
+.rc .feed .sheet svg text, .rc [data-mk-sheet] svg text { font-family: Geist, system-ui, sans-serif; }
+.rc .press, .rc .desk { scroll-margin-top: 72px; }
+.rc .press-x { width: 38px; height: 38px; min-width: 0; padding: 0; display: inline-grid; place-items: center; border-radius: 999px; flex: none; }
+.rc .press-x svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
+
+/* phones (390 wide): tighter and even. 16px sides everywhere, 20 to 24px between sections, smaller headings */
+@media (max-width: 560px) {
+  #recap.rc { gap: 20px; padding: 14px 16px 32px; }
+  .eco-head { padding: 24px 16px 0; }
+  .eco-head h2 { font-size: 26px; }
+  main .sec { margin-top: 20px; }
+  #recap .hero { gap: 16px; }
+  #recap .hero h1 { font-size: 40px; margin: 4px 0 10px; }
+  #recap .hero .sub { font-size: 16px; }
+  #recap .ask button { height: 48px; }
+  #recap .follow { padding: 10px 12px; gap: 6px; }
+  #recap .follow .fbtn { height: 36px; padding: 0 12px; font-size: 13px; }
+  #recap .tiles { gap: 10px; }
+  #recap .tile { grid-template-columns: 64px 1fr; padding: 10px; }
+  #recap .tile img { width: 64px; height: 64px; }
+  #recap .sec-head h2 { font-size: 24px; line-height: 1.15; }
+  #recap .sec-head h2 .chain-pill { display: table; margin: 8px 0 0; }
+  #recap .sec-head p { margin-top: 6px; }
+  /* ranking chips: one row that scrolls sideways instead of five rows */
+  #recap .filters, #recap .periods, #recap .kp-pers, #recap .pp-sorts { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: -16px; padding-inline: 16px; }
+  #recap .filters::-webkit-scrollbar, #recap .periods::-webkit-scrollbar, #recap .kp-pers::-webkit-scrollbar, #recap .pp-sorts::-webkit-scrollbar { display: none; }
+  #recap .filters > *, #recap .periods > *, #recap .kp-pers > *, #recap .pp-sorts > button { flex: none; }
+  #recap .pp-sorts .pp-search { flex: 1 0 160px; }
+  #recap .board, #recap .coin-grid { gap: 10px; }
+  #recap .kolpage { padding: 14px; }
+  #recap .kp-head { gap: 12px; }
+  #recap .kp-pfp { width: 64px; height: 64px; }
+  #recap .kp-name { font-size: 30px; }
+  #recap .kp-sub { margin: 18px 0 8px; }
+  #recap .pp-head { gap: 12px; }
+  #recap .pp-logo { width: 44px; height: 44px; }
+  #recap .press { padding: 14px 14px 18px; }
+  #recap .press-head h2 { font-size: 19px; }
+  #recap .press-x { padding: 0; height: 38px; }
+  #recap .machine .lil { width: 120px; }
+  #recap .press-actions { gap: 6px; }
+  #recap .press-actions button { height: 40px; padding: 0 14px; font-size: 14px; }
+}

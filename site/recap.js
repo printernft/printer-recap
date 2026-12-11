@@ -1,7 +1,10 @@
 // Printer Recap 2026: cards, the print animation, KOL board, bubble map, share.
-import { gated, lockHtml } from "./access.js";
-import { openDesk } from "./desk.js";
-import { mountComments } from "./community.js";
+import { gated, lockHtml, identities, me } from "./access.js?v=36e1ecb770";
+import { openDesk, closeDesk } from "./desk.js?v=36e1ecb770";
+import { mountComments } from "./community.js?v=36e1ecb770";
+import { onView, navigate } from "./nav.js?v=36e1ecb770";
+import { getJSON } from "./data.js?v=36e1ecb770";
+import { track } from "./track.js?v=36e1ecb770";
 const $ = (s, el = document) => el.querySelector(s);
 const W = 1200, H = 675;
 const C = { paper: "#fffcf5", ink: "#1d2327", muted: "#59646f", line: "#e6dece", hole: "#efe7d4", blue: "#2f4bff", gold: "#d9a93a", bad: "#b3261e", sunk: "#f6f1e6", card: "#ffffff" };
@@ -20,7 +23,9 @@ export function themed(name, fn) {
 // ---------- assets as data URIs (so exported PNGs carry the font and art) ----------
 const asset = {};
 async function dataUri(url, type) {
-  const buf = await (await fetch(url)).arrayBuffer();
+  const r = await fetch(url);
+  if (!r.ok) throw new Error(r.status);
+  const buf = await r.arrayBuffer();
   let s = "";
   const b = new Uint8Array(buf);
   for (let i = 0; i < b.length; i += 0x8000) s += String.fromCharCode.apply(null, b.subarray(i, i + 0x8000));
@@ -29,8 +34,8 @@ async function dataUri(url, type) {
 let assetsP = null;
 function loadAssets() {
   return (assetsP ||= Promise.all([
-    dataUri("/assets/Geist.woff2", "font/woff2"),
-    dataUri("/assets/lil-printer-builder.png", "image/png"),
+    dataUri("/assets/Geist.woff2?v=36e1ecb770", "font/woff2"),
+    dataUri("/assets/lil-printer-builder.webp", "image/webp"), // same art as the png, a quarter of the size
     dataUri("/assets/printer-wordmark.svg", "image/svg+xml"),
   ]).then(([font, lil, mark]) => Object.assign(asset, { font, lil, mark })));
 }
@@ -38,7 +43,7 @@ function loadAssets() {
 const sceneCache = new Map();
 function sceneUri(name) {
   if (!name) return Promise.resolve(null);
-  if (!sceneCache.has(name)) sceneCache.set(name, fetch(`/assets/scenes/${name}.webp`, { method: "HEAD" }).then((r) => (r.ok ? dataUri(`/assets/scenes/${name}.webp`, "image/webp") : null)).catch(() => null));
+  if (!sceneCache.has(name)) sceneCache.set(name, dataUri(`/assets/scenes/${name}.webp`, "image/webp").catch(() => null)); // one GET, no HEAD first
   return sceneCache.get(name);
 }
 const imgCache = new Map();
@@ -311,6 +316,9 @@ function cardSvg(card, sum, { holder = false } = {}) {
 }
 
 const svgUrl = (svg) => "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+// on screen a card goes in without its font <style> (an inline SVG style restyles the whole page); the page's Geist
+// draws the text, and the full SVG (font included) is kept for thumbnails and exported PNGs
+const screenSvg = (svg) => svg.replace(/<style>[\s\S]*?<\/style>/, "");
 async function svgToPng(svg, scale = 2) {
   const img = new Image();
   img.src = svgUrl(svg);
@@ -425,82 +433,161 @@ function playCard(svg, card) {
 let KOLS = [];
 let current = null; // { summary, cards, i, holder }
 const toast = (t) => { const el = $("[data-rtoast]"); el.textContent = t; el.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove("on"), 1800); };
+// kols.json and coins.json, loaded once at boot
+let isReady = false, readyResolve;
+const ready = new Promise((r) => (readyResolve = r));
 
 // ---------- the press: Lil Printer prints one sheet at a time ----------
-async function printSheet() {
-  if (!current) return;
-  const press = $("[data-press]"), feed = $("[data-feed]"), machine = $(".machine");
-  const card = current.cards[current.i];
-  const svgText = cardSvg(card, current.summary, { holder: current.holder });
+// The press belongs to the section it was opened in: it sits right above that section (data-in = that view), a move
+// to another section closes it, opening another card replaces it, Back closes it. Close and Esc work too.
+let printToken = 0, commentsIO = null;
+const press$ = () => $("[data-press]");
+const SECTION_URL = { home: "/", recap: "/recap", missed: "/missed", kols: "/kols", coins: "/coins", map: "/map", printer: "/printer" };
+const ANCHOR = { home: "#print", recap: "#print", missed: "#missed", kols: "#kols", kol: "[data-kolpage]", coins: "#coins", map: "#map", printer: "[data-printerpage]", token: "[data-tokenpage]" };
+const viewNow = () => document.documentElement.dataset.view || "recap";
+function placePress(from, view) {
+  const press = press$(), desk = $("[data-desk]");
+  let host = from?.closest?.("[data-press], [data-desk], .rc > section, .rc > nav") || null;
+  if (host !== press && host !== desk) { // a link inside the press or desk opens the next card in place
+    if (!host || host === press || host.classList.contains("view-off")) host = $(ANCHOR[view] || "#print");
+    if (host?.id === "print") host.after(press); else host?.before(press);
+  }
+  if (press.nextElementSibling !== desk) press.after(desk);
+  press.dataset.in = desk.dataset.in = view;
+  press.classList.remove("view-off"); desk.classList.remove("view-off");
+}
+function showShell(title, from, view = viewNow()) {
+  const press = press$();
+  placePress(from, view);
+  press.hidden = false; press.removeAttribute("data-ready");
+  $("[data-press-title]").textContent = title;
+  $("[data-feed]").replaceChildren(); $("[data-pile]").replaceChildren();
+  $("[data-count]").textContent = ""; $("[data-receipts]")?.remove();
+  $(".machine").classList.add("busy"); // Lil Printer rumbles while the pictures arrive
+  const r = press.getBoundingClientRect();
+  if (r.top < 56 || r.top > innerHeight * 0.5) scrollTo({ top: Math.max(0, r.top + scrollY - 72), behavior: Math.abs(r.top) > innerHeight * 1.5 ? "auto" : "smooth" });
+}
+// one history entry per open card: from a section it is pushed (Back closes it), a second card replaces it,
+// a direct load (/recap/<wallet>, /coin/<mint>) is the page itself
+function setPressUrl(url, view, nav) {
+  if (nav === "none") return;
+  if (nav === "landing") return history.replaceState({ press: true, view, landing: true }, "", url);
+  const s = history.state;
+  if (s?.press || location.pathname === url) history.replaceState({ ...(s || {}), press: true, view }, "", url);
+  else history.pushState({ press: true, view }, "", url);
+}
+// every picture of every card starts at once; each sheet waits only for its own
+function prepCards(recap) {
+  const s = recap.summary;
+  const head = Promise.all([
+    s._pfp !== undefined ? s._pfp : pfpUri(s.pfp).then((u) => (s._pfp = u)),
+    s._bestLogo !== undefined ? s._bestLogo : s.bestToken?.logo ? imgUri(s.bestToken.logo).then((u) => (s._bestLogo = u)) : (s._bestLogo = null),
+  ]);
+  for (const c of recap.cards) {
+    c._scene = sceneFor(c, s);
+    c._ready ||= Promise.all([
+      head,
+      ...(c.faces || []).map((f) => f.uri || pfpUri(f.pfp).then((u) => (f.uri = u))),
+      c.logo && !c.logoUri && imgUri(c.logo).then((u) => (c.logoUri = u)),
+      c.kind === "twin" && s.twin && pfpUri(kolBy(s.twin.name).pfp).then((u) => (c.twinUri = u)),
+      c.sceneUri || sceneUri(c._scene).then((u) => (c.sceneUri = u)),
+    ]);
+  }
+}
+async function printSheet(token = printToken) {
+  const cur = current;
+  if (!cur) return;
+  const press = press$(), feed = $("[data-feed]"), machine = $(".machine");
+  const card = cur.cards[cur.i];
+  machine.classList.add("busy");
+  await Promise.all([loadAssets(), card._ready]);
+  if (token !== printToken || cur !== current) return; // closed, or another card or sheet was asked for meanwhile
+  const svgText = cardSvg(card, cur.summary, { holder: cur.holder });
   const sheet = document.createElement("div");
   sheet.className = "sheet";
   sheet.setAttribute("role", "img");
   sheet.setAttribute("aria-label", `${card.big} ${card.stat || ""} ${card.label || ""}`.trim());
-  sheet.innerHTML = svgText;
-  sheet.dataset.i = current.i;
+  sheet.innerHTML = screenSvg(svgText);
+  sheet.dataset.i = cur.i;
   const prev = feed.querySelector(".sheet");
   if (prev) {
     const thumb = new Image();
     thumb.src = svgUrl(prev._svg);
     thumb.alt = prev.getAttribute("aria-label");
     thumb.dataset.i = prev.dataset.i;
-    thumb.onclick = () => { current.i = +thumb.dataset.i; feed.replaceChildren(); printSheet(); };
+    thumb.decoding = "async";
+    thumb.onclick = () => { if (!current) return; current.i = +thumb.dataset.i; feed.replaceChildren(); printSheet(++printToken); };
     $("[data-pile]").append(thumb);
     prev.remove();
   }
+  feed.replaceChildren();
   sheet._svg = svgText;
   feed.append(sheet);
   const svg = sheet.querySelector("svg");
   svg.removeAttribute("width"); svg.removeAttribute("height");
   sheet.onclick = () => playCard(svg, card); // tap the sheet to replay it
-  machine.classList.add("busy");
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const frames = [];
   for (let k = 0; k <= 14; k++) frames.push({ transform: `translate(${k < 14 ? (k % 2 ? 1.5 : -1.5) : 0}px, ${(-100 + (k / 14) * 100).toFixed(1)}%)`, offset: k / 14 });
   const feedAnim = sheet.animate(frames, { duration: reduce ? 1 : 1100, easing: "linear", fill: "both" });
-  setTimeout(() => playCard(svg, card), reduce ? 0 : 650); // the card comes alive while it is still coming out
-  await feedAnim.finished;
+  setTimeout(() => sheet.isConnected && playCard(svg, card), reduce ? 0 : 650); // the card comes alive while it is still coming out
+  await feedAnim.finished.catch(() => {});
+  if (token !== printToken) return;
   machine.classList.remove("busy");
-  await sheet.animate([{ transform: "translateY(0)" }, { transform: "translateY(6px) rotate(-.5deg)" }, { transform: "translateY(0)" }], { duration: reduce ? 1 : 260, easing: "ease-out" }).finished;
-  $("[data-count]").textContent = `sheet ${current.i + 1} of ${current.cards.length}`;
-  $("[data-next]").textContent = current.i + 1 < current.cards.length ? "Print next sheet" : "Print again";
-  setTimeout(() => (press.dataset.ready = "1"), reduce ? 0 : 2600);
+  await sheet.animate([{ transform: "translateY(0)" }, { transform: "translateY(6px) rotate(-.5deg)" }, { transform: "translateY(0)" }], { duration: reduce ? 1 : 260, easing: "ease-out" }).finished.catch(() => {});
+  if (token !== printToken) return;
+  $("[data-count]").textContent = `sheet ${cur.i + 1} of ${cur.cards.length}`;
+  $("[data-next]").textContent = cur.i + 1 < cur.cards.length ? "Print next sheet" : "Print again";
+  setTimeout(() => token === printToken && (press.dataset.ready = "1"), reduce ? 0 : 2600);
 }
 
-async function openPress(recap, title) {
+// opens in the same frame as the tap; sheet 1 prints as soon as its own pictures are in
+function openPress(recap, title, { from = null, nav = "push" } = {}) {
+  const token = ++printToken, view = viewNow();
   current = { summary: recap.summary, cards: recap.cards, i: 0, holder: !!recap.summary.printerHolder, url: recap.url };
-  $("[data-press]").removeAttribute("data-ready");
-  recap.summary._pfp = await pfpUri(recap.summary.pfp);
-  recap.summary._bestLogo = recap.summary.bestToken?.logo ? await imgUri(recap.summary.bestToken.logo) : null;
-  for (const c of recap.cards) {
-    for (const f of c.faces || []) f.uri = f.uri || (await pfpUri(f.pfp));
-    if (c.logo && !c.logoUri) c.logoUri = await imgUri(c.logo);
-    if (c.kind === "twin" && recap.summary.twin) c.twinUri = await pfpUri(kolBy(recap.summary.twin.name).pfp);
-    c._scene = sceneFor(c, recap.summary);
-    c.sceneUri = c.sceneUri || (await sceneUri(c._scene));
-  }
-  const press = $("[data-press]");
-  press.hidden = false;
-  $("[data-press-title]").textContent = title;
-  $("[data-feed]").replaceChildren();
-  $("[data-pile]").replaceChildren();
-  $("[data-receipts]")?.remove();
-  if (!recap.url?.startsWith("/coin/")) $("[data-desk]").hidden = true;
+  const isCoin = !!recap.url?.startsWith("/coin/");
+  showShell(title, from, view);
+  if (!isCoin) closeDesk();
+  setPressUrl(recap.url || "/recap/" + recap.summary.address, view, nav);
+  prepCards(recap);
+  track("print", isCoin ? "coin:" + String(recap.summary.name || "").replace(/^\$/, "") : KOLS.includes(recap) ? "kol:" + recap.summary.name : "wallet");
+  // wallet comments go with the press, mounted when scrolled near
   let wc = $("[data-wallet-comments]");
-  if (!wc) { wc = document.createElement("div"); wc.dataset.walletComments = ""; $("[data-press]").append(wc); }
-  if (recap.url?.startsWith("/coin/")) wc.replaceChildren();
-  else mountComments(wc, "wallet:" + recap.summary.address, { title: `Comments on ${recap.summary.name || "this wallet"}` });
-  press.scrollIntoView({ behavior: "smooth", block: "start" });
-  if (!/^\/(recap|coin)\//.test(location.pathname)) window.__pressFrom = location.pathname;
-  history.replaceState(null, "", recap.url || "/recap/" + recap.summary.address);
-  printSheet();
+  if (!wc) { wc = document.createElement("div"); wc.dataset.walletComments = ""; press$().append(wc); }
+  wc.replaceChildren();
+  commentsIO?.disconnect();
+  if (!isCoin) {
+    const sum = recap.summary;
+    commentsIO = new IntersectionObserver((es) => {
+      if (!es.some((x) => x.isIntersecting)) return;
+      commentsIO.disconnect();
+      if (current?.summary === sum) mountComments(wc, "wallet:" + sum.address, { title: `Comments on ${sum.name || "this wallet"}` });
+    }, { rootMargin: "400px" });
+    commentsIO.observe(wc);
+  }
+  return printSheet(token);
+}
+function closePress({ keepUrl = false } = {}) {
+  const press = press$();
+  if (!press || (press.hidden && !current)) return;
+  const view = press.dataset.in;
+  printToken++; current = null;
+  press.hidden = true; press.removeAttribute("data-ready");
+  $(".machine").classList.remove("busy");
+  $("[data-feed]").replaceChildren(); $("[data-pile]").replaceChildren();
+  commentsIO?.disconnect(); $("[data-wallet-comments]")?.replaceChildren();
+  closeDesk();
+  if (keepUrl) return;
+  const s = history.state;
+  if (s?.press && !s.landing) history.back();
+  else if (/^\/(recap|coin)\//.test(location.pathname)) history.replaceState(null, "", SECTION_URL[view] || (location.pathname.startsWith("/coin/") ? "/coins" : "/recap"));
 }
 
 function nextSheet() {
   if (!current) return;
   current.i = (current.i + 1) % current.cards.length;
   if (current.i === 0) $("[data-pile]").replaceChildren();
-  printSheet();
+  printSheet(++printToken);
 }
 
 function shareText(card, s) {
@@ -526,6 +613,7 @@ async function copyImage() {
   const card = current.cards[current.i];
   try {
     const blob = svgToPng(cardSvg(card, current.summary, { holder: current.holder }));
+    track("card", "copy:" + card.kind);
     await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]);
     toast("Image copied. Paste it in your post.");
   } catch {
@@ -536,6 +624,7 @@ async function copyImage() {
 async function savePng() {
   if (!current) return;
   const card = current.cards[current.i];
+  track("card", "save:" + card.kind);
   const blob = await svgToPng(cardSvg(card, current.summary, { holder: current.holder }));
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
@@ -571,21 +660,59 @@ async function copyCard(blobPromise) {
 }
 
 // ---------- your wallet ----------
-async function printWallet(addr) {
-  addr = addr.trim();
+async function printWallet(addr, opts = {}) {
+  addr = String(addr || "").trim();
   if (!/^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(addr)) return toast("That does not look like a Solana wallet");
+  const view = viewNow(), nav = opts.nav || "push";
+  if (!isReady) { showShell("Lil Printer is reading the chain...", opts.from, view); await ready; }
   const kol = KOLS.find((k) => k.summary.address === addr);
-  if (kol) return openPress(kol, `Printing ${kol.summary.name}`);
-  toast("Lil Printer is reading the chain...");
+  if (kol) return openPress(kol, `Printing ${kol.summary.name}`, opts);
+  // the panel and the address change now; the live recap fills it when the chain answers
+  const token = ++printToken;
+  current = null;
+  showShell("Lil Printer is reading the chain...", opts.from, view);
+  closeDesk();
+  setPressUrl("/recap/" + addr, view, nav);
   try {
     const res = await fetch(`/api/recap/${addr}`);
     if (!res.ok) throw new Error((await res.json().catch(() => ({}))).error || res.status);
     const r = await res.json();
-    openPress(r, "Printing your recap");
+    if (token !== printToken) return;
+    openPress(r, "Printing your recap", { ...opts, nav: nav === "push" ? "push" : "none" });
   } catch (e) {
+    if (token !== printToken) return;
+    $(".machine").classList.remove("busy");
+    $("[data-press-title]").textContent = "Lil Printer could not print that wallet yet";
     toast("Could not print that wallet yet: " + e.message);
   }
 }
+// a coin's cards and its desk, together, one scroll
+function openCoin(addr, opts = {}) {
+  const coin = COINS?.coins.find((c) => c.address === addr);
+  if (!coin) return false;
+  openPress(coinRecap(coin), `Printing $${coin.symbol}`, opts);
+  openDesk(coin.address, { kolBy, scroll: false });
+  return true;
+}
+async function openCoinWhenReady(addr, opts = {}) {
+  if (!isReady) { showShell("Printing...", opts.from); await ready; }
+  if (!openCoin(addr, opts)) { closePress({ keepUrl: true }); toast("That coin is not on the KOL coin list"); }
+}
+window.printWallet = printWallet;
+window.closePress = closePress;
+// wallet and coin links anywhere in the sections (nav.js) open here, in place
+window.openPressLink = (kind, id, from) => (kind === "coin" ? openCoinWhenReady(id, { from }) : printWallet(id, { from }));
+// the address changed (a link to another part of the site, Back or Forward)
+addEventListener("fyi:route", (e) => {
+  const { path, pop } = e.detail;
+  const m = path.match(/^\/(recap|coin)\/([1-9A-HJ-NP-Za-km-z]{32,44})$/);
+  if (!m) return closePress({ keepUrl: true });
+  if (current && (current.url || "/recap/" + current.summary.address) === path && !press$().hidden) return;
+  const opts = { nav: pop ? "none" : "landing" };
+  if (m[1] === "coin") openCoinWhenReady(m[2], opts); else printWallet(m[2], opts);
+});
+addEventListener("fyi:view", (e) => { const p = press$(); if (p && !p.hidden && e.detail !== p.dataset.in) closePress({ keepUrl: true }); });
+addEventListener("keydown", (e) => { if (e.key === "Escape" && !press$()?.hidden && !e.defaultPrevented && !e.target.closest?.("input, textarea, dialog")) closePress(); });
 
 // ---------- KOL board ----------
 // Period filter for the stats that have timestamps (Sold after the KOL bought)
@@ -667,35 +794,47 @@ function renderBoard() {
     if (none) b.classList.add("dim");
     const prefs = [["clip", "coins"], ["bag", "free"], ["coins", "clip"], ["free", "bag"], ["twin", "coins"]][i % 5];
     const line = prefs.map((k) => r.cards.find((c) => c.kind === k)).find(Boolean) || r.cards.find((c) => c.kind === "coins");
-    b.innerHTML = `<span class="rank">${none ? "" : i + 1}</span><div class="who">${s.pfp ? `<img src="${s.pfp}" alt="" width="40" height="40">` : ""}<div><div class="nm">${esc(s.name)}</div>${s.x ? `<div class="hx">@${esc(s.x)}${s.followers ? ` · ${(s.followers / 1000).toFixed(0)}K` : ""}</div>` : ""}</div></div>
+    b.innerHTML = `<span class="rank">${none ? "" : i + 1}</span><div class="who">${s.pfp ? `<img src="${s.pfp}" alt="" width="40" height="40" loading="lazy" decoding="async">` : ""}<div><div class="nm">${esc(s.name)}</div>${s.x ? `<div class="hx">@${esc(s.x)}${s.followers ? ` · ${(s.followers / 1000).toFixed(0)}K` : ""}</div>` : ""}</div></div>
       ${(() => { const v = val(r); const none = v === null || v === undefined; const down = metric.tone === "down" || (metric.id === "profit" && v < 0); return `<div class="pnl ${down && !none ? "down" : ""} ${none ? "none" : ""}">${none ? "none seen" : metric.show(v)}</div><div class="unit">${esc(metric.unit)}</div>`; })()}
       <div class="meta"><span>${s.tokens.toLocaleString("en-US")} coins</span><span>${s.linked.length} likely linked wallet${s.linked.length === 1 ? "" : "s"}</span>${s.twin ? `<span>twin: ${esc(s.twin.name)}</span>` : ""}</div>
       ${line ? `<div class="line">${esc(line.big)} ${esc(line.stat || "")}</div>` : ""}`;
-    b.onclick = () => openKol(r);
+    b.onclick = () => openKol(r, b);
+    b.onpointerdown = () => prepCards(r); // pictures start loading before the click lands
     return b;
   }));
+}
+// the hero's KOL chips (home and /recap)
+function renderChips() {
   const famous = [...KOLS].sort((a, b) => (b.summary.followers || 0) - (a.summary.followers || 0));
   $("[data-chips]").replaceChildren(...famous.slice(0, 8).map((r) => {
     const c = document.createElement("button");
     c.type = "button"; c.className = "kchip"; c.textContent = r.summary.name;
-    c.onclick = () => openKol(r);
+    c.onclick = () => openKol(r, c);
+    c.onpointerdown = () => prepCards(r);
     return c;
   }));
 }
 
 // a KOL's card opens their profile, with their recap printed on it (no profile: print here)
-function openKol(r) {
+function openKol(r, from) {
   const x = r.summary.x;
-  if (x) { location.href = `/kol/${encodeURIComponent(x)}?print=1`; return; }
-  openPress(r, `Printing ${r.summary.name}`);
+  if (x) { navigate(`/kol/${encodeURIComponent(x)}?print=1`, { from }); return; }
+  openPress(r, `Printing ${r.summary.name}`, { from });
 }
-let kolsReady;
-const kolsLoaded = new Promise((res) => (kolsReady = res));
-window.printKolRecap = async (wallets) => {
-  await kolsLoaded;
+window.printKolRecap = async (wallets, from) => {
+  await ready;
   const r = KOLS.find((k) => wallets.includes(k.summary.address));
   if (!r) return false;
-  await openPress(r, `Printing ${r.summary.name}`);
+  openPress(r, `Printing ${r.summary.name}`, { from });
+  return true;
+};
+// the KOL page prints before its own profile data has loaded: kols.json knows the handle
+window.printKolByX = async (x, from) => {
+  await ready;
+  const k = String(x || "").toLowerCase();
+  const r = KOLS.find((q) => q.summary.x?.toLowerCase() === k);
+  if (!r) return false;
+  openPress(r, `Printing ${r.summary.name}`, { from });
   return true;
 };
 
@@ -745,19 +884,19 @@ function renderCoins() {
     const b = document.createElement("button");
     b.type = "button";
     b.className = "coin";
-    const faces = c.kols.slice(0, 8).map((k) => { const p = kolBy(k.name).pfp; return p ? `<img class="face" src="${p}" alt="${esc(k.name)}" title="${esc(k.name)}">` : ""; }).join("");
+    const faces = c.kols.slice(0, 8).map((k) => { const p = kolBy(k.name).pfp; return p ? `<img class="face" src="${p}" alt="${esc(k.name)}" title="${esc(k.name)}" loading="lazy" decoding="async">` : ""; }).join("");
     b.innerHTML = `${c.dead ? '<span class="rip">RIP</span>' : ""}
       <div class="top-row">${c.image ? `<img src="${esc(c.image)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : ""}<div><div class="sym">$${esc(c.symbol)}</div><div class="nm2">${esc(c.name)}</div></div></div>
       <div class="dd ${c.fromPeak !== null && c.fromPeak > -0.5 ? "ok" : ""}">${pct(c.fromPeak)} <small>from peak</small></div>
       <div class="stack">${faces}</div>
       <div class="order">${c.kolCount} KOLs · first in <b>${esc(c.firstIn?.name || "?")}</b>${c.firstOut ? ` · first out <b>${esc(c.firstOut.name)}</b>` : ""}</div>`;
-    b.onclick = async () => { await openPress(coinRecap(c), `Printing $${c.symbol}`); openDesk(c.address, { kolBy }); };
+    b.onclick = () => openCoin(c.address, { from: b });
     return b;
   }));
   const fo = s.firstOut.slice(0, 6);
   $("[data-first-out]").innerHTML = `<h3>First out, while others were still buying</h3>
     <p>Sold a shared coin first while other KOLs still bought. This week.</p>
-    ${fo.map((r) => { const k = kolBy(r.name); return `<div class="fo-row">${k.pfp ? `<img class="face" src="${k.pfp}" alt="">` : ""}<div><b>${esc(r.name)}</b>${k.x ? ` <span class="hx">@${esc(k.x)}</span>` : ""}</div><span class="n">${r.n}x</span></div>`; }).join("")}`;
+    ${fo.map((r) => { const k = kolBy(r.name); return `<div class="fo-row">${k.pfp ? `<img class="face" src="${k.pfp}" alt="" loading="lazy" decoding="async">` : ""}<div><b>${esc(r.name)}</b>${k.x ? ` <span class="hx">@${esc(k.x)}</span>` : ""}</div><span class="n">${r.n}x</span></div>`; }).join("")}`;
 }
 
 function showReceipts(c) {
@@ -1196,7 +1335,7 @@ function bubbleMap(graph) {
     fl.innerHTML = hits.length ? hits.map((n, i) => `<li role="option" id="mf-${i}" data-i="${i}">${n.pfp ? `<img src="${esc(n.pfp)}" alt="" referrerpolicy="no-referrer">` : `<i class="${n.kind === "bridge" ? "b" : ""}"></i>`}<span>${esc(n.kind === "kol" ? n.name : short(n.id))}</span><small>${n.kind === "kol" ? nbrs.get(n).length + " wallets" : "of " + esc(owner(n)?.name || "a KOL")}</small></li>`).join("") : '<li aria-disabled="true">No match on the map</li>';
     mark();
   }
-  function choose(n) { if (!n) return; fq.value = ""; showList(false); pick(n, { force: true }); cv.focus({ preventScroll: true }); }
+  function choose(n) { if (!n) return; window.track?.("map", "find:" + n.kind); fq.value = ""; showList(false); pick(n, { force: true }); cv.focus({ preventScroll: true }); }
   fq.addEventListener("input", renderFind);
   fq.addEventListener("focus", () => { if (fq.value.trim()) renderFind(); });
   fq.addEventListener("keydown", (e) => {
@@ -1301,6 +1440,7 @@ function bubbleMap(graph) {
         }
       }
     }
+    if (g.kind === "node") window.track?.("map", "select:" + g.n.kind);
     if (g.kind === "node") pick(g.n); else select(null); // tap empty space to clear, the camera stays
   }
   cv.addEventListener("pointerup", end);
@@ -1400,7 +1540,7 @@ const DIR_TO_MAP = { wallets: "wallets", extracted: "extracted", followers_lost:
 const DIR_PERIOD = { daily: "24h", weekly: "7d", monthly: "30d", allTime: "2026" };
 let mapSel = { id: "profit", period: "2026" }, mapGraph = null, mapIds = null;
 async function mapIdentities() {
-  if (!mapIds) mapIds = fetch("/data/identities-public.json").then((r) => r.json()).then((j) => {
+  if (!mapIds) mapIds = identities().then((g) => g.data || { identities: [] }).then((j) => {
     const byWallet = new Map();
     // a wallet claimed by two people: keep the one with the most data (the directory makes the same call)
     const weight = (i) => (i.extracted?.length || 0) + (i.wallets?.length || 0) + (i.callouts ? 1 : 0);
@@ -1436,8 +1576,8 @@ function drawMapChips() {
   const stat = MAP_STATS.find((s) => s.id === mapSel.id) || MAP_STATS[0];
   el.innerHTML = `<div class="map-chips">${MAP_STATS.map((s) => `<button type="button" class="fchip" aria-pressed="${s.id === stat.id}" data-ms="${s.id}">${s.label}</button>`).join("")}</div>
     ${stat.periods ? `<div class="map-chips per">${MAP_PERIODS.map(([id, l]) => `<button type="button" class="pchip" aria-pressed="${id === mapSel.period}" data-mp="${id}">${l}</button>`).join("")}</div>` : ""}`;
-  el.querySelectorAll("[data-ms]").forEach((b) => (b.onclick = () => setMapStat(b.dataset.ms, mapSel.period)));
-  el.querySelectorAll("[data-mp]").forEach((b) => (b.onclick = () => setMapStat(mapSel.id, b.dataset.mp)));
+  el.querySelectorAll("[data-ms]").forEach((b) => (b.onclick = () => { track("map", "chip:" + b.dataset.ms); setMapStat(b.dataset.ms, mapSel.period); }));
+  el.querySelectorAll("[data-mp]").forEach((b) => (b.onclick = () => { track("map", "period:" + b.dataset.mp); setMapStat(mapSel.id, b.dataset.mp); }));
 }
 // called by the map chips, the KOL board and the Every KOL list
 async function setMapStat(id, period) {
@@ -1497,39 +1637,58 @@ function waveSprite() {
   let f = 0;
   setInterval(() => {
     f = (f + 1) % 45;
+    if (!/^(home|recap)$/.test(document.documentElement.dataset.view)) return; // only while the hero is shown
     el.style.backgroundPosition = `${(f % 9) * 12.5}% ${Math.floor(f / 9) * 25}%`;
   }, 1000 / 24);
 }
 
 // ---------- boot ----------
-async function boot() {
-  waveSprite();
-  await loadAssets();
-  const [k, gg] = await Promise.all([fetch("/data/kols.json").then((r) => r.json()), gated("/data/graph.json")]);
+// buttons first (a submit during load prints instead of reloading), then kols.json and coins.json together;
+// the board, the coins and the map are built the first time their view is shown (nav.js onView)
+async function initMap() {
+  const gg = await gated("/data/graph.json");
   const g = gg.data;
-  KOLS = k.recaps;
-  kolsReady?.();
-  renderFilters();
-  renderBoard();
-  COINS = await fetch("/data/coins.json").then((r) => (r.ok ? r.json() : null)).catch(() => null);
-  renderCoins();
-  renderBoard(); // the "sold first" ranking needs the coins
-  if (g) { mapGraph = g; drawMapChips(); bubbleMap(g); $("[data-built]").textContent = `Built ${new Date(g.meta.builtAt).toLocaleString()}.`; }
-  else if (gg.locked) { const box = $("[data-map]")?.closest(".map-box") || $("[data-map]")?.parentElement; box?.classList.add("map-locked"); box?.insertAdjacentHTML("afterbegin", lockHtml(gg.locked, "the live bubble map")); }
-  $("[data-ask]").addEventListener("submit", (e) => { e.preventDefault(); printWallet($("#wallet").value); });
+  if (g) {
+    mapGraph = g; drawMapChips(); bubbleMap(g);
+    $("[data-built]").textContent = `Built ${new Date(g.meta.builtAt).toLocaleString()}.`;
+    if (mapSel.id !== "profit") setMapStat(mapSel.id, mapSel.period); // a ranking picked on the boards before the map was opened
+  } else if (gg.locked) { const box = $("[data-map]")?.closest(".map-box") || $("[data-map]")?.parentElement; box?.classList.add("map-locked"); box?.insertAdjacentHTML("afterbegin", lockHtml(gg.locked, "the live bubble map")); }
+}
+async function boot() {
+  $("[data-ask]").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const typed = $("#wallet").value.trim();
+    if (typed) return printWallet(typed, { from: e.target });
+    // signed in and nothing pasted: print their own wallet
+    const m = await me();
+    if (m?.wallet) return printWallet(m.wallet, { from: e.target });
+    toast("Paste a Solana wallet, or sign in to print yours");
+    $("#wallet").focus();
+  });
+  me().then((m) => { if (m?.wallet) $("#wallet").placeholder = "Paste a wallet, or tap Print for yours"; });
   $("[data-next]").onclick = nextSheet;
   $("[data-save]").onclick = savePng;
   $("[data-copyimg]").onclick = copyImage;
   $("[data-share]").onclick = share;
-  $("[data-copy-link]").onclick = async () => { if (!current) return; await navigator.clipboard.writeText(recapUrl()); toast("Link copied"); };
-  $("[data-close]").onclick = () => { $("[data-press]").hidden = true; current = null; history.replaceState(null, "", window.__pressFrom || "/"); };
-  const m = location.pathname.match(/^\/recap\/([1-9A-HJ-NP-Za-km-z]{32,44})/);
-  if (m) printWallet(m[1]);
-  const mc = location.pathname.match(/^\/coin\/([1-9A-HJ-NP-Za-km-z]{32,44})/);
-  const coin = mc && COINS?.coins.find((c) => c.address === mc[1]);
-  if (coin) { await openPress(coinRecap(coin), `Printing $${coin.symbol}`); openDesk(coin.address, { kolBy }); }
+  $("[data-copy-link]").onclick = async () => { if (!current) return; track("card", "link"); await navigator.clipboard.writeText(recapUrl()); toast("Link copied"); };
+  $("[data-close]").onclick = () => closePress();
+  waveSprite();
+  onView("map", initMap);
+  // a direct load of a card: the panel shows now, the cards as soon as the data is in
+  const m = location.pathname.match(/^\/recap\/([1-9A-HJ-NP-Za-km-z]{32,44})\/?$/);
+  if (m) printWallet(m[1], { nav: "landing" });
+  const mc = location.pathname.match(/^\/coin\/([1-9A-HJ-NP-Za-km-z]{32,44})\/?$/);
+  if (mc) openCoinWhenReady(mc[1], { nav: "landing" });
+  const [k, c] = await Promise.all([getJSON("/data/kols.json"), getJSON("/data/coins.json")]);
+  KOLS = k?.recaps || [];
+  COINS = c;
+  isReady = true; readyResolve();
+  renderChips();
+  onView("kols", () => { renderFilters(); renderBoard(); });
+  onView("coins", renderCoins);
 }
 boot();
+window.kolPfpByX = (x) => (x && KOLS.find((r) => r.summary.x?.toLowerCase() === String(x).toLowerCase())?.summary.pfp) || null;
 
 // for the card maker on KOL profiles
-export { cardSvg, playCard, svgToPng, sceneUri, pfpUri, imgUri, svgUrl, loadAssets };
+export { cardSvg, playCard, svgToPng, sceneUri, pfpUri, imgUri, svgUrl, loadAssets, screenSvg };

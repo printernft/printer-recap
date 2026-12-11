@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>(function(p){p=p.replace(/\/+$/,"").toLowerCase()||"/";document.documentElement.dataset.view=p==="/"||p==="/ecosystem"||p==="/shillrr"?"home":p==="/recap"||p.indexOf("/recap/")===0?"recap":p==="/missed"||p.indexOf("/missed/")===0?"missed":p==="/kols"||p==="/top-kols"?"kols":p.indexOf("/kol/")===0?"kol":p==="/coins"||p.indexOf("/coin/")===0?"coins":p==="/map"?"map":p==="/printer"||p==="/t/printer"?"printer":/^\/t\/[1-9a-z]{32,44}$/.test(p)?"token":"";})(location.pathname);</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#fffcf5">
 <title>Printer.fyi | Printer Recap 2026 and the public record for Printer</title>
@@ -15,19 +16,21 @@
 <meta property="og:image" content="https://printer.fyi/assets/printer-launch-scene.webp">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/printer-icon.svg" type="image/svg+xml">
-<link rel="preload" href="/assets/Geist.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/fyi.css">
-<link rel="stylesheet" href="/recap.scoped.css">
-<script type="module" src="/recap.js"></script>
-<script type="module" src="/fyi.js"></script>
-<script type="module" src="/directory.js"></script>
-<script type="module" src="/nav.js"></script>
-<script type="module" src="/kolpage.js"></script>
-<script type="module" src="/printerpage.js"></script>
-<script type="module" src="/access.js"></script>
-<script type="module" src="/track.js"></script>
-<script type="module" src="/suggest.js"></script>
-<script type="module" src="/tokenpage.js"></script>
+<link rel="preload" href="/assets/Geist.woff2?v=36e1ecb770" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fyi.css?v=36e1ecb770">
+<link rel="stylesheet" href="/recap.scoped.css?v=36e1ecb770">
+<link rel="stylesheet" href="/missed.css?v=36e1ecb770">
+<script type="module" src="/recap.js?v=36e1ecb770"></script>
+<script type="module" src="/fyi.js?v=36e1ecb770"></script>
+<script type="module" src="/directory.js?v=36e1ecb770"></script>
+<script type="module" src="/nav.js?v=36e1ecb770"></script>
+<script type="module" src="/kolpage.js?v=36e1ecb770"></script>
+<script type="module" src="/printerpage.js?v=36e1ecb770"></script>
+<script type="module" src="/access.js?v=36e1ecb770"></script>
+<script type="module" src="/track.js?v=36e1ecb770"></script>
+<script type="module" src="/suggest.js?v=36e1ecb770"></script>
+<script type="module" src="/tokenpage.js?v=36e1ecb770"></script>
+<script type="module" src="/missed.js?v=36e1ecb770"></script>
 </head>
 <body>
 <a class="skip" href="/recap">Skip to content</a>
@@ -36,6 +39,7 @@
     <a class="brand" href="/" data-link aria-label="Printer.fyi home"><img src="/assets/printer-wordmark.svg" width="112" height="30" alt=""><span>.fyi</span></a>
     <nav class="top-nav" aria-label="printer.fyi">
       <a href="/recap" data-tab="recap">Recap</a>
+      <a href="/missed" data-tab="missed">Missed Brrr</a>
       <a href="/kols" data-tab="kols">KOLs</a>
       <a href="/printer" data-tab="printer">$Printer</a>
       <a href="/map" data-tab="map">Map</a>
@@ -89,6 +93,7 @@
 
 
   <nav class="tiles" data-in="home" aria-label="Printer Recap sections">
+    <a class="tile" href="/missed"><img src="/assets/scenes/paperhands.webp" alt="" loading="lazy"><b>Missed Brrr</b><span>The coins that ran after you sold.</span></a>
     <a class="tile" href="/printer"><img src="/assets/scenes/diamond.webp" alt="" loading="lazy"><b>$Printer</b><span>Every holder, the chart and the rewards paid.</span></a>
     <a class="tile" href="/kols"><img src="/assets/scenes/detective.webp" alt="" loading="lazy"><b>Every KOL</b><span>Wallets, % matches, how their callers did.</span></a>
     <a class="tile" href="/map"><img src="/assets/scenes/mirror.webp" alt="" loading="lazy"><b>Bubble map</b><span>Who moves money with whom.</span></a>
@@ -103,17 +108,36 @@
     <a class="fbtn" href="https://printerlaunch.com/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 19 5-5m-5 0-2 7 7-2M9 14C9 7 15 3 21 3c0 6-4 12-11 12"/></svg>Printer Launch</a>
   </nav>
 
+  <section class="missed" id="missed" data-in="missed">
+    <div class="ms-top">
+      <div>
+        <p class="kicker">Missed Brrr</p>
+        <h1>it ran <em>without you.</em></h1>
+        <p class="sub">Paste a Solana wallet. See what your sells would be worth if you had held to the top.</p>
+        <form class="ask" data-missed-ask>
+          <label class="sr-only" for="missed-wallet">Solana wallet address</label>
+          <input id="missed-wallet" name="wallet" autocomplete="off" spellcheck="false" placeholder="Paste a Solana wallet">
+          <button type="submit">Show what I missed</button>
+        </form>
+        <button type="button" class="fbtn ms-mine" data-missed-mine hidden>Check my wallet</button>
+        <p class="chain-note"><span class="chain-pill">Solana only · Multichain coming soon</span></p>
+      </div>
+      <div class="ms-art" aria-hidden="true"><img src="/assets/scenes/paperhands.webp" width="320" height="320" alt="" loading="lazy" decoding="async"><span>y u sell</span></div>
+    </div>
+    <div data-missed-out aria-live="polite"></div>
+  </section>
+
   <section class="kolpage" data-in="kol" data-kolpage hidden aria-live="polite"></section>
   <section class="kolpage printerpage" data-in="printer" data-printerpage hidden aria-live="polite"></section>
   <section class="kolpage printerpage tokenpage" data-in="token" data-tokenpage hidden aria-live="polite"></section>
 
-  <section class="press" data-press hidden aria-live="polite">
+  <section class="press" data-press data-in="recap" hidden aria-live="polite">
     <div class="press-head">
       <h2 data-press-title>Printing</h2>
-      <button class="ghost" type="button" data-close>Close</button>
+      <button class="ghost press-x" type="button" data-close aria-label="Close the cards (Esc)" title="Close (Esc)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
     </div>
     <div class="machine">
-      <img class="lil" src="/assets/lil-printer-builder.webp" width="369" height="398" alt="Lil Printer">
+      <img class="lil" src="/assets/lil-printer-builder.webp" width="369" height="398" alt="Lil Printer" loading="lazy" decoding="async">
       <div class="slot"><div class="feed" data-feed></div></div>
     </div>
     <div class="press-actions">

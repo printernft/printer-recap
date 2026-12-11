@@ -1,4 +1,4 @@
-@font-face { font-family: Geist; src: url('/assets/Geist.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: Geist; src: url('/assets/Geist.woff2?v=36e1ecb770') format('woff2'); font-weight: 100 900; font-display: swap; }
 
 :root {
   color-scheme: light;
@@ -558,3 +558,9 @@ h1 em { font-style: normal; color: var(--blue); display: inline-block; animation
 .chart-box canvas { touch-action: pan-y; }
 
 .board-more { margin: 14px auto 0; display: flex; }
+
+/* phones: the KOL page's wallet and callout boxes stack (two columns pushed the page wider than the screen) */
+@media (max-width: 760px) {
+  .kp-grid { grid-template-columns: minmax(0, 1fr); }
+  .kp-box { min-width: 0; overflow-x: auto; }
+}

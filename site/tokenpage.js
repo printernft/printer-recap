@@ -1,7 +1,7 @@
 // Any Solana token (printer.fyi/t/<mint>): price, market cap, holders and a 7 day chart for everyone, and for whales
 // the holder analysis: top traders with faces, which KOLs and likely linked wallets are in it, profit and who still holds.
-import { lockHtml, me } from "./access.js";
-import { track } from "./track.js";
+import { lockHtml, me } from "./access.js?v=36e1ecb770";
+import { track } from "./track.js?v=36e1ecb770";
 
 const $ = (s, r = document) => r.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -42,14 +42,20 @@ function holderRows(d) {
   }).join("")}</ol>`;
 }
 
+let shownMint = null;
 export async function showToken(mint) {
   const el = $("[data-tokenpage]");
   if (!el) return;
+  if (shownMint === mint && el.dataset.title) { el.hidden = false; document.title = el.dataset.title; return; } // Back/Forward: already drawn
+  const tok = (showToken.tok = (showToken.tok || 0) + 1);
+  shownMint = mint;
   el.hidden = false;
   el.innerHTML = `<p class="crumbs rc-crumbs"><a href="/">printer.fyi</a> / Token</p><p class="loading">Reading the token...</p>`;
   const t = await fetch(`/api/token/${mint}`).then((r) => r.json()).catch(() => null);
+  if (tok !== showToken.tok) return; // another token was opened meanwhile
+  if (!t || t.error) shownMint = null;
   if (!t || t.error) { el.innerHTML = `<p class="crumbs rc-crumbs"><a href="/">printer.fyi</a> / Token</p><p>${esc(t?.error || "That token did not load. Try again in a minute.")}</p>`; return; }
-  document.title = `$${t.symbol} holders and chart | Printer.fyi`;
+  document.title = el.dataset.title = `$${t.symbol} holders and chart | Printer.fyi`;
   const top10 = t.distribution?.top_10 ? Math.round(+t.distribution.top_10) : null;
   el.innerHTML = `<p class="crumbs rc-crumbs"><a href="/">printer.fyi</a> / $${esc(t.symbol)}</p>
   <div class="pp-head">${t.image ? `<img class="pp-logo" src="${esc(t.image)}" alt="" referrerpolicy="no-referrer" data-hide-broken>` : ""}
@@ -69,15 +75,19 @@ export async function showToken(mint) {
   track("lookup", "token:" + t.symbol);
   const box = $("[data-tk-holders]", el);
   const m = await me();
+  if (tok !== showToken.tok) return;
   if (m?.tier !== "whale") { box.innerHTML = lockHtml("whale", `the holder analysis for $${t.symbol}: top traders with faces, the KOLs and likely linked wallets in it, and who still holds`); return; }
   box.innerHTML = `<p class="loading">Analyzing the top traders of $${esc(t.symbol)}...</p>`;
   const r = await fetch(`/api/token/${mint}/holders`);
   const d = await r.json().catch(() => null);
+  if (tok !== showToken.tok) return;
   if (r.status === 403) { box.innerHTML = lockHtml("whale", "the holder analysis"); return; }
   if (!d?.traders?.length) { box.innerHTML = `<p class="fine">${esc(d?.note || "No trader data yet for this token.")}</p>`; return; }
   box.innerHTML = holderRows(d);
   track("lookup", "token-holders:" + t.symbol, d.traders.length);
 }
 window.showToken = showToken;
-const m = location.pathname.match(/^\/t\/([1-9A-HJ-NP-Za-km-z]{32,44})\/?$/);
-if (m) showToken(m[1]);
+// /t/<mint> by link (search results, Missed Brrr rows), Back/Forward or a direct load
+const fromPath = (path) => { const m = path.match(/^\/t\/([1-9A-HJ-NP-Za-km-z]{32,44})\/?$/); if (m) showToken(m[1]); };
+addEventListener("fyi:route", (e) => fromPath(e.detail.path));
+fromPath(location.pathname);

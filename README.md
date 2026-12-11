@@ -82,6 +82,8 @@ npx wrangler secret put OWNER_WALLETS             # moderator wallets, comma sep
 npx wrangler deploy
 ```
 
+`wrangler deploy` (and `wrangler dev`) first runs `node tools/build-id.mjs` (the `build` step in `wrangler.jsonc`). It stamps a short content hash of `site/` into every script, stylesheet, module import and data URL as `?v=<id>`, so the Worker can tell browsers to keep those files for a year (`immutable`) and a deploy never mixes old and new files. The HTML is served `no-cache`. Run it yourself after editing `site/` if you serve the folder some other way; `node server.mjs` works with or without the stamps.
+
 Rebuild the data (with the key in `.env`):
 
 ```bash

@@ -1,6 +1,6 @@
 // Comment threads for KOL profiles, coin charts, wallets and $Printer. Everyone can read; posting needs the
 // Printer wallet sign-in (the same as printerlaunch.com). Names and faces come from the wallet's pump.fun profile.
-import { me, signIn } from "./access.js";
+import { me, signIn } from "./access.js?v=36e1ecb770";
 
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const ago = (iso) => {
@@ -33,7 +33,7 @@ export async function mountComments(el, target, { title = "What people are sayin
       e.preventDefault();
       const t = e.target.querySelector("textarea");
       const r = await post("/api/community/comments", { target, body: t.value });
-      if (r.comment) draw(); else alert(r.error || "Could not post");
+      if (r.comment) { window.track?.("comment", target.split(":")[0]); draw(); } else alert(r.error || "Could not post");
     });
     el.querySelectorAll(".cm-acts button").forEach((b) => b.addEventListener("click", async () => {
       const id = b.closest("li").dataset.id;

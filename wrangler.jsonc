@@ -3,6 +3,8 @@
   // Secrets: wrangler secret put COINGECKO_API_KEY / SESSION_SECRET / OWNER_WALLETS
   "name": "printer-recap",
   "main": "worker/index.mjs",
+  // stamp the build id into site/ and worker/build-id.mjs before every deploy (long browser caching, see tools/build-id.mjs)
+  "build": { "command": "node tools/build-id.mjs" },
   "compatibility_date": "2026-10-03",
   "assets": { "directory": "./site", "binding": "ASSETS", "run_worker_first": true },
   // printer.fyi is the main site; www and recap.printer.fyi redirect to it (CANONICAL_HOST)
@@ -19,8 +21,8 @@
     // the Printer profile (printerlaunch.com / printer.world): read only, for the X account a wallet linked publicly
     { "binding": "PRINTER_PROFILES", "database_name": "printer-community", "database_id": "7fd2aa41-ff87-4ef0-9cb6-82789c8b2151" }
   ],
-  // $Printer needed for each access tier. Secrets: COINGECKO_API_KEY, SESSION_SECRET, OWNER_WALLETS (moderators)
-  "vars": { "HOLDER_MIN": "1000000", "WHALE_MIN": "10000000", "CANONICAL_HOST": "printer.fyi" },
+  // $Printer needed for each access tier (MISSED_MIN: Missed Brrr's coin list, any holder). Secrets: COINGECKO_API_KEY, SESSION_SECRET, OWNER_WALLETS (moderators)
+  "vars": { "HOLDER_MIN": "1000000", "WHALE_MIN": "10000000", "MISSED_MIN": "1", "CANONICAL_HOST": "printer.fyi" },
   // usage stats for the local dashboard (tools/stats/)
   "analytics_engine_datasets": [{ "binding": "STATS", "dataset": "printer_fyi" }],
   "observability": { "enabled": true }

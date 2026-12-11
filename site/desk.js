@@ -1,5 +1,5 @@
-import { gated, lockIcon } from "./access.js";
-import { mountComments } from "./community.js";
+import { gated, lockIcon } from "./access.js?v=36e1ecb770";
+import { mountComments } from "./community.js?v=36e1ecb770";
 // The coin desk: a DEX-style chart with every KOL and side-wallet trade on it, the tape,
 // the coin's top wallets with labels, and a map of who is connected to whom in this coin.
 const $ = (s, el = document) => el.querySelector(s);
@@ -22,10 +22,20 @@ function img(src) {
   return imgs.get(src);
 }
 
-export async function openDesk(address, { kolBy }) {
+// one desk at a time: closing or opening another removes the old chart's window listeners
+let deskAbort = null;
+export function closeDesk() {
+  deskAbort?.abort(); deskAbort = null;
+  const el = $("[data-desk]");
+  if (el && !el.hidden) { el.hidden = true; el.replaceChildren(); }
+}
+export async function openDesk(address, { kolBy, scroll = true }) {
+  deskAbort?.abort();
+  const ac = (deskAbort = new AbortController());
   kolInfo = kolBy;
   const el = $("[data-desk]");
   const g = await gated(`/data/coin/${address}.json`, `/data/coin-public/${address}.json`);
+  if (ac.signal.aborted) return;
   const d = g.data;
   if (!d) { el.hidden = true; return; }
   el.hidden = false;
@@ -71,8 +81,8 @@ export async function openDesk(address, { kolBy }) {
   drawTape(d);
   drawTraders(d);
   drawWeb(d);
-  chart(d);
-  el.scrollIntoView({ behavior: "smooth", block: "start" });
+  chart(d, ac.signal);
+  if (scroll) el.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
 function who(m) {
@@ -163,7 +173,7 @@ function drawWeb(d) {
 }
 
 // candles + trades, log scale, hover and click
-function chart(d) {
+function chart(d, signal) {
   const cv = $("[data-chart]"), tip = $("[data-tip]"), ctx = cv.getContext("2d");
   const dpr = Math.min(2, devicePixelRatio || 1);
   const show = { kol: true, side: true, buy: true, sell: true };
@@ -208,7 +218,7 @@ function chart(d) {
     fitY(); draw();
   }, { passive: false });
   cv.addEventListener("pointerdown", (e) => { if (!hover) drag = { x: e.clientX, t0, t1 }; });
-  addEventListener("pointerup", () => (drag = null));
+  addEventListener("pointerup", () => (drag = null), { signal });
   const X = (t) => pad.l + ((t - t0) / (t1 - t0)) * (w - pad.l - pad.r);
   const Y = (p) => pad.t + (1 - (Math.log(p) - Math.log(lo)) / (Math.log(hi) - Math.log(lo))) * (h - pad.t - pad.b);
   function size() { const r = cv.getBoundingClientRect(); w = r.width; h = r.height; cv.width = w * dpr; cv.height = h * dpr; }
@@ -300,7 +310,7 @@ function chart(d) {
   };
   cv.onpointerleave = () => { mouse = null; draw(); };
   cv.onclick = () => { if (hover) window.open(`https://solscan.io/tx/${hover.m.tx}`, "_blank", "noopener"); };
-  addEventListener("resize", () => { size(); draw(); });
+  addEventListener("resize", () => { size(); draw(); }, { signal });
   size();
   for (const m of marks) img(who(m).pfp);
   setTimeout(draw, 200);

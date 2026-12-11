@@ -1,11 +1,14 @@
 // KOL profile: printer.fyi/kol/<x handle>. Who they are, their twin, a report card anyone can read in
 // five seconds, every wallet tied to them with a % match, their callout record, a card maker to share
 // any of it, and the community's comments.
-import { mountComments } from "./community.js";
-import { rekt, rektStamp } from "./stamp.js";
-import { gated, lockHtml, lockIcon } from "./access.js";
-import { socialsHtml } from "./directory.js";
-import { cardSvg, playCard, svgToPng, sceneUri, imgUri, loadAssets, themed, THEMES } from "./recap.js";
+import { mountComments } from "./community.js?v=36e1ecb770";
+import { mountMissed } from "./missed.js?v=36e1ecb770";
+import { rekt, rektStamp } from "./stamp.js?v=36e1ecb770";
+import { identities, lockHtml, lockIcon } from "./access.js?v=36e1ecb770";
+import { socialsHtml } from "./directory.js?v=36e1ecb770";
+import { cardSvg, playCard, svgToPng, sceneUri, imgUri, pfpUri, loadAssets, themed, THEMES, screenSvg } from "./recap.js?v=36e1ecb770";
+import { getJSON, localPfps } from "./data.js?v=36e1ecb770";
+import { track } from "./track.js?v=36e1ecb770";
 
 const $ = (s, el = document) => el.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -74,7 +77,7 @@ function walletMap(id, name) {
   let vw = x1 - x0 + pad * 2; const vh = y1 - y0 + pad * 2;
   if (vw / vh < 1.3) { x0 -= (vh * 1.3 - vw) / 2; vw = vh * 1.3; } // one or two wallets: no tall strip
   const vb = `${Math.round(x0 - pad)} ${Math.round(y0 - pad)} ${Math.round(vw)} ${Math.round(vh)}`;
-  const pfp = id.pfp || id.pumpPfp;
+  const pfp = FACE || id.pfp || id.pumpPfp;
   const svg = `<svg viewBox="${vb}" class="kp-mapsvg" role="img" aria-label="${esc(name)}'s wallets">
     <defs><clipPath id="kpc"><circle cx="${cx}" cy="${cy}" r="34"/></clipPath></defs>
     ${pts.map((p, i) => `<a ${p.w.locked ? 'href="#" data-signin' : `href="/recap/${p.w.wallet}"`} data-kpw="${i}" aria-label="${p.w.locked ? "hidden wallet" : short(p.w.wallet)}, ${p.w.match}%">
@@ -105,10 +108,12 @@ function walletMap(id, name) {
 
 let STATE = null;
 let LOCKED = null;
+let FACE = null; // the small local picture (/assets/pfp) when kols.json has one, not the IPFS original
+let makerIO = null;
 
 // the KOL coins this person was in (pump.fun coins two or more KOLs traded), each linking to its chart
 async function coinsOf(id) {
-  const j = await fetch("/data/coins.json").then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  const j = await getJSON("/data/coins.json");
   const mine = new Set(id.wallets.map((w) => w.wallet).filter(Boolean));
   return (j?.coins || []).map((c) => ({ c, me: (c.kols || []).find((k) => mine.has(k.address)) })).filter((x) => x.me);
 }
@@ -164,7 +169,7 @@ function renderMaker() {
       <input class="mk-own" maxlength="60" placeholder="or write your own (60 characters)" value="${esc(STATE.customHead || "")}">
       <p class="mk-l">Stats (up to 4)</p><div class="mk-chips">${avail.map(([k, label]) => `<button type="button" class="mchip" aria-pressed="${STATE.stats.includes(k)}" data-stat="${k}">${label}</button>`).join("")}</div>
       <p class="mk-l">Time</p><div class="mk-chips">${PER.map(([p, l]) => `<button type="button" class="mchip" aria-pressed="${p === STATE.period}" data-per="${p}">${l}</button>`).join("")}</div>
-      <p class="mk-l">Lil Printer scene</p><div class="mk-scenes">${SCENES.map((s) => `<button type="button" class="mscene" aria-pressed="${s === STATE.scene}" data-scene="${s}" title="${s}"><img src="/assets/scenes/${s}.webp" alt="${s}" loading="lazy"></button>`).join("")}</div>
+      <p class="mk-l">Lil Printer scene</p><div class="mk-scenes">${SCENES.map((s) => `<button type="button" class="mscene" aria-pressed="${s === STATE.scene}" data-scene="${s}" title="${s}"><img src="/assets/scenes/thumb/${s}.webp" width="64" height="64" alt="${s}" loading="lazy" decoding="async"></button>`).join("")}</div>
       <p class="mk-l">Paper</p><div class="mk-chips">${["paper", "night", "gold"].map((t) => `<button type="button" class="mchip" aria-pressed="${t === STATE.theme}" data-theme="${t}">${t[0].toUpperCase() + t.slice(1)}</button>`).join("")}</div>
     </div>`;
   const set = (k, v) => { STATE[k] = v; renderMaker(); };
@@ -183,10 +188,11 @@ function renderMaker() {
 }
 
 async function drawSheet(animate) {
-  const { id } = STATE;
+  const st = STATE, { id } = st;
   await loadAssets();
-  if (STATE.pfp === undefined) STATE.pfp = await imgUri(id.pfp || id.pumpPfp);
+  if (STATE.pfp === undefined) STATE.pfp = /^\/assets\//.test(STATE.pfpUrl || "") ? await pfpUri(STATE.pfpUrl) : await imgUri(STATE.pfpUrl);
   const scene = await sceneUri(STATE.scene);
+  if (st !== STATE) return; // another KOL opened meanwhile
   const pal = THEMES[STATE.theme] || THEMES.paper;
   const cells = STATE.stats.map((k) => {
     const [, label, val, show, tone] = STAT_OPTIONS.find(([a]) => a === k);
@@ -198,7 +204,7 @@ async function drawSheet(animate) {
   const svg = themed(STATE.theme, () => cardSvg(card, { name: id.names[0] || id.username || "", x: id.x, _pfp: STATE.pfp }));
   STATE.svg = svg;
   const sheet = $("[data-mk-sheet]");
-  sheet.innerHTML = svg;
+  sheet.innerHTML = screenSvg(svg); // STATE.svg keeps the font for the PNG
   const el = sheet.querySelector("svg");
   el.removeAttribute("width"); el.removeAttribute("height");
   if (animate) playCard(el, card);
@@ -208,6 +214,7 @@ async function act(what) {
   const { id } = STATE;
   const link = `https://printer.fyi/kol/${id.x || id.key}`;
   const text = `${STATE.customHead || STATE.headline}${id.x ? ` @${id.x}` : ""}\n\nthe on-chain record:`;
+  track("maker", what);
   if (what === "replay") return drawSheet(true);
   if (what === "link") { await navigator.clipboard.writeText(link); return flash("Link copied"); }
   // desktop: open X in a new tab inside the click (never blocked) and copy the card to paste in; phones: share sheet
@@ -231,26 +238,46 @@ async function act(what) {
 }
 function flash(t) { const el = $("[data-mk-flash]"); el.textContent = t; el.classList.add("on"); clearTimeout(flash.t); flash.t = setTimeout(() => el.classList.remove("on"), 1800); }
 
-async function show(key) {
-  const g = await gated("/data/identities.json", "/data/identities-public.json");
+// opens in the page (nav.js): the same KOL again is instant, another one renders from the data already loaded
+async function show(key, { print = false } = {}) {
+  const tok = (show.tok = (show.tok || 0) + 1);
+  const k = key.toLowerCase();
+  const el = $("[data-kolpage]");
+  // their recap prints right away (kols.json knows the handle), before the profile data is in
+  if (print) {
+    history.replaceState(history.state, "", location.pathname);
+    window.printKolByX?.(k, el).then(async (ok) => {
+      if (ok) return; // not on the KOL board: find their wallets in the directory
+      const id = (await identities()).data?.identities.find((i) => i.key === k || i.x === k);
+      if (id && tok === show.tok) window.printKolRecap?.(id.wallets.map((w) => w.wallet).filter(Boolean), el);
+    });
+  }
+  if (STATE && (STATE.id.key === k || STATE.id.x === k)) {
+    el.hidden = false;
+    document.title = STATE.title;
+    return;
+  }
+  const [g, pfps] = await Promise.all([identities(), localPfps()]);
+  if (tok !== show.tok) return; // another KOL was opened meanwhile
   const j = g.data;
   LOCKED = g.locked;
-  const id = j?.identities.find((i) => i.key === key.toLowerCase() || i.x === key.toLowerCase());
-  const el = $("[data-kolpage]");
+  const id = j?.identities.find((i) => i.key === k || i.x === k);
   if (!id) { el.hidden = false; el.innerHTML = `<p>No KOL found for "${esc(key)}". <a href="/kols">See every KOL</a>.</p>`; return; }
   const name = id.names[0] || id.username || (id.x ? "@" + id.x : "unknown");
-  document.title = `${name} on Printer.fyi | wallets, callouts and receipts`;
+  const title = (document.title = `${name} on Printer.fyi | wallets, callouts and receipts`);
   const type = printerType(id.style);
-  STATE = { id, period: "allTime", scene: type?.scene || "detective", theme: "paper", headline: null, customHead: "", stats: null, pfp: undefined };
+  FACE = (id.x && pfps.get(id.x.toLowerCase())) || null;
+  const face = FACE || id.pfp || id.pumpPfp;
+  STATE = { id, title, period: "allTime", scene: type?.scene || "detective", theme: "paper", headline: null, customHead: "", stats: null, pfp: undefined, pfpUrl: face, makerOn: false };
   el.hidden = false;
   el.innerHTML = `
     <p class="crumbs rc-crumbs"><a href="/">printer.fyi</a> / <a href="/kols">KOLs</a> / ${esc(name)}</p>
     <div class="kp-head">
-      ${id.pfp || id.pumpPfp ? `<img class="kp-pfp" src="${esc(id.pfp || id.pumpPfp)}" alt="" referrerpolicy="no-referrer">` : ""}
+      ${face ? `<img class="kp-pfp" src="${esc(face)}" alt="" width="96" height="96" decoding="async" referrerpolicy="no-referrer">` : ""}
       <div class="kp-who"><p class="kicker">KOL profile${type ? ` · Printer type: ${type.name}` : ""}</p><h2 class="kp-name">${esc(name)}${rektStamp(rekt(id))}</h2>
         <div class="kp-line">${id.x ? `<a class="fbtn x sm" href="https://x.com/intent/follow?screen_name=${esc(id.x)}" target="_blank" rel="noopener">Follow @${esc(id.x)}</a>` : ""}<div class="dir-soc">${socialsHtml(id.socials)}</div>${id.followers ? `<span class="fine">${id.followers.toLocaleString("en-US")} followers on pump.fun</span>` : ""}</div>
         ${id.bio ? `<p class="kp-bio">${esc(id.bio)}</p>` : ""}</div>
-      ${id.twin ? `<a class="kp-twin" href="/kol/${encodeURIComponent(id.twin.x || id.twin.key || "")}">${id.twin.pfp ? `<img src="${esc(id.twin.pfp)}" alt="" referrerpolicy="no-referrer">` : ""}<span><small>KOL twin</small><b>${esc(id.twin.name)}</b><em>${id.twin.score}% same style</em></span></a>` : ""}
+      ${id.twin ? `<a class="kp-twin" href="/kol/${encodeURIComponent(id.twin.x || id.twin.key || "")}">${id.twin.pfp ? `<img src="${esc((id.twin.x && pfps.get(id.twin.x.toLowerCase())) || id.twin.pfp)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">` : ""}<span><small>KOL twin</small><b>${esc(id.twin.name)}</b><em>${id.twin.score}% same style</em></span></a>` : ""}
     </div>
     <div class="kp-pers">${PER.map(([p, l]) => `<button type="button" class="pchip" aria-pressed="${p === "allTime"}" data-kp-per="${p}">${l}</button>`).join("")}</div>
     <div class="kp-report" data-kp-report></div>
@@ -270,27 +297,35 @@ async function show(key) {
       </tbody></table><p class="fine">Source: pump.fun.</p>` : `<p class="fine">No callouts yet.</p>`}</div>
     </div>
     <div data-kp-coins></div>
+    <div data-kp-missed></div>
     <div class="kp-box kp-mapbox"><h3>${esc(name)}'s wallets, mapped</h3><div class="kp-mapin" data-kp-map></div></div>
     <div class="kp-comments" data-kp-comments></div>`;
   const drawReport = (p) => {
     $("[data-kp-report]").innerHTML = reportCard(id, p).map((t) => {
-      const inner = `${t.g ? `<span class="rc-grade g${t.g}">${t.g}</span>` : ""}${t.twin?.pfp ? `<img class="rc-twin" src="${esc(t.twin.pfp)}" alt="" referrerpolicy="no-referrer">` : ""}<b>${esc(t.big)}</b><span>${esc(t.label)}</span><small>${esc(t.line)}</small>`;
+      const inner = `${t.g ? `<span class="rc-grade g${t.g}">${t.g}</span>` : ""}${t.twin?.pfp ? `<img class="rc-twin" src="${esc((t.twin.x && pfps.get(t.twin.x.toLowerCase())) || t.twin.pfp)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">` : ""}<b>${esc(t.big)}</b><span>${esc(t.label)}</span><small>${esc(t.line)}</small>`;
       return t.twin ? `<a class="rc-tile twin" href="/kol/${encodeURIComponent(t.twin.x || t.twin.key || "")}">${inner}</a>` : `<div class="rc-tile ${t.bad ? "bad" : ""}">${inner}</div>`;
     }).join("");
     el.querySelectorAll("[data-kp-per]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.kpPer === p)));
   };
-  el.querySelectorAll("[data-kp-per]").forEach((b) => (b.onclick = () => { drawReport(b.dataset.kpPer); STATE.period = b.dataset.kpPer; renderMaker(); }));
+  el.querySelectorAll("[data-kp-per]").forEach((b) => (b.onclick = () => { drawReport(b.dataset.kpPer); STATE.period = b.dataset.kpPer; if (STATE.makerOn) renderMaker(); }));
   drawReport("allTime");
   coinsOf(id).then((list) => { const box = $("[data-kp-coins]"); if (box) box.innerHTML = coinsBox(list, name); });
   { const m = walletMap(id, name); const hidden = m.ws.filter((w) => w.locked).length; $("[data-kp-map]").innerHTML = m.svg + `<div>${m.sum}${LOCKED && hidden ? lockHtml(LOCKED, `the ${hidden} wallet${hidden === 1 ? "" : "s"} we found for ${name}, and what each one did`, { compact: true }) : ""}</div>`; }
-  renderMaker();
+  // the card maker is drawn when it is scrolled near (it is the heaviest part of the page)
+  const mk = $("[data-maker]");
+  mk.style.minHeight = "560px";
+  makerIO?.disconnect();
+  makerIO = new IntersectionObserver((es) => { if (!es.some((e) => e.isIntersecting)) return; makerIO.disconnect(); STATE.makerOn = true; mk.style.minHeight = ""; renderMaker(); }, { rootMargin: "300px" });
+  makerIO.observe(mk);
+  // Missed Brrr for their main wallet (the callout wallet, else the best publicly listed one)
+  mountMissed($("[data-kp-missed]"), id.calloutWallet || id.wallets.filter((w) => w.wallet).sort((a, b) => b.match - a.match)[0]?.wallet, { name });
   mountComments($("[data-kp-comments]"), "kol:" + id.key.replace(/[^a-z0-9_.-]/gi, "-").slice(0, 60), { title: `The community on ${name}` });
-  scrollTo({ top: el.getBoundingClientRect().top + scrollY - 76, behavior: "smooth" });
-  if (new URLSearchParams(location.search).has("print")) {
-    history.replaceState(null, "", location.pathname);
-    window.printKolRecap?.(id.wallets.map((w) => w.wallet).filter(Boolean));
-  }
 }
 
-const m = location.pathname.match(/^\/kol\/([^/]+)/);
-if (m) show(decodeURIComponent(m[1]));
+// /kol/<x> by link, Back/Forward or a direct load (nav.js sends "fyi:route")
+const fromPath = (path) => {
+  const m = path.match(/^\/kol\/([^/]+)\/?$/i);
+  if (m) show(decodeURIComponent(m[1]), { print: new URLSearchParams(location.search).has("print") });
+};
+addEventListener("fyi:route", (e) => fromPath(e.detail.path));
+fromPath(location.pathname);

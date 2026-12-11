@@ -7,22 +7,24 @@ import { cacheFile } from "./data/pull.mjs";
 import { buildRecap } from "./lib/stats.mjs";
 import { profile } from "./data/profiles.mjs";
 import { attachLogos } from "./lib/logos.mjs";
-import { handle as commune, SCHEMA, MIGRATIONS, gate, needFor, RANK } from "./lib/commune.mjs";
+import { buildMissed, teaser } from "./lib/missed.mjs";
+import { handle as commune, SCHEMA, MIGRATIONS, gate, needFor, RANK, session, userOf } from "./lib/commune.mjs";
 import { DatabaseSync } from "node:sqlite";
 import crypto from "node:crypto";
 
 const ROOT = path.dirname(new URL(import.meta.url).pathname.replace(/^\/(\w:)/, "$1"));
 const SITE = path.join(ROOT, "site");
 const PORT = +(process.env.PORT || 20910);
-const BASE = process.env.CG_BASE || "https://faint-thicket-5vqq.here.now/api/cg";
 const KEY = process.env.COINGECKO_API_KEY || "";
+// with a key, talk to CoinGecko directly: the key never goes to the keyless dev proxy
+const BASE = process.env.CG_BASE || (KEY ? "https://pro-api.coingecko.com/api/v3" : "https://faint-thicket-5vqq.here.now/api/cg");
 const TYPES = { ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png", ".webp": "image/webp", ".woff2": "font/woff2" };
 
 async function cg(url) {
   const f = cacheFile(url);
   if (fs.existsSync(f)) {
     const c = JSON.parse(fs.readFileSync(f, "utf8"));
-    if (Date.now() - Date.parse(c.at) < 30 * 60e3 || !url.includes("/trades")) return c.json;
+    if (Date.now() - Date.parse(c.at) < 30 * 60e3 || !/\/trades|\/ohlcv\//.test(url)) return c.json;
   }
   const res = await fetch(BASE + url, { headers: KEY ? { "x-cg-pro-api-key": KEY } : {} });
   if (res.status === 429) throw Object.assign(new Error("Lil Printer is out of paper for a minute (rate limit). Try again soon."), { status: 429 });
@@ -104,6 +106,8 @@ async function communityApi(req, res, u) {
 http
   .createServer(async (req, res) => {
     const u = new URL(req.url, "http://x");
+    // usage beacons (site/track.js) are counted by the Worker only; locally they are accepted and dropped
+    if (u.pathname === "/api/t") { res.writeHead(204); return res.end(); }
     if (await communityApi(req, res, u)) return;
     if (await gated(req, res, u)) return;
     const m = u.pathname.match(/^\/api\/recap\/([1-9A-HJ-NP-Za-km-z]{32,44})$/);
@@ -112,6 +116,24 @@ http
         const r = await recap(m[1]);
         res.writeHead(200, { "content-type": "application/json" });
         return res.end(JSON.stringify(r));
+      } catch (e) {
+        res.writeHead(e.status || 500, { "content-type": "application/json" });
+        return res.end(JSON.stringify({ error: e.message }));
+      }
+    }
+    // Missed Brrr: what the wallet's sells would have been worth at the top after each sell
+    const mm = u.pathname.match(/^\/api\/missed\/([1-9A-HJ-NP-Za-km-z]{32,44})$/);
+    if (mm) {
+      try {
+        const tradePages = await pages(`/onchain/networks/solana/wallets/${mm[1]}/trades`, 5);
+        if (!tradePages.length) throw Object.assign(new Error("No trades found for this wallet."), { status: 404 });
+        const r = await buildMissed({ address: mm[1], tradePages, get: cg });
+        // which coins ran is for $Printer holders, any amount (MISSED_MIN); everyone else gets the totals
+        const need = Number(process.env.MISSED_MIN || 1);
+        const sw = await session(new Request(`http://${req.headers.host || "localhost"}/`, { headers: req.headers }), communeCtx.secret);
+        const who = sw ? await userOf(sw, communeCtx) : null;
+        res.writeHead(200, { "content-type": "application/json", "cache-control": "private, no-store" });
+        return res.end(JSON.stringify(who && (who.owner || who.printer >= need) ? r : teaser(r, need)));
       } catch (e) {
         res.writeHead(e.status || 500, { "content-type": "application/json" });
         return res.end(JSON.stringify({ error: e.message }));
@@ -148,7 +170,7 @@ http
       res.writeHead(200, { "content-type": r.headers.get("content-type") || "image/png", "cache-control": "public, max-age=86400" });
       return res.end(Buffer.from(await r.arrayBuffer()));
     }
-    const page = u.pathname === "/" || /^\/(recap|coin|w|kol|t)\//.test(u.pathname) || /^\/(printer|t\/printer|log|status|recap|kols|top-kols|coins|map|ecosystem|shillrr)\/?$/i.test(u.pathname);
+    const page = u.pathname === "/" || /^\/(recap|coin|w|kol|t|missed)\//.test(u.pathname) || /^\/(printer|t\/printer|log|status|recap|missed|kols|top-kols|coins|map|ecosystem|shillrr)\/?$/i.test(u.pathname);
     let p = page ? "/index.html" : u.pathname;
     const file = path.join(SITE, path.normalize(p).replace(/^([/\\])+/, ""));
     if (!file.startsWith(SITE) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) {

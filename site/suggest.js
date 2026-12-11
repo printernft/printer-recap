@@ -1,6 +1,8 @@
 // Type-ahead for the header search: KOLs (name or @handle, with their face), coins ($ticker or name: the KOL coins
 // and every Printer launch), and wallets we know. Arrow keys and Enter pick one; a full wallet address still works.
-import { track } from "./track.js";
+import { track } from "./track.js?v=36e1ecb770";
+import { identities } from "./access.js?v=36e1ecb770";
+import { getJSON } from "./data.js?v=36e1ecb770";
 
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const short = (a) => a.slice(0, 4) + "..." + a.slice(-4);
@@ -9,10 +11,10 @@ let DATA = null;
 function load() {
   if (DATA) return DATA;
   DATA = Promise.all([
-    fetch("/data/identities-public.json").then((r) => r.json()).catch(() => ({ identities: [] })),
-    fetch("/data/coins.json").then((r) => r.json()).catch(() => ({ coins: [] })),
+    identities().then((g) => g.data || { identities: [] }), // the same copy the directory and KOL pages use
+    getJSON("/data/coins.json").then((j) => j || { coins: [] }),
     fetch("/api/launches").then((r) => (r.ok ? r.json() : { rows: [] })).catch(() => ({ rows: [] })),
-    fetch("/data/pump-users.json").then((r) => (r.ok ? r.json() : [])).catch(() => []),
+    getJSON("/data/pump-users.json").then((j) => j || []),
   ]).then(([ids, coins, launches, pumpUsers]) => {
     const kols = ids.identities.map((i) => ({ kind: "kol", name: i.names[0] || i.username || "@" + i.x, x: i.x, key: i.x || i.key, pfp: i.pfp || i.pumpPfp, followers: i.followers || 0, wallets: i.wallets.filter((w) => w.wallet).map((w) => w.wallet), hay: [i.x, i.key, ...i.names].filter(Boolean).join(" ").toLowerCase() }));
     const coinList = [

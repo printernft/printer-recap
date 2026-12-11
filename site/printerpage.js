@@ -1,6 +1,9 @@
 // The $Printer page (printer.fyi/printer): the coin, its chart with holders' trades on it,
 // every holder with a face where we can find one, the reward record, and the KOLs in it.
-import { mountComments } from "./community.js";
+import { mountComments } from "./community.js?v=36e1ecb770";
+import { getJSON } from "./data.js?v=36e1ecb770";
+import { track } from "./track.js?v=36e1ecb770";
+const DAY = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric" });
 
 const $ = (s, r = document) => r.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -96,7 +99,7 @@ function drawChart() {
   }
   for (let i = 0; i <= 4; i++) {
     const t = t0 + (i / 4) * (t1 - t0);
-    g.fillText(new Date(t * 1000).toLocaleDateString("en-US", { month: "short", day: "numeric" }), Math.min(W - R - 40, x(t)), H - 8);
+    g.fillText(DAY.format(new Date(t * 1000)), Math.min(W - R - 40, x(t)), H - 8);
   }
   const cw = Math.max(1, ((W - L - R) / cs.length) * 0.7);
   for (const [t, o, h, l, c] of cs) {
@@ -167,12 +170,28 @@ function kols() {
     <small>${h.held > 0 ? `holds ${big(h.held)}` : "traded it, holds none now"}${h.kol.calls ? ` · ${h.kol.calls.toLocaleString("en-US")} callouts, ${Math.round(h.kol.twoX ?? 0)}% hit 2x` : ""}${h.kol.twin ? ` · twin ${esc(h.kol.twin)}` : ""}</small></span></a></li>`).join("")}</ul>`;
 }
 
-export async function showPrinter() {
+// fetched and drawn once per page life; coming back to $Printer is just a view switch
+const TITLE = "$Printer holders, chart and rewards | Printer.fyi";
+let built = false, building = null, chartW = 0;
+export const loadPrinter = () => getJSON("/data/printer.json");
+export function showPrinter() {
   const el = $("[data-printerpage]");
   if (!el) return;
-  D = await fetch("/data/printer.json").then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  if (built) {
+    el.hidden = false; document.title = TITLE;
+    const w = el.querySelector("[data-pp-chart]")?.clientWidth;
+    if (w && w !== chartW) requestAnimationFrame(redrawChart); // the window changed size while away
+    return;
+  }
+  return (building ||= build(el).finally(() => (building = null)));
+}
+function redrawChart() { chartW = $("[data-pp-chart]")?.clientWidth || 0; drawChart(); }
+async function build(el) {
+  D = await loadPrinter();
+  if (built) return;
   if (!D) { el.hidden = false; el.innerHTML = `<p>The $Printer record did not load. Try again in a minute.</p>`; return; }
-  document.title = "$Printer holders, chart and rewards | Printer.fyi";
+  built = true;
+  document.title = TITLE;
   const holding = D.holders.filter((h) => h.held > 0);
   el.hidden = false;
   el.innerHTML = `<p class="crumbs rc-crumbs"><a href="/">printer.fyi</a> / $Printer</p>${head()}
@@ -191,17 +210,17 @@ export async function showPrinter() {
   <div data-pp-kols>${kols()}</div>
   <p class="fine">Built ${date(D.builtAt)}. ${CG}, pump.fun and Printer's reward record.</p>
   <div data-pp-comments></div>`;
-  $("[data-pp-copy]").onclick = async () => { try { await navigator.clipboard.writeText(D.mint); $("[data-pp-copy]").textContent = "Copied"; } catch {} };
-  el.querySelectorAll("[data-pp-range]").forEach((b) => (b.onclick = () => { range = b.dataset.ppRange; el.querySelectorAll("[data-pp-range]").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); drawChart(); }));
-  el.querySelectorAll("[data-pp-sort]").forEach((b) => (b.onclick = () => { sort = SORTS.find((s) => s.id === b.dataset.ppSort); shown = 50; drawBoard(); }));
+  $("[data-pp-copy]").onclick = async () => { track("printer", "copy-ca"); try { await navigator.clipboard.writeText(D.mint); $("[data-pp-copy]").textContent = "Copied"; } catch {} };
+  el.querySelectorAll("[data-pp-range]").forEach((b) => (b.onclick = () => { range = b.dataset.ppRange; track("printer", "range:" + range); el.querySelectorAll("[data-pp-range]").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); drawChart(); }));
+  el.querySelectorAll("[data-pp-sort]").forEach((b) => (b.onclick = () => { track("printer", "sort:" + b.dataset.ppSort); sort = SORTS.find((s) => s.id === b.dataset.ppSort); shown = 50; drawBoard(); }));
   $("[data-pp-search]").oninput = (e) => { query = e.target.value.trim(); shown = 50; drawBoard(); };
   $("[data-pp-more]").onclick = () => { shown += 100; drawBoard(); };
-  drawChart();
-  drawBoard();
-  addEventListener("resize", () => { clearTimeout(showPrinter.t); showPrinter.t = setTimeout(drawChart, 150); });
+  drawBoard(); // the list paints first, the chart on the next frame
+  requestAnimationFrame(() => setTimeout(redrawChart));
+  addEventListener("resize", () => { clearTimeout(showPrinter.t); showPrinter.t = setTimeout(() => document.documentElement.dataset.view === "printer" && redrawChart(), 150); });
   mountComments($("[data-pp-comments]"), "coin:" + D.mint, { title: "The community on $Printer" });
-  scrollTo({ top: el.getBoundingClientRect().top + scrollY - 76, behavior: "auto" });
 }
 
 window.showPrinter = showPrinter;
+addEventListener("fyi:route", (e) => { if (e.detail.view === "printer") showPrinter(); });
 if (/^\/(printer|t\/printer)\/?$/i.test(location.pathname)) showPrinter();

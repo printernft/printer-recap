@@ -1,5 +1,6 @@
 // printer.fyi on Cloudflare Workers: the Printer public record with Printer Recap at the front.
 //   /api/recap/<wallet>    live wallet recap from CoinGecko (key is the COINGECKO_API_KEY secret)
+//   /api/missed/<wallet>   Missed Brrr: what the wallet's sells would have been worth at the top after each sell
 //   /api/img?u=            logo and profile-picture proxy, allowlisted hosts only, so cards can bake images in
 //   /api/overview ...      printer.fyi's reward numbers (fyi-api.mjs, carried over from the Dec 9 Worker)
 //   /api/auth/*, /api/community/*   Printer wallet sign-in and comments (lib/commune.mjs, D1)
@@ -9,15 +10,17 @@
 // recap.printer.fyi (when CANONICAL_HOST is set) redirect to https://printer.fyi.
 import { buildRecap } from "../lib/stats.mjs";
 import { attachLogos } from "../lib/logos.mjs";
-import { handle as commune, SCHEMA, MIGRATIONS, gate, needFor, RANK } from "../lib/commune.mjs";
+import { buildMissed, teaser } from "../lib/missed.mjs";
+import { handle as commune, SCHEMA, MIGRATIONS, gate, needFor, RANK, session, userOf } from "../lib/commune.mjs";
 import { fyiApi, FYI_API } from "./fyi-api.mjs";
 import { liveApi, LIVE_API } from "./fyi-live.mjs";
 import { beacon, recordLoad } from "./stats.mjs";
 import { pumpUser, tokenSearch, tokenBasic, tokenHolders } from "./token.mjs";
+import { BUILD, VIEW_SCRIPT_HASH } from "./build-id.mjs"; // written by tools/build-id.mjs (the wrangler build step)
 
 const PRO = "https://pro-api.coingecko.com/api/v3";
 const IMG_HOSTS = ["assets.geckoterminal.com", "coin-images.coingecko.com", "assets.coingecko.com", "kolscan-images.pump.fun", "socialimages.pump.fun", "images.pump.fun"];
-const PAGE = /^\/($|printer\/?$|recap$|kols$|top-kols$|coins$|map$|ecosystem$|shillrr$|t\/printer$|log$|status$|(recap|coin|kol|w|t)\/[^/]+$)/i;
+const PAGE = /^\/($|printer\/?$|recap$|missed$|kols$|top-kols$|coins$|map$|ecosystem$|shillrr$|t\/printer$|log$|status$|(recap|missed|coin|kol|w|t)\/[^/]+$)/i;
 let schemaReady = false;
 // the KOL directory (full version, server side only) keyed by wallet, for labelling token holders
 let idsCache = null;
@@ -124,6 +127,27 @@ async function recap(req, env, ctx, addr) {
   }
 }
 
+// Missed Brrr (lib/missed.mjs): the last 500 trades, each sell against the coin's peak after it (CoinGecko answers are
+// cached 10 minutes). Everyone gets the totals; which coins ran goes only to a signed-in wallet holding MISSED_MIN+
+// $Printer (default 1: any holder).
+async function missed(req, env, ctx, addr) {
+  if (!env.COINGECKO_API_KEY) return json({ error: "Missed Brrr is not switched on in this deploy." }, 503);
+  try {
+    const tradePages = await pages(env, ctx, `/onchain/networks/solana/wallets/${addr}/trades`, 5);
+    if (!tradePages.length) return json({ error: "No trades found for this wallet." }, 404);
+    const r = await buildMissed({ address: addr, tradePages, get: (x) => cg(env, ctx, x) });
+    const need = Number(env.MISSED_MIN || 1);
+    let who = null;
+    if (env.DB && env.SESSION_SECRET) {
+      if (!schemaReady) { await env.DB.batch(SCHEMA.map((q) => env.DB.prepare(q))); for (const m of MIGRATIONS) await env.DB.prepare(m).run().catch(() => {}); schemaReady = true; }
+      const c = communeCtx(env, ctx);
+      const w = await session(req, c.secret);
+      who = w ? await userOf(w, c) : null;
+    }
+    return json(who && (who.owner || who.printer >= need) ? r : teaser(r, need));
+  } catch (e) { return json({ error: e.message || "CoinGecko did not answer." }, e.status || 502); }
+}
+
 // a wallet's tokens right now, biggest first, and its $Printer (CoinGecko balances, cached 10 minutes)
 async function holdings(env, ctx, addr) {
   if (!env.COINGECKO_API_KEY) return json({ error: "Holdings are not switched on in this deploy." }, 503);
@@ -146,7 +170,7 @@ async function img(u) {
 }
 
 // security headers on every page and file (images may come from the coin and profile hosts)
-const CSP = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'";
+const CSP = "default-src 'self'; script-src 'self'" + (VIEW_SCRIPT_HASH ? ` '${VIEW_SCRIPT_HASH}'` : "") + "; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'";
 function harden(res) {
   const h = new Headers(res.headers);
   h.set("x-content-type-options", "nosniff"); h.set("referrer-policy", "strict-origin-when-cross-origin");
@@ -181,6 +205,8 @@ export default {
     if (hm) return holdings(env, ctx, hm[1]);
     const m = u.pathname.match(/^\/api\/recap\/([1-9A-HJ-NP-Za-km-z]{32,44})$/);
     if (m) return recap(req, env, ctx, m[1]);
+    const ms = u.pathname.match(/^\/api\/missed\/([1-9A-HJ-NP-Za-km-z]{32,44})$/);
+    if (ms) return missed(req, env, ctx, ms[1]);
     if (u.pathname === "/api/img") return img(u);
     if (u.pathname.startsWith("/api/community/") || u.pathname.startsWith("/api/auth/")) {
       if (!env.DB || !env.SESSION_SECRET) return json({ me: null, comments: [], readOnly: true });
@@ -198,10 +224,31 @@ export default {
     }
     if (u.pathname.startsWith("/api/")) return json({ error: "Not found." }, 404);
     if (u.pathname === "/favicon.ico") return harden(await env.ASSETS.fetch(new URL("/assets/printer-icon.svg", req.url)));
-    if (PAGE.test(u.pathname)) { recordLoad(env, ctx, req, u); return harden(await env.ASSETS.fetch(new URL("/index.html", req.url))); }
+    if (PAGE.test(u.pathname)) {
+      recordLoad(env, ctx, req, u);
+      const page = harden(await env.ASSETS.fetch(new URL("/index.html", req.url)));
+      page.headers.set("cache-control", "no-cache"); // always the newest HTML, which names the newest files
+      return page;
+    }
     const res = await env.ASSETS.fetch(req);
     // anything printer.fyi doesn't serve still goes to the same path on printerlaunch.com, as it always has
     if (res.status === 404 && !/^\/(data|assets)\//.test(u.pathname)) return Response.redirect("https://printerlaunch.com" + u.pathname + u.search, 302);
-    return harden(res);
+    const out = harden(res);
+    if (res.ok) {
+      const cc = cacheFor(u);
+      if (cc) out.headers.set("cache-control", cc);
+    }
+    return out;
   },
 };
+
+// Files named with this build's id (?v=, stamped by tools/build-id.mjs) never change: browsers keep them for a year
+// and never ask again. An old id (an old page still open after a deploy) is served but not pinned. Data without an
+// id is fresh for a minute, then refreshed in the background. Pictures keep a day.
+function cacheFor(u) {
+  const v = u.searchParams.get("v");
+  if (v) return BUILD && v === BUILD ? "public, max-age=31536000, immutable" : "no-cache";
+  if (/^\/data\/.+\.json$/.test(u.pathname)) return "public, max-age=60, stale-while-revalidate=600";
+  if (u.pathname.startsWith("/assets/")) return "public, max-age=86400, stale-while-revalidate=604800";
+  return null;
+}
