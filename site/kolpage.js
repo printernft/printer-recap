@@ -1,14 +1,14 @@
 // KOL profile: printer.fyi/kol/<x handle>. Who they are, their twin, a report card anyone can read in
 // five seconds, every wallet tied to them with a % match, their callout record, a card maker to share
 // any of it, and the community's comments.
-import { mountComments } from "./community.js?v=f203dc2d11";
-import { mountMissed } from "./missed.js?v=f203dc2d11";
-import { rekt, rektStamp } from "./stamp.js?v=f203dc2d11";
-import { identities, lockHtml, lockIcon } from "./access.js?v=f203dc2d11";
-import { socialsHtml } from "./directory.js?v=f203dc2d11";
-import { cardSvg, playCard, svgToPng, sceneUri, imgUri, pfpUri, loadAssets, themed, THEMES, screenSvg } from "./recap.js?v=f203dc2d11";
-import { getJSON, localPfps } from "./data.js?v=f203dc2d11";
-import { track } from "./track.js?v=f203dc2d11";
+import { mountComments } from "./community.js?v=4c937b3e81";
+import { mountMissed } from "./missed.js?v=4c937b3e81";
+import { rekt, rektStamp } from "./stamp.js?v=4c937b3e81";
+import { identities, lockHtml, lockIcon, me } from "./access.js?v=4c937b3e81";
+import { socialsHtml } from "./directory.js?v=4c937b3e81";
+import { cardSvg, playCard, svgToPng, sceneUri, imgUri, pfpUri, loadAssets, themed, THEMES, screenSvg } from "./recap.js?v=4c937b3e81";
+import { getJSON, localPfps } from "./data.js?v=4c937b3e81";
+import { track } from "./track.js?v=4c937b3e81";
 
 const $ = (s, el = document) => el.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -370,7 +370,7 @@ async function show(key, { print = false } = {}) {
   makerIO.observe(mk);
   // their main wallet (the callout wallet, else the best publicly listed one): wins, bags, community, Missed Brrr
   const main = id.calloutWallet || id.wallets.filter((w) => w.wallet).sort((a, b) => b.match - a.match)[0]?.wallet;
-  mountExtras($("[data-pf-extras]"), main, name, main && recapOf(main));
+  mountExtras($("[data-pf-extras]"), main, name, main && recapOf(main), id);
   mountMissed($("[data-kp-missed]"), main, { name });
   mountComments($("[data-kp-comments]"), "kol:" + id.key.replace(/[^a-z0-9_.-]/gi, "-").slice(0, 60), { title: `The community on ${name}` });
 }
@@ -396,12 +396,63 @@ function linksBox(s, name) {
   return `<div class="kp-box pf-box pf-links"><h3>Money moves with <span class="pf-count">${l.length}</span></h3><ul class="pf-list">${l.slice(0, 8).map((x) => `<li><a href="/w/${x.address}"><span class="pf-ph">${x.n}</span><span class="pf-sym"><b>${short(x.address)}</b><small>${x.n} transfer${x.n === 1 ? "" : "s"}${x.first ? " since " + new Date(x.first).toLocaleDateString("en-US", { month: "short", day: "numeric" }) : ""}</small></span><em>${x.in ? `<span class="pos">in ${usd(x.in)}</span>` : ""}${x.in && x.out ? " · " : ""}${x.out ? `<span class="neg">out ${usd(x.out)}</span>` : ""}</em></a></li>`).join("")}</ul><p class="fine">Likely linked, not proof: wallets that sent money both ways.</p></div>`;
 }
 // the shared profile block: Best wins, Still holding, Money moves with, Printer community
-function mountExtras(box, addr, name, sumP) {
+// Pros and cons: plain facts from the numbers this profile already has (pump.fun callouts, what buyers did after
+// the calls, likely linked wallets, the live 2026 recap). Each item has a weight; the strongest come first.
+// Everyone sees the top pro and the top con; holders see them all. No opinions, only what the chain says.
+function prosCons(id, s) {
+  const pros = [], cons = [];
+  const add = (list, w, text) => list.push({ w, text });
+  const c = id?.callouts?.allTime || id?.callouts?.monthly;
+  if (c?.calls >= 10 && c.twoX != null) {
+    if (c.twoX >= 50) add(pros, 60 + c.twoX / 2, `${Math.round(c.twoX)}% of ${c.calls.toLocaleString("en-US")} calls hit 2x`);
+    else if (c.twoX < 25) add(cons, 50 + (25 - c.twoX), `Only ${Math.round(c.twoX)}% of ${c.calls.toLocaleString("en-US")} calls hit 2x`);
+  }
+  if (c?.tailBuyers) {
+    const v = c.tailPnl24h, d = v != null ? Math.sign(v) : c.tailDir;
+    if (d > 0) add(pros, 90, `People who bought after their calls were up a day later${v != null ? ` (${usd(v)}, ${c.tailBuyers.toLocaleString("en-US")} buyers)` : ` (${c.tailBuyers.toLocaleString("en-US")} buyers)`}`);
+    if (d < 0) add(cons, c.rekt ? 100 : 85, `People who bought after their calls were down a day later${v != null ? ` (${usd(v)}, ${c.tailBuyers.toLocaleString("en-US")} buyers)` : ` (${c.tailBuyers.toLocaleString("en-US")} buyers)`}`);
+  }
+  const ext = (id?.extracted || []).reduce((a, [, u]) => a + u, 0);
+  if (ext > 0) add(cons, 80, `Likely linked wallets sold ${usd(ext)} within 30 min of the KOL buying`);
+  const found = (id?.wallets || []).filter((w) => w.sources?.some((x) => x === "trading_behaviour" || x === "money_link")).length;
+  if (found) add(cons, 40, `${found} more wallet${found === 1 ? "" : "s"} found by trading patterns or money links than they list`);
+  if (id?.followers >= 1000) add(pros, 30 + Math.log10(id.followers) * 5, `${id.followers >= 1e6 ? (id.followers / 1e6).toFixed(1) + "M" : Math.round(id.followers / 1000) + "K"} followers on pump.fun`);
+  if (s) {
+    if (s.realized > 0) add(pros, 70 + Math.log10(1 + s.realized) * 3, `Realized ${usd(s.realized)} profit in 2026`);
+    if (s.realized < 0) add(cons, 70 + Math.log10(1 + -s.realized) * 3, `Realized ${usd(s.realized)} in 2026`);
+    if (s.bestToken?.usd > 0) add(pros, 55, `Best coin: $${s.bestToken.symbol}, made ${usd(s.bestToken.usd)}`);
+    if (s.worstToken?.usd < -100) add(cons, 50, `Worst coin: $${s.worstToken.symbol}, lost ${usd(-s.worstToken.usd)}`);
+    if (s.bag?.usd < -100) add(cons, 45, `Still holding $${s.bag.symbol}, down ${usd(-s.bag.usd)}`);
+    const heldUp = (s.held || []).reduce((a, h) => a + (h.unrealized || 0), 0);
+    if (heldUp > 100) add(pros, 45, `Coins still held are up ${usd(heldUp)}`);
+    if (s.tokens >= 100) add(pros, 25, `Active: ${s.tokens.toLocaleString("en-US")} coins traded in 2026`);
+    if (s.fastestSecs != null && s.fastestSecs <= 10) add(pros, 20, `Fast: in and out of a coin in ${s.fastestSecs}s`);
+    if (s.printerBalance > 0) add(pros, 35, `Holds $Printer`);
+  }
+  const by = (a, b) => b.w - a.w;
+  return { pros: pros.sort(by).slice(0, 6), cons: cons.sort(by).slice(0, 6) };
+}
+async function prosBox(box, id, s, name) {
+  const { pros, cons } = prosCons(id, s);
+  if (!pros.length && !cons.length) { box.innerHTML = ""; return; }
+  const tier = (await me())?.tier || "free";
+  if (!box.isConnected) return;
+  const full = tier !== "free";
+  const shownP = full ? pros : pros.slice(0, 1), shownC = full ? cons : cons.slice(0, 1);
+  const more = pros.length - shownP.length + cons.length - shownC.length;
+  const col = (side, title, list, all) => `<div class="pc-col ${side}"><h4>${title} <span class="pf-count">${all.length}</span></h4>${list.length ? `<ul>${list.map((x) => `<li>${esc(x.text)}</li>`).join("")}</ul>` : `<p class="fine">Nothing ${side === "pro" ? "in their favour" : "against them"} in the numbers.</p>`}</div>`;
+  box.innerHTML = `<div class="kp-box pc-box"><h3>Pros and cons</h3>
+    <div class="pc-cols">${col("pro", "Pros", shownP, pros)}${col("con", "Cons", shownC, cons)}</div>
+    ${more > 0 ? lockHtml("holder", `${more} more pros and cons for ${name}`, { compact: true }) : ""}
+    <p class="fine">From on-chain numbers only: pump.fun callouts and the wallet's 2026 trades. Not financial advice.</p></div>`;
+}
+function mountExtras(box, addr, name, sumP, id = null) {
   if (!box || !addr) return;
   box.innerHTML = `<p class="loading">Reading ${esc(name)}'s wins and bags...</p>`;
   Promise.resolve(sumP).then((s) => {
     if (!box.isConnected) return;
-    box.innerHTML = `<div class="kp-grid pf-grid">${winsBox(s, name)}${holdBox(s, name)}</div>${linksBox(s, name)}<div data-pf-comm></div>`;
+    box.innerHTML = `<div data-pf-pc></div><div class="kp-grid pf-grid">${winsBox(s, name)}${holdBox(s, name)}</div>${linksBox(s, name)}<div data-pf-comm></div>`;
+    prosBox(box.querySelector("[data-pf-pc]"), id, s, name);
     communityBox(box.querySelector("[data-pf-comm]"), addr, name, s);
   });
 }
@@ -464,7 +515,7 @@ async function showPump(id, el, tok) {
   makerIO?.disconnect();
   makerIO = new IntersectionObserver((es) => { if (!es.some((e) => e.isIntersecting)) return; makerIO.disconnect(); STATE.makerOn = true; mk.style.minHeight = ""; renderMaker(); }, { rootMargin: "300px" });
   makerIO.observe(mk);
-  mountExtras($("[data-pf-extras]"), id.address, name, sum);
+  mountExtras($("[data-pf-extras]"), id.address, name, sum, id);
   mountMissed($("[data-kp-missed]"), id.address, { name });
   mountComments($("[data-kp-comments]"), "wallet:" + id.address, { title: `The community on ${name}` });
 }

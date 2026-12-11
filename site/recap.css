@@ -1,4 +1,4 @@
-@font-face { font-family: Geist; src: url('/assets/Geist.woff2?v=f203dc2d11') format('woff2'); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: Geist; src: url('/assets/Geist.woff2?v=4c937b3e81') format('woff2'); font-weight: 100 900; font-display: swap; }
 
 :root {
   color-scheme: light;
@@ -662,3 +662,15 @@ h1 em { font-style: normal; color: var(--blue); display: inline-block; animation
 .vs-peek .print .vs-blur { color: #13804a; } .vs-peek .drain .vs-blur { color: var(--bad); }
 .vs-peek h4 { margin: 0 0 6px; font-size: 14px; }
 @media (max-width: 760px) { .vs-peek { grid-template-columns: 1fr; } }
+
+/* pros and cons */
+.pc-box { margin-top: 14px; }
+.pc-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 10px; }
+.pc-col { border-radius: 12px; padding: 12px 14px; border: 2px solid var(--ink); }
+.pc-col.pro { background: #e9f7ef; } .pc-col.con { background: #fdeceb; }
+.pc-col h4 { margin: 0 0 8px; font-size: 16px; font-weight: 900; }
+.pc-col ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+.pc-col li { position: relative; padding-left: 22px; font-weight: 600; font-size: 14px; line-height: 1.35; }
+.pc-col.pro li::before { content: "+"; position: absolute; left: 0; top: -1px; font-weight: 900; color: #13804a; font-size: 17px; }
+.pc-col.con li::before { content: "-"; position: absolute; left: 2px; top: -1px; font-weight: 900; color: var(--bad); font-size: 17px; }
+@media (max-width: 560px) { .pc-cols { grid-template-columns: 1fr; } }
