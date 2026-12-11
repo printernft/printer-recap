@@ -210,6 +210,13 @@ async function act(what) {
   const text = `${STATE.customHead || STATE.headline}${id.x ? ` @${id.x}` : ""}\n\nthe on-chain record:`;
   if (what === "replay") return drawSheet(true);
   if (what === "link") { await navigator.clipboard.writeText(link); return flash("Link copied"); }
+  // desktop: open X in a new tab inside the click (never blocked) and copy the card to paste in; phones: share sheet
+  const phone = matchMedia("(pointer: coarse)").matches && navigator.maxTouchPoints > 1;
+  if (what === "post" && !phone) {
+    window.open(`https://x.com/intent/post?text=${encodeURIComponent(text)}&url=${encodeURIComponent(link)}`, "_blank", "noopener");
+    try { await navigator.clipboard.write([new ClipboardItem({ "image/png": svgToPng(STATE.svg) })]); flash("Card copied: paste it into your post"); } catch {}
+    return;
+  }
   const blob = await svgToPng(STATE.svg);
   if (what === "copy") {
     try { await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]); flash("Image copied. Paste it in your post."); }

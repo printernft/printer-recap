@@ -548,12 +548,26 @@ async function share() {
   if (!current) return;
   const card = current.cards[current.i];
   const text = shareText(card, current.summary);
+  const intent = `https://x.com/intent/post?text=${encodeURIComponent(text)}&url=${encodeURIComponent(recapUrl())}`;
+  window.track?.("share", "post:" + card.kind);
+  if (!isPhone()) {
+    window.open(intent, "_blank", "noopener");
+    if (await copyCard(svgToPng(cardSvg(card, current.summary, { holder: current.holder })))) toast("Card copied: paste it into your post");
+    return;
+  }
   const blob = await svgToPng(cardSvg(card, current.summary, { holder: current.holder }));
   const file = new File([blob], "printer-recap.png", { type: "image/png" });
   if (navigator.canShare?.({ files: [file] })) {
     try { await navigator.share({ files: [file], text: text + " " + recapUrl() }); return; } catch { /* fall through to X */ }
   }
-  window.open(`https://x.com/intent/post?text=${encodeURIComponent(text)}&url=${encodeURIComponent(recapUrl())}`, "_blank", "noopener");
+  window.open(intent, "_blank", "noopener");
+}
+
+// phones and tablets get the native share sheet (the image goes along); desktops open X in a new tab right away
+// (inside the click, so it is never blocked) and copy the card so it can be pasted into the post
+const isPhone = () => matchMedia("(pointer: coarse)").matches && navigator.maxTouchPoints > 1;
+async function copyCard(blobPromise) {
+  try { await navigator.clipboard.write([new ClipboardItem({ "image/png": blobPromise })]); return true; } catch { return false; }
 }
 
 // ---------- your wallet ----------
