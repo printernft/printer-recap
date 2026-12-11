@@ -1,14 +1,14 @@
 // KOL profile: printer.fyi/kol/<x handle>. Who they are, their twin, a report card anyone can read in
 // five seconds, every wallet tied to them with a % match, their callout record, a card maker to share
 // any of it, and the community's comments.
-import { mountComments } from "./community.js?v=36e1ecb770";
-import { mountMissed } from "./missed.js?v=36e1ecb770";
-import { rekt, rektStamp } from "./stamp.js?v=36e1ecb770";
-import { identities, lockHtml, lockIcon } from "./access.js?v=36e1ecb770";
-import { socialsHtml } from "./directory.js?v=36e1ecb770";
-import { cardSvg, playCard, svgToPng, sceneUri, imgUri, pfpUri, loadAssets, themed, THEMES, screenSvg } from "./recap.js?v=36e1ecb770";
-import { getJSON, localPfps } from "./data.js?v=36e1ecb770";
-import { track } from "./track.js?v=36e1ecb770";
+import { mountComments } from "./community.js?v=ba60cae976";
+import { mountMissed } from "./missed.js?v=ba60cae976";
+import { rekt, rektStamp } from "./stamp.js?v=ba60cae976";
+import { identities, lockHtml, lockIcon } from "./access.js?v=ba60cae976";
+import { socialsHtml } from "./directory.js?v=ba60cae976";
+import { cardSvg, playCard, svgToPng, sceneUri, imgUri, pfpUri, loadAssets, themed, THEMES, screenSvg } from "./recap.js?v=ba60cae976";
+import { getJSON, localPfps } from "./data.js?v=ba60cae976";
+import { track } from "./track.js?v=ba60cae976";
 
 const $ = (s, el = document) => el.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -43,6 +43,7 @@ function stats(id, p) {
 }
 
 function reportCard(id, p) {
+  if (id.pump) return pumpTiles(id);
   const { c, extracted, hidden, perBuyer } = stats(id, p);
   const tiles = [];
   if (c?.calls) tiles.push({ g: grade(c.twoX ?? 0, [60, 45, 30, 15]), big: `${Math.round(c.twoX ?? 0)}%`, label: "of their calls hit 2x", line: `${inN(c.twoX)} (${c.calls.toLocaleString("en-US")} calls)` });
@@ -127,6 +128,7 @@ function coinsBox(list, name) {
   }).join("")}</ul><p class="fine">Tap a coin for its chart.</p></div>`;
 }
 function headlines(id, p) {
+  if (id.pump) return pumpHeads(id);
   const name = id.names[0] || "they";
   const { c, extracted, perBuyer } = stats(id, p);
   const out = [];
@@ -150,14 +152,50 @@ const STAT_OPTIONS = [
   ["twin", "Trades like", (id) => id.twin?.name ?? null, (v) => v],
   ["type", "Printer type", (id) => printerType(id.style)?.name ?? null, (v) => v],
   ["followers", "Followers", (id) => id.followers || null, (v) => (v >= 1000 ? (v / 1000).toFixed(0) + "K" : String(v))],
+  ["realized", "Realized PnL", (id) => id.sum?.realized ?? null, (v) => usd(v), (v) => (v < 0 ? "bad" : "blue")],
+  ["tokens", "Coins traded", (id) => id.sum?.tokens || null, (v) => v.toLocaleString("en-US")],
+  ["best", "Best coin", (id) => (id.sum?.bestToken ? `$${id.sum.bestToken.symbol}` : null), (v) => v],
+  ["bestusd", "Best coin made", (id) => id.sum?.bestToken?.usd ?? null, (v) => usd(v), () => "blue"],
+  ["fastest", "Fastest flip", (id) => id.sum?.fastestSecs ?? null, (v) => (v < 60 ? v + "s" : Math.round(v / 60) + "m")],
+  ["value", "Wallet value", (id) => id.sum?.holdingsUsd ?? null, (v) => usd(v)],
+  ["persona", "Printer type", (id) => id.persona?.name ?? null, (v) => v],
 ];
+// a pump.fun profile that is not on the KOL list: their profile plus their live recap, shown like a KOL
+const PERSONA = { speedrunner: ["Speedrunner", "breathless"], whale: ["Whale", "whale"], fisherman: ["Fisherman", "fishing"], degen: ["Degen", "coinrain"], diamond: ["Diamond", "diamond"], discoverer: ["Discoverer", "explorer"], builder: ["Builder", "builder"] };
+async function pumpIdentity(key) {
+  const user = await fetch(`/api/pump-user/${encodeURIComponent(key)}`).then((r) => r.json()).then((j) => j.user).catch(() => null);
+  if (!user) return null;
+  const p = { key: user.u.toLowerCase(), pump: true, names: [user.u], username: user.u, x: user.x, pfp: user.p, followers: user.f, bio: user.bio, address: user.a, socials: {}, wallets: [{ wallet: user.a, match: 100, sources: ["pump_profile"], notes: [] }] };
+  p.recap = fetch(`/api/recap/${user.a}`).then((r) => (r.ok ? r.json() : null)).then((r) => r?.summary || null).catch(() => null);
+  return p;
+}
+function pumpTiles(id) {
+  const s = id.sum;
+  if (!s) return [{ big: "-", label: "no trades we can read yet", line: "Their card still shows who they are" }];
+  const t = [{ big: usd(s.realized), label: "realized profit in 2026", line: `${(s.tokens || 0).toLocaleString("en-US")} coins traded`, bad: s.realized < 0 }];
+  if (s.bestToken) t.push({ big: "$" + s.bestToken.symbol, label: "their best coin", line: `made ${usd(s.bestToken.usd)}` });
+  if (s.worstToken) t.push({ big: "$" + s.worstToken.symbol, label: "their worst coin", line: `lost ${usd(Math.abs(s.worstToken.usd))}`, bad: true });
+  if (id.persona) t.push({ big: id.persona.name, label: "Printer type", line: "from how they trade" });
+  if (s.holdingsUsd != null) t.push({ big: usd(s.holdingsUsd), label: "in the wallet now", line: `${(s.holdingsCount || 0).toLocaleString("en-US")} tokens` });
+  return t;
+}
+function pumpHeads(id) {
+  const n = id.names[0], s = id.sum, out = [];
+  if (s?.realized > 0) out.push(`${n} printed ${usd(s.realized)} in 2026`);
+  if (s?.realized < 0) out.push(`${n} gave back ${usd(-s.realized)} in 2026`);
+  if (s?.bestToken) out.push(`${n}'s best coin: $${s.bestToken.symbol}`);
+  if (s?.tokens) out.push(`${n} traded ${s.tokens.toLocaleString("en-US")} coins`);
+  if (id.persona) out.push(`${n} is a ${id.persona.name.toLowerCase()}`);
+  out.push(`${n}'s 2026, printed.`);
+  return out;
+}
 
 function renderMaker() {
   const { id } = STATE;
   const box = $("[data-maker]");
   const heads = headlines(id, STATE.period);
   if (!STATE.customHead && !heads.includes(STATE.headline)) STATE.headline = heads[0];
-  const avail = STAT_OPTIONS.filter(([, , val]) => val(id, STATE.period) != null);
+  const avail = STAT_OPTIONS.filter(([k, , val]) => val(id, STATE.period) != null && !(id.pump && k === "wallets"));
   if (!STATE.stats) STATE.stats = avail.slice(0, 4).map(([k]) => k);
   STATE.stats = STATE.stats.filter((k) => avail.some(([a]) => a === k));
   box.style.minHeight = box.offsetHeight ? box.offsetHeight + "px" : ""; // keep the page still while it redraws
@@ -168,7 +206,7 @@ function renderMaker() {
       <p class="mk-l">Headline</p><div class="mk-chips">${heads.map((h) => `<button type="button" class="mchip" aria-pressed="${h === STATE.headline && !STATE.customHead}" data-head="${esc(h)}">${esc(h)}</button>`).join("")}</div>
       <input class="mk-own" maxlength="60" placeholder="or write your own (60 characters)" value="${esc(STATE.customHead || "")}">
       <p class="mk-l">Stats (up to 4)</p><div class="mk-chips">${avail.map(([k, label]) => `<button type="button" class="mchip" aria-pressed="${STATE.stats.includes(k)}" data-stat="${k}">${label}</button>`).join("")}</div>
-      <p class="mk-l">Time</p><div class="mk-chips">${PER.map(([p, l]) => `<button type="button" class="mchip" aria-pressed="${p === STATE.period}" data-per="${p}">${l}</button>`).join("")}</div>
+      ${id.pump ? "" : `<p class="mk-l">Time</p><div class="mk-chips">${PER.map(([p, l]) => `<button type="button" class="mchip" aria-pressed="${p === STATE.period}" data-per="${p}">${l}</button>`).join("")}</div>`}
       <p class="mk-l">Lil Printer scene</p><div class="mk-scenes">${SCENES.map((s) => `<button type="button" class="mscene" aria-pressed="${s === STATE.scene}" data-scene="${s}" title="${s}"><img src="/assets/scenes/thumb/${s}.webp" width="64" height="64" alt="${s}" loading="lazy" decoding="async"></button>`).join("")}</div>
       <p class="mk-l">Paper</p><div class="mk-chips">${["paper", "night", "gold"].map((t) => `<button type="button" class="mchip" aria-pressed="${t === STATE.theme}" data-theme="${t}">${t[0].toUpperCase() + t.slice(1)}</button>`).join("")}</div>
     </div>`;
@@ -190,7 +228,7 @@ function renderMaker() {
 async function drawSheet(animate) {
   const st = STATE, { id } = st;
   await loadAssets();
-  if (STATE.pfp === undefined) STATE.pfp = /^\/assets\//.test(STATE.pfpUrl || "") ? await pfpUri(STATE.pfpUrl) : await imgUri(STATE.pfpUrl);
+  if (STATE.pfp === undefined) { const u = STATE.pfpUrl || ""; STATE.pfp = /^\/assets\//.test(u) ? await pfpUri(u) : await imgUri(u.startsWith("/api/img?") ? new URL(u, location.origin).searchParams.get("u") : u); }
   const scene = await sceneUri(STATE.scene);
   if (st !== STATE) return; // another KOL opened meanwhile
   const pal = THEMES[STATE.theme] || THEMES.paper;
@@ -200,8 +238,8 @@ async function drawSheet(animate) {
     const t = tone ? tone(v) : "ink";
     return [label, show(v), pal[t] || pal.ink];
   });
-  const card = { kind: "custom", big: STATE.customHead || STATE.headline, cells, sceneUri: scene, caption: STATE.scene === "detective" ? "follow the money" : "" };
-  const svg = themed(STATE.theme, () => cardSvg(card, { name: id.names[0] || id.username || "", x: id.x, _pfp: STATE.pfp }));
+  const card = { kind: "custom", kindLabel: id.pump ? "PUMP.FUN CARD" : "", big: STATE.customHead || STATE.headline, cells, sceneUri: scene, caption: STATE.scene === "detective" ? "follow the money" : "" };
+  const svg = themed(STATE.theme, () => cardSvg(card, { name: id.names[0] || id.username || "", x: id.x, link: id.pump ? "kol/" + id.username : "", _pfp: STATE.pfp }));
   STATE.svg = svg;
   const sheet = $("[data-mk-sheet]");
   sheet.innerHTML = screenSvg(svg); // STATE.svg keeps the font for the PNG
@@ -212,7 +250,7 @@ async function drawSheet(animate) {
 
 async function act(what) {
   const { id } = STATE;
-  const link = `https://printer.fyi/kol/${id.x || id.key}`;
+  const link = `https://printer.fyi/kol/${encodeURIComponent(id.pump ? id.username : id.x || id.key)}`;
   const text = `${STATE.customHead || STATE.headline}${id.x ? ` @${id.x}` : ""}\n\nthe on-chain record:`;
   track("maker", what);
   if (what === "replay") return drawSheet(true);
@@ -252,7 +290,7 @@ async function show(key, { print = false } = {}) {
       if (id && tok === show.tok) window.printKolRecap?.(id.wallets.map((w) => w.wallet).filter(Boolean), el);
     });
   }
-  if (STATE && (STATE.id.key === k || STATE.id.x === k)) {
+  if (STATE && (STATE.id.key === k || (!STATE.id.pump && STATE.id.x === k) || STATE.id.address === key)) {
     el.hidden = false;
     document.title = STATE.title;
     return;
@@ -261,8 +299,16 @@ async function show(key, { print = false } = {}) {
   if (tok !== show.tok) return; // another KOL was opened meanwhile
   const j = g.data;
   LOCKED = g.locked;
-  const id = j?.identities.find((i) => i.key === k || i.x === k);
-  if (!id) { el.hidden = false; el.innerHTML = `<p>No KOL found for "${esc(key)}". <a href="/kols">See every KOL</a>.</p>`; return; }
+  let id = j?.identities.find((i) => i.key === k || i.x === k);
+  if (!id) {
+    el.hidden = false;
+    el.innerHTML = `<p class="loading">Looking up ${esc(key)} on pump.fun...</p>`;
+    id = await pumpIdentity(key);
+    if (tok !== show.tok) return;
+    if (!id) { el.innerHTML = `<p>No KOL or pump.fun profile found for "${esc(key)}". <a href="/kols">See every KOL</a>.</p>`; return; }
+    if (print) window.printKolRecap?.([id.address], el);
+  }
+  if (id.pump) return showPump(id, el, tok);
   const name = id.names[0] || id.username || (id.x ? "@" + id.x : "unknown");
   const title = (document.title = `${name} on Printer.fyi | wallets, callouts and receipts`);
   const type = printerType(id.style);
@@ -320,6 +366,48 @@ async function show(key, { print = false } = {}) {
   // Missed Brrr for their main wallet (the callout wallet, else the best publicly listed one)
   mountMissed($("[data-kp-missed]"), id.calloutWallet || id.wallets.filter((w) => w.wallet).sort((a, b) => b.match - a.match)[0]?.wallet, { name });
   mountComments($("[data-kp-comments]"), "kol:" + id.key.replace(/[^a-z0-9_.-]/gi, "-").slice(0, 60), { title: `The community on ${name}` });
+}
+
+// a pump.fun profile, branded like a KOL: who they are, their 2026 in tiles, the card maker, their Missed Brrr
+async function showPump(id, el, tok) {
+  const name = id.names[0];
+  const title = (document.title = `${name} on Printer.fyi | 2026 recap and card`);
+  STATE = { id, title, period: "allTime", scene: "explorer", theme: "paper", headline: null, customHead: "", stats: null, pfp: undefined, pfpUrl: id.pfp, makerOn: false };
+  const head = (type) => `
+    <p class="crumbs rc-crumbs"><a href="/">printer.fyi</a> / <a href="/w/${id.address}">Wallet</a> / ${esc(name)}</p>
+    <div class="kp-head">
+      ${id.pfp ? `<img class="kp-pfp" src="${esc(id.pfp)}" alt="" width="96" height="96" decoding="async" referrerpolicy="no-referrer">` : ""}
+      <div class="kp-who"><p class="kicker">pump.fun profile${type ? ` · Printer type: ${type}` : ""}</p><h2 class="kp-name">${esc(name)}</h2>
+        <div class="kp-line">${id.x ? `<a class="fbtn x sm" href="https://x.com/intent/follow?screen_name=${esc(id.x)}" target="_blank" rel="noopener">Follow @${esc(id.x)}</a>` : ""}<a class="ghost sm" href="https://pump.fun/profile/${esc(name)}" target="_blank" rel="noopener">pump.fun</a>${id.followers ? `<span class="fine">${id.followers.toLocaleString("en-US")} followers on pump.fun</span>` : ""}</div>
+        ${id.bio ? `<p class="kp-bio">${esc(id.bio)}</p>` : ""}</div>
+    </div>`;
+  el.innerHTML = head("") + `<p class="loading">Reading ${esc(name)}'s trades...</p>`;
+  const sum = await id.recap;
+  if (tok !== show.tok) return;
+  id.sum = sum;
+  const pe = sum?.persona && PERSONA[sum.persona];
+  id.persona = pe ? { name: pe[0] } : null;
+  if (pe) STATE.scene = pe[1];
+  el.innerHTML = head(id.persona?.name) + `
+    <div class="kp-report" data-kp-report>${pumpTiles(id).map((t) => `<div class="rc-tile ${t.bad ? "bad" : ""}"><b>${esc(t.big)}</b><span>${esc(t.label)}</span><small>${esc(t.line)}</small></div>`).join("")}</div>
+    <p class="fine kp-attr"><span class="chain-pill">Solana only · Multichain coming soon</span> Profile: pump.fun. Trades: 2026, read live. <a class="cg-attr" href="https://www.coingecko.com/en/api" target="_blank" rel="noopener">Data by CoinGecko API</a></p>
+    <h3 class="kp-sub">Make a card</h3>
+    <div class="maker" data-maker></div><div class="mk-flash" data-mk-flash role="status"></div>
+    <div class="kp-grid">
+      <div class="kp-box"><h3>${esc(name)}'s wallet</h3><ul class="kp-wallets"><li><a class="wchip mhi" href="/w/${id.address}">${short(id.address)} <b>100%</b></a><span>their own pump.fun profile</span><a class="fine" href="https://solscan.io/account/${id.address}" target="_blank" rel="noopener">Solscan</a></li></ul></div>
+      <div class="kp-box"><h3>Their 2026 recap</h3><p class="fine">Every card from ${esc(name)}'s year: profit, best and worst coin, speed, bags.</p><p><a class="btn sm" href="/recap/${id.address}">Print ${esc(name)}'s recap</a></p></div>
+    </div>
+    <div data-kp-coins></div>
+    <div data-kp-missed></div>
+    <div class="kp-comments" data-kp-comments></div>`;
+  coinsOf(id).then((list) => { const box = $("[data-kp-coins]"); if (box) box.innerHTML = coinsBox(list, name); });
+  const mk = $("[data-maker]");
+  mk.style.minHeight = "560px";
+  makerIO?.disconnect();
+  makerIO = new IntersectionObserver((es) => { if (!es.some((e) => e.isIntersecting)) return; makerIO.disconnect(); STATE.makerOn = true; mk.style.minHeight = ""; renderMaker(); }, { rootMargin: "300px" });
+  makerIO.observe(mk);
+  mountMissed($("[data-kp-missed]"), id.address, { name });
+  mountComments($("[data-kp-comments]"), "wallet:" + id.address, { title: `The community on ${name}` });
 }
 
 // /kol/<x> by link, Back/Forward or a direct load (nav.js sends "fyi:route")

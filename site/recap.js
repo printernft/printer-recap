@@ -1,10 +1,10 @@
 // Printer Recap 2026: cards, the print animation, KOL board, bubble map, share.
-import { gated, lockHtml, identities, me } from "./access.js?v=36e1ecb770";
-import { openDesk, closeDesk } from "./desk.js?v=36e1ecb770";
-import { mountComments } from "./community.js?v=36e1ecb770";
-import { onView, navigate } from "./nav.js?v=36e1ecb770";
-import { getJSON } from "./data.js?v=36e1ecb770";
-import { track } from "./track.js?v=36e1ecb770";
+import { gated, lockHtml, identities, me } from "./access.js?v=ba60cae976";
+import { openDesk, closeDesk } from "./desk.js?v=ba60cae976";
+import { mountComments } from "./community.js?v=ba60cae976";
+import { onView, navigate } from "./nav.js?v=ba60cae976";
+import { getJSON } from "./data.js?v=ba60cae976";
+import { track } from "./track.js?v=ba60cae976";
 const $ = (s, el = document) => el.querySelector(s);
 const W = 1200, H = 675;
 const C = { paper: "#fffcf5", ink: "#1d2327", muted: "#59646f", line: "#e6dece", hole: "#efe7d4", blue: "#2f4bff", gold: "#d9a93a", bad: "#b3261e", sunk: "#f6f1e6", card: "#ffffff" };
@@ -34,7 +34,7 @@ async function dataUri(url, type) {
 let assetsP = null;
 function loadAssets() {
   return (assetsP ||= Promise.all([
-    dataUri("/assets/Geist.woff2?v=36e1ecb770", "font/woff2"),
+    dataUri("/assets/Geist.woff2?v=ba60cae976", "font/woff2"),
     dataUri("/assets/lil-printer-builder.webp", "image/webp"), // same art as the png, a quarter of the size
     dataUri("/assets/printer-wordmark.svg", "image/svg+xml"),
   ]).then(([font, lil, mark]) => Object.assign(asset, { font, lil, mark })));
@@ -212,7 +212,7 @@ function cardSvg(card, sum, { holder = false } = {}) {
   const fx = fxLayer(card, sum);
   if (card.kind === "coins" || card.kind === "speed" || card.kind === "clip") body += `<g class="fx-back">${fx}</g>`; // behind the words
   body += `<image href="${asset.mark}" x="84" y="40" width="148" height="40"${C.markFilter ? ` style="filter:${C.markFilter}"` : ""}/>`;
-  body += `<text class="a-kind" x="92" y="122" font-size="20" font-weight="800" fill="${C.muted}" letter-spacing="3">${KIND_LABEL[card.kind] || ""}</text>`;
+  body += `<text class="a-kind" x="92" y="122" font-size="20" font-weight="800" fill="${C.muted}" letter-spacing="3">${esc(card.kindLabel || KIND_LABEL[card.kind] || "")}</text>`;
   // rubber stamp: double border, text with room on every side
   body += `<g class="a-stamp" ${FB}><g transform="translate(${W - 262} 40) rotate(-6 93 25)">
     <rect x="0" y="0" width="186" height="50" rx="10" fill="${C.paper}" stroke="${accent}" stroke-width="3.5"/>
@@ -270,7 +270,7 @@ function cardSvg(card, sum, { holder = false } = {}) {
     if (custom) {
       const fx = sum._pfp ? 132 : 90;
       if (sum._pfp) body += circleImg(sum._pfp, 106, H - 42, 18, "fp");
-      body += `<text x="${fx}" y="${H - 34}" font-size="22" font-weight="800" fill="${C.ink}">${esc(sum.name || "")}${sum.x ? `<tspan fill="${C.blue}" font-weight="700"> @${esc(sum.x)}</tspan>` : ""}<tspan fill="${C.muted}" font-weight="600">  ·  printer.fyi/kol/${esc(sum.x || "")}</tspan></text>`;
+      body += `<text x="${fx}" y="${H - 34}" font-size="22" font-weight="800" fill="${C.ink}">${esc(sum.name || "")}${sum.x ? `<tspan fill="${C.blue}" font-weight="700"> @${esc(sum.x)}</tspan>` : ""}<tspan fill="${C.muted}" font-weight="600">  ·  printer.fyi/${esc(sum.link || "kol/" + (sum.x || ""))}</tspan></text>`;
     } else body += `<text x="90" y="${H - 34}" font-size="22" font-weight="800" fill="${C.ink}">print yours: <tspan fill="${C.blue}">printer.fyi/recap</tspan><tspan fill="${C.muted}" font-weight="600">  ·  launch a coin on printerlaunch.com</tspan></text>`;
     body += card.sceneUri ? scenePanel(card.sceneUri, { caption: custom ? card.caption || "" : CAPTION.party, rot: -2 }) : lilSvg;
   } else {

@@ -1,4 +1,4 @@
-@font-face { font-family: Geist; src: url('/assets/Geist.woff2?v=36e1ecb770') format('woff2'); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: Geist; src: url('/assets/Geist.woff2?v=ba60cae976') format('woff2'); font-weight: 100 900; font-display: swap; }
 
 :root {
   color-scheme: light;
@@ -604,3 +604,11 @@ html[data-view=""] #recap, html[data-view=""] .eco-head { display: none; }
   #recap .press-actions { gap: 6px; }
   #recap .press-actions button { height: 40px; padding: 0 14px; font-size: 14px; }
 }
+
+/* wallet page: the pump.fun profile on this wallet */
+.w-pump { display: flex; align-items: center; gap: 12px; padding: 10px 14px; margin: 6px 0 14px; border: 1px solid var(--line, #e3ded3); border-radius: 14px; background: var(--card, #fff); color: inherit; text-decoration: none; }
+.w-pump img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; }
+.w-pump span { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+.w-pump small { color: var(--muted, #6b6b6b); }
+.w-pump i { font-style: normal; font-weight: 700; color: var(--blue, #2f4bff); white-space: nowrap; }
+.w-pump:hover { border-color: var(--blue, #2f4bff); }

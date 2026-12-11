@@ -9,13 +9,14 @@ const json = (o, status = 200, maxAge = 0) => new Response(JSON.stringify(o), { 
 const num = (v) => (v == null || v === "" ? null : Number(v));
 
 export async function pumpUser(name) {
-  if (!/^[A-Za-z0-9_.]{2,32}$/.test(name)) return json({ error: "not a username" }, 400);
+  const isAddr = /^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(name);
+  if (!isAddr && !/^[A-Za-z0-9_.]{2,32}$/.test(name)) return json({ error: "not a username" }, 400);
   try {
     const r = await fetch(`https://frontend-api-v3.pump.fun/users/${encodeURIComponent(name)}`, { headers: { "user-agent": "Mozilla/5.0", accept: "*/*" }, cf: { cacheTtl: 300, cacheEverything: true } });
     if (!r.ok) return json({ user: null }, 200, 120);
     const u = await r.json();
-    if (!u?.address || u.is_banned || String(u.username).toLowerCase() !== name.toLowerCase()) return json({ user: null }, 200, 120);
-    return json({ user: { u: u.username, a: u.address, f: u.followers || 0, p: u.profile_image ? `/api/img?u=${encodeURIComponent(u.profile_image)}` : null, x: u.x_username || null } }, 200, 300);
+    if (!u?.address || u.is_banned || !u.username || (isAddr ? u.address !== name : String(u.username).toLowerCase() !== name.toLowerCase())) return json({ user: null }, 200, 120);
+    return json({ user: { u: u.username, a: u.address, f: u.followers || 0, p: u.profile_image ? `/api/img?u=${encodeURIComponent(u.profile_image)}` : null, x: u.x_username || null, bio: u.bio ? String(u.bio).slice(0, 280) : null } }, 200, 300);
   } catch { return json({ user: null }, 200, 30); }
 }
 

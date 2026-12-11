@@ -1,7 +1,7 @@
 // printer.fyi front end. Routes: /, /w/<wallet>, /t/printer, /status, /log
-import { navigate } from './nav.js?v=36e1ecb770';
-import { identities } from './access.js?v=36e1ecb770';
-import { getJSON } from './data.js?v=36e1ecb770';
+import { navigate } from './nav.js?v=ba60cae976';
+import { identities } from './access.js?v=ba60cae976';
+import { getJSON } from './data.js?v=ba60cae976';
 const main = document.getElementById('main');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const B58 = /^[1-9A-HJ-NP-Za-km-z]{32,44}$/;
@@ -246,7 +246,14 @@ async function walletPage(addr) {
     <section aria-labelledby="h-camp"><div class="sec-head"><h2 id="h-camp">Shillrr campaigns</h2></div><div data-wshill><p class="loading">Reading Shillrr...</p></div></section>
   </div>`;
   fillShillrr(main.querySelector('[data-wshill]'));
-  import('/missed.js?v=36e1ecb770').then(m => m.mountMissed(main.querySelector('[data-w-missed]'), addr)).catch(() => {});
+  // a pump.fun profile on this wallet: show who it is, with the way to their profile and card
+  fetch('/api/pump-user/' + encodeURIComponent(addr)).then(r => r.json()).then(({ user: p }) => {
+    if (!p || !main.querySelector('[data-body]')) return;
+    const h = main.querySelector('.page-head');
+    if (!h) return;
+    h.insertAdjacentHTML('beforebegin', `<a class="w-pump" href="/kol/${encodeURIComponent(p.u)}">${p.p ? `<img src="${esc(p.p)}" alt="" width="44" height="44" referrerpolicy="no-referrer" data-hide-broken>` : ''}<span><b>${esc(p.u)}</b><small>${p.x ? '@' + esc(p.x) + ' · ' : ''}${fmt.int(p.f || 0)} followers on pump.fun</small></span><i>Profile and card</i></a>`);
+  }).catch(() => {});
+  import('/missed.js?v=ba60cae976').then(m => m.mountMissed(main.querySelector('[data-w-missed]'), addr)).catch(() => {});
   const hEl = main.querySelector('[data-holdings]');
   try {
     const h = await getJ('/api/holdings/' + encodeURIComponent(addr));

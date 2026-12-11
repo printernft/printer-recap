@@ -1,8 +1,8 @@
 // Type-ahead for the header search: KOLs (name or @handle, with their face), coins ($ticker or name: the KOL coins
 // and every Printer launch), and wallets we know. Arrow keys and Enter pick one; a full wallet address still works.
-import { track } from "./track.js?v=36e1ecb770";
-import { identities } from "./access.js?v=36e1ecb770";
-import { getJSON } from "./data.js?v=36e1ecb770";
+import { track } from "./track.js?v=ba60cae976";
+import { identities } from "./access.js?v=ba60cae976";
+import { getJSON } from "./data.js?v=ba60cae976";
 
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const short = (a) => a.slice(0, 4) + "..." + a.slice(-4);
@@ -61,7 +61,7 @@ async function remote(q) {
 }
 function row(r, i) {
   if (r.kind === "kol") return `<a role="option" id="sg-${i}" class="sg-row" href="/kol/${encodeURIComponent(r.key)}">${r.pfp ? `<img src="${esc(r.pfp)}" alt="" referrerpolicy="no-referrer" data-hide-broken>` : `<span class="sg-ph"></span>`}<span><b>${esc(r.name)}</b><small>${r.x ? "@" + esc(r.x) + " · " : ""}${r.sub ? esc(r.sub) : r.followers ? Math.round(r.followers / 1000) + "K followers" : "KOL"}</small></span><i>KOL</i></a>`;
-  if (r.kind === "pump") return `<a role="option" id="sg-${i}" class="sg-row" href="/w/${esc(r.a)}">${r.pfp ? `<img src="${esc(r.pfp)}" alt="" referrerpolicy="no-referrer" data-hide-broken>` : `<span class="sg-ph"></span>`}<span><b>${esc(r.name)}</b><small>${r.x ? "@" + esc(r.x) + " · " : ""}${r.followers ? r.followers.toLocaleString("en-US") + " followers · " : ""}${short(r.a)}</small></span><i>pump.fun</i></a>`;
+  if (r.kind === "pump") return `<a role="option" id="sg-${i}" class="sg-row" href="/kol/${encodeURIComponent(r.name)}">${r.pfp ? `<img src="${esc(r.pfp)}" alt="" referrerpolicy="no-referrer" data-hide-broken>` : `<span class="sg-ph"></span>`}<span><b>${esc(r.name)}</b><small>${r.x ? "@" + esc(r.x) + " · " : ""}${r.followers ? r.followers.toLocaleString("en-US") + " followers · " : ""}${short(r.a)}</small></span><i>pump.fun</i></a>`;
   if (r.kind === "coin") return `<a role="option" id="sg-${i}" class="sg-row" href="${esc(r.href)}">${r.image ? `<img src="${esc(r.image)}" alt="" referrerpolicy="no-referrer" data-hide-broken>` : `<span class="sg-ph"></span>`}<span><b>$${esc(r.symbol)}</b><small>${esc(r.name)}${r.note ? " · " + esc(r.note) : ""}</small></span><i>Coin</i></a>`;
   return `<a role="option" id="sg-${i}" class="sg-row" href="${esc(r.href)}"><span class="sg-ph w"></span><span><b>${esc(r.label)}</b><small>${esc(r.sub || "")}</small></span><i>Wallet</i></a>`;
 }
