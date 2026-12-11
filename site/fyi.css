@@ -1,4 +1,4 @@
-@font-face { font-family: Geist; src: url('/assets/Geist.woff2?v=58664ceab1') format('woff2'); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: Geist; src: url('/assets/Geist.woff2?v=a94c9b5c80') format('woff2'); font-weight: 100 900; font-display: swap; }
 
 :root {
   color-scheme: light;
@@ -617,3 +617,5 @@ html[data-view=""] #recap, html[data-view=""] .eco-head { display: none; }
 @media (max-width: 900px), (pointer: coarse) {
   input, select, textarea, .top-search input, .mk-own { font-size: 16px !important; }
 }
+.me-drop .me-sep { border: 0; border-top: 1px solid var(--line, #e5e0d4); margin: 4px 0; width: 100%; }
+.me-drop hr.me-sep + [data-signout] { border-top: 0; margin-top: 0; }

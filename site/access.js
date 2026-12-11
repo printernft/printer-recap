@@ -3,8 +3,9 @@
 // Free: recaps, every KOL, report cards, callout records, $Printer, comments.
 // Holder (1M+ $Printer): the found wallets, bubble maps, linked-wallet trades on coin charts.
 // Whale (10M+ $Printer): everything, including the raw scanner evidence and data downloads.
-import { getJSON, v } from "./data.js?v=58664ceab1";
-import { track } from "./track.js?v=58664ceab1";
+import { getJSON, v } from "./data.js?v=a94c9b5c80";
+import { track } from "./track.js?v=a94c9b5c80";
+import { accountMenu } from "./account-menu.js?v=a94c9b5c80";
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 export const RANK = { free: 0, holder: 1, whale: 2 };
 export let TIERS = { holder: 1e6, whale: 1e7 };
@@ -12,11 +13,11 @@ const big = (v) => { const r = (x, d) => x.toFixed(d).replace(/\.?0+$/, ""); ret
 const LOCK = `<svg viewBox="0 0 24 24" aria-hidden="true" class="lk"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>`;
 export const lockIcon = LOCK;
 
-let ME, mePromise;
+let ME, mePromise, SHARED = false; // SHARED: the one Printer login (id.printerlaunch.com) is on
 export function me(refresh = false) {
   if (ME !== undefined && !refresh) return Promise.resolve(ME);
   if (mePromise && !refresh) return mePromise;
-  mePromise = fetch("/api/auth/me" + (refresh ? "?refresh=1" : "")).then((r) => r.json()).then((j) => { if (j.tiers?.holder) TIERS = j.tiers; ME = j.me || null; try { localStorage.setItem("fyi-tier", ME?.tier || "free"); } catch {} drawPill(); return ME; }).catch(() => (ME = null));
+  mePromise = fetch("/api/auth/me" + (refresh ? "?refresh=1" : "")).then((r) => r.json()).then((j) => { if (j.tiers?.holder) TIERS = j.tiers; SHARED = !!j.shared; ME = j.me || null; try { localStorage.setItem("fyi-tier", ME?.tier || "free"); } catch {} drawPill(); return ME; }).catch(() => (ME = null));
   return mePromise;
 }
 export const tierOf = (m) => m?.tier || "free";
@@ -134,7 +135,10 @@ async function signWith(o) {
   return { signedMessage: enc(ch.message), signature: signed?.signature || signed, token: ch.token };
 }
 
-export async function signIn() {
+// Sign in: first ask the Printer login hub (signed in on printerlaunch.com or printer.world already? then no wallet
+// popup at all). If the hub has nobody, the page comes back with #signin and the wallet sign-in opens.
+export async function signIn({ direct = false } = {}) {
+  if (!direct) { await me(); if (SHARED && !ME) { track("signin", "start:hub"); location.assign("/sso/start?return=" + encodeURIComponent(location.pathname + location.search)); return; } }
   const list = wallets();
   if (!list.length) { track("signin", "start:no wallet"); return pickMobile(); }
   const pick = list.length === 1 ? list[0] : await choose(list);
@@ -143,13 +147,14 @@ export async function signIn() {
   toast("Check your wallet to sign in…", 8000);
   try {
     const s = await signWith(pick);
-    const v = await fetch("/api/auth/verify", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ signedMessage: b64(s.signedMessage), signature: b64(s.signature), token: s.token }) }).then((r) => r.json());
+    const v = await fetch("/api/auth/verify", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ signedMessage: b64(s.signedMessage), signature: b64(s.signature), token: s.token, return: location.pathname + location.search }) }).then((r) => r.json());
     if (!v.me) throw new Error(v.error || "Sign-in failed.");
     ME = v.me;
     try { localStorage.setItem("fyi-tier", v.me.tier || "free"); } catch {}
     track("signin", "success:" + (v.me.tier || "free"));
     toast("Signed in. Loading your access…");
-    location.reload();
+    // one quick hop through id.printerlaunch.com so printerlaunch.com and printer.world know too
+    if (v.next) location.assign(v.next); else location.reload();
   } catch (e) {
     const m = String(e?.message || e || "");
     const cancelled = /reject|cancel|denied|declin|closed|abort/i.test(m);
@@ -202,8 +207,24 @@ function drawPill() {
     <div class="me-drop"><p>${ME.name && ME.x ? `<b>${esc(ME.name)}</b><br>` : ""}${big(ME.printer || 0)} $Printer · ${next}</p>
       ${ME.x ? `<a class="me-x" href="https://printerlaunch.com/community/account">${XI}<span>Showing <b>@${esc(ME.x)}</b></span><small>Change</small></a>`
         : `<a class="me-x add" href="https://printerlaunch.com/community/account">${XI}<span>Show my X</span><small>Link on your Printer profile</small></a>`}
-      <a href="/recap/${ME.wallet}">Print my recap</a><a href="/w/${ME.wallet}" data-link>My wallet page</a><button type="button" data-refresh>Check my balance again</button><button type="button" data-signout>Sign out</button></div></details>`;
+      ${menuHtml()}</div></details>`;
 }
+// the Printer account menu: the same options on every Printer site (site/account-menu.js), printer.fyi's extras below
+function menuHtml() {
+  const extras = [{ label: "My wallet page", href: "/w/" + ME.wallet, link: true }, { label: "Check my balance again", button: "refresh" }];
+  return accountMenu(ME, { site: "fyi", extras }).map((i) => i.divider ? `<hr class="me-sep">`
+    : i.signout ? `<button type="button" data-signout>${esc(i.label)}</button>`
+    : i.button ? `<button type="button" data-${i.button}>${esc(i.label)}</button>`
+    : `<a href="${esc(i.current ? i.href.replace(/^https://printer.fyi/, "") : i.href)}"${i.link || i.current ? " data-link" : ""}>${esc(i.label)}</a>`).join("");
+}
+// back from the hub: #signin means "nobody signed in anywhere, open the wallet sign-in"; _sso=0 is a no-cookies marker
+(function landing() {
+  const u = new URL(location.href), wantSignIn = u.hash === "#signin";
+  if (!wantSignIn && !u.searchParams.has("_sso")) return;
+  u.searchParams.delete("_sso"); if (wantSignIn) u.hash = "";
+  history.replaceState(history.state, "", u.pathname + u.search + u.hash);
+  if (wantSignIn) me().then((m) => { if (!m) signIn({ direct: true }); });
+})();
 // menus close on an outside click or Escape
 document.addEventListener("click", (e) => { for (const d of document.querySelectorAll(".me-menu[open], .top-more[open]")) if (!d.contains(e.target) || e.target.closest(".me-drop a")) d.open = false; }, true);
 document.addEventListener("keydown", (e) => { if (e.key === "Escape") document.querySelectorAll(".me-menu[open], .top-more[open]").forEach((d) => (d.open = false)); });

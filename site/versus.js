@@ -1,10 +1,10 @@
 // Printers vs Drainers: what happened to the people who bought right after a KOL's call, 24 hours later.
 // KOLs whose buyers made money on one side, KOLs whose buyers lost it on the other, with the totals as a
 // tug of war. Source: pump.fun callout stats (identities-public.json). Every row opens the KOL's profile.
-import { lockHtml } from "./access.js?v=58664ceab1";
-import { onView } from "./nav.js?v=58664ceab1";
-import { localPfps } from "./data.js?v=58664ceab1";
-import { track } from "./track.js?v=58664ceab1";
+import { lockHtml } from "./access.js?v=a94c9b5c80";
+import { onView } from "./nav.js?v=a94c9b5c80";
+import { localPfps } from "./data.js?v=a94c9b5c80";
+import { track } from "./track.js?v=a94c9b5c80";
 
 const $ = (s, el = document) => el.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);

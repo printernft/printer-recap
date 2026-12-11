@@ -11,7 +11,8 @@
 import { buildRecap } from "../lib/stats.mjs";
 import { attachLogos } from "../lib/logos.mjs";
 import { buildMissed, teaser } from "../lib/missed.mjs";
-import { handle as commune, SCHEMA, MIGRATIONS, gate, needFor, RANK, session, userOf } from "../lib/commune.mjs";
+import { handle as commune, SCHEMA, MIGRATIONS, gate, needFor, RANK, session, sessionOf, sessionCookie, userOf } from "../lib/commune.mjs";
+import * as SSO from "../lib/sso-core.mjs";
 import { fyiApi, FYI_API } from "./fyi-api.mjs";
 import { liveApi, LIVE_API } from "./fyi-live.mjs";
 import { beacon, recordLoad } from "./stats.mjs";
@@ -34,10 +35,100 @@ async function identitiesByWallet(env, req) {
   return (idsCache = m);
 }
 const PRINTER_MINT = "3e6to4qrHByU19Sij9DVKPB4AQD5RuyhH2Sj2ESLpump";
+
+// ----- the shared Printer login (id.printerlaunch.com, D1 printer-sso, lib/sso-core.mjs) -----
+// A wallet signed in on any Printer site opens printer.fyi signed in; signing out anywhere signs out here too.
+// Without the SSO binding (local server, or switched off) printer.fyi signs in on its own exactly as before.
+const aliveCache = new Map(); // sid -> { row, at }: ended sessions are noticed within a minute
+function ssoCtx(env) {
+  if (!env.SSO) return null;
+  const db = env.SSO;
+  return {
+    checkedCookie: SSO.siteCookie(SSO.CHECKED_COOKIE, "1", SSO.CHECK_EVERY_S),
+    enabledFor: (host) => SSO.SITES.includes(host),
+    async start(wallet, host, ret) {
+      if (!SSO.SITES.includes(host)) return null;
+      const { sid, expiresAt } = await SSO.createSession(db, { wallet, profileId: await profileIdOf(env, wallet), method: "wallet", source: host });
+      const state = SSO.rand(32);
+      const code = await SSO.mintCode(db, { sid, kind: "register", audience: host, stateHash: await SSO.sha(state) });
+      return { sid, expiresAt, next: `${SSO.HUB}/sso/register?${new URLSearchParams({ code, site: host, return: SSO.safePath(ret) })}`, cookie: SSO.siteCookie(SSO.STATE_COOKIE, state, 300) };
+    },
+    async alive(sid, fresh = false) {
+      const hit = aliveCache.get(sid);
+      if (!fresh && hit && Date.now() - hit.at < 60e3) return hit.row;
+      let row = await SSO.live(db, sid);
+      if (row && fresh) row = await SSO.touch(db, row);
+      if (aliveCache.size > 5000) aliveCache.clear();
+      aliveCache.set(sid, { row, at: Date.now() });
+      return row;
+    },
+    async end(sid) { await SSO.revoke(db, sid); aliveCache.delete(sid); },
+  };
+}
+// the Printer account (printer-community profile) behind a wallet, when it has one
+async function profileIdOf(env, wallet) {
+  if (!env.PRINTER_PROFILES) return null;
+  try {
+    const r = await env.PRINTER_PROFILES.prepare("SELECT p.id FROM lounge_members m JOIN lounge_person_links l ON l.member_id = m.id AND l.revoked_at IS NULL JOIN lounge_profiles p ON p.participant_hash = l.participant_hash WHERE m.wallet = ? AND m.blocked = 0 LIMIT 1").bind(wallet).first();
+    return r?.id || null;
+  } catch { return null; }
+}
+const ssoOn = (env, u) => !!(env.SSO && env.SESSION_SECRET && SSO.SITES.includes(u.host));
+function redirectWith(location, cookies) {
+  const h = new Headers({ location, "cache-control": "no-store, private", "referrer-policy": "strict-origin-when-cross-origin" });
+  for (const c of cookies) if (c) h.append("set-cookie", c);
+  return new Response(null, { status: 302, headers: h });
+}
+// ask the hub whether this browser is signed in (a top-level redirect: first-party cookies only, no iframes)
+async function ssoAsk(u, back) {
+  const state = SSO.rand(32);
+  return redirectWith(`${SSO.HUB}/sso/check?${new URLSearchParams({ site: u.host, state: await SSO.sha(state), return: SSO.safePath(back) })}`, [SSO.siteCookie(SSO.STATE_COOKIE, state, 120)]);
+}
+// the hub sends the browser back here with a one-time code (or "none")
+async function ssoCallback(req, env, ctx, u) {
+  const jar = SSO.cookies(req), back = SSO.safePath(u.searchParams.get("return"));
+  const out = [SSO.siteCookie(SSO.STATE_COOKIE, "", 0)], c = communeCtx(env, ctx);
+  const checked = SSO.siteCookie(SSO.CHECKED_COOKIE, "1", SSO.CHECK_EVERY_S);
+  // no state cookie: this browser keeps no cookies (or took too long); mark the URL so it never bounces in a loop
+  if (!SSO.isToken(jar[SSO.STATE_COOKIE])) { const [p, h] = back.split("#"); return redirectWith(p + (p.includes("?") ? "&" : "?") + "_sso=0" + (h ? "#" + h : ""), [...out, checked]); }
+  if (u.searchParams.get("none")) return redirectWith(back, [...out, checked]);
+  const reg = u.searchParams.get("register");
+  const row = await SSO.takeCode(env.SSO, { code: reg || u.searchParams.get("code"), kind: reg ? "register" : "login", audience: u.host, state: jar[SSO.STATE_COOKIE] }).catch(() => null);
+  if (!row) return redirectWith(back, [...out, checked]);
+  if (reg) return redirectWith(back, out); // our own sign-in: its cookie was set when the signature checked out
+  if (!row.wallet) return redirectWith(back, [...out, checked]); // an account with no wallet yet (X or email later)
+  aliveCache.set(row.sid, { row, at: Date.now() });
+  await ensureSchema(env);
+  ctx.waitUntil(userOf(row.wallet, c, true).catch(() => {})); // X, name and $Printer tier for the new session
+  return redirectWith(back, [...out, await sessionCookie(c.secret, row.wallet, Number(row.expires_at), row.sid, true)]);
+}
+// a page visit: signed out here and not asked lately -> ask the hub. Signed in from before the shared login ->
+// join it (the cookie proves this browser signed with that wallet here) so the other sites see it too.
+async function ssoOnVisit(req, env, ctx, u) {
+  if (!ssoOn(env, u) || u.searchParams.has("_sso") || !SSO.canBounce(req)) return null;
+  const jar = SSO.cookies(req), c = communeCtx(env, ctx);
+  const s = await sessionOf(req, c.secret);
+  if (s?.sid && (await c.sso.alive(s.sid))) return null;
+  if (s && !s.sid) {
+    const shared = await c.sso.start(s.wallet, u.host, u.pathname + u.search).catch(() => null);
+    if (!shared) return null;
+    return redirectWith(shared.next, [shared.cookie, await sessionCookie(c.secret, s.wallet, shared.expiresAt, shared.sid, true)]);
+  }
+  if (jar[SSO.CHECKED_COOKIE]) return null;
+  return ssoAsk(u, u.pathname + u.search);
+}
+async function ensureSchema(env) {
+  if (schemaReady || !env.DB) return;
+  await env.DB.batch(SCHEMA.map((q) => env.DB.prepare(q)));
+  for (const m of MIGRATIONS) await env.DB.prepare(m).run().catch(() => {});
+  schemaReady = true;
+}
+
 function communeCtx(env, ctx) {
   return {
     db: { all: async (sql, ...a) => (await env.DB.prepare(sql).bind(...a).all()).results || [], run: async (sql, ...a) => env.DB.prepare(sql).bind(...a).run() },
     secret: env.SESSION_SECRET,
+    sso: ssoCtx(env),
     owners: new Set(String(env.OWNER_WALLETS || "").split(",").map((s) => s.trim()).filter(Boolean)),
     holderMin: Number(env.HOLDER_MIN || 1e6),
     whaleMin: Number(env.WHALE_MIN || 1e7),
@@ -138,7 +229,7 @@ async function tierOfReq(req, env, ctx) {
   try {
     if (!schemaReady) { await env.DB.batch(SCHEMA.map((q) => env.DB.prepare(q))); for (const m of MIGRATIONS) await env.DB.prepare(m).run().catch(() => {}); schemaReady = true; }
     const c = communeCtx(env, ctx);
-    const w = await session(req, c.secret);
+    const w = await session(req, c.secret, c.sso);
     const who = w ? await userOf(w, c) : null;
     if (!who) return "free";
     if (who.owner || who.printer >= Number(env.WHALE_MIN || 1e7)) return "whale";
@@ -164,7 +255,7 @@ async function missed(req, env, ctx, addr) {
     if (env.DB && env.SESSION_SECRET) {
       if (!schemaReady) { await env.DB.batch(SCHEMA.map((q) => env.DB.prepare(q))); for (const m of MIGRATIONS) await env.DB.prepare(m).run().catch(() => {}); schemaReady = true; }
       const c = communeCtx(env, ctx);
-      const w = await session(req, c.secret);
+      const w = await session(req, c.secret, c.sso);
       who = w ? await userOf(w, c) : null;
     }
     return json(who && (who.owner || who.printer >= need) ? r : teaser(r, need));
@@ -217,6 +308,12 @@ export default {
     if (canon && (u.hostname === "www." + canon || (u.hostname.endsWith("." + canon) && u.hostname !== canon) || (u.hostname === canon && u.protocol !== "https:"))) {
       u.protocol = "https:"; u.host = canon; return Response.redirect(u.href, 308);
     }
+    // the shared Printer login: the hub's answer comes back here; the Sign in button asks the hub first
+    if (u.pathname === "/sso/callback" && req.method === "GET") return ssoOn(env, u) ? ssoCallback(req, env, ctx, u) : Response.redirect(new URL("/", u).href, 302);
+    if (u.pathname === "/sso/start" && req.method === "GET") {
+      const back = SSO.safePath(u.searchParams.get("return")).split("#")[0] + "#signin";
+      return ssoOn(env, u) ? ssoAsk(u, back) : Response.redirect(new URL(back, u).href, 302);
+    }
     if (u.pathname === "/api/t") return beacon(env, ctx, req, async () => (env.DB && env.SESSION_SECRET ? gate(req, communeCtx(env, ctx)) : "none"));
     // search and token pages
     const pu = u.pathname.match(/^\/api\/pump-user\/([^/]+)$/);
@@ -258,6 +355,8 @@ export default {
     if (u.pathname.startsWith("/api/")) return json({ error: "Not found." }, 404);
     if (u.pathname === "/favicon.ico") return harden(await env.ASSETS.fetch(new URL("/assets/printer-icon.svg", req.url)));
     if (PAGE.test(u.pathname)) {
+      const bounce = await ssoOnVisit(req, env, ctx, u).catch((e) => { console.warn("printer login check skipped", e?.message); return null; });
+      if (bounce) return bounce;
       recordLoad(env, ctx, req, u);
       const page = harden(await env.ASSETS.fetch(new URL("/index.html", req.url)));
       page.headers.set("cache-control", "no-cache"); // always the newest HTML, which names the newest files
