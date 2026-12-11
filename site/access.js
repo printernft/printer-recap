@@ -3,9 +3,9 @@
 // Free: recaps, every KOL, report cards, callout records, $Printer, comments.
 // Holder (1M+ $Printer): the found wallets, bubble maps, linked-wallet trades on coin charts.
 // Whale (10M+ $Printer): everything, including the raw scanner evidence and data downloads.
-import { getJSON, v } from "./data.js?v=a94c9b5c80";
-import { track } from "./track.js?v=a94c9b5c80";
-import { accountMenu } from "./account-menu.js?v=a94c9b5c80";
+import { getJSON, v } from "./data.js?v=5c715f1287";
+import { track } from "./track.js?v=5c715f1287";
+import { accountMenu } from "./account-menu.js?v=5c715f1287";
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 export const RANK = { free: 0, holder: 1, whale: 2 };
 export let TIERS = { holder: 1e6, whale: 1e7 };
@@ -215,7 +215,7 @@ function menuHtml() {
   return accountMenu(ME, { site: "fyi", extras }).map((i) => i.divider ? `<hr class="me-sep">`
     : i.signout ? `<button type="button" data-signout>${esc(i.label)}</button>`
     : i.button ? `<button type="button" data-${i.button}>${esc(i.label)}</button>`
-    : `<a href="${esc(i.current ? i.href.replace(/^https://printer.fyi/, "") : i.href)}"${i.link || i.current ? " data-link" : ""}>${esc(i.label)}</a>`).join("");
+    : `<a href="${esc(i.current ? i.href.replace(/^https:\/\/printer\.fyi/, "") : i.href)}"${i.link || i.current ? " data-link" : ""}>${esc(i.label)}</a>`).join("");
 }
 // back from the hub: #signin means "nobody signed in anywhere, open the wallet sign-in"; _sso=0 is a no-cookies marker
 (function landing() {
