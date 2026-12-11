@@ -1,14 +1,14 @@
 // KOL profile: printer.fyi/kol/<x handle>. Who they are, their twin, a report card anyone can read in
 // five seconds, every wallet tied to them with a % match, their callout record, a card maker to share
 // any of it, and the community's comments.
-import { mountComments } from "./community.js?v=9aef8db25c";
-import { mountMissed } from "./missed.js?v=9aef8db25c";
-import { rekt, rektStamp } from "./stamp.js?v=9aef8db25c";
-import { identities, lockHtml, lockIcon } from "./access.js?v=9aef8db25c";
-import { socialsHtml } from "./directory.js?v=9aef8db25c";
-import { cardSvg, playCard, svgToPng, sceneUri, imgUri, pfpUri, loadAssets, themed, THEMES, screenSvg } from "./recap.js?v=9aef8db25c";
-import { getJSON, localPfps } from "./data.js?v=9aef8db25c";
-import { track } from "./track.js?v=9aef8db25c";
+import { mountComments } from "./community.js?v=3106a1d63d";
+import { mountMissed } from "./missed.js?v=3106a1d63d";
+import { rekt, rektStamp } from "./stamp.js?v=3106a1d63d";
+import { identities, lockHtml, lockIcon } from "./access.js?v=3106a1d63d";
+import { socialsHtml } from "./directory.js?v=3106a1d63d";
+import { cardSvg, playCard, svgToPng, sceneUri, imgUri, pfpUri, loadAssets, themed, THEMES, screenSvg } from "./recap.js?v=3106a1d63d";
+import { getJSON, localPfps } from "./data.js?v=3106a1d63d";
+import { track } from "./track.js?v=3106a1d63d";
 
 const $ = (s, el = document) => el.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -47,6 +47,7 @@ function reportCard(id, p) {
   const { c, extracted, hidden, perBuyer } = stats(id, p);
   const tiles = [];
   if (c?.calls) tiles.push({ g: grade(c.twoX ?? 0, [60, 45, 30, 15]), big: `${Math.round(c.twoX ?? 0)}%`, label: "of their calls hit 2x", line: `${inN(c.twoX)} (${c.calls.toLocaleString("en-US")} calls)` });
+  if (perBuyer == null && c?.tailBuyers && c.tailDir) tiles.push({ big: c.tailDir < 0 ? "Down" : "Up", label: "people who bought after their calls, a day later", line: `${c.tailBuyers.toLocaleString("en-US")} buyers`, bad: c.tailDir < 0, lock: true });
   if (perBuyer != null) tiles.push({ g: grade(perBuyer, [5, 0, -5, -15]), big: usd(c.tailPnl24h), label: "people who bought after their calls, a day later", line: `${c.tailBuyers.toLocaleString("en-US")} buyers, about ${usd(perBuyer)} each`, bad: c.tailPnl24h < 0 });
   tiles.push({ big: String(id.wallets.length), label: `wallet${id.wallets.length === 1 ? "" : "s"} we can tie to them`, line: hidden ? `${hidden} found by following the money or trading patterns` : "only the ones they list publicly" });
   if (extracted) tiles.push({ big: usd(extracted), label: "sold by likely linked wallets after the KOL bought", line: "within 30 min of the buy", bad: true });
@@ -135,6 +136,8 @@ function headlines(id, p) {
   if (c?.calls) out.push(`${name} hits 2x on ${Math.round(c.twoX ?? 0)}% of calls`);
   if (perBuyer != null && c.tailPnl24h < 0) out.push(`buying ${name}'s calls cost people ${usd(-c.tailPnl24h)}`);
   if (perBuyer != null && c.tailPnl24h > 0) out.push(`${name}'s calls printed ${usd(c.tailPnl24h)} for followers`);
+  if (perBuyer == null && c?.tailDir < 0) out.push(`buying ${name}'s calls lost money a day later`);
+  if (perBuyer == null && c?.tailDir > 0) out.push(`buying ${name}'s calls made money a day later`);
   if (id.wallets.length > 1) out.push(`${name} has ${id.wallets.length} wallets we can see`);
   if (extracted) out.push(`${name}'s likely linked wallets sold ${usd(extracted)} after the buy`);
   if (id.twin) out.push(`${name} trades like ${id.twin.name}`);
@@ -146,7 +149,7 @@ const STAT_OPTIONS = [
   ["calls", "Callouts", (id, p) => stats(id, p).c?.calls || null, (v) => String(v)],
   ["twox", "Hit 2x", (id, p) => stats(id, p).c?.twoX ?? null, (v) => Math.round(v) + "%"],
   ["buyers", "Buyers after calls", (id, p) => stats(id, p).c?.tailBuyers || null, (v) => v.toLocaleString("en-US")],
-  ["after", "Those buyers, 24h", (id, p) => stats(id, p).c?.tailPnl24h ?? null, (v) => usd(v), (v) => (v < 0 ? "bad" : "blue")],
+  ["after", "Those buyers, 24h", (id, p) => { const c = stats(id, p).c; return c?.tailPnl24h ?? (c?.tailDir ? (c.tailDir < 0 ? "Down" : "Up") : null); }, (v) => (typeof v === "number" ? usd(v) : v), (v) => ((typeof v === "number" ? v < 0 : v === "Down") ? "bad" : "blue")],
   ["wallets", "Wallets tied", (id) => id.wallets.length, (v) => String(v)],
   ["extracted", "Linked wallets sold", (id, p) => stats(id, p).extracted || null, (v) => usd(v), () => "bad"],
   ["twin", "Trades like", (id) => id.twin?.name ?? null, (v) => v],
@@ -339,7 +342,7 @@ async function show(key, { print = false } = {}) {
         <tr><td>Callouts</td>${PER.map(([p]) => `<td>${id.callouts[p]?.calls ?? "-"}</td>`).join("")}</tr>
         <tr><td>Hit 2x</td>${PER.map(([p]) => `<td>${id.callouts[p]?.twoX != null ? Math.round(id.callouts[p].twoX) + "%" : "-"}</td>`).join("")}</tr>
         <tr><td>Buyers after the call</td>${PER.map(([p]) => `<td>${id.callouts[p]?.tailBuyers?.toLocaleString("en-US") ?? "-"}</td>`).join("")}</tr>
-        <tr><td>Those buyers, 24h later</td>${PER.map(([p]) => { const v = id.callouts[p]?.tailPnl24h; return `<td class="${v < 0 ? "neg" : v > 0 ? "pos" : ""}">${v != null ? usd(v) : "-"}</td>`; }).join("")}</tr>
+        <tr><td>Those buyers, 24h later</td>${PER.map(([p]) => { const v = id.callouts[p]?.tailPnl24h, d = id.callouts[p]?.tailDir; if (v == null && d) return `<td class="${d < 0 ? "neg" : "pos"}">${d < 0 ? "Down" : "Up"} ${lockIcon}</td>`; return `<td class="${v < 0 ? "neg" : v > 0 ? "pos" : ""}">${v != null ? usd(v) : "-"}</td>`; }).join("")}</tr>
       </tbody></table><p class="fine">Source: pump.fun.</p>` : `<p class="fine">No callouts yet.</p>`}</div>
     </div>
     <div data-pf-extras></div>
@@ -349,6 +352,7 @@ async function show(key, { print = false } = {}) {
     <div class="kp-comments" data-kp-comments></div>`;
   const drawReport = (p) => {
     $("[data-kp-report]").innerHTML = reportCard(id, p).map((t) => {
+      if (t.lock) return `<div class="rc-tile ${t.bad ? "bad" : ""}"><b>${esc(t.big)}</b><span>${esc(t.label)}</span><small>${esc(t.line)}</small><button type="button" class="rc-peek" data-signin>${lockIcon} Whales see how much</button></div>`;
       const inner = `${t.g ? `<span class="rc-grade g${t.g}">${t.g}</span>` : ""}${t.twin?.pfp ? `<img class="rc-twin" src="${esc((t.twin.x && pfps.get(t.twin.x.toLowerCase())) || t.twin.pfp)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">` : ""}<b>${esc(t.big)}</b><span>${esc(t.label)}</span><small>${esc(t.line)}</small>`;
       return t.twin ? `<a class="rc-tile twin" href="/kol/${encodeURIComponent(t.twin.x || t.twin.key || "")}">${inner}</a>` : `<div class="rc-tile ${t.bad ? "bad" : ""}">${inner}</div>`;
     }).join("");

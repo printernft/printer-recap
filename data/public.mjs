@@ -9,7 +9,29 @@ const read = (f) => JSON.parse(fs.readFileSync(path.join(SITE, f), "utf8"));
 const write = (f, j) => { fs.mkdirSync(path.dirname(path.join(SITE, f)), { recursive: true }); fs.writeFileSync(path.join(SITE, f), JSON.stringify(j)); };
 const listed = (w) => (w.sources || []).some((s) => ["kolscan", "cabalspy", "pump_profile", "self_post", "tracker_report"].includes(s));
 
-const ids = read("identities.json");
+let ids = read("identities.json");
+// What followers made or lost (pump.fun tailPnl) is whale data: it moves to tails.json, and identities.json
+// (holders) and identities-public.json (everyone) keep only which way it went and the rekt flag.
+// crossref writes the full file; if this already ran, the numbers come from data/roster/identities.json.
+const hasTails = (list) => list.some((i) => Object.values(i.callouts || {}).some((c) => c?.tailPnl24h != null));
+if (!hasTails(ids.identities)) {
+  const rosterFile = path.join(SITE, "..", "..", "data", "roster", "identities.json");
+  if (fs.existsSync(rosterFile)) { const full = JSON.parse(fs.readFileSync(rosterFile, "utf8")); if (hasTails(full)) ids = { ...ids, identities: full }; }
+}
+if (hasTails(ids.identities)) {
+  const tails = {};
+  for (const i of ids.identities) for (const [p, c] of Object.entries(i.callouts || {})) if (c?.tailPnl24h != null || c?.tailPnl1h != null) (tails[i.key] ||= {})[p] = [c.tailPnl1h ?? null, c.tailPnl24h ?? null];
+  write("tails.json", { builtAt: new Date().toISOString(), tails });
+}
+const rektOf = (c) => !!c && c.tailPnl24h != null && c.tailBuyers > 0 && c.tailPnl24h <= -50000 && c.tailPnl24h / c.tailBuyers <= -5;
+const stripTails = (i) => !i.callouts ? i : { ...i, callouts: Object.fromEntries(Object.entries(i.callouts).map(([p, c]) => {
+  if (!c) return [p, c];
+  const { tailPnl1h, tailPnl24h, ...rest } = c;
+  if (tailPnl24h == null) return [p, { ...rest, tailDir: c.tailDir ?? null, rekt: c.rekt ?? false }];
+  return [p, { ...rest, tailDir: Math.sign(tailPnl24h), rekt: rektOf(c) }];
+})) };
+ids = { ...ids, identities: ids.identities.map(stripTails) };
+write("identities.json", ids);
 let found = 0;
 const pub = {
   ...ids,

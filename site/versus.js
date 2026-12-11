@@ -1,10 +1,10 @@
 // Printers vs Drainers: what happened to the people who bought right after a KOL's call, 24 hours later.
 // KOLs whose buyers made money on one side, KOLs whose buyers lost it on the other, with the totals as a
 // tug of war. Source: pump.fun callout stats (identities-public.json). Every row opens the KOL's profile.
-import { lockHtml } from "./access.js?v=9aef8db25c";
-import { onView } from "./nav.js?v=9aef8db25c";
-import { localPfps } from "./data.js?v=9aef8db25c";
-import { track } from "./track.js?v=9aef8db25c";
+import { lockHtml } from "./access.js?v=3106a1d63d";
+import { onView } from "./nav.js?v=3106a1d63d";
+import { localPfps } from "./data.js?v=3106a1d63d";
+import { track } from "./track.js?v=3106a1d63d";
 
 const $ = (s, el = document) => el.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -42,7 +42,8 @@ function draw(d) {
         <div class="vs-side print"><small>KOLs that print</small><b>${t.printers ?? "?"}</b><span>their buyers came out ahead</span></div>
         <div class="vs-mid"><div class="vs-bar"><i style="width:${t.printers + t.drainers ? Math.max(4, Math.min(96, Math.round((t.printers / (t.printers + t.drainers)) * 100))) : 50}%"></i></div><p>In the last ${esc(d.label)}.</p></div>
         <div class="vs-side drain"><small>KOLs that drain</small><b>${t.drainers ?? "?"}</b><span>their buyers came out behind</span></div></div>
-      ${lockHtml("whale", "who the printers and the drainers are, how much their buyers made or lost, per buyer, 1 hour vs 24 hours")}`;
+      ${t.top ? `<div class="vs-peek">${[["print", "Top printers", "+$00.0K"], ["drain", "Top drainers", "-$00.0K"]].map(([side, h, fake]) => `<div class="${side}"><h4>${h}</h4><ol>${(t.top[side] || []).map((r, n) => `<li><a href="/kol/${encodeURIComponent(r.x || r.key)}"><span class="vs-rank">${n + 1}</span>${face(r) ? `<img src="${esc(face(r))}" alt="" loading="lazy" referrerpolicy="no-referrer" data-hide-broken>` : `<span class="vs-ph">${esc(r.name[0] || "?")}</span>`}<b>${esc(r.name)}</b><span class="vs-blur" aria-hidden="true">${fake}</span></a></li>`).join("")}</ol></div>`).join("")}</div>` : ""}
+      ${lockHtml("whale", `the full rankings (${t.printers + t.drainers} KOLs): how much each one's buyers made or lost, per buyer, 1 hour vs 24 hours`)}`;
     return wire(box);
   }
   const { totals: T, printers, drainers, label } = d;

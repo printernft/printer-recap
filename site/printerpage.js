@@ -1,8 +1,8 @@
 // The $Printer page (printer.fyi/printer): the coin, its chart with holders' trades on it,
 // every holder with a face where we can find one, the reward record, and the KOLs in it.
-import { mountComments } from "./community.js?v=9aef8db25c";
-import { getJSON } from "./data.js?v=9aef8db25c";
-import { track } from "./track.js?v=9aef8db25c";
+import { mountComments } from "./community.js?v=3106a1d63d";
+import { getJSON } from "./data.js?v=3106a1d63d";
+import { track } from "./track.js?v=3106a1d63d";
 const DAY = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric" });
 
 const $ = (s, r = document) => r.querySelector(s);

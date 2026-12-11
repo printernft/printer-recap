@@ -3,8 +3,8 @@
 // Free: recaps, every KOL, report cards, callout records, $Printer, comments.
 // Holder (1M+ $Printer): the found wallets, bubble maps, linked-wallet trades on coin charts.
 // Whale (10M+ $Printer): everything, including the raw scanner evidence and data downloads.
-import { getJSON, v } from "./data.js?v=9aef8db25c";
-import { track } from "./track.js?v=9aef8db25c";
+import { getJSON, v } from "./data.js?v=3106a1d63d";
+import { track } from "./track.js?v=3106a1d63d";
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 export const RANK = { free: 0, holder: 1, whale: 2 };
 export let TIERS = { holder: 1e6, whale: 1e7 };
@@ -44,7 +44,20 @@ export function gated(path, publicPath) {
   if (!gcache.has(k)) gcache.set(k, gatedFetch(path, publicPath).then((r) => { if (!r.data && !r.locked) gcache.delete(k); return r; }));
   return gcache.get(k);
 }
-export const identities = () => gated("/data/identities.json", "/data/identities-public.json");
+// whales also get tails.json (what each KOL's followers made or lost), merged into the callouts
+let IDS = null;
+export function identities() {
+  if (!IDS) IDS = (async () => {
+    const g = await gated("/data/identities.json", "/data/identities-public.json");
+    if (!g.data && !g.locked) { IDS = null; return g; }
+    if (g.data && tierOf(await me()) === "whale") {
+      const t = await gated("/data/tails.json");
+      for (const i of t.data ? g.data.identities : []) for (const [p, [h1, h24]] of Object.entries(t.data.tails[i.key] || {})) if (i.callouts?.[p]) Object.assign(i.callouts[p], { tailPnl1h: h1, tailPnl24h: h24 });
+    }
+    return g;
+  })();
+  return IDS;
+}
 
 export function lockHtml(need, what, { compact = false } = {}) {
   const amt = big(need === "whale" ? TIERS.whale : TIERS.holder);

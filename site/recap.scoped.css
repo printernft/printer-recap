@@ -1,5 +1,5 @@
 /* generated from recap.css by tools/scope-css.py: edit recap.css */
-@font-face { font-family: Geist; src: url('/assets/Geist.woff2?v=9aef8db25c') format('woff2'); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: Geist; src: url('/assets/Geist.woff2?v=3106a1d63d') format('woff2'); font-weight: 100 900; font-display: swap; }
 .rc h1, .rc h2, .rc h3, .rc p { margin: 0; }
 .rc button, .rc input { font: inherit; color: inherit; }
 .rc .hero { display: grid; grid-template-columns: 1.15fr .85fr; gap: 32px; align-items: center; padding: 56px 0 40px; }
@@ -601,4 +601,19 @@
   .rc .vs-mid { grid-column: 1 / -1; order: 3; }
   .rc .vs-side > b { font-size: 34px; }
   .rc .vs-cols { grid-template-columns: 1fr; }
+}
+.rc-peek { justify-self: start; margin-top: 6px; display: inline-flex; align-items: center; gap: 6px; font: inherit; font-size: 12px; font-weight: 800; padding: 4px 10px; border-radius: 99px; border: 1.5px dashed #c99a2e; background: #fff8e6; color: var(--ink); cursor: pointer; }
+.rc-peek svg { width: 14px; height: 14px; }
+.rc .kp-table td svg { width: 12px; height: 12px; vertical-align: -1px; opacity: .7; }
+.rc .vs-peek { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 0 0 12px; }
+.rc .vs-peek ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.rc .vs-peek li a { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border: 1.5px solid var(--line, #e6dece); border-radius: 12px; text-decoration: none; color: var(--ink); background: #fff; }
+.rc .vs-peek img, .rc .vs-peek .vs-ph { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; }
+.rc .vs-peek b { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rc .vs-peek .vs-blur { filter: blur(6px); user-select: none; font-weight: 900; }
+.rc .vs-peek .print .vs-blur { color: #13804a; }
+.rc .vs-peek .drain .vs-blur { color: var(--bad); }
+.rc .vs-peek h4 { margin: 0 0 6px; font-size: 14px; }
+@media (max-width: 760px) {
+  .rc .vs-peek { grid-template-columns: 1fr; }
 }

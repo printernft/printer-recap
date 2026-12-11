@@ -8,8 +8,10 @@ let ids = null, idsAt = 0;
 
 async function identities(env, req) {
   if (ids && Date.now() - idsAt < 10 * 60e3) return ids;
-  const r = await env.ASSETS.fetch(new URL("/data/identities-public.json", req.url));
+  const [r, t] = await Promise.all([env.ASSETS.fetch(new URL("/data/identities-public.json", req.url)), env.ASSETS.fetch(new URL("/data/tails.json", req.url))]);
   ids = (await r.json()).identities || [];
+  const tails = t.ok ? (await t.json()).tails || {} : {};
+  for (const i of ids) for (const [p, [h1, h24]] of Object.entries(tails[i.key] || {})) if (i.callouts?.[p]) Object.assign(i.callouts[p], { tailPnl1h: h1, tailPnl24h: h24 });
   idsAt = Date.now();
   return ids;
 }
@@ -43,6 +45,8 @@ export async function versus(req, env, tier) {
   if (!PERIODS.has(p)) return Response.json({ error: "unknown period" }, { status: 400 });
   const r = rank(await identities(env, req), p);
   const headers = { "cache-control": "private, no-store" };
-  if (tier !== "whale") return Response.json({ locked: "whale", period: p, label: r.label, teaser: { printers: r.totals.printers, drainers: r.totals.drainers } }, { headers });
+  // the preview: how many each way and the top 3 names on each side, no numbers
+  const peek = (arr) => arr.slice(0, 3).map(({ name, x, key, pfp }) => ({ name, x, key, pfp }));
+  if (tier !== "whale") return Response.json({ locked: "whale", period: p, label: r.label, teaser: { printers: r.totals.printers, drainers: r.totals.drainers, top: { print: peek(r.printers), drain: peek(r.drainers) } } }, { headers });
   return Response.json(r, { headers });
 }
