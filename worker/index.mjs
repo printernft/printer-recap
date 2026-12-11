@@ -16,6 +16,7 @@ import { fyiApi, FYI_API } from "./fyi-api.mjs";
 import { liveApi, LIVE_API } from "./fyi-live.mjs";
 import { beacon, recordLoad } from "./stats.mjs";
 import { pumpUser, tokenSearch, tokenBasic, tokenHolders } from "./token.mjs";
+import { versus } from "./versus.mjs";
 import { BUILD, VIEW_SCRIPT_HASH } from "./build-id.mjs"; // written by tools/build-id.mjs (the wrangler build step)
 
 const PRO = "https://pro-api.coingecko.com/api/v3";
@@ -230,6 +231,7 @@ export default {
     }
     if (FYI_API.test(u.pathname)) return fyiApi(req, u.pathname);
     if (LIVE_API.test(u.pathname)) return liveApi(u.pathname);
+    if (u.pathname === "/api/versus") return versus(req, env, await tierOfReq(req, env, ctx));
     const mb = u.pathname.match(/^\/api\/member\/([1-9A-HJ-NP-Za-km-z]{32,44})$/);
     if (mb) return member(env, mb[1]);
     const hm = u.pathname.match(/^\/api\/holdings\/([1-9A-HJ-NP-Za-km-z]{32,44})$/);

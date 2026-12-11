@@ -1,6 +1,6 @@
 // Comment threads for KOL profiles, coin charts, wallets and $Printer. Everyone can read; posting needs the
 // Printer wallet sign-in (the same as printerlaunch.com). Names and faces come from the wallet's pump.fun profile.
-import { me, signIn } from "./access.js?v=6b5caee556";
+import { me, signIn } from "./access.js?v=2101e51d2b";
 
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const ago = (iso) => {
