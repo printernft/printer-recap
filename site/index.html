@@ -25,6 +25,8 @@
 <script type="module" src="/kolpage.js"></script>
 <script type="module" src="/printerpage.js"></script>
 <script type="module" src="/access.js"></script>
+<script type="module" src="/track.js"></script>
+<script type="module" src="/suggest.js"></script>
 </head>
 <body>
 <a class="skip" href="/recap">Skip to content</a>
@@ -76,6 +78,7 @@
         <button type="submit">Print my recap</button>
       </form>
       <p class="or">or print a KOL: <span class="kol-chips" data-chips></span></p>
+      <p class="chain-note"><span class="chain-pill">Solana only · Multichain coming soon</span></p>
     </div>
     <div class="hero-art" aria-hidden="true">
       <div class="wave"></div>
@@ -116,7 +119,7 @@
       <button type="button" class="ghost" data-copyimg>Copy image</button>
       <button type="button" class="ghost" data-save>Save PNG</button>
       <button type="button" class="ghost" data-share>Post on X</button>
-      <button type="button" class="ghost" data-copy>Copy link</button>
+      <button type="button" class="ghost" data-copy-link>Copy link</button>
       <span class="count" data-count></span>
     </div>
     <div class="pile" data-pile aria-label="Printed sheets"></div>
@@ -126,7 +129,7 @@
 
   <section class="kols" id="kols" data-in="kols">
     <div class="sec-head">
-      <h2>KOL recaps</h2>
+      <h2>KOL recaps <span class="chain-pill">Solana only · Multichain coming soon</span></h2>
       <p>This month's top pump.fun KOLs. Tap one to print their year. <a class="cg-attr" href="https://www.coingecko.com/en/api" target="_blank" rel="noopener">Data by CoinGecko API</a></p>
     </div>
     <div class="filters" data-filters role="tablist" aria-label="Rank the KOLs by"></div>
@@ -189,7 +192,7 @@
 <footer class="foot">
   <div class="foot-in">
     <nav class="foot-links" aria-label="Printer links"><a href="https://x.com/printer_launch">X</a><a href="https://t.me/printerstreet">Telegram</a><a href="https://discord.gg/6V6NwzPXZK">Discord</a><a href="https://trade.printer.fyi/">Trade</a><a href="https://printerlaunch.com/">Launch</a><a href="https://printer.world/">World</a><a href="/log" data-link>Changelog</a></nav>
-    <p class="foot-fine">KOL wallets are estimates from public on-chain data, not 100% guarantees. Use the information on this site at your own discretion. Not financial advice. Data by <a href="https://www.coingecko.com/en/api" rel="noopener">CoinGecko API</a>, pump.fun and Kolscan.</p>
+    <p class="foot-fine">KOL wallets are estimates from public on-chain data, not 100% guarantees. Use the information on this site at your own discretion. Not financial advice. Data by <a href="https://www.coingecko.com/en/api" rel="noopener">CoinGecko API</a>, pump.fun and Kolscan. Solana only for now; multichain coming soon.</p>
   </div>
 </footer>
 </body>

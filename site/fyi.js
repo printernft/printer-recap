@@ -314,6 +314,7 @@ async function copyText(text, label) {
 
 // ---------- router ----------
 function route() {
+  route.last = location.pathname;
   applyView(location.pathname); // pages like /log and /w/ are not sections: show <main> again
   const p = location.pathname.replace(/\/+$/, '') || '/';
   document.querySelectorAll('[data-nav]').forEach(a => a.toggleAttribute('aria-current', false));
@@ -376,5 +377,6 @@ document.addEventListener('submit', async e => {
   if (f.classList.contains('lookup')) f.insertAdjacentHTML('afterend', `<p class="form-error" role="alert">${msg}</p>`);
   else { f.q.setCustomValidity(msg); f.q.reportValidity(); f.q.addEventListener('input', () => f.q.setCustomValidity(''), { once: true }); }
 });
-addEventListener('popstate', route);
+// Back out of the map's full screen stays on /map: no re-render of <main>
+addEventListener('popstate', () => { if (location.pathname === '/map' && route.last === '/map') return applyView('/map'); route(); });
 route();

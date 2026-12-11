@@ -161,6 +161,7 @@ export function toast(t, ms = 2600) {
 }
 
 // ---------- the header pill ----------
+const XI = `<svg class="xi" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4l14 16M19 4 5 20"/></svg>`;
 const CHEV = `<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>`;
 const WAL = `<svg class="wal" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M16 12h2M3 9h15"/></svg>`;
 function drawPill() {
@@ -173,6 +174,8 @@ function drawPill() {
   const next = ME.tier === "whale" ? "Full access" : ME.tier === "holder" ? `${big(TIERS.whale)} unlocks everything` : `${big(TIERS.holder)} unlocks the wallet maps`;
   el.innerHTML = `<details class="me-menu"><summary class="me-pill on" aria-label="Account: ${esc(nm)}">${face ? `<img src="${esc(face)}" alt="" referrerpolicy="no-referrer" data-hide-broken>` : WAL}<span>${esc(nm)}</span><i class="tier t-${ME.tier}">${ME.tier}</i>${CHEV}</summary>
     <div class="me-drop"><p>${ME.name && ME.x ? `<b>${esc(ME.name)}</b><br>` : ""}${big(ME.printer || 0)} $Printer · ${next}</p>
+      ${ME.x ? `<a class="me-x" href="https://printerlaunch.com/community/account">${XI}<span>Showing <b>@${esc(ME.x)}</b></span><small>Change</small></a>`
+        : `<a class="me-x add" href="https://printerlaunch.com/community/account">${XI}<span>Show my X</span><small>Link on your Printer profile</small></a>`}
       <a href="/recap/${ME.wallet}">Print my recap</a><a href="/w/${ME.wallet}" data-link>My wallet page</a><button type="button" data-refresh>Check my balance again</button><button type="button" data-signout>Sign out</button></div></details>`;
 }
 // menus close on an outside click or Escape

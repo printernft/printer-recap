@@ -40,6 +40,10 @@ const hour = await ohlcv("hour");
 const holdersChart = (await cg(`/onchain/networks/solana/tokens/${MINT}/holders_chart?days=30`))?.data?.attributes?.token_holders_list || [];
 const ath = day.reduce((m, c) => (c[2] > m.p ? { p: c[2], t: c[0] } : m), { p: 0, t: 0 });
 
+// holder count: Jupiter (what printerlaunch.com uses) next to CoinGecko's
+let jupHolders = null;
+try { const j = JSON.parse(execFileSync("curl", ["-s", "-m", "20", `https://lite-api.jup.ag/tokens/v2/search?query=${MINT}`], { encoding: "utf8" })); jupHolders = (Array.isArray(j) ? j[0] : j)?.holderCount ?? null; } catch {}
+
 // 2. the reward record (public, from printerlaunch.com, the same data printer.fyi shows)
 let rs = null;
 try { rs = JSON.parse(execFileSync("curl", ["-s", "-m", "30", "-A", "printer.fyi (read-only)", "https://printerlaunch.com/api/reward-status"], { encoding: "utf8", maxBuffer: 64 << 20 })); } catch {}
@@ -171,7 +175,7 @@ const out = {
   coin: {
     name: a.name, symbol: a.symbol, image: a.image_url, price: Number(a.price_usd), fdv: Number(a.fdv_usd), liquidity: Number(a.total_reserve_in_usd),
     volume24: Number(a.volume_usd?.h24) || 0, change24: Number(pa.price_change_percentage?.h24) || 0, change7d: null,
-    holders: info.holders?.count ?? null, distribution: info.holders?.distribution_percentage || null,
+    holders: Math.max(jupHolders || 0, info.holders?.count || 0) || null, holdersCg: info.holders?.count ?? null, holdersJup: jupHolders, distribution: info.holders?.distribution_percentage || null,
     launchedAt: day[0] ? new Date(day[0][0] * 1000).toISOString() : null, graduatedAt: a.launchpad_details?.completed_at || null,
     ath: ath.p, athAt: ath.t ? new Date(ath.t * 1000).toISOString() : null,
     tx24: pa.transactions?.h24 || null,

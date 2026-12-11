@@ -21,5 +21,7 @@
   ],
   // $Printer needed for each access tier. Secrets: COINGECKO_API_KEY, SESSION_SECRET, OWNER_WALLETS (moderators)
   "vars": { "HOLDER_MIN": "1000000", "WHALE_MIN": "10000000", "CANONICAL_HOST": "printer.fyi" },
+  // usage stats for the local dashboard (tools/stats/)
+  "analytics_engine_datasets": [{ "binding": "STATS", "dataset": "printer_fyi" }],
   "observability": { "enabled": true }
 }

@@ -58,7 +58,7 @@ function head() {
   <div class="pp-stats">
     <div><b>${usd(c.fdv)}</b><span>market cap</span></div>
     <div><b>${usd(c.liquidity)}</b><span>money in the pool</span></div>
-    <div><b>${c.holders?.toLocaleString("en-US") ?? "-"}</b><span>holders${top10 ? `, top 10 hold ${top10}%` : ""}</span>${holderLine}</div>
+    <div><b>${c.holders?.toLocaleString("en-US") ?? "-"}</b><span>coin holders${top10 ? `, top 10 hold ${top10}%` : ""}</span>${holderLine}</div>
     <div><b>${fromAth == null ? "-" : Math.round(fromAth) + "%"}</b><span>from the top (${price(c.ath)}, ${date(c.athAt)})</span></div>
     <div class="gold"><b>${big(r.printerPaid)}</b><span>$Printer paid to holders, plus ${Math.max(0, r.tokens - 1)} other coins</span></div>
     <div class="gold"><b>${r.wallets ?? "-"}</b><span>wallets paid${r.transfers ? `, ${r.transfers.toLocaleString("en-US")} payouts` : ""}</span></div>
@@ -82,7 +82,7 @@ function drawChart() {
   cv.width = W * dpr; cv.height = H * dpr; cv.style.height = H + "px";
   const g = cv.getContext("2d");
   g.setTransform(dpr, 0, 0, dpr, 0, 0);
-  const L = 8, R = 74, T = 14, B = 26;
+  const L = 8, R = 92, T = 14, B = 26;
   const lo = Math.min(...cs.map((c) => c[3]), ...marks.map((m) => m.price)), hi = Math.max(...cs.map((c) => c[2]), ...marks.map((m) => m.price));
   const ly = (v) => Math.log(Math.max(v, 1e-12));
   const x = (t) => L + ((t - t0) / (t1 - t0)) * (W - L - R);

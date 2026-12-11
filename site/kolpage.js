@@ -247,7 +247,7 @@ async function show(key) {
     </div>
     <div class="kp-pers">${PER.map(([p, l]) => `<button type="button" class="pchip" aria-pressed="${p === "allTime"}" data-kp-per="${p}">${l}</button>`).join("")}</div>
     <div class="kp-report" data-kp-report></div>
-    <p class="fine kp-attr">Callouts: pump.fun${id.calloutsAt ? `, updated ${ago(id.calloutsAt)}` : ""}. <a class="cg-attr" href="https://www.coingecko.com/en/api" target="_blank" rel="noopener">Data by CoinGecko API</a></p>
+    <p class="fine kp-attr"><span class="chain-pill">Solana only · Multichain coming soon</span> Callouts: pump.fun${id.calloutsAt ? `, updated ${ago(id.calloutsAt)}` : ""}. <a class="cg-attr" href="https://www.coingecko.com/en/api" target="_blank" rel="noopener">Data by CoinGecko API</a></p>
     <h3 class="kp-sub">Make a card</h3>
     <div class="maker" data-maker></div><div class="mk-flash" data-mk-flash role="status"></div>
     <div class="kp-grid">
@@ -279,6 +279,10 @@ async function show(key) {
   renderMaker();
   mountComments($("[data-kp-comments]"), "kol:" + id.key.replace(/[^a-z0-9_.-]/gi, "-").slice(0, 60), { title: `The community on ${name}` });
   scrollTo({ top: el.getBoundingClientRect().top + scrollY - 76, behavior: "smooth" });
+  if (new URLSearchParams(location.search).has("print")) {
+    history.replaceState(null, "", location.pathname);
+    window.printKolRecap?.(id.wallets.map((w) => w.wallet).filter(Boolean));
+  }
 }
 
 const m = location.pathname.match(/^\/kol\/([^/]+)/);

@@ -365,7 +365,7 @@ function playCard(svg, card) {
   const lil = q(".a-lil");
   A(lil, [{ opacity: 0, transform: "translateY(40px) scale(.9)" }, { opacity: 1, transform: "none" }], { duration: 520, delay: 120, easing: EASE.back });
   lil?.animate([{ transform: "none" }, { transform: "translateY(-16px) rotate(-3deg)" }, { transform: "none" }], { duration: 420, delay: t + 900, easing: "ease-out" });
-  lil?.animate([{ transform: "translateY(0)" }, { transform: "translateY(-4px)" }], { duration: 900, delay: t + 1400, iterations: Infinity, direction: "alternate", easing: "ease-in-out" });
+  lil?.animate([{ transform: "translateY(0)" }, { transform: "translateY(-4px)" }], { duration: 900, delay: t + 1400, iterations: 6, direction: "alternate", easing: "ease-in-out" });
   qa(".a-brrr text").forEach((el, i) => el.animate([{ opacity: 0, transform: "translateY(10px)" }, { opacity: 1, transform: "translateY(-6px)" }, { opacity: 1, transform: "translateY(0)" }], { duration: 700, delay: t + 900 + i * 160, fill: "backwards", easing: EASE.out }));
   // the photo slides in, tape lands, the scene slowly zooms out and keeps swaying
   const scene = q(".a-scene");
@@ -373,7 +373,7 @@ function playCard(svg, card) {
     A(scene, [{ opacity: 0, transform: "translate(140px, 30px) rotate(12deg) scale(.9)" }, { opacity: 1, transform: "translate(-8px, 0) rotate(-1.5deg) scale(1.02)", offset: 0.7 }, { opacity: 1, transform: "none" }], { duration: 900, delay: 160, easing: EASE.out });
     q(".a-scene-img")?.animate([{ transform: "scale(1.18)" }, { transform: "scale(1)" }], { duration: 2600, delay: 160, easing: "cubic-bezier(.2,.7,.2,1)", fill: "backwards" });
     svg.querySelectorAll(".a-tape").forEach((el, i) => A(el, [{ opacity: 0, transform: "translateY(-30px) scale(1.4)" }, { opacity: 1, transform: "none" }], { duration: 380, delay: 900 + i * 140, easing: EASE.back }));
-    scene.animate([{ transform: "rotate(0deg)" }, { transform: "rotate(.8deg)" }], { duration: 2200, delay: 2400, iterations: Infinity, direction: "alternate", easing: "ease-in-out" });
+    scene.animate([{ transform: "rotate(0deg)" }, { transform: "rotate(.8deg)" }], { duration: 2200, delay: 2400, iterations: 4, direction: "alternate", easing: "ease-in-out" });
   }
   // coin logo pops, its ring spins once
   const logo = q(".a-logo");
@@ -600,7 +600,7 @@ const METRICS = [
   { id: "extracted", label: "Sold after the KOL bought", periods: true, value: (s) => extractedIn(s), show: (v) => usd(v), unit: "sold by likely linked wallets after the KOL bought", tone: "down", note: "What likely linked wallets sold within 30 min of the KOL's buy." },
   { id: "side", label: "Most linked wallets", value: (s) => s.linked.length || null, show: (v) => String(v), unit: "likely linked wallets", tone: "down", note: "Wallets that move money with the KOL or trade like them." },
   { id: "firstout", label: "Sold first most", value: (s) => firstOutBy(s.name) || null, show: (v) => v + "x", unit: "sold a shared coin first while other KOLs still bought", tone: "down", note: "How often they sold first while other KOLs still bought." },
-  { id: "clip", label: "Biggest one clip", value: (s) => s.clip?.usd || null, show: (v) => usd(v), unit: "out of one coin in a single sell", note: "Their largest single sell of one coin." },
+  { id: "clip", label: "Biggest one clip", value: (s) => s.clip?.usd || null, show: (v) => usd(v), unit: "out of one coin in a single sell", note: "Their largest single sell of one coin, on Solana." },
   { id: "coins", label: "Most coins", value: (s) => s.tokens, show: (v) => v.toLocaleString("en-US"), unit: "different coins traded", note: "Different coins traded." },
   { id: "free", label: "Most free coins", value: (s) => s.freebies || null, show: (v) => String(v), unit: "coins devs sent in, unasked", note: "Coins sent in that they never bought." },
   { id: "bag", label: "Biggest bag held", value: (s) => (s.bag?.usd < 0 ? -s.bag.usd : null), show: (v) => "-" + usd(v), unit: "still down on one coin", tone: "down", note: "Their biggest unrealized loss on one coin." },
@@ -657,17 +657,33 @@ function renderBoard() {
       ${(() => { const v = val(r); const none = v === null || v === undefined; const down = metric.tone === "down" || (metric.id === "profit" && v < 0); return `<div class="pnl ${down && !none ? "down" : ""} ${none ? "none" : ""}">${none ? "none seen" : metric.show(v)}</div><div class="unit">${esc(metric.unit)}</div>`; })()}
       <div class="meta"><span>${s.tokens.toLocaleString("en-US")} coins</span><span>${s.linked.length} likely linked wallet${s.linked.length === 1 ? "" : "s"}</span>${s.twin ? `<span>twin: ${esc(s.twin.name)}</span>` : ""}</div>
       ${line ? `<div class="line">${esc(line.big)} ${esc(line.stat || "")}</div>` : ""}`;
-    b.onclick = () => openPress(r, `Printing ${s.name}`);
+    b.onclick = () => openKol(r);
     return b;
   }));
   const famous = [...KOLS].sort((a, b) => (b.summary.followers || 0) - (a.summary.followers || 0));
   $("[data-chips]").replaceChildren(...famous.slice(0, 8).map((r) => {
     const c = document.createElement("button");
     c.type = "button"; c.className = "kchip"; c.textContent = r.summary.name;
-    c.onclick = () => openPress(r, `Printing ${r.summary.name}`);
+    c.onclick = () => openKol(r);
     return c;
   }));
 }
+
+// a KOL's card opens their profile, with their recap printed on it (no profile: print here)
+function openKol(r) {
+  const x = r.summary.x;
+  if (x) { location.href = `/kol/${encodeURIComponent(x)}?print=1`; return; }
+  openPress(r, `Printing ${r.summary.name}`);
+}
+let kolsReady;
+const kolsLoaded = new Promise((res) => (kolsReady = res));
+window.printKolRecap = async (wallets) => {
+  await kolsLoaded;
+  const r = KOLS.find((k) => wallets.includes(k.summary.address));
+  if (!r) return false;
+  await openPress(r, `Printing ${r.summary.name}`);
+  return true;
+};
 
 // ---------- the KOL coins ----------
 let COINS = null;
@@ -751,19 +767,31 @@ function bubbleMap(graph) {
   const wrap = cv.closest(".map-wrap"), ev = $("[data-evidence]"), intro = ev.innerHTML;
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const mac = /Mac|iPhone|iPad/.test(navigator.platform);
-  // controls + hint sit on the canvas
+  // controls, Find box, hint and focus pill sit on the canvas
   const stage = document.createElement("div");
   stage.className = "map-stage";
   cv.replaceWith(stage);
-  stage.innerHTML = `<div class="map-ctl" role="group" aria-label="Map controls">
+  stage.innerHTML = `<form class="map-find" role="search" autocomplete="off">
+      <input type="search" role="combobox" placeholder="Find a KOL or wallet" aria-label="Find a KOL or wallet on the map" aria-controls="map-find-list" aria-autocomplete="list" aria-expanded="false" enterkeyhint="go" spellcheck="false">
+      <ul id="map-find-list" role="listbox" hidden></ul>
+    </form><div class="map-ctl" role="group" aria-label="Map controls">
       <button type="button" data-z="in" aria-label="Zoom in">+</button>
       <button type="button" data-z="out" aria-label="Zoom out">&minus;</button>
       <button type="button" data-z="fit" aria-label="Show the whole map">Fit</button>
       <button type="button" data-z="full" class="map-full" aria-label="Full screen map">Expand</button>
-    </div><div class="map-hint" aria-live="polite"></div>`;
+    </div><div class="map-hint" aria-live="polite"></div>
+    <div class="map-focus" role="group" aria-label="Focused bubble" hidden>
+      <button type="button" data-f="prev" aria-label="Previous KOL in this ranking">&lsaquo;</button>
+      <span class="mf-txt"><b></b><small></small></span>
+      <button type="button" data-f="next" aria-label="Next KOL in this ranking">&rsaquo;</button>
+      <button type="button" data-f="ev" class="mf-ev">Receipts</button>
+      <button type="button" data-f="back" aria-label="Clear and go back to where you were">&times;</button>
+    </div>`;
   stage.prepend(cv);
   cv.tabIndex = 0;
-  const hintEl = stage.querySelector(".map-hint"), fullBtn = stage.querySelector(".map-full");
+  const hintEl = stage.querySelector(".map-hint"), fullBtn = stage.querySelector(".map-full"), ctlEl = stage.querySelector(".map-ctl");
+  const findEl = stage.querySelector(".map-find"), fq = findEl.querySelector("input"), fl = findEl.querySelector("ul");
+  const pill = stage.querySelector(".map-focus");
   const sizedEl = document.createElement("div");
   sizedEl.className = "map-sized";
   sizedEl.hidden = true;
@@ -772,8 +800,12 @@ function bubbleMap(graph) {
   // ----- state -----
   let w = 0, h = 0, dpr = 1, started = false, settling = false, userMoved = false, expanded = false, engaged = false;
   let raf = 0, visible = false, hover = null, picked = null, goal = null, kMin = 0.3, heat = 1, gx = 0.0036, gy = 0.0056, dragI = -1;
+  let lastT = 0, dotsUntil = 0, anim = null, fling = null, trail = [], pulse = null, home = null, padSeen = mac, panHinted = false, fullId = 0;
+  let insets = { l: 14, t: 14, r: 62, b: 14 };
   let pendingFocus = new URLSearchParams(location.search).get("focus");
   const view = { x: 0, y: 0, k: 1 }, K_MAX = 4, COOL = 0.005;
+  const trailStack = []; // the bubbles you walked through, for the crumb trail
+  const wake = () => { dotsUntil = performance.now() + 8000; }; // money dots run 8 s after the last touch, then rAF stops
 
   // ----- data + physics (typed arrays: ~15x faster than object fields at a few hundred nodes) -----
   const nodes = graph.nodes.map((n) => ({ ...n }));
@@ -784,13 +816,22 @@ function bubbleMap(graph) {
     n.r = n.kind === "kol" ? 16 + 7 * Math.log10(Math.max(1, (n.realized || 0) / 1e4)) : n.kind === "bridge" ? 10 : 7;
     CR[i] = n.r + (n.kind === "kol" ? 9 : 3); // collision radius: a little air round every bubble
     n.label = n.kind === "kol" ? n.name : short(n.id);
-    if (n.pfp) { n.img = new Image(); n.img.onload = () => kick(); n.img.src = n.pfp; } // on-demand drawing: repaint when a face arrives
+    if (n.pfp) { n.img = new Image(); n.img.onload = () => { n.spr = null; kick(); }; n.img.src = n.pfp; } // repaint when a face arrives
   });
   const links = graph.links.filter((l) => idx.has(l.source) && idx.has(l.target)).map((l) => {
     const s = nodes[idx.get(l.source)], t = nodes[idx.get(l.target)];
     return { ...l, s, t, want: t.kind === "kol" ? 160 : 70 + s.r };
   });
+  const nbrs = new Map(nodes.map((n) => [n, []]));
+  for (const l of links) { nbrs.get(l.s).push(l.t); nbrs.get(l.t).push(l.s); }
   const labelOrder = nodes.filter((n) => n.kind === "kol").sort((a, b) => b.r - a.r);
+  const ranked = () => labelOrder.filter((n) => !n.dim); // sorted by r, and r follows the active stat
+  const owner = (n) => (n.kind === "kol" ? n : nbrs.get(n).find((m) => m.kind === "kol"));
+  // profile links: graph ids are wallets, the KOL page wants the X handle or key
+  mapIdentities().then((m) => {
+    for (const n of nodes) if (n.kind === "kol") { const i = m.get(n.id); n.profile = (i && (i.x || i.key)) || n.x || null; }
+    if (picked) select(picked);
+  });
 
   // ----- filter sync: KOLs sized by the active stat (the same filters as the KOL boards), the rest fade -----
   const baseR = nodes.map((n) => n.r);
@@ -809,6 +850,7 @@ function bubbleMap(graph) {
     labelOrder.sort((a, b) => b.r - a.r);
     sizedEl.innerHTML = m ? `Sized by <b>${m.label}</b>${vals.length ? ` · ${vals.length} KOLs` : " · nobody yet"}` : "";
     sizedEl.hidden = !m;
+    renderPill(); // also refreshes the insets
     heat = Math.max(heat, 0.3); settling = !userMoved; kick();
   }
   window.mapMetric = applyMetric;
@@ -854,48 +896,130 @@ function bubbleMap(graph) {
   const sx = (i) => w / 2 + view.x + X[i] * view.k, sy = (i) => h / 2 + view.y + Y[i] * view.k;
   const local = (e) => { const r = cv.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
   const toWorld = (p) => ({ x: (p.x - w / 2 - view.x) / view.k, y: (p.y - h / 2 - view.y) / view.k });
+  const tgt = () => (goal ? { k: goal.k, x: goal.x, y: goal.y } : { k: view.k, x: view.x, y: view.y }); // never copy the glide anchor
   function bounds(list = nodes) {
     let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
     for (const n of list) { const i = n.i; x0 = Math.min(x0, X[i] - n.r); x1 = Math.max(x1, X[i] + n.r); y0 = Math.min(y0, Y[i] - n.r); y1 = Math.max(y1, Y[i] + n.r + (n.kind === "kol" ? 20 : 0)); }
     return { x0, y0, x1, y1 };
   }
-  function fitView(list = nodes) {
-    const b = bounds(list), pad = 36;
-    const k = Math.min(1.6, (w - pad * 2) / Math.max(1, b.x1 - b.x0), (h - pad * 2) / Math.max(1, b.y1 - b.y0));
-    if (list === nodes) kMin = Math.min(1, k * 0.75); // can zoom a bit past "whole map", never to a speck
-    return { k, x: -((b.x0 + b.x1) / 2) * k, y: -((b.y0 + b.y1) / 2) * k };
+  // the clear area: not under the zoom buttons, Find box, Sized-by tag or focus pill (cached: fitView runs every settling frame)
+  function refreshInsets() {
+    const s = { l: 14, t: 14, r: ctlEl.offsetWidth + 20, b: 14 };
+    if (!findEl.hidden) s.t = Math.max(s.t, findEl.offsetTop + fq.offsetHeight + 8);
+    if (!sizedEl.hidden) s.t = Math.max(s.t, sizedEl.offsetTop + sizedEl.offsetHeight + 8);
+    if (!pill.hidden && h) s.b = Math.max(s.b, h - pill.offsetTop + 8);
+    // the control column is a right margin, or on a tall canvas a top margin: keep whichever shows the whole map bigger
+    const o = { ...s, t: Math.max(s.t, ctlEl.offsetTop + ctlEl.offsetHeight + 8), r: 14 };
+    if (w && h) {
+      const bb = bounds(), bw = Math.max(1, bb.x1 - bb.x0), bh = Math.max(1, bb.y1 - bb.y0);
+      const fk = (q) => Math.min((w - q.l - q.r) / bw, (h - q.t - q.b) / bh);
+      if (fk(o) > fk(s)) Object.assign(s, o);
+    }
+    if (w && s.l + s.r > w * 0.5) s.r = Math.max(14, w * 0.5 - s.l); // tiny canvas: never squeeze the map to nothing
+    if (h && s.t + s.b > h * 0.6) { s.t = Math.min(s.t, h * 0.3); s.b = Math.min(s.b, h * 0.3); }
+    insets = s;
   }
-  function clampView(v) { // zoom kMin..4, and at least 80px of the map stays on screen
-    v.k = Math.min(K_MAX, Math.max(kMin, v.k));
+  const centreOn = (cx, cy, k, s = insets) => ({ k, x: (s.l - s.r) / 2 - cx * k, y: (s.t - s.b) / 2 - cy * k });
+  function fitView(list = nodes, s = insets, cap = 1.6) {
+    const b = bounds(list), cw = w - s.l - s.r, ch = h - s.t - s.b;
+    const k = Math.min(cap, cw / Math.max(1, b.x1 - b.x0), ch / Math.max(1, b.y1 - b.y0));
+    if (list === nodes) kMin = Math.min(1, k * 0.75); // can zoom a bit past "whole map", never to a speck
+    return centreOn((b.x0 + b.x1) / 2, (b.y0 + b.y1) / 2, k, s);
+  }
+  function clampXY(v) { // at least 80px of the map stays on screen
     const b = bounds(), m = Math.min(80, w / 4, h / 4);
     v.x = Math.min(w / 2 - m - b.x0 * v.k, Math.max(m - w / 2 - b.x1 * v.k, v.x));
     v.y = Math.min(h / 2 - m - b.y0 * v.k, Math.max(m - h / 2 - b.y1 * v.k, v.y));
     return v;
   }
+  function clampView(v) { v.k = Math.min(K_MAX, Math.max(kMin, v.k)); return clampXY(v); }
+  const rb = (o) => (reduce ? 0 : o * 0.55 / (1 + Math.abs(o) / 160)); // resistance past the edge
+  function soft(v) { const c = clampXY({ ...v }); return { k: v.k, x: c.x + rb(v.x - c.x), y: c.y + rb(v.y - c.y) }; }
+  const softK = (k) => (reduce ? Math.min(K_MAX, Math.max(kMin, k)) : k > K_MAX ? K_MAX * Math.pow(k / K_MAX, 0.3) : k < kMin ? kMin * Math.pow(k / kMin, 0.3) : k);
   function setView(v, animate) {
+    fling = null; anim = null;
     clampView(v); userMoved = true;
     if (animate && !reduce) goal = v; else { goal = null; Object.assign(view, v); }
     kick();
   }
-  function zoomAt(p, factor, animate) { // the world point under p stays under p (same idea as desk.js)
-    const from = goal || view;
-    const k = Math.min(K_MAX, Math.max(kMin, from.k * factor));
-    const wx = (p.x - w / 2 - from.x) / from.k, wy = (p.y - h / 2 - from.y) / from.k;
-    setView({ k, x: p.x - w / 2 - wx * k, y: p.y - h / 2 - wy * k }, animate);
+  function springBack() { // over-zoom or over-pan: ease back inside the limits
+    const c = clampView({ k: view.k, x: view.x, y: view.y });
+    if (c.k !== view.k || c.x !== view.x || c.y !== view.y) setView(c, true);
   }
-  function fit() { setView(fitView(), true); userMoved = false; }
+  function zoomAt(p, factor, animate) { // the world point under p stays under p, and quick notches stack
+    const base = animate && goal ? goal : view;
+    const k = Math.min(K_MAX, Math.max(kMin, base.k * factor));
+    const wx = (p.x - w / 2 - view.x) / view.k, wy = (p.y - h / 2 - view.y) / view.k;
+    const v = { k, x: p.x - w / 2 - wx * k, y: p.y - h / 2 - wy * k }, raw = { ...v };
+    setView(v, animate);
+    if (goal === v && v.x === raw.x && v.y === raw.y) Object.assign(v, { ax: p.x, ay: p.y, wx, wy }); // not clamped: anchored glide
+  }
+  // long hops: pull back, travel, dive in along one arc (van Wijk and Nuij, as in d3 interpolateZoom)
+  function flyTo(to) {
+    clampView(to); fling = null; userMoved = true;
+    if (reduce) { goal = anim = null; Object.assign(view, { k: to.k, x: to.x, y: to.y }); return kick(); }
+    const c0 = { x: -view.x / view.k, y: -view.y / view.k }, w0 = w / view.k, w1 = w / to.k;
+    const dx = -to.x / to.k - c0.x, dy = -to.y / to.k - c0.y, d2 = dx * dx + dy * dy, d1 = Math.sqrt(d2);
+    if (d1 * view.k < w * 0.6) { anim = null; goal = { k: to.k, x: to.x, y: to.y }; return kick(); } // short hop: the spring
+    const rho = 1.4, r2 = rho * rho;
+    const b0 = (w1 * w1 - w0 * w0 + r2 * r2 * d2) / (2 * w0 * r2 * d1), b1 = (w1 * w1 - w0 * w0 - r2 * r2 * d2) / (2 * w1 * r2 * d1);
+    const r0 = Math.log(Math.sqrt(b0 * b0 + 1) - b0), r1 = Math.log(Math.sqrt(b1 * b1 + 1) - b1), S = (r1 - r0) / rho;
+    goal = null;
+    anim = { t0: performance.now(), dur: Math.min(1100, Math.max(400, S * 700)), c0, w0, dx, dy, d1, r0, rho, S, to };
+    kick();
+  }
+  function stepAnim(t) {
+    const a = anim, u0 = Math.max(0, Math.min(1, (t - a.t0) / a.dur));
+    const e = u0 < 0.5 ? 4 * u0 * u0 * u0 : 1 - Math.pow(-2 * u0 + 2, 3) / 2, s = e * a.S, ch = Math.cosh(a.r0);
+    const u = a.w0 / (a.rho * a.rho * a.d1) * (ch * Math.tanh(a.rho * s + a.r0) - Math.sinh(a.r0));
+    view.k = w / (a.w0 * ch / Math.cosh(a.rho * s + a.r0));
+    view.x = -(a.c0.x + u * a.dx) * view.k; view.y = -(a.c0.y + u * a.dy) * view.k;
+    if (u0 >= 1) { view.k = a.to.k; view.x = a.to.x; view.y = a.to.y; anim = null; }
+  }
+  function release(e) { // let go of a pan: keep gliding, or spring back if stretched past the edge
+    const a = trail[0], b = trail[trail.length - 1], dt = b ? b.t - a.t : 0;
+    if (!reduce && dt > 0 && e.timeStamp - b.t < 50) {
+      const vx = (b.x - a.x) / dt, vy = (b.y - a.y) / dt, s = Math.hypot(vx, vy);
+      if (s > 0.25) { const cap = Math.min(1, 3 / s); fling = { vx: vx * cap, vy: vy * cap }; }
+    }
+    const c = clampView({ k: view.k, x: view.x, y: view.y });
+    if (c.x !== view.x || c.y !== view.y || c.k !== view.k) { fling = null; setView(c, true); }
+    kick();
+  }
+  function stepFling(dt) { // px per ms, decays with a 325 ms time constant like iOS
+    const nx = view.x + fling.vx * dt, ny = view.y + fling.vy * dt, c = clampXY({ k: view.k, x: nx, y: ny });
+    view.x = c.x; view.y = c.y; userMoved = true;
+    if (c.x !== nx) fling.vx = 0;
+    if (c.y !== ny) fling.vy = 0;
+    const d = Math.exp(-dt / 325); fling.vx *= d; fling.vy *= d;
+    if (Math.hypot(fling.vx, fling.vy) < 0.01) fling = null;
+  }
+  function fit() { flyTo(fitView()); userMoved = false; }
 
   // ----- drawing, on demand only -----
   function kick() { if (!raf && visible && w) raf = requestAnimationFrame(frame); }
   function frame(t) {
     raf = 0;
+    const dt = lastT && t - lastT < 100 ? t - lastT : 16.7; lastT = t;
     if (heat > COOL) { tick(); if (settling && !userMoved) Object.assign(view, fitView()); } else settling = false;
-    if (goal) {
-      view.x += (goal.x - view.x) * 0.22; view.y += (goal.y - view.y) * 0.22; view.k += (goal.k - view.k) * 0.22;
-      if (Math.abs(goal.k - view.k) < 0.002 && Math.abs(goal.x - view.x) < 0.5 && Math.abs(goal.y - view.y) < 0.5) { Object.assign(view, goal); goal = null; }
+    if (anim) stepAnim(t);
+    else if (goal) { // frame-rate-true ease, zoom in log space
+      const a = 1 - Math.exp(-dt / 70);
+      view.k = Math.exp(Math.log(view.k) + Math.log(goal.k / view.k) * a);
+      if (goal.ax !== undefined) { view.x = goal.ax - w / 2 - goal.wx * view.k; view.y = goal.ay - h / 2 - goal.wy * view.k; }
+      else { view.x += (goal.x - view.x) * a; view.y += (goal.y - view.y) * a; }
+      if (Math.abs(Math.log(goal.k / view.k)) < 0.001 && (goal.ax !== undefined || (Math.abs(goal.x - view.x) < 0.5 && Math.abs(goal.y - view.y) < 0.5))) { view.k = goal.k; view.x = goal.x; view.y = goal.y; goal = null; }
     }
+    if (fling) stepFling(dt);
     draw(t);
-    if (heat > COOL || goal || ((picked || hover) && !reduce)) kick(); // money dots only move while something is in focus
+    const dots = (picked || hover) && !reduce && t < dotsUntil;
+    if (heat > COOL || goal || anim || fling || pulse || dots) kick(); else lastT = 0;
+  }
+  function face(n, px) { // a pre-clipped round face, cached per power-of-two size (px = on-screen diameter in device pixels)
+    const b = Math.min(256, 1 << Math.ceil(Math.log2(Math.max(16, px))));
+    const c = (n.spr ||= {});
+    if (!c[b]) { const s = document.createElement("canvas"); s.width = s.height = b; const g = s.getContext("2d"); g.beginPath(); g.arc(b / 2, b / 2, b / 2, 0, 7); g.clip(); g.drawImage(n.img, 0, 0, b, b); c[b] = s; }
+    return c[b];
   }
   function draw(t) {
     const k = view.k, sw = (v) => v * Math.min(1.3, Math.max(0.6, k)) / k; // strokes stay 0.6x..1.3x on screen
@@ -903,13 +1027,13 @@ function bubbleMap(graph) {
     ctx.clearRect(0, 0, w, h);
     ctx.translate(w / 2 + view.x, h / 2 + view.y);
     ctx.scale(k, k);
-    const focus = picked || hover, near = new Set();
-    if (focus) { near.add(focus); for (const l of links) if (l.s === focus || l.t === focus) { near.add(l.s); near.add(l.t); } }
+    const focus = picked || hover, near = new Set(focus ? [focus, ...nbrs.get(focus)] : []);
     const vx0 = (-w / 2 - view.x) / k, vx1 = (w / 2 - view.x) / k, vy0 = (-h / 2 - view.y) / k, vy1 = (h / 2 - view.y) / k;
     for (const l of links) {
       const a = l.s.i, b = l.t.i;
       if (Math.max(X[a], X[b]) < vx0 || Math.min(X[a], X[b]) > vx1 || Math.max(Y[a], Y[b]) < vy0 || Math.min(Y[a], Y[b]) > vy1) continue;
       const on = !focus ? !(l.s.dim && l.t.dim) : near.has(l.s) && near.has(l.t);
+      if (picked && !on) continue; // picked: only its own thread
       ctx.strokeStyle = on ? (l.t.kind === "bridge" ? "#1d2327" : "#c79a2f") : "#e6dece";
       ctx.globalAlpha = on ? 0.75 : 0.5;
       ctx.lineWidth = sw(Math.min(8, 1 + Math.log2(l.n + 1)));
@@ -925,13 +1049,10 @@ function bubbleMap(graph) {
     for (const n of nodes) {
       const x = X[n.i], y = Y[n.i], r = n.r;
       if (x + r < vx0 || x - r > vx1 || y + r < vy0 || y - r > vy1) continue;
-      ctx.globalAlpha = focus && !near.has(n) ? 0.25 : !focus && n.dim ? 0.16 : 1;
+      ctx.globalAlpha = focus && !near.has(n) ? (picked ? 0.12 : 0.25) : !focus && n.dim ? 0.16 : 1;
       ctx.fillStyle = n.kind === "kol" ? "#2f4bff" : n.kind === "bridge" ? "#1d2327" : "#d9a93a";
       ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill();
-      if (n.img?.complete && n.img.naturalWidth && r * k > 5) {
-        ctx.save(); ctx.beginPath(); ctx.arc(x, y, r - sw(2), 0, 7); ctx.clip();
-        ctx.drawImage(n.img, x - r, y - r, r * 2, r * 2); ctx.restore();
-      }
+      if (n.img?.complete && n.img.naturalWidth && r * k > 5) { const ir = r - sw(2); if (ir > 0) ctx.drawImage(face(n, ir * 2 * k * dpr), x - ir, y - ir, ir * 2, ir * 2); }
       ctx.beginPath(); ctx.arc(x, y, r, 0, 7);
       ctx.lineWidth = sw(n === focus ? 4 : n === hover ? 3 : 2);
       ctx.strokeStyle = n === hover && n !== picked ? "#d9a93a" : "#fffcf5"; ctx.stroke();
@@ -954,6 +1075,11 @@ function bubbleMap(graph) {
       ctx.strokeText(text, x, y); ctx.fillText(text, x, y);
     };
     if (focus) near.forEach((n) => put(n, true)); else labelOrder.forEach((n) => { if (!n.dim) put(n, false); });
+    if (pulse) { // crowd tap: a short gold ring where the finger landed
+      const a = (t - pulse.t) / 320;
+      if (a >= 1) pulse = null;
+      else if (a >= 0) { ctx.globalAlpha = 1 - a; ctx.strokeStyle = "#d9a93a"; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(pulse.x, pulse.y, 10 + a * 26, 0, 7); ctx.stroke(); ctx.globalAlpha = 1; }
+    }
   }
 
   // ----- picking -----
@@ -965,20 +1091,108 @@ function bubbleMap(graph) {
     }
     return best;
   }
+  function hitAll(p) { const out = []; for (let i = 0; i < N; i++) { const n = nodes[i]; if (Math.hypot(sx(i) - p.x, sy(i) - p.y) - Math.max(n.r * view.k, 12) < 14) out.push(n); } return out; }
+  function writeUrl() { // quiet: /map?focus=<id>, no history entries
+    if (location.pathname !== "/map") return;
+    const q = new URLSearchParams(location.search);
+    if (picked) q.set("focus", picked.id); else q.delete("focus");
+    const s = q.toString(), url = "/map" + (s ? "?" + s : "");
+    if (url !== location.pathname + location.search) history.replaceState(history.state, "", url);
+  }
   function select(n) {
     picked = n;
-    if (n) showEvidence(n, links); else ev.innerHTML = intro;
-    if (n && !expanded && matchMedia("(max-width: 860px)").matches) ev.scrollIntoView({ block: "nearest", behavior: reduce ? "auto" : "smooth" });
-    kick();
+    if (n) showEvidence(n, links); else { ev.innerHTML = intro; trailStack.length = 0; }
+    if (n && trailStack.length) ev.insertAdjacentHTML("afterbegin", `<nav class="ev-trail" aria-label="Your path">${trailStack.map((m, i) => `<button type="button" data-crumb="${i}">${esc(m.kind === "kol" ? m.name : short(m.id))}</button><span aria-hidden="true">›</span>`).join("")}</nav>`);
+    writeUrl(); renderPill(); wake(); kick();
+  }
+  // frame a bubble and its linked wallets in the clear area; no move if they already fit
+  function frameSel(n, force) {
+    const list = [n, ...nbrs.get(n)], s = insets;
+    const inside = list.every((m) => { const r = m.r * view.k, x = sx(m.i), y = sy(m.i); return x - r > s.l && x + r < w - s.r && y - r > s.t && y + r + 18 < h - s.b; });
+    if (inside && !force) return;
+    const b = bounds(list), f = { ...s, b: s.b + 18 }; // room for the wallet labels under their bubbles
+    let k = fitView(list, f, 2.2).k;
+    if (!force) k = Math.min(k, Math.max(view.k, 14 / n.r)); // a plain tap only zooms in on tiny bubbles
+    flyTo(centreOn((b.x0 + b.x1) / 2, (b.y0 + b.y1) / 2, k, f));
+  }
+  function pick(n, { fly = true, force = false, push = true } = {}) {
+    if (n && !picked) home = { k: view.k, x: view.x, y: view.y }; // where the x button flies back to
+    if (n && picked && n !== picked && push) { trailStack.push(picked); if (trailStack.length > 5) trailStack.shift(); }
+    select(n);
+    if (n && fly) frameSel(n, force);
   }
   function focusIds(ids) { // /map?focus=addr1,addr2: frame that KOL and its wallets
     const found = ids.map((id) => nodes[idx.get(id)]).filter(Boolean);
     const n = found.find((x) => x.kind === "kol") || found[0];
-    if (!n) return;
-    const list = [n, ...links.filter((l) => l.s === n || l.t === n).map((l) => (l.s === n ? l.t : l.s))];
-    select(n); setView(fitView(list), true);
+    if (n) pick(n, { force: true });
   }
   window.mapFocus = (q) => { if (!q) return; if (started) focusIds(q.split(",")); else pendingFocus = q; };
+
+  // ----- focus pill: where am I, step the ranking, a real way back -----
+  function renderPill() {
+    pill.hidden = !picked;
+    if (picked) {
+      const r = ranked(), o = owner(picked), at = o ? r.indexOf(o) : -1, c = nbrs.get(picked).length;
+      pill.querySelector("b").textContent = picked.kind === "kol" ? picked.name : short(picked.id);
+      pill.querySelector("small").textContent = picked.kind === "kol" ? `${at >= 0 ? `#${at + 1} of ${r.length}` : "not in this ranking"} · ${c} wallet${c === 1 ? "" : "s"}` : picked.kind === "bridge" ? `shared by ${c} KOLs` : `wallet of ${o?.name || "a KOL"}`;
+    }
+    refreshInsets();
+  }
+  function step(d) {
+    const r = ranked();
+    if (!r.length) return;
+    const o = picked && owner(picked), at = o ? r.indexOf(o) : -1;
+    pick(r[at < 0 ? (d > 0 ? 0 : r.length - 1) : (at + d + r.length) % r.length], { force: true });
+  }
+  function unfocus() { const back = home; home = null; trailStack.length = 0; select(null); if (back) flyTo({ ...back }); }
+  pill.addEventListener("click", (e) => {
+    const f = e.target.closest("[data-f]")?.dataset.f;
+    if (f === "prev") step(-1); else if (f === "next") step(1); else if (f === "back") unfocus();
+    else if (f === "ev") ev.scrollIntoView({ block: "nearest", behavior: reduce ? "auto" : "smooth" });
+  });
+
+  // ----- receipts that move the map: fly links and the crumb trail -----
+  ev.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-fly], [data-crumb]");
+    if (!b) return;
+    if (b.dataset.crumb !== undefined) { const i = +b.dataset.crumb, n = trailStack[i]; trailStack.length = i; if (n) pick(n, { force: true, push: false }); }
+    else { const i = idx.get(b.dataset.fly); if (i !== undefined) pick(nodes[i], { force: true }); }
+    const r = stage.getBoundingClientRect();
+    if (!expanded && (r.bottom < 60 || r.top > innerHeight - 60)) stage.scrollIntoView({ block: "center", behavior: reduce ? "auto" : "smooth" });
+  });
+
+  // ----- Find a KOL or wallet -----
+  const hay = nodes.map((n) => [n, `${n.name || ""} ${n.username || ""} ${n.x || ""}`.toLowerCase(), n.id.toLowerCase()]);
+  let hits = [], hi = 0;
+  function search(q) {
+    q = q.trim().toLowerCase().replace(/^@/, "");
+    if (!q) return [];
+    const sc = ([, name, id]) => (name.startsWith(q) ? 0 : name.includes(" " + q) ? 1 : name.includes(q) ? 2 : id.startsWith(q) ? 3 : q.length >= 4 && id.includes(q) ? 4 : 9);
+    return hay.map((e) => [sc(e), e[0]]).filter(([s]) => s < 9)
+      .sort((a, b) => a[0] - b[0] || (b[1].kind === "kol") - (a[1].kind === "kol") || b[1].r - a[1].r)
+      .slice(0, 6).map(([, n]) => n);
+  }
+  function showList(on) { fl.hidden = !on; fq.setAttribute("aria-expanded", String(on)); }
+  function mark() {
+    fl.querySelectorAll("[data-i]").forEach((li) => li.setAttribute("aria-selected", String(+li.dataset.i === hi)));
+    if (hits.length) fq.setAttribute("aria-activedescendant", "mf-" + hi); else fq.removeAttribute("aria-activedescendant");
+  }
+  function renderFind() {
+    hits = search(fq.value); hi = 0; showList(!!fq.value.trim());
+    fl.innerHTML = hits.length ? hits.map((n, i) => `<li role="option" id="mf-${i}" data-i="${i}">${n.pfp ? `<img src="${esc(n.pfp)}" alt="" referrerpolicy="no-referrer">` : `<i class="${n.kind === "bridge" ? "b" : ""}"></i>`}<span>${esc(n.kind === "kol" ? n.name : short(n.id))}</span><small>${n.kind === "kol" ? nbrs.get(n).length + " wallets" : "of " + esc(owner(n)?.name || "a KOL")}</small></li>`).join("") : '<li aria-disabled="true">No match on the map</li>';
+    mark();
+  }
+  function choose(n) { if (!n) return; fq.value = ""; showList(false); pick(n, { force: true }); cv.focus({ preventScroll: true }); }
+  fq.addEventListener("input", renderFind);
+  fq.addEventListener("focus", () => { if (fq.value.trim()) renderFind(); });
+  fq.addEventListener("keydown", (e) => {
+    if ((e.key === "ArrowDown" || e.key === "ArrowUp") && hits.length) { e.preventDefault(); hi = (hi + (e.key === "ArrowDown" ? 1 : -1) + hits.length) % hits.length; mark(); }
+    else if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); fq.value = ""; showList(false); cv.focus({ preventScroll: true }); }
+  });
+  findEl.addEventListener("submit", (e) => { e.preventDefault(); choose(hits[hi]); });
+  fl.addEventListener("pointerdown", (e) => e.preventDefault()); // keep the input focused so the click lands
+  fl.addEventListener("click", (e) => { const li = e.target.closest("[data-i]"); if (li) choose(hits[+li.dataset.i]); });
+  fq.addEventListener("blur", () => setTimeout(() => showList(false), 150));
 
   let hintT = 0, hints = 0;
   function hint(text) {
@@ -994,21 +1208,22 @@ function bubbleMap(graph) {
   function startPinch() {
     const [a, b] = [...pts.values()];
     dragI = -1; moved = true; // a pinch is never a tap
-    gest = { kind: "pinch", d: Math.hypot(a.x - b.x, a.y - b.y) || 1, m: { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }, v: { ...view } };
+    gest = { kind: "pinch", d: Math.hypot(a.x - b.x, a.y - b.y) || 1, m: { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }, v: { k: view.k, x: view.x, y: view.y } };
   }
   cv.addEventListener("pointerdown", (e) => {
     if (e.button > 0) return;
     const p = local(e);
     pts.set(e.pointerId, p);
     try { cv.setPointerCapture(e.pointerId); } catch {}
-    if (e.pointerType === "mouse") engaged = true; // from now on the wheel zooms the map
-    goal = null;
+    if (e.pointerType === "mouse") engaged = true; // from now on the wheel moves the map
+    fling = null; anim = null; goal = null; wake();
+    trail = [{ x: p.x, y: p.y, t: e.timeStamp }];
     if (pts.size === 2) return startPinch();
     if (pts.size > 2) return;
     downPt = p; moved = false;
     const n = hit(p, e.pointerType !== "mouse");
     if (n) { const q = toWorld(p); gest = { kind: "node", n, ox: X[n.i] - q.x, oy: Y[n.i] - q.y }; }
-    else gest = { kind: "pan", x: p.x, y: p.y, v: { ...view } };
+    else gest = { kind: "pan", x: p.x, y: p.y, v: { k: view.k, x: view.x, y: view.y } };
   });
   cv.addEventListener("pointermove", (e) => {
     const p = local(e);
@@ -1016,25 +1231,27 @@ function bubbleMap(graph) {
     if (gest?.kind === "pinch") {
       if (pts.size < 2) return;
       const [a, b] = [...pts.values()], g = gest;
-      const k = Math.min(K_MAX, Math.max(kMin, g.v.k * Math.hypot(a.x - b.x, a.y - b.y) / g.d));
+      const k = softK(g.v.k * Math.hypot(a.x - b.x, a.y - b.y) / g.d);
       const m = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
       const wx = (g.m.x - w / 2 - g.v.x) / g.v.k, wy = (g.m.y - h / 2 - g.v.y) / g.v.k; // zoom around the fingers, and pan with them
-      Object.assign(view, clampView({ k, x: m.x - w / 2 - wx * k, y: m.y - h / 2 - wy * k }));
+      Object.assign(view, soft({ k, x: m.x - w / 2 - wx * k, y: m.y - h / 2 - wy * k }));
+      trail.push({ x: m.x, y: m.y, t: e.timeStamp }); while (trail.length > 2 && e.timeStamp - trail[0].t > 100) trail.shift();
       userMoved = true; kick(); return;
     }
     if (gest && !moved && Math.hypot(p.x - downPt.x, p.y - downPt.y) > (e.pointerType === "mouse" ? 4 : 10)) moved = true;
     if (gest?.kind === "pan" && moved) {
-      Object.assign(view, clampView({ k: view.k, x: gest.v.x + p.x - gest.x, y: gest.v.y + p.y - gest.y }));
+      trail.push({ x: p.x, y: p.y, t: e.timeStamp }); while (trail.length > 2 && e.timeStamp - trail[0].t > 100) trail.shift();
+      Object.assign(view, soft({ k: view.k, x: gest.v.x + p.x - gest.x, y: gest.v.y + p.y - gest.y }));
       userMoved = true; cv.style.cursor = "grabbing"; kick(); return;
     }
     if (gest?.kind === "node" && moved) { // drag a bubble; it stays where you drop it
       const q = toWorld(p), i = gest.n.i;
       dragI = i; X[i] = q.x + gest.ox; Y[i] = q.y + gest.oy;
-      heat = Math.max(heat, 0.08); userMoved = true; kick(); return;
+      heat = Math.max(heat, 0.08); userMoved = true; cv.style.cursor = "grabbing"; kick(); return;
     }
     if (!gest && e.pointerType === "mouse") {
       const n = hit(p, false);
-      if (n !== hover) { hover = n; kick(); }
+      if (n !== hover) { hover = n; wake(); kick(); }
       cv.style.cursor = n ? "pointer" : "grab";
     }
   });
@@ -1042,19 +1259,35 @@ function bubbleMap(graph) {
     if (!pts.has(e.pointerId)) return;
     pts.delete(e.pointerId);
     if (gest?.kind === "pinch") {
-      if (pts.size === 1) { const [p] = pts.values(); gest = { kind: "pan", x: p.x, y: p.y, v: { ...view } }; downPt = p; }
-      else if (!pts.size) gest = null;
+      if (pts.size === 1) { const [p] = pts.values(); gest = { kind: "pan", x: p.x, y: p.y, v: { k: view.k, x: view.x, y: view.y } }; downPt = p; trail = [{ x: p.x, y: p.y, t: e.timeStamp }]; }
+      else if (!pts.size) { gest = null; springBack(); }
       return;
     }
     const g = gest; gest = null; cv.style.cursor = "grab";
     if (dragI >= 0) { PIN[dragI] = 1; dragI = -1; }
     if (!g) return;
-    if (e.type === "pointercancel") { if (e.pointerType === "touch" && !expanded) hint("Use two fingers to move the map, or tap Expand"); return; }
-    if (moved) return;
+    if (e.type === "pointercancel") { springBack(); if (e.pointerType === "touch" && !expanded) hint("Use two fingers to move the map, or tap Expand"); return; }
+    if (moved) { if (g.kind === "pan") release(e); return; }
     const p = local(e), now = performance.now();
-    if (now - lastTap.t < 320 && Math.hypot(p.x - lastTap.x, p.y - lastTap.y) < 30) { lastTap.t = 0; zoomAt(p, e.shiftKey ? 0.5 : 2, true); return; }
+    if (now - lastTap.t < 320 && Math.hypot(p.x - lastTap.x, p.y - lastTap.y) < 30) {
+      lastTap.t = 0;
+      const n2 = hit(p, e.pointerType !== "mouse");
+      if (n2) pick(n2, { force: true }); else zoomAt(p, e.shiftKey ? 0.5 : 2, true);
+      return;
+    }
     lastTap = { t: now, x: p.x, y: p.y };
-    select(g.kind === "node" ? g.n : null); // tap empty space to clear
+    if (e.pointerType === "touch" && !(g.kind === "node" && g.n.r * view.k >= 18)) { // a finger on a crowd of specks: zoom in first
+      const c = hitAll(p);
+      if (c.length >= 2 && view.k < K_MAX * 0.9) {
+        const smallest = Math.min(...c.map((n) => n.r * view.k));
+        if (smallest < 10) {
+          zoomAt(p, Math.max(1.4, Math.min(3, 22 / smallest)), true);
+          if (!reduce) pulse = { x: p.x, y: p.y, t: performance.now() };
+          lastTap.t = 0; return; // so the next tap is not read as a double tap
+        }
+      }
+    }
+    if (g.kind === "node") pick(g.n); else select(null); // tap empty space to clear, the camera stays
   }
   cv.addEventListener("pointerup", end);
   cv.addEventListener("pointercancel", end);
@@ -1062,38 +1295,58 @@ function bubbleMap(graph) {
   // two fingers: stop the page from scrolling so the pinch reaches us (one finger still scrolls the page)
   cv.addEventListener("touchmove", (e) => { if (e.touches.length > 1) e.preventDefault(); }, { passive: false });
   cv.addEventListener("wheel", (e) => {
-    if (!engaged && !expanded && !e.ctrlKey && !e.metaKey) { hint(`Click the map, or hold ${mac ? "Cmd" : "Ctrl"}, to zoom`); return; } // let the page scroll
+    if (!engaged && !expanded && !e.ctrlKey && !e.metaKey) { hint(mac ? "Click the map to explore: scroll moves it, pinch zooms" : "Click the map, or hold Ctrl, to zoom"); return; } // let the page scroll
     e.preventDefault();
-    const dy = e.deltaMode === 1 ? e.deltaY * 16 : e.deltaMode === 2 ? e.deltaY * h : e.deltaY;
-    zoomAt(local(e), Math.exp(-dy * (e.ctrlKey ? 0.01 : 0.0015)), false); // smooth on trackpads, ~15% per mouse notch
+    fling = null; wake();
+    if (e.deltaX && !e.shiftKey) padSeen = true; // a sideways scroll means a touchpad: two fingers pan from now on
+    const unit = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? h : 1;
+    const ddx = e.deltaX * unit, ddy = e.deltaY * unit;
+    if (!e.ctrlKey && !e.metaKey && (padSeen || e.shiftKey)) {
+      goal = null; anim = null;
+      const mx = e.shiftKey && !ddx ? ddy : ddx, my = e.shiftKey ? 0 : ddy;
+      Object.assign(view, clampXY({ k: view.k, x: view.x - mx, y: view.y - my }));
+      userMoved = true;
+      if (mac && !panHinted) { panHinted = true; hint("Pinch or Cmd + scroll to zoom"); }
+      kick(); return;
+    }
+    const notch = e.deltaMode !== 0 || (!e.ctrlKey && Number.isInteger(e.deltaY) && Math.abs(e.deltaY) >= 50); // a real wheel notch glides
+    zoomAt(local(e), Math.exp(-ddy * (e.ctrlKey ? 0.01 : 0.0015)), notch); // pinch stays 1:1 with the fingers
   }, { passive: false });
   cv.addEventListener("keydown", (e) => {
-    const c = { x: w / 2, y: h / 2 }, s = 60, v = goal || view;
+    const c = { x: w / 2, y: h / 2 }, s = 60, v = tgt(), mod = e.ctrlKey || e.metaKey || e.altKey;
+    const full = () => (expanded ? closeFull() : openFull());
     const act = { "+": () => zoomAt(c, 1.4, true), "=": () => zoomAt(c, 1.4, true), "-": () => zoomAt(c, 1 / 1.4, true), "0": fit,
       ArrowLeft: () => setView({ ...v, x: v.x + s }, true), ArrowRight: () => setView({ ...v, x: v.x - s }, true),
       ArrowUp: () => setView({ ...v, y: v.y + s }, true), ArrowDown: () => setView({ ...v, y: v.y - s }, true),
-      Escape: () => (expanded ? setExpanded(false) : select(null)) }[e.key];
-    if (act) { e.preventDefault(); act(); }
+      "[": () => step(-1), "]": () => step(1), "/": () => fq.focus(), f: full, F: full,
+      Escape: () => (picked ? unfocus() : expanded ? closeFull() : null) }[e.key];
+    if (!act || (mod && /^[fF\/[\]]$/.test(e.key))) return;
+    fling = null;
+    if (act() !== null) e.preventDefault(); // only when something acted
   });
 
-  // ----- buttons + full screen -----
+  // ----- buttons + full screen (a history step, so Back closes it) -----
   function setExpanded(on) {
+    if (w && !picked && !goal && !anim && Math.abs(Math.log(view.k / fitView().k)) < 0.05) userMoved = false; // was showing the whole map: refit to the new size
     expanded = on;
     wrap.classList.toggle("map-full-on", on);
     document.documentElement.style.overflow = on ? "hidden" : ""; // inline: scoped CSS cannot reach <html>
-    fullBtn.textContent = on ? "Done" : "Expand";
+    fullBtn.textContent = on ? "Close" : "Expand";
     fullBtn.setAttribute("aria-label", on ? "Close full screen" : "Full screen map");
     if (on) cv.focus({ preventScroll: true });
+    refreshInsets();
   }
-  addEventListener("keydown", (e) => { if (e.key === "Escape" && expanded) setExpanded(false); });
-  addEventListener("popstate", () => { if (expanded) setExpanded(false); });
+  function openFull() { if (expanded) return; fullId = Date.now(); history.pushState({ ...(history.state || {}), mapFull: fullId }, "", location.href); setExpanded(true); }
+  function closeFull() { if (!expanded) return; if (history.state?.mapFull === fullId) history.back(); else setExpanded(false); }
+  addEventListener("keydown", (e) => { if (e.key === "Escape" && expanded && !e.defaultPrevented) closeFull(); });
+  addEventListener("popstate", () => { if (expanded && history.state?.mapFull !== fullId) { setExpanded(false); writeUrl(); } });
   window.mapCollapse = () => { if (expanded) setExpanded(false); };
-  stage.querySelector(".map-ctl").addEventListener("click", (e) => {
+  ctlEl.addEventListener("click", (e) => {
     const z = e.target.closest("[data-z]")?.dataset.z, c = { x: w / 2, y: h / 2 };
     if (z === "in") zoomAt(c, 1.5, true);
     else if (z === "out") zoomAt(c, 1 / 1.5, true);
     else if (z === "fit") fit();
-    else if (z === "full") setExpanded(!expanded);
+    else if (z === "full") (expanded ? closeFull() : openFull());
   });
 
   // ----- size: wait until the section is actually shown (nav.js hides it with display:none) -----
@@ -1104,8 +1357,10 @@ function bubbleMap(graph) {
     w = r.width; h = r.height;
     cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
     if (!started) { started = true; seed(w / h); settleFor(reduce ? 2000 : 120); } // ~60ms for today's 146 nodes; bigger graphs finish settling live
+    refreshInsets();
     const f = fitView();
     if (!userMoved) Object.assign(view, f); else clampView(view);
+    if (goal) goal = { k: goal.k, x: goal.x, y: goal.y }; // the glide anchor was in old pixels
     if (pendingFocus) { const q = pendingFocus; pendingFocus = null; focusIds(q.split(",")); }
     if (window.__mapPending) { applyMetric(window.__mapPending); window.__mapPending = null; }
     draw(performance.now()); // resizing wiped the bitmap: repaint now, no blank frame
@@ -1188,12 +1443,13 @@ window.syncMapFromDir = (sortId, period) => { const id = DIR_TO_MAP[sortId]; if 
 function showEvidence(n, links) {
   const el = $("[data-evidence]");
   const solscan = (s, kind = "account") => `https://solscan.io/${kind}/${s}`;
+  const fly = (m, text) => `<button type="button" class="fly" data-fly="${esc(m.id)}">${esc(text)}</button>`; // moves the map there
   if (n.kind === "kol") {
     const mine = links.filter((l) => l.s === n);
     const kol = KOLS.find((k) => k.summary.address === n.id);
-    el.innerHTML = `<h3>${esc(n.name)}</h3><p>+${usd(n.realized || 0).replace("$-", "-$")} realized, ${(n.tokens || 0).toLocaleString("en-US")} coins. <a href="${solscan(n.id)}" target="_blank" rel="noopener">${short(n.id)}</a></p>
+    el.innerHTML = `<h3>${esc(n.name)}</h3><p>+${usd(n.realized || 0).replace("$-", "-$")} realized, ${(n.tokens || 0).toLocaleString("en-US")} coins. <a href="${solscan(n.id)}" target="_blank" rel="noopener">${short(n.id)}</a>${n.profile ? ` · <a href="/kol/${encodeURIComponent(n.profile)}">Profile</a>` : ""}</p>
       <p style="margin-top:8px">${mine.length ? `${mine.length} likely linked wallet${mine.length > 1 ? "s" : ""}:` : "No linked wallets found."}</p>
-      <ul>${mine.map((l) => `<li><b><a href="${solscan(l.t.id)}" target="_blank" rel="noopener">${short(l.t.id)}</a></b> · ${l.n} transfers (${l.in} in, ${l.out} out)</li>`).join("")}</ul>
+      <ul>${mine.map((l) => `<li>${fly(l.t, short(l.t.id))} · ${l.n} transfers (${l.in} in, ${l.out} out) <a class="ext" href="${solscan(l.t.id)}" target="_blank" rel="noopener">Solscan</a></li>`).join("")}</ul>
       ${kol ? `<p style="margin-top:12px"><button class="ghost" type="button" data-print-kol>Print ${esc(n.name)}'s recap</button></p>` : ""}`;
     const btn = el.querySelector("[data-print-kol]");
     if (btn) btn.onclick = () => openPress(kol, `Printing ${n.name}`);
@@ -1201,8 +1457,9 @@ function showEvidence(n, links) {
   }
   const mine = links.filter((l) => l.t === n);
   const hid = mine.find((l) => l.hidden);
+  const who = (fallback) => (mine.length ? mine.map((l) => fly(l.s, l.s.name)).join(" and ") : esc(fallback.join(" and "))); // KOL names that fly
   if (hid) {
-    el.innerHTML = `<h3>Possible hidden wallet of ${esc((n.kols || []).join(" and "))}</h3>
+    el.innerHTML = `<h3>Possible hidden wallet of ${who(n.kols || [])}</h3>
       <p><a href="${solscan(n.id)}" target="_blank" rel="noopener">${n.id}</a></p>
       <p style="margin-top:8px"><b style="font-size:28px;color:var(--bad)">${Math.round(hid.score * 100)}%</b> link score</p>
       <ul>
@@ -1213,9 +1470,9 @@ function showEvidence(n, links) {
       </ul>`;
     return;
   }
-  el.innerHTML = `<h3>${n.kind === "bridge" ? "Shared by " + (n.kols || []).join(" and ") : "Likely linked wallet of " + esc((n.kols || [])[0] || "")}</h3>
+  el.innerHTML = `<h3>${n.kind === "bridge" ? "Shared by " + esc((n.kols || []).join(" and ")) : "Likely linked wallet of " + esc((n.kols || [])[0] || "")}</h3>
     <p><a href="${solscan(n.id)}" target="_blank" rel="noopener">${n.id}</a></p>
-    <ul>${mine.map((l) => `<li><b>${esc(l.s.name)}</b>: ${l.n} transfers, ${l.in} in and ${l.out} out, ${l.first?.slice(0, 10)} to ${l.last?.slice(0, 10)}<br>${l.txs.map((t) => `<a href="${solscan(t.tx, "tx")}" target="_blank" rel="noopener">${t.dir === "in" ? "sent to KOL" : "sent by KOL"} ${(+t.amount).toFixed(2)} ${esc(t.symbol)}</a>`).join("<br>")}</li>`).join("")}</ul>
+    <ul>${mine.map((l) => `<li>${fly(l.s, l.s.name)}: ${l.n} transfers, ${l.in} in and ${l.out} out, ${l.first?.slice(0, 10)} to ${l.last?.slice(0, 10)}<br>${l.txs.map((t) => `<a href="${solscan(t.tx, "tx")}" target="_blank" rel="noopener">${t.dir === "in" ? "sent to KOL" : "sent by KOL"} ${(+t.amount).toFixed(2)} ${esc(t.symbol)}</a>`).join("<br>")}</li>`).join("")}</ul>
     `;
 }
 
@@ -1237,6 +1494,7 @@ async function boot() {
   const [k, gg] = await Promise.all([fetch("/data/kols.json").then((r) => r.json()), gated("/data/graph.json")]);
   const g = gg.data;
   KOLS = k.recaps;
+  kolsReady?.();
   renderFilters();
   renderBoard();
   COINS = await fetch("/data/coins.json").then((r) => (r.ok ? r.json() : null)).catch(() => null);
@@ -1249,7 +1507,7 @@ async function boot() {
   $("[data-save]").onclick = savePng;
   $("[data-copyimg]").onclick = copyImage;
   $("[data-share]").onclick = share;
-  $("[data-copy]").onclick = async () => { if (!current) return; await navigator.clipboard.writeText(recapUrl()); toast("Link copied"); };
+  $("[data-copy-link]").onclick = async () => { if (!current) return; await navigator.clipboard.writeText(recapUrl()); toast("Link copied"); };
   $("[data-close]").onclick = () => { $("[data-press]").hidden = true; current = null; history.replaceState(null, "", window.__pressFrom || "/"); };
   const m = location.pathname.match(/^\/recap\/([1-9A-HJ-NP-Za-km-z]{32,44})/);
   if (m) printWallet(m[1]);

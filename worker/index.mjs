@@ -12,6 +12,7 @@ import { attachLogos } from "../lib/logos.mjs";
 import { handle as commune, SCHEMA, MIGRATIONS, gate, needFor, RANK } from "../lib/commune.mjs";
 import { fyiApi, FYI_API } from "./fyi-api.mjs";
 import { liveApi, LIVE_API } from "./fyi-live.mjs";
+import { beacon, recordLoad } from "./stats.mjs";
 
 const PRO = "https://pro-api.coingecko.com/api/v3";
 const IMG_HOSTS = ["assets.geckoterminal.com", "coin-images.coingecko.com", "assets.coingecko.com", "kolscan-images.pump.fun", "socialimages.pump.fun", "images.pump.fun"];
@@ -151,6 +152,7 @@ export default {
     if (canon && (u.hostname === "www." + canon || (u.hostname.endsWith("." + canon) && u.hostname !== canon) || (u.hostname === canon && u.protocol !== "https:"))) {
       u.protocol = "https:"; u.host = canon; return Response.redirect(u.href, 308);
     }
+    if (u.pathname === "/api/t") return beacon(env, ctx, req, async () => (env.DB && env.SESSION_SECRET ? gate(req, communeCtx(env, ctx)) : "none"));
     if (FYI_API.test(u.pathname)) return fyiApi(req, u.pathname);
     if (LIVE_API.test(u.pathname)) return liveApi(u.pathname);
     const hm = u.pathname.match(/^\/api\/holdings\/([1-9A-HJ-NP-Za-km-z]{32,44})$/);
@@ -174,7 +176,7 @@ export default {
     }
     if (u.pathname.startsWith("/api/")) return json({ error: "Not found." }, 404);
     if (u.pathname === "/favicon.ico") return harden(await env.ASSETS.fetch(new URL("/assets/printer-icon.svg", req.url)));
-    if (PAGE.test(u.pathname)) return harden(await env.ASSETS.fetch(new URL("/index.html", req.url)));
+    if (PAGE.test(u.pathname)) { recordLoad(env, ctx, req, u); return harden(await env.ASSETS.fetch(new URL("/index.html", req.url))); }
     const res = await env.ASSETS.fetch(req);
     // anything printer.fyi doesn't serve still goes to the same path on printerlaunch.com, as it always has
     if (res.status === 404 && !/^\/(data|assets)\//.test(u.pathname)) return Response.redirect("https://printerlaunch.com" + u.pathname + u.search, 302);
