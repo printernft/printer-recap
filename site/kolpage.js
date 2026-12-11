@@ -1,20 +1,20 @@
 // KOL profile: printer.fyi/kol/<x handle>. Who they are, their twin, a report card anyone can read in
 // five seconds, every wallet tied to them with a % match, their callout record, a card maker to share
 // any of it, and the community's comments.
-import { mountComments } from "./community.js?v=5c715f1287";
-import { mountMissed } from "./missed.js?v=5c715f1287";
-import { rekt, rektStamp } from "./stamp.js?v=5c715f1287";
-import { identities, lockHtml, lockIcon, me } from "./access.js?v=5c715f1287";
-import { socialsHtml } from "./directory.js?v=5c715f1287";
-import { cardSvg, playCard, svgToPng, sceneUri, imgUri, pfpUri, loadAssets, themed, THEMES, screenSvg } from "./recap.js?v=5c715f1287";
-import { getJSON, localPfps } from "./data.js?v=5c715f1287";
-import { track } from "./track.js?v=5c715f1287";
+import { mountComments } from "./community.js?v=5123c4f33c";
+import { mountMissed } from "./missed.js?v=5123c4f33c";
+import { rekt, rektStamp } from "./stamp.js?v=5123c4f33c";
+import { identities, lockHtml, lockIcon, me } from "./access.js?v=5123c4f33c";
+import { socialsHtml } from "./directory.js?v=5123c4f33c";
+import { cardSvg, playCard, svgToPng, sceneUri, imgUri, pfpUri, loadAssets, themed, THEMES, screenSvg } from "./recap.js?v=5123c4f33c";
+import { getJSON, localPfps } from "./data.js?v=5123c4f33c";
+import { track } from "./track.js?v=5123c4f33c";
 
 const $ = (s, el = document) => el.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const usd = (v) => { const s = Math.abs(v); const t = s >= 1e6 ? (s / 1e6).toFixed(2) + "M" : s >= 1e3 ? (s / 1e3).toFixed(1) + "K" : s.toFixed(0); return (v < 0 ? "-$" : "$") + t; };
 const short = (a) => a.slice(0, 4) + "..." + a.slice(-4);
-const SRC = { pump_profile: "own pump.fun profile", kolscan: "Kolscan", cabalspy: "CabalSpy", money_link: "money both ways", trading_behaviour: "trades like them", self_post: "their own post", tracker_report: "on-chain tracker report" };
+const SRC = { pump_profile: "own pump.fun profile", kolscan: "Kolscan", public_list: "a public KOL list", cabalspy: "a public KOL list", money_link: "money both ways", trading_behaviour: "trades like them", self_post: "their own post", tracker_report: "on-chain tracker report" };
 const PER = [["daily", "24h"], ["weekly", "7 days"], ["monthly", "30 days"], ["allTime", "All time"]];
 const SCENES = ["builder", "rocket", "jammed", "coinrain", "explorer", "fishing", "paperhands", "breathless", "gift", "mirror", "party", "detective", "whale", "diamond"];
 

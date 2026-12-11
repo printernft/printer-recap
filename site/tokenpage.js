@@ -1,7 +1,7 @@
 // Any Solana token (printer.fyi/t/<mint>): price, market cap, holders and a 7 day chart for everyone, and for whales
 // the holder analysis: top traders with faces, which KOLs and likely linked wallets are in it, profit and who still holds.
-import { lockHtml, me } from "./access.js?v=5c715f1287";
-import { track } from "./track.js?v=5c715f1287";
+import { lockHtml, me } from "./access.js?v=5123c4f33c";
+import { track } from "./track.js?v=5123c4f33c";
 
 const $ = (s, r = document) => r.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);

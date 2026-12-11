@@ -26,6 +26,15 @@ const PAGE = /^\/($|printer\/?$|recap$|missed$|kols$|top-kols$|versus$|every-kol
 let schemaReady = false;
 // the KOL directory (full version, server side only) keyed by wallet, for labelling token holders
 let idsCache = null;
+// Identities files as served: wallets found on other public KOL lists read "public_list" / "a public KOL list" (pump.fun first,
+// lists second). Our own scoring keeps its internal source tags.
+const NO_NAME = /^\/data\/identities(-public)?\.json$/;
+export const unnamed = (text) => text
+  .replace(/"cabalspy(Name|X)"/g, (_, k) => `"list${k}"`)
+  .replace(/"cabalspy"/g, '"public_list"')
+  .replace(/CabalSpy lists/g, "a public KOL list has")
+  .replace(/cabal ?spy/gi, "a public KOL list");
+
 async function identitiesByWallet(env, req) {
   if (idsCache) return idsCache;
   const j = await (await env.ASSETS.fetch(new URL("/data/identities.json", req.url))).json();
@@ -350,7 +359,8 @@ export default {
       const tier = env.DB && env.SESSION_SECRET ? await (async () => { if (!schemaReady) { await env.DB.batch(SCHEMA.map((s) => env.DB.prepare(s))); for (const m of MIGRATIONS) await env.DB.prepare(m).run().catch(() => {}); schemaReady = true; } return gate(req, communeCtx(env, ctx)); })() : "free";
       if (RANK[tier] < RANK[need]) return json({ locked: need, tier, need: need === "whale" ? communeCtx(env, ctx).whaleMin : communeCtx(env, ctx).holderMin }, 403);
       const res = await env.ASSETS.fetch(req);
-      return new Response(res.body, { status: res.status, headers: { "content-type": "application/json", "cache-control": "private, no-store" } });
+      const body = res.ok && NO_NAME.test(u.pathname) ? unnamed(await res.text()) : res.body;
+      return new Response(body, { status: res.status, headers: { "content-type": "application/json", "cache-control": "private, no-store" } });
     }
     if (u.pathname.startsWith("/api/")) return json({ error: "Not found." }, 404);
     if (u.pathname === "/favicon.ico") return harden(await env.ASSETS.fetch(new URL("/assets/printer-icon.svg", req.url)));
@@ -362,7 +372,8 @@ export default {
       page.headers.set("cache-control", "no-cache"); // always the newest HTML, which names the newest files
       return page;
     }
-    const res = await env.ASSETS.fetch(req);
+    let res = await env.ASSETS.fetch(req);
+    if (res.ok && NO_NAME.test(u.pathname)) { const h = new Headers(res.headers); h.delete("content-length"); h.delete("etag"); res = new Response(unnamed(await res.text()), { status: res.status, headers: h }); }
     // anything printer.fyi doesn't serve still goes to the same path on printerlaunch.com, as it always has
     if (res.status === 404 && !/^\/(data|assets)\//.test(u.pathname)) return Response.redirect("https://printerlaunch.com" + u.pathname + u.search, 302);
     const out = harden(res);

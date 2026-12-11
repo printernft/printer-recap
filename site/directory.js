@@ -1,9 +1,9 @@
 // Every KOL: the cross-referenced directory. Each person, every wallet tied to them with a % match,
 // and pump.fun's public callout stats with time filters.
-import { identities, lockHtml, lockIcon, me } from "./access.js?v=5c715f1287";
-import { onView } from "./nav.js?v=5c715f1287";
-import { localPfps } from "./data.js?v=5c715f1287";
-import { rekt, rektStamp } from "./stamp.js?v=5c715f1287";
+import { identities, lockHtml, lockIcon, me } from "./access.js?v=5123c4f33c";
+import { onView } from "./nav.js?v=5123c4f33c";
+import { localPfps } from "./data.js?v=5123c4f33c";
+import { rekt, rektStamp } from "./stamp.js?v=5123c4f33c";
 const $ = (s, el = document) => el.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const usd = (v) => {
@@ -12,7 +12,7 @@ const usd = (v) => {
   return (v < 0 ? "-$" : "$") + t;
 };
 const short = (a) => a.slice(0, 4) + "..." + a.slice(-4);
-const SRC = { pump_profile: "its own pump.fun profile", kolscan: "Kolscan", cabalspy: "CabalSpy", money_link: "money moving both ways", trading_behaviour: "trading like them", self_post: "their own post", tracker_report: "an on-chain tracker's report" };
+const SRC = { pump_profile: "its own pump.fun profile", kolscan: "Kolscan", public_list: "a public KOL list", cabalspy: "a public KOL list", money_link: "money moving both ways", trading_behaviour: "trading like them", self_post: "their own post", tracker_report: "an on-chain tracker's report" };
 
 const ICON = {
   x: '<path d="M5 4l14 16M19 4 5 20"/>',
@@ -54,8 +54,9 @@ function render() {
   $("[data-dir-count]").textContent = `${list.length.toLocaleString("en-US")} people, ${DATA.reduce((n, i) => n + i.wallets.length, 0).toLocaleString("en-US")} wallets`;
   $("[data-dir-sorts]").replaceChildren(...SORTS.map((s) => {
     const b = document.createElement("button");
-    b.type = "button"; b.className = "fchip"; b.setAttribute("aria-pressed", String(s === sort));
-    if (s.whale && TIER !== "whale") b.innerHTML = `${lockIcon} ${esc(s.label)}`; else b.textContent = s.label;
+    const locked = s.whale && TIER !== "whale";
+    b.type = "button"; b.className = locked ? "fchip gold" : "fchip"; b.setAttribute("aria-pressed", String(s === sort));
+    if (locked) { b.innerHTML = `${lockIcon}<span>${esc(s.label)}</span>`; b.title = "Whales only (10M $Printer)"; } else b.textContent = s.label;
     b.onclick = () => { sort = s; limit = 60; render(); window.syncMapFromDir?.(s.id, period); };
     return b;
   }));
