@@ -1,7 +1,7 @@
 // printer.fyi front end. Routes: /, /w/<wallet>, /t/printer, /status, /log
-import { navigate } from './nav.js?v=bf2eb2564c';
-import { identities } from './access.js?v=bf2eb2564c';
-import { getJSON } from './data.js?v=bf2eb2564c';
+import { navigate } from './nav.js?v=f203dc2d11';
+import { identities } from './access.js?v=f203dc2d11';
+import { getJSON } from './data.js?v=f203dc2d11';
 const main = document.getElementById('main');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const B58 = /^[1-9A-HJ-NP-Za-km-z]{32,44}$/;
@@ -253,7 +253,7 @@ async function walletPage(addr) {
     if (!h) return;
     h.insertAdjacentHTML('beforebegin', `<a class="w-pump" href="/kol/${encodeURIComponent(p.u)}">${p.p ? `<img src="${esc(p.p)}" alt="" width="44" height="44" referrerpolicy="no-referrer" data-hide-broken>` : ''}<span><b>${esc(p.u)}</b><small>${p.x ? '@' + esc(p.x) + ' · ' : ''}${fmt.int(p.f || 0)} followers on pump.fun</small></span><i>Profile and card</i></a>`);
   }).catch(() => {});
-  import('/missed.js?v=bf2eb2564c').then(m => m.mountMissed(main.querySelector('[data-w-missed]'), addr)).catch(() => {});
+  import('/missed.js?v=f203dc2d11').then(m => m.mountMissed(main.querySelector('[data-w-missed]'), addr)).catch(() => {});
   const hEl = main.querySelector('[data-holdings]');
   try {
     const h = await getJ('/api/holdings/' + encodeURIComponent(addr));
@@ -382,17 +382,17 @@ document.addEventListener('submit', async e => {
     const { ids, coins } = await finder();
     const k = q.toLowerCase().replace(/^@/, '');
     const coin = coins.find(c => c.symbol.toLowerCase() === k);
-    if (coin) { f.q.value = ''; go('/coin/' + coin.address); return; }
+    if (coin) { f.q.value = ''; f.q.blur(); go('/coin/' + coin.address); return; }
     const kol = ids.find(i => i.x === k || i.key === k) || ids.find(i => i.names.some(n => n.toLowerCase() === k)) || ids.find(i => i.names.some(n => n.toLowerCase().startsWith(k)) || (i.x || '').startsWith(k));
-    if (kol) { f.q.value = ''; go('/kol/' + encodeURIComponent(kol.x || kol.key)); return; }
+    if (kol) { f.q.value = ''; f.q.blur(); go('/kol/' + encodeURIComponent(kol.x || kol.key)); return; }
   }
   if (B58.test(q)) {
     const { ids } = await finder();
     const kol = ids.find(i => i.wallets.some(w => w.wallet === q));
-    if (kol) { f.q.value = ''; go('/kol/' + encodeURIComponent(kol.x || kol.key)); return; }
+    if (kol) { f.q.value = ''; f.q.blur(); go('/kol/' + encodeURIComponent(kol.x || kol.key)); return; }
   }
   f.parentElement.querySelector('.form-error')?.remove();
-  if (B58.test(q)) { f.q.value = ''; return go('/w/' + q); }
+  if (B58.test(q)) { f.q.value = ''; f.q.blur(); return go('/w/' + q); }
   if (q.toLowerCase() === 'printer') { f.q.value = ''; return go('/printer'); }
   const msg = 'Paste a Solana wallet, a KOL name or @handle, or a $ticker (like $Printer).';
   if (f.classList.contains('lookup')) f.insertAdjacentHTML('afterend', `<p class="form-error" role="alert">${msg}</p>`);

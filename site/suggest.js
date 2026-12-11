@@ -1,8 +1,8 @@
 // Type-ahead for the header search: KOLs (name or @handle, with their face), coins ($ticker or name: the KOL coins
 // and every Printer launch), and wallets we know. Arrow keys and Enter pick one; a full wallet address still works.
-import { track } from "./track.js?v=bf2eb2564c";
-import { identities } from "./access.js?v=bf2eb2564c";
-import { getJSON } from "./data.js?v=bf2eb2564c";
+import { track } from "./track.js?v=f203dc2d11";
+import { identities } from "./access.js?v=f203dc2d11";
+import { getJSON } from "./data.js?v=f203dc2d11";
 
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const short = (a) => a.slice(0, 4) + "..." + a.slice(-4);
@@ -52,7 +52,13 @@ async function results(q) {
   return [...kolHit, ...pumpHit, ...coinsHit, ...out].slice(0, 10);
 }
 // slower lookups after a pause in typing: any exact pump.fun username, and any Solana token by ticker or name
-async function remote(q) {
+const RCACHE = new Map();
+function remote(q) {
+  const k = q.trim().toLowerCase();
+  if (!RCACHE.has(k)) RCACHE.set(k, remoteFetch(q).catch(() => { RCACHE.delete(k); return []; }));
+  return RCACHE.get(k);
+}
+async function remoteFetch(q) {
   const raw = q.trim(), s = raw.replace(/^[@$]/, "");
   const jobs = [];
   if (!raw.startsWith("$") && /^[A-Za-z0-9_.]{3,32}$/.test(s)) jobs.push(fetch(`/api/pump-user/${encodeURIComponent(s)}`).then((r) => r.json()).then((j) => (j.user ? [{ kind: "pump", name: j.user.u, a: j.user.a, x: j.user.x, pfp: j.user.p, followers: j.user.f, live: true }] : [])).catch(() => []));
@@ -82,6 +88,9 @@ function attach(form) {
   input.setAttribute("aria-expanded", "false");
   let items = [], at = -1, seq = 0;
   const close = () => { box.hidden = true; input.setAttribute("aria-expanded", "false"); at = -1; };
+  // a pick (or any page change): empty box, list closed, pending lookups dropped, keyboard down, search folded
+  const done = () => { seq++; clearTimeout(attach.t); input.value = ""; items = []; box.innerHTML = ""; close(); input.blur(); };
+  addEventListener("fyi:route", done);
   const mark = () => box.querySelectorAll(".sg-row").forEach((el, i) => el.classList.toggle("on", i === at));
   input.addEventListener("focus", () => load());
   input.addEventListener("input", async () => {
@@ -106,7 +115,7 @@ function attach(form) {
       const merged = [...list, ...add].slice(0, 12);
       if (!merged.length) { box.innerHTML = `<p class="sg-none">No match. Try a full pump.fun username, a $ticker or a wallet address.</p>`; return; }
       draw(merged);
-    }, 280);
+    }, 150);
   });
   input.addEventListener("keydown", (e) => {
     if (box.hidden || !items.length) return;
@@ -117,12 +126,14 @@ function attach(form) {
       e.preventDefault(); e.stopPropagation();
       const a = box.querySelectorAll(".sg-row")[at];
       track("search", items[at].kind);
-      input.value = ""; close();
+      done();
       a.click();
     }
   }, true);
   box.addEventListener("mousedown", (e) => e.preventDefault()); // keep focus so the click lands
-  box.addEventListener("click", (e) => { const a = e.target.closest(".sg-row"); if (!a) return; const i = +a.id.slice(3); track("search", items[i]?.kind || ""); input.value = ""; close(); });
+  box.addEventListener("click", (e) => { const a = e.target.closest(".sg-row"); if (!a) return; const i = +a.id.slice(3); track("search", items[i]?.kind || ""); done(); });
   input.addEventListener("blur", () => setTimeout(close, 120));
 }
 document.querySelectorAll("[data-search]").forEach(attach);
+// the search index loads while the page is idle, so the first letters already find people
+(window.requestIdleCallback || ((f) => setTimeout(f, 1500)))(() => load(), { timeout: 4000 });
