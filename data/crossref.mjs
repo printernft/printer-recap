@@ -17,6 +17,8 @@ export const WEIGHTS = {
   kolscan: 0.85, // Kolscan's directory (KOLs apply to be listed)
   cabalspy: 0.75, // CabalSpy's KOL leaderboard label
   money_link: 0.45, // moves SOL/USDC both ways with the person's known wallet, more than once
+  self_post: 0.95, // the person posted the address themselves (data/roster/attributions.json)
+  tracker_report: 0.7, // a named on-chain investigator or tracker attributed it publicly
   // trading-behaviour links use their own link score times 0.8
 };
 const handle = (s) => {
@@ -28,12 +30,16 @@ const handle = (s) => {
 
 const claims = new Map(); // wallet -> Map(identityKey -> [{source, weight, note}])
 const meta = new Map(); // identityKey -> { names:Set, pfp, x }
+// a person's own public denial beats any directory: that wallet is never theirs here
+const ATTR = read(path.join(R, "attributions.json"), { claims: [], denials: [] });
+const denied = new Set(ATTR.denials.map((d) => `${d.wallet}|${d.x.toLowerCase()}`));
 function claim(wallet, key, source, weight, extra = {}) {
   if (!wallet || !key) return;
+  if (denied.has(`${wallet}|${key}`)) return;
   if (!claims.has(wallet)) claims.set(wallet, new Map());
   const m = claims.get(wallet);
   if (!m.has(key)) m.set(key, []);
-  if (!m.get(key).some((c) => c.source === source)) m.get(key).push({ source, weight, ...(extra.note ? { note: extra.note } : {}) });
+  if (!m.get(key).some((c) => c.source === source)) m.get(key).push({ source, weight, ...(extra.note ? { note: extra.note } : {}), ...(extra.url ? { url: extra.url } : {}) });
   const id = meta.get(key) || { names: new Set(), pfp: null, x: key };
   if (extra.name) id.names.add(extra.name);
   if (extra.pfp && !id.pfp) id.pfp = extra.pfp;
@@ -54,6 +60,9 @@ if (fs.existsSync(cs)) for (const line of fs.readFileSync(cs, "utf8").split(/\r?
 }
 // 3. pump.fun profiles (the wallet's own profile says which X account it belongs to)
 for (const w of read(path.join(R, "roster.json"), [])) if (w.x) claim(w.wallet, handle(w.x), "pump_profile", WEIGHTS.pump_profile, { name: w.username, pfp: w.pumpPfp });
+
+// 3b. public attributions outside the directories: the person's own post, or a named tracker's report
+for (const a of ATTR.claims) claim(a.wallet, a.x.toLowerCase(), a.type === "self" ? "self_post" : "tracker_report", a.type === "self" ? WEIGHTS.self_post : WEIGHTS.tracker_report, { name: a.name, note: `${a.source}${a.date ? ", " + a.date : ""}: ${a.note}`, url: a.url });
 
 // identities known so far: X handle -> wallets with a direct claim
 const identityWallets = new Map();
@@ -96,7 +105,7 @@ for (const [wallet, m] of claims) {
       match = match * (combine(list) / total);
     }
     const id = identities.get(key) || { key, x: key.startsWith("name:") ? null : key, names: [...(meta.get(key)?.names || [])], pfp: meta.get(key)?.pfp || null, wallets: [] };
-    id.wallets.push({ wallet, match: Math.round(match * 100), sources: list.map((c) => c.source), notes: list.map((c) => c.note).filter(Boolean), disputed: disputed ? [...m.keys()].filter((k) => k !== key) : undefined });
+    id.wallets.push({ wallet, match: Math.round(match * 100), sources: list.map((c) => c.source), notes: list.map((c) => c.note).filter(Boolean), links: list.map((c) => c.url).filter(Boolean), disputed: disputed ? [...m.keys()].filter((k) => k !== key) : undefined });
     identities.set(key, id);
   }
 }
@@ -113,6 +122,12 @@ for (const id of identities.values()) {
     if (r.callouts && calls(r.callouts) > calls(id.callouts)) { id.callouts = r.callouts; id.calloutWallet = w.wallet; id.calloutsAt = r.calloutsAt || null; }
   }
 }
+// a name from a public source (their own post, a tracker, a directory) beats a pump.fun username
+for (const a of ATTR.claims) { const id = identities.get(a.x.toLowerCase()); if (id && a.name) id.names = [a.name, ...id.names.filter((n) => n !== a.name)]; }
+// public denials show on the person's page, with the link
+for (const d of ATTR.denials) { const id = identities.get(d.x.toLowerCase()); if (id) (id.denied ||= []).push({ wallet: d.wallet, url: d.url, date: d.date, note: d.note }); }
+// a face for everyone with an X account and no picture yet
+for (const id of identities.values()) if (!id.pfp && !id.pumpPfp && id.x) id.pfp = `https://unavatar.io/x/${id.x}`;
 // every social we can find: Kolscan (X, Telegram, Twitch, Kick), and links in the KOL's own pump.fun bio
 const kolscanByWallet = new Map(read(path.join(R, "kolscan-kols.json"), []).map((k) => [k.wallet, k]));
 const PATTERNS = {

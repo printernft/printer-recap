@@ -52,7 +52,7 @@ function reportCard(id, p) {
 
 
 // ---------- their wallets, mapped: a small bubble map plus the summary ----------
-const KIND = (w) => w.sources.some((s) => s === "kolscan" || s === "cabalspy" || s === "pump_profile") ? "listed" : w.sources.includes("trading_behaviour") ? "pattern" : "money";
+const KIND = (w) => w.sources.some((s) => ["kolscan", "cabalspy", "pump_profile", "self_post", "tracker_report"].includes(s)) ? "listed" : w.sources.includes("trading_behaviour") ? "pattern" : "money";
 const KCOL = { listed: "#2f4bff", pattern: "#d9a93a", money: "#59646f" };
 const KTXT = { listed: "listed as theirs", pattern: "trades like them", money: "money moves both ways" };
 function walletMap(id, name) {
@@ -245,8 +245,8 @@ async function show(key) {
     <div class="kp-grid">
       <div class="kp-box"><h3>Wallets tied to ${esc(name)}</h3><ul class="kp-wallets">${id.wallets.map((w) => `<li>
         ${w.locked ? `<button type="button" class="wchip locked" data-signin>${lockIcon} hidden <b>${w.match}%</b></button>` : `<a class="wchip m${w.match >= 85 ? "hi" : w.match >= 60 ? "mid" : "lo"}" href="/recap/${w.wallet}">${short(w.wallet)} <b>${w.match}%</b></a>`}
-        <span>${w.sources.map((s) => SRC[s] || s).join(" + ")}${w.notes.length ? `<br><small>${esc(w.notes.join("; "))}</small>` : ""}${w.disputed ? `<br><small class="warn">also claimed for @${esc(w.disputed.join(", @"))}</small>` : ""}</span>
-        ${w.locked ? `<span class="fine">holders only</span>` : `<a class="fine" href="https://solscan.io/account/${w.wallet}" target="_blank" rel="noopener">Solscan</a>`}</li>`).join("")}</ul></div>
+        <span>${w.sources.map((s) => SRC[s] || s).join(" + ")}${w.notes.length ? `<br><small>${esc(w.notes.join("; "))}</small>` : ""}${(w.links || []).map((u) => ` <a class="fine" href="${esc(u)}" target="_blank" rel="noopener">source</a>`).join("")}${w.disputed ? `<br><small class="warn">also claimed for @${esc(w.disputed.join(", @"))}</small>` : ""}</span>
+        ${w.locked ? `<span class="fine">holders only</span>` : `<a class="fine" href="https://solscan.io/account/${w.wallet}" target="_blank" rel="noopener">Solscan</a>`}</li>`).join("")}</ul>${(id.denied || []).map((d) => `<p class="fine kp-denied">${short(d.wallet)} is listed for ${esc(name)} by a KOL directory, but ${esc(name)} publicly said it is not theirs (${esc(d.date || "")}), so it is not counted. <a href="${esc(d.url)}" target="_blank" rel="noopener">Source</a></p>`).join("")}</div>
       <div class="kp-box"><h3>Callout record</h3>${id.callouts ? `<table class="kp-table"><thead><tr><th></th>${PER.map(([, l]) => `<th>${l}</th>`).join("")}</tr></thead><tbody>
         <tr><td>Callouts</td>${PER.map(([p]) => `<td>${id.callouts[p]?.calls ?? "-"}</td>`).join("")}</tr>
         <tr><td>Hit 2x</td>${PER.map(([p]) => `<td>${id.callouts[p]?.twoX != null ? Math.round(id.callouts[p].twoX) + "%" : "-"}</td>`).join("")}</tr>

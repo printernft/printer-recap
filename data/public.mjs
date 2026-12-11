@@ -7,7 +7,7 @@ import path from "node:path";
 const SITE = path.join(path.dirname(new URL(import.meta.url).pathname.replace(/^\/(\w:)/, "$1")), "..", "site", "data");
 const read = (f) => JSON.parse(fs.readFileSync(path.join(SITE, f), "utf8"));
 const write = (f, j) => { fs.mkdirSync(path.dirname(path.join(SITE, f)), { recursive: true }); fs.writeFileSync(path.join(SITE, f), JSON.stringify(j)); };
-const listed = (w) => (w.sources || []).some((s) => s === "kolscan" || s === "cabalspy" || s === "pump_profile");
+const listed = (w) => (w.sources || []).some((s) => ["kolscan", "cabalspy", "pump_profile", "self_post", "tracker_report"].includes(s));
 
 const ids = read("identities.json");
 let found = 0;

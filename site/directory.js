@@ -10,7 +10,7 @@ const usd = (v) => {
   return (v < 0 ? "-$" : "$") + t;
 };
 const short = (a) => a.slice(0, 4) + "..." + a.slice(-4);
-const SRC = { pump_profile: "its own pump.fun profile", kolscan: "Kolscan", cabalspy: "CabalSpy", money_link: "money moving both ways", trading_behaviour: "trading like them" };
+const SRC = { pump_profile: "its own pump.fun profile", kolscan: "Kolscan", cabalspy: "CabalSpy", money_link: "money moving both ways", trading_behaviour: "trading like them", self_post: "their own post", tracker_report: "an on-chain tracker's report" };
 
 const ICON = {
   x: '<path d="M5 4l14 16M19 4 5 20"/>',
