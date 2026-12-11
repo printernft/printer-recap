@@ -16,22 +16,22 @@
 <meta property="og:image" content="https://printer.fyi/assets/printer-launch-scene.webp">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/printer-icon.svg" type="image/svg+xml">
-<link rel="preload" href="/assets/Geist.woff2?v=4c937b3e81" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/fyi.css?v=4c937b3e81">
-<link rel="stylesheet" href="/recap.scoped.css?v=4c937b3e81">
-<link rel="stylesheet" href="/missed.css?v=4c937b3e81">
-<script type="module" src="/recap.js?v=4c937b3e81"></script>
-<script type="module" src="/fyi.js?v=4c937b3e81"></script>
-<script type="module" src="/directory.js?v=4c937b3e81"></script>
-<script type="module" src="/nav.js?v=4c937b3e81"></script>
-<script type="module" src="/kolpage.js?v=4c937b3e81"></script>
-<script type="module" src="/printerpage.js?v=4c937b3e81"></script>
-<script type="module" src="/access.js?v=4c937b3e81"></script>
-<script type="module" src="/track.js?v=4c937b3e81"></script>
-<script type="module" src="/suggest.js?v=4c937b3e81"></script>
-<script type="module" src="/tokenpage.js?v=4c937b3e81"></script>
-<script type="module" src="/missed.js?v=4c937b3e81"></script>
-<script type="module" src="/versus.js?v=4c937b3e81"></script>
+<link rel="preload" href="/assets/Geist.woff2?v=e746c4a27a" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fyi.css?v=e746c4a27a">
+<link rel="stylesheet" href="/recap.scoped.css?v=e746c4a27a">
+<link rel="stylesheet" href="/missed.css?v=e746c4a27a">
+<script type="module" src="/recap.js?v=e746c4a27a"></script>
+<script type="module" src="/fyi.js?v=e746c4a27a"></script>
+<script type="module" src="/directory.js?v=e746c4a27a"></script>
+<script type="module" src="/nav.js?v=e746c4a27a"></script>
+<script type="module" src="/kolpage.js?v=e746c4a27a"></script>
+<script type="module" src="/printerpage.js?v=e746c4a27a"></script>
+<script type="module" src="/access.js?v=e746c4a27a"></script>
+<script type="module" src="/track.js?v=e746c4a27a"></script>
+<script type="module" src="/suggest.js?v=e746c4a27a"></script>
+<script type="module" src="/tokenpage.js?v=e746c4a27a"></script>
+<script type="module" src="/missed.js?v=e746c4a27a"></script>
+<script type="module" src="/versus.js?v=e746c4a27a"></script>
 </head>
 <body>
 <a class="skip" href="/recap">Skip to content</a>
@@ -41,7 +41,7 @@
     <nav class="top-nav" aria-label="printer.fyi">
       <a href="/recap" data-tab="recap">Recap</a>
       <a href="/missed" data-tab="missed">Missed Brrr</a>
-      <a href="/kols" data-tab="kols">KOLs</a>
+      <a href="/top-kols" data-tab="kols">KOLs</a>
       <a href="/printer" data-tab="printer">$Printer</a>
       <a href="/map" data-tab="map">Map</a>
     </nav>
@@ -69,7 +69,7 @@
 <nav class="mtabs" aria-label="Sections">
   <a href="/" data-tab="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></svg>Home</a>
   <a href="/recap" data-tab="recap"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="3" width="12" height="7" rx="1"/><rect x="3" y="10" width="18" height="8" rx="2"/><path d="M7 18v3h10v-3"/></svg>Recap</a>
-  <a href="/kols" data-tab="kols"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><circle cx="17" cy="9" r="2.6"/><path d="M16.5 14.6c2.6.3 4.4 2 5 5.4"/></svg>KOLs</a>
+  <a href="/top-kols" data-tab="kols"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><circle cx="17" cy="9" r="2.6"/><path d="M16.5 14.6c2.6.3 4.4 2 5 5.4"/></svg>KOLs</a>
   <a href="/printer" data-tab="printer"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M14.5 9.2c-.6-.9-1.5-1.3-2.6-1.3-1.5 0-2.6.8-2.6 2 0 2.8 5.5 1.4 5.5 4.3 0 1.2-1.2 2.1-2.8 2.1-1.2 0-2.3-.5-2.9-1.5M12 6v1.9M12 16.3V18"/></svg>$Printer</a>
   <a href="/map" data-tab="map"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="8" r="3"/><circle cx="17" cy="7" r="2"/><circle cx="15" cy="16" r="4"/><path d="m9.5 9.5 2.6 3.6M9.6 7.6l5.5-.4"/></svg>Map</a>
 </nav>
@@ -155,10 +155,16 @@
 
   <section class="desk" data-in="coins" data-desk hidden aria-live="polite"></section>
 
+  <nav class="kol-tabs" id="kol-top" data-in="kols" aria-label="KOL sections">
+    <a href="/top-kols" data-kol-tab>Top KOLs</a>
+    <a href="/versus" data-kol-tab>Printers vs Drainers</a>
+    <a href="/kols" data-kol-tab>Every KOL</a>
+  </nav>
+
   <section class="kols" id="kols" data-in="kols">
     <div class="sec-head">
       <h2>KOL recaps <span class="chain-pill">Solana only · Multichain coming soon</span></h2>
-      <p>This month's top pump.fun KOLs. Tap one to print their year. <a href="/versus">Printers vs Drainers</a>. <a class="cg-attr" href="https://www.coingecko.com/en/api" target="_blank" rel="noopener">Data by CoinGecko API</a></p>
+      <p>This month's top pump.fun KOLs. Tap one for their profile and recap. <a href="/versus">Printers vs Drainers</a>. <a class="cg-attr" href="https://www.coingecko.com/en/api" target="_blank" rel="noopener">Data by CoinGecko API</a></p>
     </div>
     <div class="filters" data-filters role="tablist" aria-label="Rank the KOLs by"></div>
     <div class="periods" data-periods hidden aria-label="Time period"></div>

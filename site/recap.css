@@ -1,4 +1,4 @@
-@font-face { font-family: Geist; src: url('/assets/Geist.woff2?v=4c937b3e81') format('woff2'); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: Geist; src: url('/assets/Geist.woff2?v=e746c4a27a') format('woff2'); font-weight: 100 900; font-display: swap; }
 
 :root {
   color-scheme: light;
@@ -674,3 +674,15 @@ h1 em { font-style: normal; color: var(--blue); display: inline-block; animation
 .pc-col.pro li::before { content: "+"; position: absolute; left: 0; top: -1px; font-weight: 900; color: #13804a; font-size: 17px; }
 .pc-col.con li::before { content: "-"; position: absolute; left: 2px; top: -1px; font-weight: 900; color: var(--bad); font-size: 17px; }
 @media (max-width: 560px) { .pc-cols { grid-template-columns: 1fr; } }
+
+/* KOLs page tabs */
+.kol-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 4px 0 18px; }
+.kol-tabs a { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border: 2px solid var(--ink); border-radius: 99px; font-weight: 800; text-decoration: none; color: var(--ink); background: var(--paper); }
+.kol-tabs a[aria-current="page"] { background: var(--ink); color: var(--paper); }
+.kol-tabs a[aria-current="page"] .chain-pill { background: #fff3cf; color: var(--ink); }
+.kol-tabs .chain-pill { font-size: 11px; padding: 2px 8px; }
+@media (max-width: 560px) { .kol-tabs { flex-wrap: nowrap; overflow-x: auto; margin-right: -16px; padding-right: 16px; } .kol-tabs a { white-space: nowrap; padding: 8px 14px; } }
+.kp-print { background: var(--blue, #2f4bff) !important; color: #fff !important; border-color: var(--blue, #2f4bff) !important; }
+
+.vs-peek .vs-hidden a { cursor: pointer; }
+.vs-peek .vs-hidden b.vs-blur { color: var(--ink); filter: blur(5px); }

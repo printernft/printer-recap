@@ -1,5 +1,5 @@
 /* generated from recap.css by tools/scope-css.py: edit recap.css */
-@font-face { font-family: Geist; src: url('/assets/Geist.woff2?v=4c937b3e81') format('woff2'); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: Geist; src: url('/assets/Geist.woff2?v=e746c4a27a') format('woff2'); font-weight: 100 900; font-display: swap; }
 .rc h1, .rc h2, .rc h3, .rc p { margin: 0; }
 .rc button, .rc input { font: inherit; color: inherit; }
 .rc .hero { display: grid; grid-template-columns: 1.15fr .85fr; gap: 32px; align-items: center; padding: 56px 0 40px; }
@@ -630,3 +630,15 @@
 @media (max-width: 560px) {
   .rc .pc-cols { grid-template-columns: 1fr; }
 }
+.rc .kol-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 4px 0 18px; }
+.rc .kol-tabs a { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border: 2px solid var(--ink); border-radius: 99px; font-weight: 800; text-decoration: none; color: var(--ink); background: var(--paper); }
+.rc .kol-tabs a[aria-current="page"] { background: var(--ink); color: var(--paper); }
+.rc .kol-tabs a[aria-current="page"] .chain-pill { background: #fff3cf; color: var(--ink); }
+.rc .kol-tabs .chain-pill { font-size: 11px; padding: 2px 8px; }
+@media (max-width: 560px) {
+  .rc .kol-tabs { flex-wrap: nowrap; overflow-x: auto; margin-right: -16px; padding-right: 16px; }
+  .rc .kol-tabs a { white-space: nowrap; padding: 8px 14px; }
+}
+.rc .kp-print { background: var(--blue, #2f4bff) !important; color: #fff !important; border-color: var(--blue, #2f4bff) !important; }
+.rc .vs-peek .vs-hidden a { cursor: pointer; }
+.rc .vs-peek .vs-hidden b.vs-blur { color: var(--ink); filter: blur(5px); }

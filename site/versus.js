@@ -1,10 +1,10 @@
 // Printers vs Drainers: what happened to the people who bought right after a KOL's call, 24 hours later.
 // KOLs whose buyers made money on one side, KOLs whose buyers lost it on the other, with the totals as a
 // tug of war. Source: pump.fun callout stats (identities-public.json). Every row opens the KOL's profile.
-import { lockHtml } from "./access.js?v=4c937b3e81";
-import { onView } from "./nav.js?v=4c937b3e81";
-import { localPfps } from "./data.js?v=4c937b3e81";
-import { track } from "./track.js?v=4c937b3e81";
+import { lockHtml } from "./access.js?v=e746c4a27a";
+import { onView } from "./nav.js?v=e746c4a27a";
+import { localPfps } from "./data.js?v=e746c4a27a";
+import { track } from "./track.js?v=e746c4a27a";
 
 const $ = (s, el = document) => el.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -26,7 +26,7 @@ function row(r, n, side) {
       ${h1 != null ? `<small class="vs-drift">1h ${signed(h1)} → 24h ${signed(r.pnl24h)} · ${drift}</small>` : ""}</span>
     <span class="vs-num"><b>${signed(r.pnl24h)}</b><small>${signed(per)} per buyer</small></span></a></li>`;
 }
-const head = () => `<div class="sec-head"><h2>Printers vs Drainers <span class="chain-pill">Whales only</span> <span class="chain-pill">Solana only · Multichain coming soon</span></h2>
+const head = () => `<div class="sec-head"><h2>Printers vs Drainers <span class="chain-pill">Holders see names · Whales see numbers</span> <span class="chain-pill">Solana only · Multichain coming soon</span></h2>
       <p>What happened to the people who bought right after a KOL's call, 24 hours later. KOLs with ${MIN_BUYERS}+ buyers after their calls. Source: pump.fun.</p></div>
     <div class="periods vs-pers" role="tablist" aria-label="Time period">${PER.map(([p, l]) => `<button type="button" class="pchip" aria-pressed="${p === period}" data-vs-per="${p}">${l}</button>`).join("")}</div>`;
 function wire(box) {
@@ -42,8 +42,12 @@ function draw(d) {
         <div class="vs-side print"><small>KOLs that print</small><b>${t.printers ?? "?"}</b><span>their buyers came out ahead</span></div>
         <div class="vs-mid"><div class="vs-bar"><i style="width:${t.printers + t.drainers ? Math.max(4, Math.min(96, Math.round((t.printers / (t.printers + t.drainers)) * 100))) : 50}%"></i></div><p>In the last ${esc(d.label)}.</p></div>
         <div class="vs-side drain"><small>KOLs that drain</small><b>${t.drainers ?? "?"}</b><span>their buyers came out behind</span></div></div>
-      ${t.top ? `<div class="vs-peek">${[["print", "Top printers", "+$00.0K"], ["drain", "Top drainers", "-$00.0K"]].map(([side, h, fake]) => `<div class="${side}"><h4>${h}</h4><ol>${(t.top[side] || []).map((r, n) => `<li><a href="/kol/${encodeURIComponent(r.x || r.key)}"><span class="vs-rank">${n + 1}</span>${face(r) ? `<img src="${esc(face(r))}" alt="" loading="lazy" referrerpolicy="no-referrer" data-hide-broken>` : `<span class="vs-ph">${esc(r.name[0] || "?")}</span>`}<b>${esc(r.name)}</b><span class="vs-blur" aria-hidden="true">${fake}</span></a></li>`).join("")}</ol></div>`).join("")}</div>` : ""}
-      ${lockHtml("whale", `the full rankings (${t.printers + t.drainers} KOLs): how much each one's buyers made or lost, per buyer, 1 hour vs 24 hours`)}`;
+      <div class="vs-peek">${[["print", "Top printers", "+$00.0K"], ["drain", "Top drainers", "-$00.0K"]].map(([side, h, fake]) => `<div class="${side}"><h4>${h}</h4><ol>${(t.top ? t.top[side] : Array.from({ length: 3 }, () => null)).map((r, n) => r
+        ? `<li><a href="/kol/${encodeURIComponent(r.x || r.key)}"><span class="vs-rank">${n + 1}</span>${face(r) ? `<img src="${esc(face(r))}" alt="" loading="lazy" referrerpolicy="no-referrer" data-hide-broken>` : `<span class="vs-ph">${esc(r.name[0] || "?")}</span>`}<b>${esc(r.name)}</b><span class="vs-blur" aria-hidden="true">${fake}</span></a></li>`
+        : `<li class="vs-hidden"><a data-signin href="#"><span class="vs-rank">${n + 1}</span><span class="vs-ph"></span><b class="vs-blur" aria-hidden="true">${side === "print" ? "hidden printer" : "hidden drainer"}</b><span class="vs-blur" aria-hidden="true">${fake}</span></a></li>`).join("")}</ol></div>`).join("")}</div>
+      ${d.locked === "holder"
+        ? lockHtml("holder", "who the top printers and drainers are (whales also see every number)")
+        : lockHtml("whale", `the full rankings (${t.printers + t.drainers} KOLs): how much each one's buyers made or lost, per buyer, 1 hour vs 24 hours`)}`;
     return wire(box);
   }
   const { totals: T, printers, drainers, label } = d;
@@ -82,3 +86,6 @@ async function init() {
   load();
 }
 onView("kols", init);
+function markTabs() { document.querySelectorAll("[data-kol-tab]").forEach((a) => (a.pathname === location.pathname ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"))); }
+addEventListener("fyi:route", markTabs);
+markTabs();

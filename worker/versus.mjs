@@ -46,7 +46,10 @@ export async function versus(req, env, tier) {
   const r = rank(await identities(env, req), p);
   const headers = { "cache-control": "private, no-store" };
   // the preview: how many each way and the top 3 names on each side, no numbers
-  const peek = (arr) => arr.slice(0, 3).map(({ name, x, key, pfp }) => ({ name, x, key, pfp }));
-  if (tier !== "whale") return Response.json({ locked: "whale", period: p, label: r.label, teaser: { printers: r.totals.printers, drainers: r.totals.drainers, top: { print: peek(r.printers), drain: peek(r.drainers) } } }, { headers });
+  // free: the counts only; holders: the top 10 names each way (no numbers); whales: everything
+  const peek = (arr) => arr.slice(0, 10).map(({ name, x, key, pfp }) => ({ name, x, key, pfp }));
+  const counts = { printers: r.totals.printers, drainers: r.totals.drainers };
+  if (tier === "holder") return Response.json({ locked: "whale", period: p, label: r.label, teaser: { ...counts, top: { print: peek(r.printers), drain: peek(r.drainers) } } }, { headers });
+  if (tier !== "whale") return Response.json({ locked: "holder", period: p, label: r.label, teaser: counts }, { headers });
   return Response.json(r, { headers });
 }

@@ -1,5 +1,5 @@
-import { gated, lockIcon } from "./access.js?v=4c937b3e81";
-import { mountComments } from "./community.js?v=4c937b3e81";
+import { gated, lockIcon } from "./access.js?v=e746c4a27a";
+import { mountComments } from "./community.js?v=e746c4a27a";
 // The coin desk: a DEX-style chart with every KOL and side-wallet trade on it, the tape,
 // the coin's top wallets with labels, and a map of who is connected to whom in this coin.
 const $ = (s, el = document) => el.querySelector(s);

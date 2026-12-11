@@ -1,14 +1,14 @@
 // KOL profile: printer.fyi/kol/<x handle>. Who they are, their twin, a report card anyone can read in
 // five seconds, every wallet tied to them with a % match, their callout record, a card maker to share
 // any of it, and the community's comments.
-import { mountComments } from "./community.js?v=4c937b3e81";
-import { mountMissed } from "./missed.js?v=4c937b3e81";
-import { rekt, rektStamp } from "./stamp.js?v=4c937b3e81";
-import { identities, lockHtml, lockIcon, me } from "./access.js?v=4c937b3e81";
-import { socialsHtml } from "./directory.js?v=4c937b3e81";
-import { cardSvg, playCard, svgToPng, sceneUri, imgUri, pfpUri, loadAssets, themed, THEMES, screenSvg } from "./recap.js?v=4c937b3e81";
-import { getJSON, localPfps } from "./data.js?v=4c937b3e81";
-import { track } from "./track.js?v=4c937b3e81";
+import { mountComments } from "./community.js?v=e746c4a27a";
+import { mountMissed } from "./missed.js?v=e746c4a27a";
+import { rekt, rektStamp } from "./stamp.js?v=e746c4a27a";
+import { identities, lockHtml, lockIcon, me } from "./access.js?v=e746c4a27a";
+import { socialsHtml } from "./directory.js?v=e746c4a27a";
+import { cardSvg, playCard, svgToPng, sceneUri, imgUri, pfpUri, loadAssets, themed, THEMES, screenSvg } from "./recap.js?v=e746c4a27a";
+import { getJSON, localPfps } from "./data.js?v=e746c4a27a";
+import { track } from "./track.js?v=e746c4a27a";
 
 const $ = (s, el = document) => el.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -112,6 +112,7 @@ let STATE = null;
 let LOCKED = null;
 let FACE = null; // the small local picture (/assets/pfp) when kols.json has one, not the IPFS original
 let makerIO = null;
+let printKol = null; // prints the open KOL's recap (set by show)
 
 // the KOL coins this person was in (pump.fun coins two or more KOLs traded), each linking to its chart
 async function coinsOf(id) {
@@ -285,13 +286,15 @@ async function show(key, { print = false } = {}) {
   const k = key.toLowerCase();
   const el = $("[data-kolpage]");
   // their recap prints right away (kols.json knows the handle), before the profile data is in
+  // their recap: from ?print=1 links, and the Print button on the profile
+  printKol = () => window.printKolByX?.(k, el).then(async (ok) => {
+    if (ok) return; // not on the KOL board: find their wallets in the directory
+    const id = (await identities()).data?.identities.find((i) => i.key === k || i.x === k);
+    if (id) window.printKolRecap?.(id.wallets.map((w) => w.wallet).filter(Boolean), el);
+  });
   if (print) {
     history.replaceState(history.state, "", location.pathname);
-    window.printKolByX?.(k, el).then(async (ok) => {
-      if (ok) return; // not on the KOL board: find their wallets in the directory
-      const id = (await identities()).data?.identities.find((i) => i.key === k || i.x === k);
-      if (id && tok === show.tok) window.printKolRecap?.(id.wallets.map((w) => w.wallet).filter(Boolean), el);
-    });
+    printKol();
   }
   if (STATE && (STATE.id.key === k || (!STATE.id.pump && STATE.id.x === k) || STATE.id.address === key)) {
     el.hidden = false;
@@ -324,7 +327,7 @@ async function show(key, { print = false } = {}) {
     <div class="kp-head">
       ${face ? `<img class="kp-pfp" src="${esc(face)}" alt="" width="96" height="96" decoding="async" referrerpolicy="no-referrer">` : ""}
       <div class="kp-who"><p class="kicker">KOL profile${type ? ` · Printer type: ${type.name}` : ""}</p><h2 class="kp-name">${esc(name)}${rektStamp(rekt(id))}</h2>
-        <div class="kp-line">${id.x ? `<a class="fbtn x sm" href="https://x.com/intent/follow?screen_name=${esc(id.x)}" target="_blank" rel="noopener">Follow @${esc(id.x)}</a>` : ""}<div class="dir-soc">${socialsHtml(id.socials)}</div>${id.followers ? `<span class="fine">${id.followers.toLocaleString("en-US")} followers on pump.fun</span>` : ""}</div>
+        <div class="kp-line"><button type="button" class="fbtn sm kp-print" data-kp-print>Print their 2026 recap</button>${id.x ? `<a class="fbtn x sm" href="https://x.com/intent/follow?screen_name=${esc(id.x)}" target="_blank" rel="noopener">Follow @${esc(id.x)}</a>` : ""}<div class="dir-soc">${socialsHtml(id.socials)}</div>${id.followers ? `<span class="fine">${id.followers.toLocaleString("en-US")} followers on pump.fun</span>` : ""}</div>
         ${id.bio ? `<p class="kp-bio">${esc(id.bio)}</p>` : ""}</div>
       ${id.twin ? `<a class="kp-twin" href="/kol/${encodeURIComponent(id.twin.x || id.twin.key || "")}">${id.twin.pfp ? `<img src="${esc((id.twin.x && pfps.get(id.twin.x.toLowerCase())) || id.twin.pfp)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">` : ""}<span><small>KOL twin</small><b>${esc(id.twin.name)}</b><em>${id.twin.score}% same style</em></span></a>` : ""}
     </div>
@@ -358,6 +361,7 @@ async function show(key, { print = false } = {}) {
     }).join("");
     el.querySelectorAll("[data-kp-per]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.kpPer === p)));
   };
+  el.querySelector("[data-kp-print]")?.addEventListener("click", () => { track("print", "kol:" + name); printKol?.(); });
   el.querySelectorAll("[data-kp-per]").forEach((b) => (b.onclick = () => { drawReport(b.dataset.kpPer); STATE.period = b.dataset.kpPer; if (STATE.makerOn) renderMaker(); }));
   drawReport("allTime");
   coinsOf(id).then((list) => { const box = $("[data-kp-coins]"); if (box) box.innerHTML = coinsBox(list, name); });
@@ -486,7 +490,7 @@ async function showPump(id, el, tok) {
     <div class="kp-head">
       ${id.pfp ? `<img class="kp-pfp" src="${esc(id.pfp)}" alt="" width="96" height="96" decoding="async" referrerpolicy="no-referrer">` : ""}
       <div class="kp-who"><p class="kicker">pump.fun profile${type ? ` · Printer type: ${type}` : ""}</p><h2 class="kp-name">${esc(name)}</h2>
-        <div class="kp-line">${id.x ? `<a class="fbtn x sm" href="https://x.com/intent/follow?screen_name=${esc(id.x)}" target="_blank" rel="noopener">Follow @${esc(id.x)}</a>` : ""}<a class="ghost sm" href="https://pump.fun/profile/${esc(name)}" target="_blank" rel="noopener">pump.fun</a>${id.followers ? `<span class="fine">${id.followers.toLocaleString("en-US")} followers on pump.fun</span>` : ""}</div>
+        <div class="kp-line"><a class="fbtn sm kp-print" href="/recap/${id.address}">Print their 2026 recap</a>${id.x ? `<a class="fbtn x sm" href="https://x.com/intent/follow?screen_name=${esc(id.x)}" target="_blank" rel="noopener">Follow @${esc(id.x)}</a>` : ""}<a class="ghost sm" href="https://pump.fun/profile/${esc(name)}" target="_blank" rel="noopener">pump.fun</a>${id.followers ? `<span class="fine">${id.followers.toLocaleString("en-US")} followers on pump.fun</span>` : ""}</div>
         ${id.bio ? `<p class="kp-bio">${esc(id.bio)}</p>` : ""}</div>
     </div>`;
   el.innerHTML = head("") + `<p class="loading">Reading ${esc(name)}'s trades...</p>`;
