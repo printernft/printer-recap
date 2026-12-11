@@ -131,7 +131,7 @@ http
       }
     }
     // printer.fyi's own read-only API, forwarded from the live site for local preview
-    if (/^\/api\/(overview|top-wallet|wallet\/[^/]+)$/.test(u.pathname)) {
+    if (/^\/api\/(overview|top-wallet|wallet\/[^/]+|launches|shillrr|status|holdings\/[^/]+)$/.test(u.pathname)) {
       const r = await fetch("https://printer.fyi" + u.pathname).catch(() => null);
       res.writeHead(r?.status || 502, { "content-type": "application/json", "cache-control": "no-store" });
       return res.end(r ? Buffer.from(await r.arrayBuffer()) : JSON.stringify({ error: "printer.fyi did not answer" }));

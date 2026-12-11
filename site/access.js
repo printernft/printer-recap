@@ -21,6 +21,13 @@ export const tierOf = (m) => m?.tier || "free";
 
 // fetch a holder-only file; when locked, fall back to its free version
 export async function gated(path, publicPath) {
+  // ask only when this wallet's tier opens the file (no 403s in the console for free visitors)
+  const need = /\/data\/hidden\.json$/.test(path) ? "whale" : "holder";
+  const m = await me();
+  if (RANK[tierOf(m)] < RANK[need]) {
+    const data = publicPath ? await fetch(publicPath).then((x) => (x.ok ? x.json() : null)).catch(() => null) : null;
+    return { data, locked: need, need: TIERS[need] };
+  }
   const r = await fetch(path).catch(() => null);
   if (r?.ok) return { data: await r.json(), locked: null };
   const j = r ? await r.json().catch(() => ({})) : {};
@@ -45,42 +52,91 @@ document.addEventListener("click", async (e) => {
 });
 
 // ---------- wallet sign-in ----------
+// Wallets are found two ways: the Wallet Standard (Phantom, Solflare, Backpack, OKX, Glow, Jupiter ...) and the
+// older injected providers (window.phantom.solana, window.solflare ...). Sign In With Solana is used when the
+// wallet has it; otherwise the wallet signs our sign-in text with signMessage. The server checks either way.
+const STD = [];
+function registerStd(...ws) {
+  for (const w of ws) {
+    const ok = w?.features?.["standard:connect"] && (w.features["solana:signIn"] || w.features["solana:signMessage"]) && (w.chains || []).some((c) => String(c).startsWith("solana:"));
+    if (ok && !STD.includes(w)) STD.push(w);
+  }
+  return () => {};
+}
+try {
+  addEventListener("wallet-standard:register-wallet", (e) => { try { e.detail({ register: registerStd }); } catch {} });
+  dispatchEvent(new CustomEvent("wallet-standard:app-ready", { detail: { register: registerStd } }));
+} catch {}
 function wallets() {
-  const w = window, out = [];
-  const add = (name, p) => p && !out.some((o) => o.p === p) && out.push({ name, p });
+  const out = STD.map((w) => ({ name: w.name, icon: w.icon, std: w }));
+  const w = window;
+  const add = (name, p) => { if (p && typeof p.connect === "function" && !out.some((o) => o.name.toLowerCase().startsWith(name.toLowerCase().split(" ")[0]) || o.p === p)) out.push({ name, p }); };
   add("Phantom", w.phantom?.solana);
   add("Solflare", w.solflare?.isSolflare ? w.solflare : null);
-  add("Backpack", w.backpack?.solana || w.backpack);
+  add("Backpack", w.backpack?.solana);
   add("OKX Wallet", w.okxwallet?.solana);
-  add("Wallet", w.solana);
-  return out.filter((o) => o.p && typeof o.p.connect === "function");
+  if (!out.length) add("Solana wallet", w.solana);
+  return out;
 }
-const b64 = (u8) => btoa(String.fromCharCode(...u8));
+const b64 = (u8) => { let s = ""; for (const b of new Uint8Array(u8)) s += String.fromCharCode(b); return btoa(s); };
+const enc = (t) => new TextEncoder().encode(t);
+const challenge = (wallet) => fetch("/api/auth/challenge", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(wallet ? { wallet } : {}) }).then((r) => r.json());
+const addr = (pk) => (pk?.toBase58 ? pk.toBase58() : String(pk || ""));
+
+async function signWith(o) {
+  if (o.std) {
+    const f = o.std.features;
+    if (f["solana:signIn"]) {
+      const ch = await challenge();
+      const out = await f["solana:signIn"].signIn(ch.input);
+      const r = Array.isArray(out) ? out[0] : out;
+      return { signedMessage: r.signedMessage, signature: r.signature, token: ch.token };
+    }
+    const { accounts } = await f["standard:connect"].connect();
+    const account = accounts?.[0];
+    if (!account) throw new Error("The wallet did not share an account.");
+    const ch = await challenge(account.address);
+    const out = await f["solana:signMessage"].signMessage({ account, message: enc(ch.message) });
+    const r = Array.isArray(out) ? out[0] : out;
+    return { signedMessage: r.signedMessage || enc(ch.message), signature: r.signature, token: ch.token };
+  }
+  const p = o.p;
+  if (typeof p.signIn === "function") {
+    const ch = await challenge();
+    const r = await p.signIn(ch.input);
+    return { signedMessage: r.signedMessage, signature: r.signature, token: ch.token };
+  }
+  const res = await p.connect();
+  const wallet = addr(res?.publicKey || p.publicKey);
+  const ch = await challenge(wallet);
+  const signed = await p.signMessage(enc(ch.message), "utf8");
+  return { signedMessage: enc(ch.message), signature: signed?.signature || signed, token: ch.token };
+}
+
 export async function signIn() {
   const list = wallets();
   if (!list.length) return pickMobile();
   const pick = list.length === 1 ? list[0] : await choose(list);
   if (!pick) return;
+  toast("Check your wallet to sign in…", 8000);
   try {
-    const res = await pick.p.connect();
-    const wallet = (res?.publicKey || pick.p.publicKey).toString();
-    const ch = await fetch("/api/auth/challenge", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ wallet }) }).then((r) => r.json());
-    if (!ch.message) throw new Error(ch.error || "Sign-in could not start.");
-    const signed = await pick.p.signMessage(new TextEncoder().encode(ch.message), "utf8");
-    const sig = signed?.signature || signed;
-    const v = await fetch("/api/auth/verify", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ message: ch.message, token: ch.token, signature: b64(new Uint8Array(sig)) }) }).then((r) => r.json());
+    const s = await signWith(pick);
+    const v = await fetch("/api/auth/verify", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ signedMessage: b64(s.signedMessage), signature: b64(s.signature), token: s.token }) }).then((r) => r.json());
     if (!v.me) throw new Error(v.error || "Sign-in failed.");
     ME = v.me;
+    toast("Signed in. Loading your access…");
     location.reload();
   } catch (e) {
-    if (!/reject|cancel|denied|closed/i.test(String(e?.message))) toast(e?.message || "Sign-in failed.");
+    const m = String(e?.message || e || "");
+    toast(/reject|cancel|denied|declin|closed|abort/i.test(m) ? "Sign-in cancelled in the wallet." : `Sign-in failed: ${m || "the wallet did not answer"}`, 6000);
+    console.warn("Printer sign-in", e);
   }
 }
 function choose(list) {
   return new Promise((done) => {
     const d = document.createElement("dialog");
     d.className = "wpick";
-    d.innerHTML = `<h3>Sign in to Printer</h3><p>Pick your wallet. You sign a message that names this site: free, no transaction.</p>${list.map((o, i) => `<button type="button" class="fbtn" data-i="${i}">${esc(o.name)}</button>`).join("")}<button type="button" class="ghost" data-i="-1">Cancel</button>`;
+    d.innerHTML = `<h3>Sign in to Printer</h3><p>Pick your wallet. You sign a message that names this site: free, no transaction.</p>${list.map((o, i) => `<button type="button" class="fbtn wbtn" data-i="${i}">${o.icon ? `<img src="${esc(o.icon)}" alt="">` : ""}${esc(o.name)}</button>`).join("")}<button type="button" class="ghost" data-i="-1">Cancel</button>`;
     document.body.append(d);
     d.onclick = (e) => { const b = e.target.closest("[data-i]"); if (!b) return; d.close(); d.remove(); done(list[+b.dataset.i] || null); };
     d.showModal();
@@ -98,10 +154,10 @@ function pickMobile() {
   d.querySelector("[data-x]").onclick = () => { d.close(); d.remove(); };
   d.showModal();
 }
-export function toast(t) {
+export function toast(t, ms = 2600) {
   let el = document.querySelector(".acc-toast");
   if (!el) { el = document.createElement("div"); el.className = "acc-toast"; el.setAttribute("role", "status"); document.body.append(el); }
-  el.textContent = t; el.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove("on"), 2600);
+  el.textContent = t; el.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove("on"), ms);
 }
 
 // ---------- the header pill ----------

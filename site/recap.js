@@ -306,7 +306,7 @@ function cardSvg(card, sum, { holder = false } = {}) {
     if (card.kind !== "final" && !card.sceneUri) body += `<g class="a-brrr" fill="${C.gold}" font-weight="900" font-size="26"><text class="a-b1" x="${W - 420}" y="300" transform="rotate(-10 ${W - 420} 300)">brrr</text><text class="a-b2" x="${W - 110}" y="250" transform="rotate(8 ${W - 110} 250)">brrr</text></g>`;
   }
   if (card.kind !== "coins" && card.kind !== "speed" && card.kind !== "clip") body += `<g class="fx-front">${fx}</g>`;
-  body += `<text x="${W - 70}" y="${H - 34}" text-anchor="end" font-size="16" font-weight="600" fill="${C.muted}">Data by Coingecko API${card.kind === "coin" || card.kind === "cover" ? " · pump.fun" : ""}</text>`;
+  body += `<text x="${W - 70}" y="${H - 34}" text-anchor="end" font-size="16" font-weight="600" fill="${C.muted}">Data by CoinGecko API${card.kind === "coin" || card.kind === "cover" ? " · pump.fun" : ""}</text>`;
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" class="card k-${card.kind}">${head}${body}</svg>`;
 }
 

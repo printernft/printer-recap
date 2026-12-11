@@ -41,7 +41,7 @@
     <form class="top-search" role="search" data-search>
       <label class="sr-only" for="q-top">Look up a wallet or coin</label>
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
-      <input id="q-top" name="q" type="search" autocomplete="off" spellcheck="false" placeholder="Wallet, KOL or $ticker">
+      <input id="q-top" name="q" type="search" autocomplete="off" spellcheck="false" placeholder="Search" title="A wallet, a KOL name or @handle, or a $ticker">
     </form>
     <button class="ca-pill" type="button" data-copy="3e6to4qrHByU19Sij9DVKPB4AQD5RuyhH2Sj2ESLpump" data-copy-label="$Printer address" aria-label="Copy the $Printer address"><b>$Printer</b><span>3e6t...pump</span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg></button>
     <div class="top-me" data-me></div>
@@ -52,6 +52,13 @@
     </nav>
   </div>
 </header>
+<nav class="mtabs" aria-label="Sections">
+  <a href="/" data-tab="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></svg>Home</a>
+  <a href="/recap" data-tab="recap"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="3" width="12" height="7" rx="1"/><rect x="3" y="10" width="18" height="8" rx="2"/><path d="M7 18v3h10v-3"/></svg>Recap</a>
+  <a href="/kols" data-tab="kols"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><circle cx="17" cy="9" r="2.6"/><path d="M16.5 14.6c2.6.3 4.4 2 5 5.4"/></svg>KOLs</a>
+  <a href="/printer" data-tab="printer"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M14.5 9.2c-.6-.9-1.5-1.3-2.6-1.3-1.5 0-2.6.8-2.6 2 0 2.8 5.5 1.4 5.5 4.3 0 1.2-1.2 2.1-2.8 2.1-1.2 0-2.3-.5-2.9-1.5M12 6v1.9M12 16.3V18"/></svg>$Printer</a>
+  <a href="/map" data-tab="map"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="8" r="3"/><circle cx="17" cy="7" r="2"/><circle cx="15" cy="16" r="4"/><path d="m9.5 9.5 2.6 3.6M9.6 7.6l5.5-.4"/></svg>Map</a>
+</nav>
 <div class="rc" id="recap">
 <section class="hero" id="print" data-in="home recap">
     <div class="hero-copy">
@@ -176,7 +183,7 @@
   <div class="foot-in">
     <p class="foot-links"><a href="https://t.me/printerstreet">Telegram</a><a href="https://discord.gg/6V6NwzPXZK">Discord</a><a href="https://x.com/printer_launch">X</a><a href="https://trade.printer.fyi/">Trade</a><a href="https://printerlaunch.com/">Launch</a><a href="https://printer.world/">World</a></p>
     <p><strong>printer.fyi</strong> is the public record for Printer: numbers, receipts and lookups. Make things on <a href="https://printerlaunch.com/">printerlaunch.com</a>, play on <a href="https://printer.world/">printer.world</a>.</p>
-    <p class="mock-note">Recap and KOL data by <a href="https://www.coingecko.com/en/api" rel="noopener">Coingecko API</a> and pump.fun profiles. KOL list from Kolscan's public leaderboard. "Likely linked wallet" is an estimate from public on-chain activity, shown with its % and transactions; it is not a claim about who owns a wallet or why it traded. Not financial advice.</p>
+    <p class="mock-note">Recap and KOL data by <a href="https://www.coingecko.com/en/api" rel="noopener">CoinGecko API</a> and pump.fun profiles. KOL list from Kolscan's public leaderboard. "Likely linked wallet" is an estimate from public on-chain activity, shown with its % and transactions; it is not a claim about who owns a wallet or why it traded. Not financial advice.</p>
     <p class="mock-note">Every number says where it comes from: <b>Live</b> is read now from a public source, <b>Verified</b> is checked on-chain up to the date shown.</p>
   </div>
 </footer>

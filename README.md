@@ -2,7 +2,7 @@
 
 **Who are the pump.fun KOLs, which wallets trade with them, and what happened to the people who bought their calls?** Printer Recap reads the public on-chain record and turns it into pages people can check in five seconds and share in one tap.
 
-Built for the Long Tail hackathon (Coingecko API x Superteam), **Analytics, Data & Media** track. It lives inside printer.fyi, the public record for the Printer ecosystem on Solana.
+Built for the Long Tail hackathon (CoinGecko API x Superteam), **Analytics, Data & Media** track. It lives inside printer.fyi, the public record for the Printer ecosystem on Solana.
 
 **Live:** https://printer.fyi · **Demo video:** _link added after recording_
 
@@ -16,7 +16,7 @@ Built for the Long Tail hackathon (Coingecko API x Superteam), **Analytics, Data
 - **The KOL coins.** pump.fun coins that two or more top KOLs traded, how far each fell from its peak (14 of 24 down 90%+, median -92% when built), who bought first, who sold first while others were still buying, and a **coin desk**: 5 minute candles with every KOL and linked-wallet trade as a dot you can hover and click to the transaction, the tape, the top wallets with labels, and a who-is-connected map.
 - **KOL profiles** (`/kol/<x handle>`): their wallets mapped as a small bubble map with a plain summary (how many wallets, how they were found, what the linked ones sold after the KOL bought, same-block buys), a "FOLLOWERS REKT" stamp when pump.fun's own numbers show the people who bought their calls were down $50K+ a day later (about $5+ each), a report card with letter grades from public numbers (how often calls hit 2x; how people who bought after the calls did 24h later, from pump.fun's public callout stats), every wallet with its %, every social we can find, their **KOL twin** (the KOL with the closest trading style), and a **card maker** to share any of it as an animated card.
 - **Bubble map** of KOLs and the wallets they move money with, pools, apps and swaps filtered out.
-- **$Printer** (`/printer`): the coin's chart with holders' trades on it, every holder we can see (from Printer's public reward record, Coingecko's top traders and the KOL directory) with faces from pump.fun and X, sorted by biggest holders, most rewards earned, diamond hands, day one, biggest buyers and who left, plus the KOLs who traded it.
+- **$Printer** (`/printer`): the coin's chart with holders' trades on it, every holder we can see (from Printer's public reward record, CoinGecko's top traders and the KOL directory) with faces from pump.fun and X, sorted by biggest holders, most rewards earned, diamond hands, day one, biggest buyers and who left, plus the KOLs who traded it.
 - **And your own recap.** Paste any Solana wallet and Lil Printer prints your year as meme cards, each with its own scene and animation, including your **biggest one clip** (the largest single sell of a memecoin).
 
 ## Sign in and access
@@ -29,15 +29,15 @@ Sign-in is the same wallet sign-in as printerlaunch.com: the wallet signs a mess
 | Holder | 1M+ $Printer | the wallets we found for each KOL, profile wallet maps, the bubble map, linked-wallet trades on coin charts |
 | Whale | 10M+ $Printer | everything, including the raw hidden-wallet scan and data downloads |
 
-The balance is read live from Coingecko's wallet balances endpoint. Locked files are enforced by the Worker, not hidden in the page: free visitors get versions with the found wallets' addresses removed (`data/public.mjs`). Cutoffs are Worker variables (`HOLDER_MIN`, `WHALE_MIN`).
+The balance is read live from CoinGecko's wallet balances endpoint. Locked files are enforced by the Worker, not hidden in the page: free visitors get versions with the found wallets' addresses removed (`data/public.mjs`). Cutoffs are Worker variables (`HOLDER_MIN`, `WHALE_MIN`).
 
 ![Coin desk with KOL and linked-wallet trades](docs/coin-desk.png)
 ![Every KOL with % matches](docs/every-kol.png)
 ![A printed wallet recap](docs/wallet-recap.png)
 
-## How Coingecko API is used
+## How CoinGecko API is used
 
-Coingecko data drives every number on the page. The browser never calls Coingecko and never sees a key; the Worker (or the local server) calls it with the key and caches results.
+CoinGecko data drives every number on the page. The browser never calls CoinGecko and never sees a key; the Worker (or the local server) calls it with the key and caches results.
 
 | Endpoint | Used for |
 |---|---|

@@ -68,7 +68,7 @@ const APPS = [
   { name: 'Printer World', host: 'printer.world', url: 'https://printer.world/', text: 'Islands, minigames and friends in your browser. No wallet needed to play.', img: '/assets/world-icon.png' },
   { name: 'Trade', host: 'trade.printer.fyi', url: 'https://trade.printer.fyi/', text: 'Trade Printer coins. 0.5% fee, 0.25% for holders.', svg: '<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>' },
   { name: 'Printer NFTs', host: 'printerlaunch.com/nft', url: 'https://printerlaunch.com/nft', text: 'The original Printer collection. Every NFT earns hourly.', img: '/assets/nft-0607.png' },
-  { name: 'Shillrr', host: 'printerlaunch.com/shillrr', url: '/shillrr', text: 'Prize campaigns any Solana project can run, by Printer.', svg: '<path d="M4 10v4h3l6 4V6L7 10zM17 9a4 4 0 0 1 0 6"/>', soon: true },
+  { name: 'Shillrr', host: 'shillrr.com', url: 'https://shillrr.com/', text: 'Prize campaigns any Solana project can run, by Printer.', svg: '<path d="M4 10v4h3l6 4V6L7 10zM17 9a4 4 0 0 1 0 6"/>' },
   { name: 'Shop', host: 'shop.printer.world', url: 'https://shop.printer.world/', text: 'Printer World merch.', svg: '<path d="M5 8h14l-1 12H6zM9 8a3 3 0 0 1 6 0"/>' },
 ];
 function appsBlock() {
@@ -98,7 +98,7 @@ const QUICK = [
   { k: 'x', name: 'X', sub: '@printer_launch', url: 'https://x.com/printer_launch' },
   { k: 'launch', name: 'Launch', sub: 'printerlaunch.com', url: 'https://printerlaunch.com/' },
   { k: 'world', name: 'Play World', sub: 'printer.world', url: 'https://printer.world/' },
-  { k: 'shill', name: 'Shillrr', sub: 'Coming soon', url: '/shillrr' },
+  { k: 'shill', name: 'Shillrr', sub: 'shillrr.com', url: 'https://shillrr.com/' },
 ];
 const caCard = () => `<div class="ca-card">
       <div class="ca-text"><span class="ca-label">$Printer address</span><code class="ca-addr" data-copy="${PRINTER_MINT}" data-copy-label="$Printer address">${PRINTER_MINT}</code></div>
@@ -132,6 +132,7 @@ const soon = (title, text, { size = '', rows = 3 } = {}) => `<div class="wip ${s
 
 // From the release records (only shipped changes).
 const LOG = [
+  { d: '2026-12-11', tag: '', what: 'printer.fyi', text: 'Printer Recap is live: every KOL and their wallets, the $Printer holders page, wallet sign-in, and live status, launches and Shillrr.' },
   { d: '2026-12-09', tag: '', what: 'printer.fyi', text: 'New printer.fyi: one-tap $Printer address, live holder reward numbers and a wallet lookup.' },
   { d: '2026-12-08', tag: 'launch', what: 'Launch', text: 'printerlaunch.com is now the one main address. Old links forward to the same page.' },
   { d: '2026-12-08', tag: 'world', what: 'World', text: 'Wallet holdings load faster and stay steady across the island.' },
@@ -142,6 +143,40 @@ const LOG = [
 ];
 const logBlock = n => `<ol class="log">${LOG.slice(0, n).map(e => `<li><time datetime="${e.d}">${esc(fmt.dateY(e.d + 'T12:00:00Z'))}</time><span class="tag ${e.tag}">${esc(e.what)}</span><p>${esc(e.text)}</p></li>`).join('')}</ol>`;
 
+
+// ---------- live sections (worker/fyi-live.mjs) ----------
+const getJ = (u) => fetch(u).then(r => r.ok ? r.json() : Promise.reject(Error('no answer')));
+const usdS = v => v == null ? '-' : v >= 1e6 ? '$' + (v / 1e6).toFixed(2) + 'M' : v >= 1e3 ? '$' + (v / 1e3).toFixed(1) + 'K' : '$' + Math.round(v);
+const ago2 = iso => { const m = (Date.now() - Date.parse(iso)) / 60e3; return m < 1 ? 'just now' : m < 60 ? Math.round(m) + ' min ago' : m < 1440 ? Math.round(m / 60) + ' h ago' : Math.round(m / 1440) + ' days ago'; };
+async function fillStatus(el, big = false) {
+  try {
+    const s = await getJ('/api/status');
+    const snap = s.snapshot;
+    el.classList.remove('loading');
+    el.innerHTML = `<ul class="stat-list">${s.apps.map(a => `<li><span class="dotst ${a.up ? 'up' : 'down'}" aria-hidden="true"></span><a href="${esc(a.url)}">${esc(a.name)}</a><span class="fine">${a.up ? (a.ms ? a.ms + ' ms' : 'up') : 'not answering'}</span></li>`).join('')}
+      ${snap ? `<li><span class="dotst ${snap.saved ? 'up' : 'down'}" aria-hidden="true"></span><span>Hourly holder snapshot</span><span class="fine">${esc(ago2(snap.checkedAt || snap.hourAt))} · ${fmt.int(snap.holders)} holders, ${fmt.int(snap.nfts)} NFTs</span></li>` : ''}</ul>
+      <p class="sec-note">Checked ${esc(ago2(s.checkedAt))} from Cloudflare.${big ? ' Each app is loaded the way a visitor would; the snapshot time comes from printerlaunch.com\'s public reward record.' : ''}</p>`;
+  } catch { el.classList.remove('loading'); el.innerHTML = '<p class="empty">The status check did not answer. Try again in a minute.</p>'; }
+}
+async function fillShillrr(el) {
+  try {
+    const j = await getJ('/api/shillrr');
+    el.innerHTML = j.campaigns.length
+      ? `<ul class="shill-list">${j.campaigns.map(c => `<li><b>${esc(c.title || c.name || 'Campaign')}</b><span class="fine">${c.prize ? esc(String(c.prize)) + ' prize pool' : ''}</span></li>`).join('')}</ul>`
+      : `<div class="panel shill-empty"><p><b>No live campaigns yet.</b> Put up a prize pool and people make memes, clips, art and threads for your project. The best entries get paid in public.</p><a class="btn sm" href="https://shillrr.com/">Start the first campaign</a></div>`;
+  } catch { el.innerHTML = '<p class="empty">Shillrr did not answer. Try again in a minute.</p>'; }
+}
+async function fillLaunches(el, n = 12) {
+  try {
+    const j = await getJ('/api/launches');
+    el.innerHTML = `<ul class="lgrid">${j.rows.slice(0, n).map(r => `<li><a href="https://printerlaunch.com/explore">${r.image ? `<img src="${esc(r.image)}" alt="" loading="lazy" referrerpolicy="no-referrer" data-hide-broken>` : '<span class="lg-noimg"></span>'}
+      <span class="lg-name"><b>$${esc(r.symbol)}</b> ${esc(r.name)}</span>
+      <span class="fine">${usdS(r.marketCap)} · ${fmt.int(r.holders || 0)} holder${r.holders === 1 ? '' : 's'}</span>
+      ${r.rewards.length ? `<span class="lg-pays">pays ${r.rewards.slice(0, 3).map(esc).join(' + ')}</span>` : ''}</a></li>`).join('')}</ul>
+      <p class="sec-note">${fmt.int(j.total)} confirmed launches on Printer, busiest first. From printerlaunch.com's public launch gallery.</p>`;
+  } catch { el.innerHTML = '<p class="empty">The launch list did not answer. Try again in a minute.</p>'; }
+}
+
 // ---------- pages ----------
 async function home() {
   if (!/^\/(recap|coin)\//.test(location.pathname)) document.title = 'Printer.fyi | Printer Recap 2026 and the public record for Printer';
@@ -149,21 +184,23 @@ async function home() {
   ${quickBlock()}
   <section class="sec" aria-labelledby="h-rewards"><div class="sec-head"><h2 id="h-rewards">Holder rewards</h2><span data-chip></span><a class="more" href="/printer" data-link>$Printer page</a></div><div data-stats class="loading">Reading the reward record...</div></section>
   <div class="cols sec">
-    <section aria-labelledby="h-status"><div class="sec-head"><h2 id="h-status">Status</h2></div>${soon('Live status', 'Every Printer app and every hourly payout, checked live in one place.', { rows: 4 })}</section>
+    <section aria-labelledby="h-status"><div class="sec-head"><h2 id="h-status">Status</h2><a class="more" href="/status" data-link>Status page</a></div><div class="panel loading" data-status>Checking every app...</div></section>
     <section aria-labelledby="h-apps"><div class="sec-head"><h2 id="h-apps">The Printer apps</h2></div><div class="panel">${appsBlock()}</div></section>
   </div>
   <section class="sec shillrr" id="shillrr" aria-labelledby="h-shillrr" tabindex="-1">
     <div class="shill-head">
       <div><h2 id="h-shillrr" class="shill-word"><span class="sw"><span>Shill</span><span class="rr">rr</span></span><small>by Printer</small></h2><p>Projects put up a prize pool. People make memes, clips, art, threads and gameplay. The best entries get paid in public.</p></div>
     </div>
-    ${soon('Shillrr is being built', 'Start a campaign, follow the entries and see every payout here. Opening at printerlaunch.com/shillrr.', { size: 'wide', rows: 3 })}
+    <div data-shill><p class="loading">Reading Shillrr...</p></div>
   </section>
   <section class="sec" aria-labelledby="h-launches"><div class="sec-head"><h2 id="h-launches">Launches</h2><a class="more" href="https://printerlaunch.com/explore">Explore on printerlaunch.com</a></div>
-    ${soon('A page for every launch', 'Every coin and collection launched on Printer gets its own page: price, holder rewards and receipts. $Printer has its page already.', { size: 'wide', rows: 3 })}
-    <p class="sec-note">See it on <a href="/printer" data-link>$Printer's page</a>.</p>
+    <div data-launches><p class="loading">Reading the launch gallery...</p></div>
   </section>
   <section class="sec" aria-labelledby="h-log"><div class="sec-head"><h2 id="h-log">What changed</h2><a class="more" href="/log" data-link>Full changelog</a></div>${logBlock(4)}</section>`;
 
+  fillStatus(main.querySelector('[data-status]'));
+  fillShillrr(main.querySelector('[data-shill]'));
+  fillLaunches(main.querySelector('[data-launches]'), 10);
   try {
     const o = await overview();
     main.querySelector('[data-stats]').outerHTML = statsBlock(o) + `<p class="sec-note">Totals from printerlaunch.com's reward record (checked ${esc(fmt.date(o.checkedAt))} ${esc(fmt.time(o.checkedAt))}). Price from ${esc(o.price.via)}.</p>`;
@@ -191,7 +228,7 @@ async function walletPage(addr) {
   const rw = w.rewards;
   main.querySelector('[data-body]').innerHTML = `
   <section class="sec" aria-labelledby="h-hold"><div class="sec-head"><h2 id="h-hold">Holdings</h2></div>
-    ${soon('Your holdings', '$Printer, Printer NFTs and how many of them are earning, read live from the chain.', { size: 'small', rows: 2 })}
+    <div data-holdings><p class="loading">Reading this wallet's tokens. Big wallets take a few seconds.</p></div>
   </section>
   <section class="sec" aria-labelledby="h-earned"><div class="sec-head"><h2 id="h-earned">Rewards received</h2>${chip('through', rw.through)}</div>
     ${rw.none ? `<div class="panel"><p class="empty"><b>No holder rewards on record for this wallet.</b> Hold an original Printer NFT and ${fmt.int(PER_NFT)} $Printer to start earning every hour.</p></div>`
@@ -200,8 +237,19 @@ async function walletPage(addr) {
   </section>
   <div class="cols sec">
     <section aria-labelledby="h-world"><div class="sec-head"><h2 id="h-world">In Printer World</h2></div>${soon('Your World', 'Characters, Ink, land and packs for this wallet.', { size: 'small', rows: 2 })}</section>
-    <section aria-labelledby="h-camp"><div class="sec-head"><h2 id="h-camp">Shillrr campaigns</h2></div>${soon('Your campaigns', 'Campaigns this wallet joined or funded, and what it won.', { size: 'small', rows: 2 })}</section>
+    <section aria-labelledby="h-camp"><div class="sec-head"><h2 id="h-camp">Shillrr campaigns</h2></div><div data-wshill><p class="loading">Reading Shillrr...</p></div></section>
   </div>`;
+  fillShillrr(main.querySelector('[data-wshill]'));
+  const hEl = main.querySelector('[data-holdings]');
+  try {
+    const h = await getJ('/api/holdings/' + encodeURIComponent(addr));
+    hEl.innerHTML = `<dl class="stats four"><div class="stat"><dt>Wallet value</dt><dd>${usdS(h.totalUsd)}<small>${fmt.int(h.count)} tokens</small></dd></div>
+      <div class="stat"><dt>$Printer</dt><dd>${fmt.big(h.printer)}<small>${usdS(h.printerUsd)}</small></dd></div>
+      <div class="stat"><dt>Earning hourly?</dt><dd>${h.printer >= PER_NFT ? 'Has the $Printer' : 'Needs ' + fmt.int(PER_NFT)}<small>plus an original Printer NFT</small></dd></div>
+      <div class="stat"><dt>Biggest bag</dt><dd>${h.top[0] ? '$' + esc(h.top[0].symbol) : '-'}<small>${h.top[0] ? usdS(h.top[0].usd) : ''}</small></dd></div></dl>
+      ${h.top.length ? `<ul class="hold-list">${h.top.map(t => `<li><b>$${esc(t.symbol)}</b><span>${esc(t.name || '')}</span><span>${usdS(t.usd)}</span></li>`).join('')}</ul>` : ''}
+      <p class="sec-note">Live from CoinGecko's wallet balances. Printer NFTs are on <a href="https://printerlaunch.com/nft">printerlaunch.com/nft</a>.</p>`;
+  } catch { hEl.innerHTML = '<p class="empty">The token balances did not answer. Try again in a minute.</p>'; }
 }
 
 async function tokenPage() {
@@ -236,10 +284,11 @@ async function tokenPage() {
   } catch { main.querySelector('[data-stats]').innerHTML = '<p class="empty">The reward record did not answer.</p>'; }
 }
 
-function statusPage() {
+async function statusPage() {
   document.title = 'Status | Printer.fyi';
   main.innerHTML = `<p class="crumbs"><a href="/" data-link>printer.fyi</a> / Status</p><div class="page-head"><div><h1>Status</h1><p class="sub">Is everything working? One place to check.</p></div></div>
-  <section class="sec">${soon('Live status', 'Every Printer app and every hourly payout, checked live in one place.', { size: 'wide', rows: 5 })}</section>`;
+  <section class="sec"><div class="panel loading" data-status>Checking every app...</div></section>`;
+  fillStatus(main.querySelector('[data-status]'), true);
 }
 
 function logPage() {

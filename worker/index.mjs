@@ -11,6 +11,7 @@ import { buildRecap } from "../lib/stats.mjs";
 import { attachLogos } from "../lib/logos.mjs";
 import { handle as commune, SCHEMA, gate, needFor, RANK } from "../lib/commune.mjs";
 import { fyiApi, FYI_API } from "./fyi-api.mjs";
+import { liveApi, LIVE_API } from "./fyi-live.mjs";
 
 const PRO = "https://pro-api.coingecko.com/api/v3";
 const IMG_HOSTS = ["assets.geckoterminal.com", "coin-images.coingecko.com", "assets.coingecko.com", "kolscan-images.pump.fun", "socialimages.pump.fun", "images.pump.fun"];
@@ -87,6 +88,18 @@ async function recap(req, env, ctx, addr) {
   }
 }
 
+// a wallet's tokens right now, biggest first, and its $Printer (CoinGecko balances, cached 10 minutes)
+async function holdings(env, ctx, addr) {
+  if (!env.COINGECKO_API_KEY) return json({ error: "Holdings are not switched on in this deploy." }, 503);
+  try {
+    const b = await cg(env, ctx, `/onchain/wallets/${addr}/balances?networks=solana`);
+    const list = (b?.data?.attributes?.balances || []).map((x) => ({ address: x.address, symbol: String(x.symbol || "").replace(/^\$+/, ""), name: x.name, amount: Number(x.balance) || 0, usd: Number(x.value_usd) || 0 }));
+    const p = list.find((x) => x.address === PRINTER_MINT);
+    const top = list.filter((x) => x.usd >= 1).sort((a, c) => c.usd - a.usd).slice(0, 8);
+    return new Response(JSON.stringify({ wallet: addr, totalUsd: Number(b?.data?.attributes?.total_value_usd) || list.reduce((s, x) => s + x.usd, 0), count: list.length, printer: p ? p.amount : 0, printerUsd: p ? p.usd : 0, top, checkedAt: new Date().toISOString() }), { headers: { "content-type": "application/json", "cache-control": "public, max-age=120" } });
+  } catch (e) { return json({ error: e.message || "CoinGecko did not answer." }, e.status || 502); }
+}
+
 async function img(u) {
   let src;
   try { src = new URL(u.searchParams.get("u") || ""); } catch { return new Response("bad image", { status: 400 }); }
@@ -115,6 +128,9 @@ export default {
       u.protocol = "https:"; u.host = canon; return Response.redirect(u.href, 308);
     }
     if (FYI_API.test(u.pathname)) return fyiApi(req, u.pathname);
+    if (LIVE_API.test(u.pathname)) return liveApi(u.pathname);
+    const hm = u.pathname.match(/^\/api\/holdings\/([1-9A-HJ-NP-Za-km-z]{32,44})$/);
+    if (hm) return holdings(env, ctx, hm[1]);
     const m = u.pathname.match(/^\/api\/recap\/([1-9A-HJ-NP-Za-km-z]{32,44})$/);
     if (m) return recap(req, env, ctx, m[1]);
     if (u.pathname === "/api/img") return img(u);
