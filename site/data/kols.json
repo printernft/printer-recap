@@ -120,7 +120,7 @@
     },
     {
      "kind": "persona",
-     "big": "slingoor is the whale.",
+     "big": "slingoor is the",
      "stat": "Whale",
      "label": "when you buy, the chart notices.",
      "scene": "whale"
@@ -264,7 +264,7 @@
     },
     {
      "kind": "persona",
-     "big": "decu is the whale.",
+     "big": "decu is the",
      "stat": "Whale",
      "label": "when you buy, the chart notices.",
      "scene": "whale"
@@ -397,7 +397,7 @@
     },
     {
      "kind": "persona",
-     "big": "trunoest is the degen.",
+     "big": "trunoest is the",
      "stat": "Degen",
      "label": "if it launched, you touched it.",
      "scene": "coinrain"
@@ -1000,7 +1000,7 @@
     },
     {
      "kind": "persona",
-     "big": "Wugi is the discoverer.",
+     "big": "Wugi is the",
      "stat": "Discoverer",
      "label": "first in. every time.",
      "scene": "explorer"
@@ -1133,7 +1133,7 @@
     },
     {
      "kind": "persona",
-     "big": "gr3g is the whale.",
+     "big": "gr3g is the",
      "stat": "Whale",
      "label": "when you buy, the chart notices.",
      "scene": "whale"
@@ -1423,7 +1423,7 @@
     },
     {
      "kind": "persona",
-     "big": "Hermes is the fisherman.",
+     "big": "Hermes is the",
      "stat": "Fisherman",
      "label": "you wait. and wait. the bag will bite back.",
      "scene": "fishing"
@@ -1620,7 +1620,7 @@
     },
     {
      "kind": "persona",
-     "big": "Mitch is the fisherman.",
+     "big": "Mitch is the",
      "stat": "Fisherman",
      "label": "you wait. and wait. the bag will bite back.",
      "scene": "fishing"
@@ -1764,7 +1764,7 @@
     },
     {
      "kind": "persona",
-     "big": "LJC is the whale.",
+     "big": "LJC is the",
      "stat": "Whale",
      "label": "when you buy, the chart notices.",
      "scene": "whale"
@@ -1925,7 +1925,7 @@
     },
     {
      "kind": "persona",
-     "big": "ban is the degen.",
+     "big": "ban is the",
      "stat": "Degen",
      "label": "if it launched, you touched it.",
      "scene": "coinrain"
@@ -2524,7 +2524,7 @@
     },
     {
      "kind": "persona",
-     "big": "Sheep is the fisherman.",
+     "big": "Sheep is the",
      "stat": "Fisherman",
      "label": "you wait. and wait. the bag will bite back.",
      "scene": "fishing"
@@ -2662,7 +2662,7 @@
     },
     {
      "kind": "persona",
-     "big": "Schoen is the fisherman.",
+     "big": "Schoen is the",
      "stat": "Fisherman",
      "label": "you wait. and wait. the bag will bite back.",
      "scene": "fishing"
@@ -2806,7 +2806,7 @@
     },
     {
      "kind": "persona",
-     "big": "Megga is the speedrunner.",
+     "big": "Megga is the",
      "stat": "Speedrunner",
      "label": "in, out, gone. Lil Printer can't keep up.",
      "scene": "breathless"
@@ -2988,7 +2988,7 @@
     },
     {
      "kind": "persona",
-     "big": "Prop is the degen.",
+     "big": "Prop is the",
      "stat": "Degen",
      "label": "if it launched, you touched it.",
      "scene": "coinrain"
@@ -3132,7 +3132,7 @@
     },
     {
      "kind": "persona",
-     "big": "West is the whale.",
+     "big": "West is the",
      "stat": "Whale",
      "label": "when you buy, the chart notices.",
      "scene": "whale"
@@ -3276,7 +3276,7 @@
     },
     {
      "kind": "persona",
-     "big": "Limfork.eth is the degen.",
+     "big": "Limfork.eth is the",
      "stat": "Degen",
      "label": "if it launched, you touched it.",
      "scene": "coinrain"
@@ -3419,7 +3419,7 @@
     },
     {
      "kind": "persona",
-     "big": "xander is the fisherman.",
+     "big": "xander is the",
      "stat": "Fisherman",
      "label": "you wait. and wait. the bag will bite back.",
      "scene": "fishing"
@@ -3562,7 +3562,7 @@
     },
     {
      "kind": "persona",
-     "big": "Emmyk is the speedrunner.",
+     "big": "Emmyk is the",
      "stat": "Speedrunner",
      "label": "in, out, gone. Lil Printer can't keep up.",
      "scene": "breathless"
@@ -4312,7 +4312,7 @@
     },
     {
      "kind": "persona",
-     "big": "Shawty is the speedrunner.",
+     "big": "Shawty is the",
      "stat": "Speedrunner",
      "label": "in, out, gone. Lil Printer can't keep up.",
      "scene": "breathless"
@@ -4455,7 +4455,7 @@
     },
     {
      "kind": "persona",
-     "big": "Cupsey is the speedrunner.",
+     "big": "Cupsey is the",
      "stat": "Speedrunner",
      "label": "in, out, gone. Lil Printer can't keep up.",
      "scene": "breathless"
@@ -4579,7 +4579,7 @@
     },
     {
      "kind": "persona",
-     "big": "Ansem is the builder.",
+     "big": "Ansem is the",
      "stat": "Builder",
      "label": "one block at a time. brrr.",
      "scene": "builder"
@@ -4686,7 +4686,7 @@
     },
     {
      "kind": "persona",
-     "big": "Cented is the whale.",
+     "big": "Cented is the",
      "stat": "Whale",
      "label": "when you buy, the chart notices.",
      "scene": "whale"
@@ -4834,7 +4834,7 @@
     },
     {
      "kind": "persona",
-     "big": "Gake is the fisherman.",
+     "big": "Gake is the",
      "stat": "Fisherman",
      "label": "you wait. and wait. the bag will bite back.",
      "scene": "fishing"
@@ -5073,7 +5073,7 @@
     },
     {
      "kind": "persona",
-     "big": "Casino is the whale.",
+     "big": "Casino is the",
      "stat": "Whale",
      "label": "when you buy, the chart notices.",
      "scene": "whale"
@@ -5213,7 +5213,7 @@
     },
     {
      "kind": "persona",
-     "big": "orangie is the degen.",
+     "big": "orangie is the",
      "stat": "Degen",
      "label": "if it launched, you touched it.",
      "scene": "coinrain"
@@ -5354,7 +5354,7 @@
     },
     {
      "kind": "persona",
-     "big": "Frank is the whale.",
+     "big": "Frank is the",
      "stat": "Whale",
      "label": "when you buy, the chart notices.",
      "scene": "whale"
@@ -5493,7 +5493,7 @@
     },
     {
      "kind": "persona",
-     "big": "Murad is the fisherman.",
+     "big": "Murad is the",
      "stat": "Fisherman",
      "label": "you wait. and wait. the bag will bite back.",
      "scene": "fishing"
@@ -5687,7 +5687,7 @@
     },
     {
      "kind": "persona",
-     "big": "PoorGoat is the fisherman.",
+     "big": "PoorGoat is the",
      "stat": "Fisherman",
      "label": "you wait. and wait. the bag will bite back.",
      "scene": "fishing"
@@ -5831,7 +5831,7 @@
     },
     {
      "kind": "persona",
-     "big": "_logjam is the fisherman.",
+     "big": "_logjam is the",
      "stat": "Fisherman",
      "label": "you wait. and wait. the bag will bite back.",
      "scene": "fishing"
@@ -6059,7 +6059,7 @@
     },
     {
      "kind": "persona",
-     "big": "Cooker is the whale.",
+     "big": "Cooker is the",
      "stat": "Whale",
      "label": "when you buy, the chart notices.",
      "scene": "whale"
@@ -6203,7 +6203,7 @@
     },
     {
      "kind": "persona",
-     "big": "Dior is the fisherman.",
+     "big": "Dior is the",
      "stat": "Fisherman",
      "label": "you wait. and wait. the bag will bite back.",
      "scene": "fishing"
@@ -6438,7 +6438,7 @@
     },
     {
      "kind": "persona",
-     "big": "Chairman ² is the whale.",
+     "big": "Chairman ² is the",
      "stat": "Whale",
      "label": "when you buy, the chart notices.",
      "scene": "whale"
@@ -6621,7 +6621,7 @@
     },
     {
      "kind": "persona",
-     "big": "Collectible is the fisherman.",
+     "big": "Collectible is the",
      "stat": "Fisherman",
      "label": "you wait. and wait. the bag will bite back.",
      "scene": "fishing"
@@ -6818,7 +6818,7 @@
     },
     {
      "kind": "persona",
-     "big": "HarryPaulDavies is the fisherman.",
+     "big": "HarryPaulDavies is the",
      "stat": "Fisherman",
      "label": "you wait. and wait. the bag will bite back.",
      "scene": "fishing"
@@ -7014,7 +7014,7 @@
     },
     {
      "kind": "persona",
-     "big": "Aurelius is the fisherman.",
+     "big": "Aurelius is the",
      "stat": "Fisherman",
      "label": "you wait. and wait. the bag will bite back.",
      "scene": "fishing"
@@ -7152,7 +7152,7 @@
     },
     {
      "kind": "persona",
-     "big": "Daumen is the fisherman.",
+     "big": "Daumen is the",
      "stat": "Fisherman",
      "label": "you wait. and wait. the bag will bite back.",
      "scene": "fishing"
@@ -7296,7 +7296,7 @@
     },
     {
      "kind": "persona",
-     "big": "thedetective is the fisherman.",
+     "big": "thedetective is the",
      "stat": "Fisherman",
      "label": "you wait. and wait. the bag will bite back.",
      "scene": "fishing"
@@ -7440,7 +7440,7 @@
     },
     {
      "kind": "persona",
-     "big": "S is the whale.",
+     "big": "S is the",
      "stat": "Whale",
      "label": "when you buy, the chart notices.",
      "scene": "whale"
@@ -7779,7 +7779,7 @@
     },
     {
      "kind": "persona",
-     "big": "SoloFNF is the fisherman.",
+     "big": "SoloFNF is the",
      "stat": "Fisherman",
      "label": "you wait. and wait. the bag will bite back.",
      "scene": "fishing"
@@ -7923,7 +7923,7 @@
     },
     {
      "kind": "persona",
-     "big": "Anglio is the discoverer.",
+     "big": "Anglio is the",
      "stat": "Discoverer",
      "label": "first in. every time.",
      "scene": "explorer"
@@ -8120,7 +8120,7 @@
     },
     {
      "kind": "persona",
-     "big": "Iced is the fisherman.",
+     "big": "Iced is the",
      "stat": "Fisherman",
      "label": "you wait. and wait. the bag will bite back.",
      "scene": "fishing"
@@ -8310,7 +8310,7 @@
     },
     {
      "kind": "persona",
-     "big": "J777Crypto is the fisherman.",
+     "big": "J777Crypto is the",
      "stat": "Fisherman",
      "label": "you wait. and wait. the bag will bite back.",
      "scene": "fishing"
@@ -8440,7 +8440,7 @@
     },
     {
      "kind": "persona",
-     "big": "OGAntD is the whale.",
+     "big": "OGAntD is the",
      "stat": "Whale",
      "label": "when you buy, the chart notices.",
      "scene": "whale"
@@ -8677,7 +8677,7 @@
     },
     {
      "kind": "persona",
-     "big": "Badabeep is the fisherman.",
+     "big": "Badabeep is the",
      "stat": "Fisherman",
      "label": "you wait. and wait. the bag will bite back.",
      "scene": "fishing"
@@ -8815,7 +8815,7 @@
     },
     {
      "kind": "persona",
-     "big": "Armoski is the speedrunner.",
+     "big": "Armoski is the",
      "stat": "Speedrunner",
      "label": "in, out, gone. Lil Printer can't keep up.",
      "scene": "breathless"
@@ -9020,7 +9020,7 @@
     },
     {
      "kind": "persona",
-     "big": "Yenni is the speedrunner.",
+     "big": "Yenni is the",
      "stat": "Speedrunner",
      "label": "in, out, gone. Lil Printer can't keep up.",
      "scene": "breathless"
@@ -9295,7 +9295,7 @@
     },
     {
      "kind": "persona",
-     "big": "HopiumPapiChulo is the fisherman.",
+     "big": "HopiumPapiChulo is the",
      "stat": "Fisherman",
      "label": "you wait. and wait. the bag will bite back.",
      "scene": "fishing"
@@ -9544,7 +9544,7 @@
     },
     {
      "kind": "persona",
-     "big": "Orange is the degen.",
+     "big": "Orange is the",
      "stat": "Degen",
      "label": "if it launched, you touched it.",
      "scene": "coinrain"
@@ -9687,7 +9687,7 @@
     },
     {
      "kind": "persona",
-     "big": "0xEthan is the speedrunner.",
+     "big": "0xEthan is the",
      "stat": "Speedrunner",
      "label": "in, out, gone. Lil Printer can't keep up.",
      "scene": "breathless"
@@ -9884,7 +9884,7 @@
     },
     {
      "kind": "persona",
-     "big": "Hash is the degen.",
+     "big": "Hash is the",
      "stat": "Degen",
      "label": "if it launched, you touched it.",
      "scene": "coinrain"
@@ -10028,7 +10028,7 @@
     },
     {
      "kind": "persona",
-     "big": "vein is the fisherman.",
+     "big": "vein is the",
      "stat": "Fisherman",
      "label": "you wait. and wait. the bag will bite back.",
      "scene": "fishing"
@@ -10172,7 +10172,7 @@
     },
     {
      "kind": "persona",
-     "big": "Idontpaytaxes is the degen.",
+     "big": "Idontpaytaxes is the",
      "stat": "Degen",
      "label": "if it launched, you touched it.",
      "scene": "coinrain"
@@ -10369,7 +10369,7 @@
     },
     {
      "kind": "persona",
-     "big": "undercoverwhale is the fisherman.",
+     "big": "undercoverwhale is the",
      "stat": "Fisherman",
      "label": "you wait. and wait. the bag will bite back.",
      "scene": "fishing"
@@ -10513,7 +10513,7 @@
     },
     {
      "kind": "persona",
-     "big": "Killua is the discoverer.",
+     "big": "Killua is the",
      "stat": "Discoverer",
      "label": "first in. every time.",
      "scene": "explorer"
@@ -10657,7 +10657,7 @@
     },
     {
      "kind": "persona",
-     "big": "badattrading is the fisherman.",
+     "big": "badattrading is the",
      "stat": "Fisherman",
      "label": "you wait. and wait. the bag will bite back.",
      "scene": "fishing"
@@ -10801,7 +10801,7 @@
     },
     {
      "kind": "persona",
-     "big": "Trenchman is the fisherman.",
+     "big": "Trenchman is the",
      "stat": "Fisherman",
      "label": "you wait. and wait. the bag will bite back.",
      "scene": "fishing"
@@ -10945,7 +10945,7 @@
     },
     {
      "kind": "persona",
-     "big": "The Doc is the whale.",
+     "big": "The Doc is the",
      "stat": "Whale",
      "label": "when you buy, the chart notices.",
      "scene": "whale"
@@ -11088,7 +11088,7 @@
     },
     {
      "kind": "persona",
-     "big": "Marcell is the fisherman.",
+     "big": "Marcell is the",
      "stat": "Fisherman",
      "label": "you wait. and wait. the bag will bite back.",
      "scene": "fishing"
@@ -11217,7 +11217,7 @@
     },
     {
      "kind": "persona",
-     "big": "big bags bobby is the fisherman.",
+     "big": "big bags bobby is the",
      "stat": "Fisherman",
      "label": "you wait. and wait. the bag will bite back.",
      "scene": "fishing"
@@ -11349,7 +11349,7 @@
     },
     {
      "kind": "persona",
-     "big": "narc is the fisherman.",
+     "big": "narc is the",
      "stat": "Fisherman",
      "label": "you wait. and wait. the bag will bite back.",
      "scene": "fishing"
@@ -11524,7 +11524,7 @@
     },
     {
      "kind": "persona",
-     "big": "Latuche is the whale.",
+     "big": "Latuche is the",
      "stat": "Whale",
      "label": "when you buy, the chart notices.",
      "scene": "whale"
@@ -11667,7 +11667,7 @@
     },
     {
      "kind": "persona",
-     "big": "SossaDotKek is the degen.",
+     "big": "SossaDotKek is the",
      "stat": "Degen",
      "label": "if it launched, you touched it.",
      "scene": "coinrain"
@@ -11801,7 +11801,7 @@
     },
     {
      "kind": "persona",
-     "big": "Solstice is the fisherman.",
+     "big": "Solstice is the",
      "stat": "Fisherman",
      "label": "you wait. and wait. the bag will bite back.",
      "scene": "fishing"
@@ -11939,7 +11939,7 @@
     },
     {
      "kind": "persona",
-     "big": "Ethan Prosper is the speedrunner.",
+     "big": "Ethan Prosper is the",
      "stat": "Speedrunner",
      "label": "in, out, gone. Lil Printer can't keep up.",
      "scene": "breathless"
@@ -12076,7 +12076,7 @@
     },
     {
      "kind": "persona",
-     "big": "CoCo is the speedrunner.",
+     "big": "CoCo is the",
      "stat": "Speedrunner",
      "label": "in, out, gone. Lil Printer can't keep up.",
      "scene": "breathless"
@@ -12275,7 +12275,7 @@
     },
     {
      "kind": "persona",
-     "big": "Nyhrox is the whale.",
+     "big": "Nyhrox is the",
      "stat": "Whale",
      "label": "when you buy, the chart notices.",
      "scene": "whale"
@@ -12543,7 +12543,7 @@
     },
     {
      "kind": "persona",
-     "big": "Crypto_Keys is the fisherman.",
+     "big": "Crypto_Keys is the",
      "stat": "Fisherman",
      "label": "you wait. and wait. the bag will bite back.",
      "scene": "fishing"
@@ -12691,7 +12691,7 @@
     },
     {
      "kind": "persona",
-     "big": "hugo is the fisherman.",
+     "big": "hugo is the",
      "stat": "Fisherman",
      "label": "you wait. and wait. the bag will bite back.",
      "scene": "fishing"
@@ -12839,7 +12839,7 @@
     },
     {
      "kind": "persona",
-     "big": "I̶l̷y̶ is the fisherman.",
+     "big": "I̶l̷y̶ is the",
      "stat": "Fisherman",
      "label": "you wait. and wait. the bag will bite back.",
      "scene": "fishing"
@@ -13029,7 +13029,7 @@
     },
     {
      "kind": "persona",
-     "big": "AestheticGoat is the speedrunner.",
+     "big": "AestheticGoat is the",
      "stat": "Speedrunner",
      "label": "in, out, gone. Lil Printer can't keep up.",
      "scene": "breathless"
@@ -13172,7 +13172,7 @@
     },
     {
      "kind": "persona",
-     "big": "gar0u is the fisherman.",
+     "big": "gar0u is the",
      "stat": "Fisherman",
      "label": "you wait. and wait. the bag will bite back.",
      "scene": "fishing"
@@ -13317,7 +13317,7 @@
     },
     {
      "kind": "persona",
-     "big": "hexiecs is the fisherman.",
+     "big": "hexiecs is the",
      "stat": "Fisherman",
      "label": "you wait. and wait. the bag will bite back.",
      "scene": "fishing"
@@ -13580,7 +13580,7 @@
     },
     {
      "kind": "persona",
-     "big": "Smokez is the fisherman.",
+     "big": "Smokez is the",
      "stat": "Fisherman",
      "label": "you wait. and wait. the bag will bite back.",
      "scene": "fishing"
@@ -13755,7 +13755,7 @@
     },
     {
      "kind": "persona",
-     "big": "TylerD is the fisherman.",
+     "big": "TylerD is the",
      "stat": "Fisherman",
      "label": "you wait. and wait. the bag will bite back.",
      "scene": "fishing"
@@ -13938,7 +13938,7 @@
     },
     {
      "kind": "persona",
-     "big": "mirage is the diamond.",
+     "big": "mirage is the",
      "stat": "Diamond",
      "label": "selling is not in your vocabulary.",
      "scene": "diamond"
@@ -14076,7 +14076,7 @@
     },
     {
      "kind": "persona",
-     "big": "jason is the whale.",
+     "big": "jason is the",
      "stat": "Whale",
      "label": "when you buy, the chart notices.",
      "scene": "whale"
@@ -14220,7 +14220,7 @@
     },
     {
      "kind": "persona",
-     "big": "nothingandwin is the fisherman.",
+     "big": "nothingandwin is the",
      "stat": "Fisherman",
      "label": "you wait. and wait. the bag will bite back.",
      "scene": "fishing"
@@ -14364,7 +14364,7 @@
     },
     {
      "kind": "persona",
-     "big": "Zinc is the fisherman.",
+     "big": "Zinc is the",
      "stat": "Fisherman",
      "label": "you wait. and wait. the bag will bite back.",
      "scene": "fishing"
@@ -14506,7 +14506,7 @@
     },
     {
      "kind": "persona",
-     "big": "Thokani is the fisherman.",
+     "big": "Thokani is the",
      "stat": "Fisherman",
      "label": "you wait. and wait. the bag will bite back.",
      "scene": "fishing"
@@ -14700,7 +14700,7 @@
     },
     {
      "kind": "persona",
-     "big": "xet is the fisherman.",
+     "big": "xet is the",
      "stat": "Fisherman",
      "label": "you wait. and wait. the bag will bite back.",
      "scene": "fishing"
@@ -14838,7 +14838,7 @@
     },
     {
      "kind": "persona",
-     "big": "lunarfang is the whale.",
+     "big": "lunarfang is the",
      "stat": "Whale",
      "label": "when you buy, the chart notices.",
      "scene": "whale"
@@ -14973,7 +14973,7 @@
     },
     {
      "kind": "persona",
-     "big": "Lynk is the degen.",
+     "big": "Lynk is the",
      "stat": "Degen",
      "label": "if it launched, you touched it.",
      "scene": "coinrain"
@@ -15105,7 +15105,7 @@
     },
     {
      "kind": "persona",
-     "big": "buddhaaaaa is the speedrunner.",
+     "big": "buddhaaaaa is the",
      "stat": "Speedrunner",
      "label": "in, out, gone. Lil Printer can't keep up.",
      "scene": "breathless"
@@ -15239,7 +15239,7 @@
     },
     {
      "kind": "persona",
-     "big": "WheresLodo is the speedrunner.",
+     "big": "WheresLodo is the",
      "stat": "Speedrunner",
      "label": "in, out, gone. Lil Printer can't keep up.",
      "scene": "breathless"
@@ -15377,7 +15377,7 @@
     },
     {
      "kind": "persona",
-     "big": "Goyim is the fisherman.",
+     "big": "Goyim is the",
      "stat": "Fisherman",
      "label": "you wait. and wait. the bag will bite back.",
      "scene": "fishing"
@@ -15560,7 +15560,7 @@
     },
     {
      "kind": "persona",
-     "big": "midtermdevv is the fisherman.",
+     "big": "midtermdevv is the",
      "stat": "Fisherman",
      "label": "you wait. and wait. the bag will bite back.",
      "scene": "fishing"
@@ -16026,7 +16026,7 @@
     },
     {
      "kind": "persona",
-     "big": "venom is the fisherman.",
+     "big": "venom is the",
      "stat": "Fisherman",
      "label": "you wait. and wait. the bag will bite back.",
      "scene": "fishing"
@@ -16189,7 +16189,7 @@
     },
     {
      "kind": "persona",
-     "big": "Jeets is the fisherman.",
+     "big": "Jeets is the",
      "stat": "Fisherman",
      "label": "you wait. and wait. the bag will bite back.",
      "scene": "fishing"
@@ -16333,7 +16333,7 @@
     },
     {
      "kind": "persona",
-     "big": "cousin is the fisherman.",
+     "big": "cousin is the",
      "stat": "Fisherman",
      "label": "you wait. and wait. the bag will bite back.",
      "scene": "fishing"
@@ -16524,7 +16524,7 @@
     },
     {
      "kind": "persona",
-     "big": "moneyman1104 is the fisherman.",
+     "big": "moneyman1104 is the",
      "stat": "Fisherman",
      "label": "you wait. and wait. the bag will bite back.",
      "scene": "fishing"
@@ -16715,7 +16715,7 @@
     },
     {
      "kind": "persona",
-     "big": "Sailoroffortune is the degen.",
+     "big": "Sailoroffortune is the",
      "stat": "Degen",
      "label": "if it launched, you touched it.",
      "scene": "coinrain"
@@ -16898,7 +16898,7 @@
     },
     {
      "kind": "persona",
-     "big": "pablo is the fisherman.",
+     "big": "pablo is the",
      "stat": "Fisherman",
      "label": "you wait. and wait. the bag will bite back.",
      "scene": "fishing"
@@ -17144,7 +17144,7 @@
     },
     {
      "kind": "persona",
-     "big": "sadcrissy is the fisherman.",
+     "big": "sadcrissy is the",
      "stat": "Fisherman",
      "label": "you wait. and wait. the bag will bite back.",
      "scene": "fishing"
@@ -17317,7 +17317,7 @@
     },
     {
      "kind": "persona",
-     "big": "cefuli is the degen.",
+     "big": "cefuli is the",
      "stat": "Degen",
      "label": "if it launched, you touched it.",
      "scene": "coinrain"
@@ -17455,7 +17455,7 @@
     },
     {
      "kind": "persona",
-     "big": "lbexplorer is the fisherman.",
+     "big": "lbexplorer is the",
      "stat": "Fisherman",
      "label": "you wait. and wait. the bag will bite back.",
      "scene": "fishing"
@@ -17603,7 +17603,7 @@
     },
     {
      "kind": "persona",
-     "big": "xHeme is the fisherman.",
+     "big": "xHeme is the",
      "stat": "Fisherman",
      "label": "you wait. and wait. the bag will bite back.",
      "scene": "fishing"
@@ -17741,7 +17741,7 @@
     },
     {
      "kind": "persona",
-     "big": "Uniswapvillain is the fisherman.",
+     "big": "Uniswapvillain is the",
      "stat": "Fisherman",
      "label": "you wait. and wait. the bag will bite back.",
      "scene": "fishing"
@@ -17885,7 +17885,7 @@
     },
     {
      "kind": "persona",
-     "big": "Megz 🦉 is the speedrunner.",
+     "big": "Megz 🦉 is the",
      "stat": "Speedrunner",
      "label": "in, out, gone. Lil Printer can't keep up.",
      "scene": "breathless"
@@ -18029,7 +18029,7 @@
     },
     {
      "kind": "persona",
-     "big": "Domy is the degen.",
+     "big": "Domy is the",
      "stat": "Degen",
      "label": "if it launched, you touched it.",
      "scene": "coinrain"
@@ -18169,7 +18169,7 @@
     },
     {
      "kind": "persona",
-     "big": "realgainzy is the discoverer.",
+     "big": "realgainzy is the",
      "stat": "Discoverer",
      "label": "first in. every time.",
      "scene": "explorer"
@@ -18314,7 +18314,7 @@
     },
     {
      "kind": "persona",
-     "big": "asta is the fisherman.",
+     "big": "asta is the",
      "stat": "Fisherman",
      "label": "you wait. and wait. the bag will bite back.",
      "scene": "fishing"
@@ -18598,7 +18598,7 @@
     },
     {
      "kind": "persona",
-     "big": "Doji is the whale.",
+     "big": "Doji is the",
      "stat": "Whale",
      "label": "when you buy, the chart notices.",
      "scene": "whale"
@@ -18734,7 +18734,7 @@
     },
     {
      "kind": "persona",
-     "big": "trenchdigger is the speedrunner.",
+     "big": "trenchdigger is the",
      "stat": "Speedrunner",
      "label": "in, out, gone. Lil Printer can't keep up.",
      "scene": "breathless"
@@ -18866,7 +18866,7 @@
     },
     {
      "kind": "persona",
-     "big": "Dani is the fisherman.",
+     "big": "Dani is the",
      "stat": "Fisherman",
      "label": "you wait. and wait. the bag will bite back.",
      "scene": "fishing"
@@ -19035,7 +19035,7 @@
     },
     {
      "kind": "persona",
-     "big": "octosea is the fisherman.",
+     "big": "octosea is the",
      "stat": "Fisherman",
      "label": "you wait. and wait. the bag will bite back.",
      "scene": "fishing"
@@ -19173,7 +19173,7 @@
     },
     {
      "kind": "persona",
-     "big": "JB is the fisherman.",
+     "big": "JB is the",
      "stat": "Fisherman",
      "label": "you wait. and wait. the bag will bite back.",
      "scene": "fishing"
@@ -19320,7 +19320,7 @@
     },
     {
      "kind": "persona",
-     "big": "panic is the fisherman.",
+     "big": "panic is the",
      "stat": "Fisherman",
      "label": "you wait. and wait. the bag will bite back.",
      "scene": "fishing"
@@ -19488,7 +19488,7 @@
     },
     {
      "kind": "persona",
-     "big": "Dawnnite is the fisherman.",
+     "big": "Dawnnite is the",
      "stat": "Fisherman",
      "label": "you wait. and wait. the bag will bite back.",
      "scene": "fishing"
@@ -19636,7 +19636,7 @@
     },
     {
      "kind": "persona",
-     "big": "BLESSEDJINGTAO is the fisherman.",
+     "big": "BLESSEDJINGTAO is the",
      "stat": "Fisherman",
      "label": "you wait. and wait. the bag will bite back.",
      "scene": "fishing"
@@ -19780,7 +19780,7 @@
     },
     {
      "kind": "persona",
-     "big": "iceman is the fisherman.",
+     "big": "iceman is the",
      "stat": "Fisherman",
      "label": "you wait. and wait. the bag will bite back.",
      "scene": "fishing"
@@ -19924,7 +19924,7 @@
     },
     {
      "kind": "persona",
-     "big": "Johnson is the fisherman.",
+     "big": "Johnson is the",
      "stat": "Fisherman",
      "label": "you wait. and wait. the bag will bite back.",
      "scene": "fishing"
@@ -20068,7 +20068,7 @@
     },
     {
      "kind": "persona",
-     "big": "swayzeeee is the fisherman.",
+     "big": "swayzeeee is the",
      "stat": "Fisherman",
      "label": "you wait. and wait. the bag will bite back.",
      "scene": "fishing"
@@ -20244,7 +20244,7 @@
     },
     {
      "kind": "persona",
-     "big": "Matt is the degen.",
+     "big": "Matt is the",
      "stat": "Degen",
      "label": "if it launched, you touched it.",
      "scene": "coinrain"
@@ -20423,7 +20423,7 @@
     },
     {
      "kind": "persona",
-     "big": "y22 is the whale.",
+     "big": "y22 is the",
      "stat": "Whale",
      "label": "when you buy, the chart notices.",
      "scene": "whale"
@@ -20659,7 +20659,7 @@
     },
     {
      "kind": "persona",
-     "big": "theS0URCE is the speedrunner.",
+     "big": "theS0URCE is the",
      "stat": "Speedrunner",
      "label": "in, out, gone. Lil Printer can't keep up.",
      "scene": "breathless"
@@ -20802,7 +20802,7 @@
     },
     {
      "kind": "persona",
-     "big": "retardedgains is the fisherman.",
+     "big": "retardedgains is the",
      "stat": "Fisherman",
      "label": "you wait. and wait. the bag will bite back.",
      "scene": "fishing"
@@ -21017,7 +21017,7 @@
     },
     {
      "kind": "persona",
-     "big": "oldmarlin26724 is the diamond.",
+     "big": "oldmarlin26724 is the",
      "stat": "Diamond",
      "label": "selling is not in your vocabulary.",
      "scene": "diamond"
@@ -21161,7 +21161,7 @@
     },
     {
      "kind": "persona",
-     "big": "peacefuldestroy is the speedrunner.",
+     "big": "peacefuldestroy is the",
      "stat": "Speedrunner",
      "label": "in, out, gone. Lil Printer can't keep up.",
      "scene": "breathless"
@@ -21330,7 +21330,7 @@
     },
     {
      "kind": "persona",
-     "big": "fibs is the fisherman.",
+     "big": "fibs is the",
      "stat": "Fisherman",
      "label": "you wait. and wait. the bag will bite back.",
      "scene": "fishing"
@@ -22632,7 +22632,7 @@
     },
     {
      "kind": "persona",
-     "big": "Gladey is the speedrunner.",
+     "big": "Gladey is the",
      "stat": "Speedrunner",
      "label": "in, out, gone. Lil Printer can't keep up.",
      "scene": "breathless"
@@ -22833,7 +22833,7 @@
     },
     {
      "kind": "persona",
-     "big": "Contra is the fisherman.",
+     "big": "Contra is the",
      "stat": "Fisherman",
      "label": "you wait. and wait. the bag will bite back.",
      "scene": "fishing"
@@ -22981,7 +22981,7 @@
     },
     {
      "kind": "persona",
-     "big": "Sebastian is the whale.",
+     "big": "Sebastian is the",
      "stat": "Whale",
      "label": "when you buy, the chart notices.",
      "scene": "whale"
@@ -23167,7 +23167,7 @@
     },
     {
      "kind": "persona",
-     "big": "dxrnelljcl is the fisherman.",
+     "big": "dxrnelljcl is the",
      "stat": "Fisherman",
      "label": "you wait. and wait. the bag will bite back.",
      "scene": "fishing"
@@ -23305,7 +23305,7 @@
     },
     {
      "kind": "persona",
-     "big": "Meechie is the fisherman.",
+     "big": "Meechie is the",
      "stat": "Fisherman",
      "label": "you wait. and wait. the bag will bite back.",
      "scene": "fishing"
@@ -23442,7 +23442,7 @@
     },
     {
      "kind": "persona",
-     "big": "appie is the speedrunner.",
+     "big": "appie is the",
      "stat": "Speedrunner",
      "label": "in, out, gone. Lil Printer can't keep up.",
      "scene": "breathless"
@@ -23823,7 +23823,7 @@
     },
     {
      "kind": "persona",
-     "big": "sully is the fisherman.",
+     "big": "sully is the",
      "stat": "Fisherman",
      "label": "you wait. and wait. the bag will bite back.",
      "scene": "fishing"
@@ -23975,7 +23975,7 @@
     },
     {
      "kind": "persona",
-     "big": "CORLEONE888 is the fisherman.",
+     "big": "CORLEONE888 is the",
      "stat": "Fisherman",
      "label": "you wait. and wait. the bag will bite back.",
      "scene": "fishing"
@@ -24503,7 +24503,7 @@
     },
     {
      "kind": "persona",
-     "big": "degen_lotus is the speedrunner.",
+     "big": "degen_lotus is the",
      "stat": "Speedrunner",
      "label": "in, out, gone. Lil Printer can't keep up.",
      "scene": "breathless"
@@ -24625,7 +24625,7 @@
     },
     {
      "kind": "persona",
-     "big": "Henry is the speedrunner.",
+     "big": "Henry is the",
      "stat": "Speedrunner",
      "label": "in, out, gone. Lil Printer can't keep up.",
      "scene": "breathless"
@@ -24760,7 +24760,7 @@
     },
     {
      "kind": "persona",
-     "big": "Spuno is the whale.",
+     "big": "Spuno is the",
      "stat": "Whale",
      "label": "when you buy, the chart notices.",
      "scene": "whale"
@@ -24908,7 +24908,7 @@
     },
     {
      "kind": "persona",
-     "big": "farokh is the fisherman.",
+     "big": "farokh is the",
      "stat": "Fisherman",
      "label": "you wait. and wait. the bag will bite back.",
      "scene": "fishing"
@@ -25051,7 +25051,7 @@
     },
     {
      "kind": "persona",
-     "big": "rookiexbt is the fisherman.",
+     "big": "rookiexbt is the",
      "stat": "Fisherman",
      "label": "you wait. and wait. the bag will bite back.",
      "scene": "fishing"
@@ -25199,7 +25199,7 @@
     },
     {
      "kind": "persona",
-     "big": "Thepennyflippe is the fisherman.",
+     "big": "Thepennyflippe is the",
      "stat": "Fisherman",
      "label": "you wait. and wait. the bag will bite back.",
      "scene": "fishing"
@@ -25330,7 +25330,7 @@
     },
     {
      "kind": "persona",
-     "big": "pyro is the fisherman.",
+     "big": "pyro is the",
      "stat": "Fisherman",
      "label": "you wait. and wait. the bag will bite back.",
      "scene": "fishing"
@@ -25509,7 +25509,7 @@
     },
     {
      "kind": "persona",
-     "big": "crypticd22 is the fisherman.",
+     "big": "crypticd22 is the",
      "stat": "Fisherman",
      "label": "you wait. and wait. the bag will bite back.",
      "scene": "fishing"
@@ -25686,7 +25686,7 @@
     },
     {
      "kind": "persona",
-     "big": "DJ_trader is the fisherman.",
+     "big": "DJ_trader is the",
      "stat": "Fisherman",
      "label": "you wait. and wait. the bag will bite back.",
      "scene": "fishing"
@@ -25866,7 +25866,7 @@
     },
     {
      "kind": "persona",
-     "big": "Lafof is the degen.",
+     "big": "Lafof is the",
      "stat": "Degen",
      "label": "if it launched, you touched it.",
      "scene": "coinrain"
@@ -26010,7 +26010,7 @@
     },
     {
      "kind": "persona",
-     "big": "Ashtoshii is the degen.",
+     "big": "Ashtoshii is the",
      "stat": "Degen",
      "label": "if it launched, you touched it.",
      "scene": "coinrain"
@@ -26158,7 +26158,7 @@
     },
     {
      "kind": "persona",
-     "big": "Dimi is the fisherman.",
+     "big": "Dimi is the",
      "stat": "Fisherman",
      "label": "you wait. and wait. the bag will bite back.",
      "scene": "fishing"
@@ -26306,7 +26306,7 @@
     },
     {
      "kind": "persona",
-     "big": "Otta is the degen.",
+     "big": "Otta is the",
      "stat": "Degen",
      "label": "if it launched, you touched it.",
      "scene": "coinrain"
@@ -26450,7 +26450,7 @@
     },
     {
      "kind": "persona",
-     "big": "Robo is the discoverer.",
+     "big": "Robo is the",
      "stat": "Discoverer",
      "label": "first in. every time.",
      "scene": "explorer"
@@ -26594,7 +26594,7 @@
     },
     {
      "kind": "persona",
-     "big": "ram is the degen.",
+     "big": "ram is the",
      "stat": "Degen",
      "label": "if it launched, you touched it.",
      "scene": "coinrain"
@@ -26789,7 +26789,7 @@
     },
     {
      "kind": "persona",
-     "big": "shadow is the fisherman.",
+     "big": "shadow is the",
      "stat": "Fisherman",
      "label": "you wait. and wait. the bag will bite back.",
      "scene": "fishing"
@@ -27098,7 +27098,7 @@
     },
     {
      "kind": "persona",
-     "big": "TIL is the whale.",
+     "big": "TIL is the",
      "stat": "Whale",
      "label": "when you buy, the chart notices.",
      "scene": "whale"
@@ -27242,7 +27242,7 @@
     },
     {
      "kind": "persona",
-     "big": "atom is the fisherman.",
+     "big": "atom is the",
      "stat": "Fisherman",
      "label": "you wait. and wait. the bag will bite back.",
      "scene": "fishing"
@@ -27491,7 +27491,7 @@
     },
     {
      "kind": "persona",
-     "big": "Art is the speedrunner.",
+     "big": "Art is the",
      "stat": "Speedrunner",
      "label": "in, out, gone. Lil Printer can't keep up.",
      "scene": "breathless"
@@ -27639,7 +27639,7 @@
     },
     {
      "kind": "persona",
-     "big": "foreskin is the fisherman.",
+     "big": "foreskin is the",
      "stat": "Fisherman",
      "label": "you wait. and wait. the bag will bite back.",
      "scene": "fishing"
@@ -27784,7 +27784,7 @@
     },
     {
      "kind": "persona",
-     "big": "Brox is the whale.",
+     "big": "Brox is the",
      "stat": "Whale",
      "label": "when you buy, the chart notices.",
      "scene": "whale"
@@ -27928,7 +27928,7 @@
     },
     {
      "kind": "persona",
-     "big": "J Spizzle is the degen.",
+     "big": "J Spizzle is the",
      "stat": "Degen",
      "label": "if it launched, you touched it.",
      "scene": "coinrain"
@@ -28062,7 +28062,7 @@
     },
     {
      "kind": "persona",
-     "big": "Jijo is the whale.",
+     "big": "Jijo is the",
      "stat": "Whale",
      "label": "when you buy, the chart notices.",
      "scene": "whale"
@@ -28261,7 +28261,7 @@
     },
     {
      "kind": "persona",
-     "big": "Kingcardano is the diamond.",
+     "big": "Kingcardano is the",
      "stat": "Diamond",
      "label": "selling is not in your vocabulary.",
      "scene": "diamond"

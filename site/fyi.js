@@ -1,7 +1,7 @@
 // printer.fyi front end. Routes: /, /w/<wallet>, /t/printer, /status, /log
-import { navigate } from './nav.js?v=0bb1b57ea5';
-import { identities } from './access.js?v=0bb1b57ea5';
-import { getJSON } from './data.js?v=0bb1b57ea5';
+import { navigate } from './nav.js?v=9ba5e2a062';
+import { identities } from './access.js?v=9ba5e2a062';
+import { getJSON } from './data.js?v=9ba5e2a062';
 const main = document.getElementById('main');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const B58 = /^[1-9A-HJ-NP-Za-km-z]{32,44}$/;
@@ -253,7 +253,7 @@ async function walletPage(addr) {
     if (!h) return;
     h.insertAdjacentHTML('beforebegin', `<a class="w-pump" href="/kol/${encodeURIComponent(p.u)}">${p.p ? `<img src="${esc(p.p)}" alt="" width="44" height="44" referrerpolicy="no-referrer" data-hide-broken>` : ''}<span><b>${esc(p.u)}</b><small>${p.x ? '@' + esc(p.x) + ' · ' : ''}${fmt.int(p.f || 0)} followers on pump.fun</small></span><i>Profile and card</i></a>`);
   }).catch(() => {});
-  import('/missed.js?v=0bb1b57ea5').then(m => m.mountMissed(main.querySelector('[data-w-missed]'), addr)).catch(() => {});
+  import('/missed.js?v=9ba5e2a062').then(m => m.mountMissed(main.querySelector('[data-w-missed]'), addr)).catch(() => {});
   const hEl = main.querySelector('[data-holdings]');
   try {
     const h = await getJ('/api/holdings/' + encodeURIComponent(addr));
@@ -334,7 +334,7 @@ function route() {
   const view = document.documentElement.dataset.view;
   document.querySelectorAll('[data-nav]').forEach(a => a.toggleAttribute('aria-current', false));
   const nav = document.querySelector(`[data-nav="${p.slice(1)}"]`); if (nav) nav.setAttribute('aria-current', 'page');
-  const isHome = p === '/' || /^\/(recap|missed|coin|kol)\//.test(p) || /^\/t\/[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(p) || /^\/(printer|t\/printer)$/i.test(p) || ['/recap', '/missed', '/kols', '/top-kols', '/coins', '/map', '/ecosystem', '/shillrr'].includes(p);
+  const isHome = p === '/' || /^\/(recap|missed|coin|kol)\//.test(p) || /^\/t\/[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(p) || /^\/(printer|t\/printer)$/i.test(p) || ['/recap', '/missed', '/kols', '/top-kols', '/versus', '/coins', '/map', '/ecosystem', '/shillrr'].includes(p);
   document.getElementById('recap')?.classList.toggle('off', !isHome);
   document.querySelector('[data-eco-head]')?.classList.toggle('off', !isHome);
   if (isHome) {

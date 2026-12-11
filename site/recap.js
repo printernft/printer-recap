@@ -1,10 +1,10 @@
 // Printer Recap 2026: cards, the print animation, KOL board, bubble map, share.
-import { gated, lockHtml, identities, me } from "./access.js?v=0bb1b57ea5";
-import { openDesk, closeDesk } from "./desk.js?v=0bb1b57ea5";
-import { mountComments } from "./community.js?v=0bb1b57ea5";
-import { onView, navigate } from "./nav.js?v=0bb1b57ea5";
-import { getJSON } from "./data.js?v=0bb1b57ea5";
-import { track } from "./track.js?v=0bb1b57ea5";
+import { gated, lockHtml, identities, me } from "./access.js?v=9ba5e2a062";
+import { openDesk, closeDesk } from "./desk.js?v=9ba5e2a062";
+import { mountComments } from "./community.js?v=9ba5e2a062";
+import { onView, navigate } from "./nav.js?v=9ba5e2a062";
+import { getJSON } from "./data.js?v=9ba5e2a062";
+import { track } from "./track.js?v=9ba5e2a062";
 const $ = (s, el = document) => el.querySelector(s);
 const W = 1200, H = 675;
 const C = { paper: "#fffcf5", ink: "#1d2327", muted: "#59646f", line: "#e6dece", hole: "#efe7d4", blue: "#2f4bff", gold: "#d9a93a", bad: "#b3261e", sunk: "#f6f1e6", card: "#ffffff" };
@@ -34,10 +34,12 @@ async function dataUri(url, type) {
 let assetsP = null;
 function loadAssets() {
   return (assetsP ||= Promise.all([
-    dataUri("/assets/Geist.woff2?v=0bb1b57ea5", "font/woff2"),
+    dataUri("/assets/Geist.woff2?v=9ba5e2a062", "font/woff2"),
     dataUri("/assets/lil-printer-builder.webp", "image/webp"), // same art as the png, a quarter of the size
     dataUri("/assets/printer-wordmark.svg", "image/svg+xml"),
-  ]).then(([font, lil, mark]) => Object.assign(asset, { font, lil, mark })));
+    // CoinGecko's own "coingecko API" logo from their brand kit (CGAPI-Lockup.svg, unaltered), per their attribution guide
+    dataUri("/assets/coingecko-api.svg", "image/svg+xml").catch(() => null),
+  ]).then(([font, lil, mark, cg]) => Object.assign(asset, { font, lil, mark, cg })));
 }
 
 const sceneCache = new Map();
@@ -99,6 +101,28 @@ function fitText(text, maxW, sizes, maxLines = 2) {
   while (last.length > 1 && textW(last + "...", s) > maxW) last = last.slice(0, -1);
   if (last !== lines[lines.length - 1] || wrap(text, s, maxW).length > maxLines) lines[lines.length - 1] = last.trimEnd() + "...";
   return { size: s, lines };
+}
+
+// "you are the" / "<name> is the" sits on one line above the type; a long name breaks before "is the", never leaving "the" alone
+function personaFit(text, maxW) {
+  const one = fitText(text, maxW, [96, 84, 72, 60], 1);
+  if (one.lines.length === 1 && one.lines[0] === text) return one;
+  const m = /^(.+) (is the)$/.exec(text);
+  if (m) for (const s of [96, 84, 72, 60, 52]) if (textW(m[1], s) <= maxW) return { size: s, lines: [m[1], m[2]] };
+  return fitText(text, maxW, [96, 84, 72, 60, 52]);
+}
+
+// Bottom-right credit: "Data powered by" + CoinGecko's API logo (their guide: logo with that text beside it), then " · pump.fun"
+// where pump.fun data is on the card. Falls back to the old text line if the logo did not load.
+function cgCredit(pump) {
+  const y = H - 34, right = W - 70, txt = `font-size="16" font-weight="600" fill="${C.muted}"`;
+  if (!asset.cg) return `<text x="${right}" y="${y}" text-anchor="end" ${txt}>Data by CoinGecko API${pump ? " · pump.fun" : ""}</text>`;
+  const lh = 19, lw = Math.round((lh * 1000) / 182); // the logo's own 1000x182 shape
+  let x = right, out = "";
+  if (pump) { out += `<text x="${x}" y="${y}" text-anchor="end" ${txt}>· pump.fun</text>`; x -= Math.round(textW("· pump.fun", 16) * 0.86) + 7; }
+  out += `<image href="${asset.cg}" x="${x - lw}" y="${y - 15}" width="${lw}" height="${lh}"/>`;
+  out += `<text x="${x - lw - 7}" y="${y}" text-anchor="end" ${txt}>Data powered by</text>`;
+  return out;
 }
 
 // ---------- the card (one SVG: animated on screen, its final frame is the PNG) ----------
@@ -275,7 +299,7 @@ function cardSvg(card, sum, { holder = false } = {}) {
     body += card.sceneUri ? scenePanel(card.sceneUri, { caption: custom ? card.caption || "" : CAPTION.party, rot: -2 }) : lilSvg;
   } else {
     const tw = card.sceneUri ? 580 : 680;
-    const big = fitText(card.big, tw, [96, 84, 72, 60, 52]);
+    const big = card.kind === "persona" ? personaFit(card.big, tw) : fitText(card.big, tw, [96, 84, 72, 60, 52]);
     let y = 150 + big.size;
     body += `<g class="a-big">${big.lines.map((l, i) => `<text class="a-line" x="88" y="${y + i * big.size * 1.02}" font-size="${big.size}" font-weight="900" fill="${C.ink}" letter-spacing="-2.5" ${FBL}>${esc(l)}</text>`).join("")}</g>`;
     y += (big.lines.length - 1) * big.size * 1.02;
@@ -311,7 +335,7 @@ function cardSvg(card, sum, { holder = false } = {}) {
     if (card.kind !== "final" && !card.sceneUri) body += `<g class="a-brrr" fill="${C.gold}" font-weight="900" font-size="26"><text class="a-b1" x="${W - 420}" y="300" transform="rotate(-10 ${W - 420} 300)">brrr</text><text class="a-b2" x="${W - 110}" y="250" transform="rotate(8 ${W - 110} 250)">brrr</text></g>`;
   }
   if (card.kind !== "coins" && card.kind !== "speed" && card.kind !== "clip") body += `<g class="fx-front">${fx}</g>`;
-  body += `<text x="${W - 70}" y="${H - 34}" text-anchor="end" font-size="16" font-weight="600" fill="${C.muted}">Data by CoinGecko API${card.kind === "coin" || card.kind === "cover" ? " · pump.fun" : ""}</text>`;
+  body += cgCredit(card.kind === "coin" || card.kind === "cover");
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" class="card k-${card.kind}">${head}${body}</svg>`;
 }
 
@@ -1531,12 +1555,13 @@ const MAP_STATS = [
   { id: "extracted", label: "Sold after the KOL bought", periods: true, show: (v) => usd(v) },
   { id: "wallets", label: "Most linked wallets", periods: false, show: (v) => String(v) },
   { id: "followers_lost", label: "Followers lost most", periods: true, show: (v) => "-" + usd(v) },
+  { id: "followers_made", label: "Followers made most", periods: true, show: (v) => "+" + usd(v) },
   { id: "calls", label: "Most callouts", periods: true, show: (v) => v.toLocaleString("en-US") },
   { id: "followers", label: "Most followers", periods: false, show: (v) => (v >= 1000 ? Math.round(v / 1000) + "K" : String(v)) },
 ];
 const MAP_PERIODS = [["24h", "24h", 864e5, "daily"], ["7d", "7 days", 7 * 864e5, "weekly"], ["30d", "30 days", 30 * 864e5, "monthly"], ["2026", "All of 2026", null, "allTime"]];
 const BOARD_TO_MAP = { profit: "profit", extracted: "extracted", side: "wallets", followers: "followers" };
-const DIR_TO_MAP = { wallets: "wallets", extracted: "extracted", followers_lost: "followers_lost", calls: "calls", followers: "followers" };
+const DIR_TO_MAP = { wallets: "wallets", extracted: "extracted", followers_lost: "followers_lost", followers_made: "followers_made", calls: "calls", followers: "followers" };
 const DIR_PERIOD = { daily: "24h", weekly: "7d", monthly: "30d", allTime: "2026" };
 let mapSel = { id: "profit", period: "2026" }, mapGraph = null, mapIds = null;
 async function mapIdentities() {
@@ -1564,6 +1589,7 @@ async function mapValues(sel) {
     else if (i && stat.id === "wallets") v = i.wallets.length > 1 ? i.wallets.length - 1 : null;
     else if (i && stat.id === "extracted") v = (i.extracted || []).filter(([at]) => Date.parse(at) >= since).reduce((a, [, u]) => a + u, 0) || null;
     else if (i && stat.id === "followers_lost") { const t = i.callouts?.[per[3]]?.tailPnl24h; v = t < 0 ? -t : null; }
+    else if (i && stat.id === "followers_made") { const t = i.callouts?.[per[3]]?.tailPnl24h; v = t > 0 ? t : null; }
     else if (i && stat.id === "calls") v = i.callouts?.[per[3]]?.calls || null;
     if (v > 0) values.set(n.id, v);
   }

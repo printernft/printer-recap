@@ -1,9 +1,9 @@
 // Every KOL: the cross-referenced directory. Each person, every wallet tied to them with a % match,
 // and pump.fun's public callout stats with time filters.
-import { identities, lockHtml, lockIcon, me } from "./access.js?v=0bb1b57ea5";
-import { onView } from "./nav.js?v=0bb1b57ea5";
-import { localPfps } from "./data.js?v=0bb1b57ea5";
-import { rekt, rektStamp } from "./stamp.js?v=0bb1b57ea5";
+import { identities, lockHtml, lockIcon, me } from "./access.js?v=9ba5e2a062";
+import { onView } from "./nav.js?v=9ba5e2a062";
+import { localPfps } from "./data.js?v=9ba5e2a062";
+import { rekt, rektStamp } from "./stamp.js?v=9ba5e2a062";
 const $ = (s, el = document) => el.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const usd = (v) => {
@@ -37,6 +37,7 @@ const SORTS = [
   { id: "wallets", label: "Most wallets tied", value: (i) => i.wallets.length, show: (v) => `${v} wallet${v === 1 ? "" : "s"}` },
   { id: "extracted", label: "Sold after the KOL bought", value: (i, p) => extractedIn(i, p), show: (v) => usd(v), unit: "sold by likely linked wallets after the KOL bought", tone: "bad", periods: true },
   { id: "followers_lost", label: "Followers lost most", value: (i, p) => { const v = i.callouts?.[p]?.tailPnl24h; return v < 0 ? -v : null; }, show: (v) => "-" + usd(v), unit: "lost by their buyers, 24h later", tone: "bad", periods: true },
+  { id: "followers_made", label: "Followers made most", value: (i, p) => { const v = i.callouts?.[p]?.tailPnl24h; return v > 0 ? v : null; }, show: (v) => "+" + usd(v), unit: "made by their buyers, 24h later", periods: true },
   { id: "calls", label: "Most callouts", value: (i, p) => i.callouts?.[p]?.calls || null, show: (v) => `${v} calls`, periods: true },
   { id: "twox", label: "Best 2x rate", value: (i, p) => (i.callouts?.[p]?.calls >= 3 ? i.callouts[p].twoX : null), show: (v) => Math.round(v) + "% hit 2x", periods: true },
   { id: "tail", label: "Most followers tailing", value: (i, p) => i.callouts?.[p]?.tailBuyers || null, show: (v) => v.toLocaleString("en-US") + " buyers", periods: true },

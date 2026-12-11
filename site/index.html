@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<script>(function(p){p=p.replace(/\/+$/,"").toLowerCase()||"/";document.documentElement.dataset.view=p==="/"||p==="/ecosystem"||p==="/shillrr"?"home":p==="/recap"||p.indexOf("/recap/")===0?"recap":p==="/missed"||p.indexOf("/missed/")===0?"missed":p==="/kols"||p==="/top-kols"?"kols":p.indexOf("/kol/")===0?"kol":p==="/coins"||p.indexOf("/coin/")===0?"coins":p==="/map"?"map":p==="/printer"||p==="/t/printer"?"printer":/^\/t\/[1-9a-z]{32,44}$/.test(p)?"token":"";})(location.pathname);</script>
+<script>(function(p){p=p.replace(/\/+$/,"").toLowerCase()||"/";document.documentElement.dataset.view=p==="/"||p==="/ecosystem"||p==="/shillrr"?"home":p==="/recap"||p.indexOf("/recap/")===0?"recap":p==="/missed"||p.indexOf("/missed/")===0?"missed":p==="/kols"||p==="/top-kols"||p==="/versus"?"kols":p.indexOf("/kol/")===0?"kol":p==="/coins"||p.indexOf("/coin/")===0?"coins":p==="/map"?"map":p==="/printer"||p==="/t/printer"?"printer":/^\/t\/[1-9a-z]{32,44}$/.test(p)?"token":"";})(location.pathname);</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#fffcf5">
 <title>Printer.fyi | Printer Recap 2026 and the public record for Printer</title>
@@ -16,21 +16,22 @@
 <meta property="og:image" content="https://printer.fyi/assets/printer-launch-scene.webp">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/printer-icon.svg" type="image/svg+xml">
-<link rel="preload" href="/assets/Geist.woff2?v=0bb1b57ea5" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/fyi.css?v=0bb1b57ea5">
-<link rel="stylesheet" href="/recap.scoped.css?v=0bb1b57ea5">
-<link rel="stylesheet" href="/missed.css?v=0bb1b57ea5">
-<script type="module" src="/recap.js?v=0bb1b57ea5"></script>
-<script type="module" src="/fyi.js?v=0bb1b57ea5"></script>
-<script type="module" src="/directory.js?v=0bb1b57ea5"></script>
-<script type="module" src="/nav.js?v=0bb1b57ea5"></script>
-<script type="module" src="/kolpage.js?v=0bb1b57ea5"></script>
-<script type="module" src="/printerpage.js?v=0bb1b57ea5"></script>
-<script type="module" src="/access.js?v=0bb1b57ea5"></script>
-<script type="module" src="/track.js?v=0bb1b57ea5"></script>
-<script type="module" src="/suggest.js?v=0bb1b57ea5"></script>
-<script type="module" src="/tokenpage.js?v=0bb1b57ea5"></script>
-<script type="module" src="/missed.js?v=0bb1b57ea5"></script>
+<link rel="preload" href="/assets/Geist.woff2?v=9ba5e2a062" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fyi.css?v=9ba5e2a062">
+<link rel="stylesheet" href="/recap.scoped.css?v=9ba5e2a062">
+<link rel="stylesheet" href="/missed.css?v=9ba5e2a062">
+<script type="module" src="/recap.js?v=9ba5e2a062"></script>
+<script type="module" src="/fyi.js?v=9ba5e2a062"></script>
+<script type="module" src="/directory.js?v=9ba5e2a062"></script>
+<script type="module" src="/nav.js?v=9ba5e2a062"></script>
+<script type="module" src="/kolpage.js?v=9ba5e2a062"></script>
+<script type="module" src="/printerpage.js?v=9ba5e2a062"></script>
+<script type="module" src="/access.js?v=9ba5e2a062"></script>
+<script type="module" src="/track.js?v=9ba5e2a062"></script>
+<script type="module" src="/suggest.js?v=9ba5e2a062"></script>
+<script type="module" src="/tokenpage.js?v=9ba5e2a062"></script>
+<script type="module" src="/missed.js?v=9ba5e2a062"></script>
+<script type="module" src="/versus.js?v=9ba5e2a062"></script>
 </head>
 <body>
 <a class="skip" href="/recap">Skip to content</a>
@@ -56,6 +57,7 @@
         <a href="https://printerlaunch.com/">Printer Launch<small>printerlaunch.com</small></a>
         <a href="https://printer.world/">Printer World<small>printer.world</small></a>
         <a href="https://shillrr.com/">Shillrr<small>shillrr.com</small></a>
+        <a href="/versus">Printers vs Drainers<small>KOLs whose buyers win or lose</small></a>
         <a href="/status" data-link>Status</a>
         <a href="/log" data-link data-nav="log">Changelog</a>
       </div>
@@ -156,7 +158,7 @@
   <section class="kols" id="kols" data-in="kols">
     <div class="sec-head">
       <h2>KOL recaps <span class="chain-pill">Solana only · Multichain coming soon</span></h2>
-      <p>This month's top pump.fun KOLs. Tap one to print their year. <a class="cg-attr" href="https://www.coingecko.com/en/api" target="_blank" rel="noopener">Data by CoinGecko API</a></p>
+      <p>This month's top pump.fun KOLs. Tap one to print their year. <a href="/versus">Printers vs Drainers</a>. <a class="cg-attr" href="https://www.coingecko.com/en/api" target="_blank" rel="noopener">Data by CoinGecko API</a></p>
     </div>
     <div class="filters" data-filters role="tablist" aria-label="Rank the KOLs by"></div>
     <div class="periods" data-periods hidden aria-label="Time period"></div>
@@ -164,6 +166,8 @@
     <div class="board" data-board></div>
     <button type="button" class="fbtn board-more" data-board-more hidden>Show more</button>
   </section>
+
+  <section class="versus" id="versus" data-in="kols" data-versus aria-live="polite"></section>
 
   <section class="directory" id="every-kol" data-in="kols">
     <div class="sec-head">

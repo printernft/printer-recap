@@ -2,14 +2,15 @@
 // and the home page stays about Printer (print box, the sections, the ecosystem). Clean addresses, no #.
 // Every printer.fyi address opens in the page (pushState): a KOL, a coin, a wallet's recap, a token, /w/, /log.
 // Views own the sections (data-in); modules hear "fyi:view" (the view changed) and "fyi:route" (the address changed).
-import { identities } from "./access.js?v=0bb1b57ea5";
-import { getJSON } from "./data.js?v=0bb1b57ea5";
+import { identities } from "./access.js?v=9ba5e2a062";
+import { getJSON } from "./data.js?v=9ba5e2a062";
 
 export const SECTION_PATHS = {
   "/recap": "print",
   "/missed": "missed",
   "/top-kols": "kols",
   "/kols": "every-kol",
+  "/versus": "versus",
   "/coins": "coins",
   "/map": "map",
   "/printer": "printer",
@@ -25,7 +26,7 @@ export function viewOf(path) {
   if (p === "/" || p === "/ecosystem" || p === "/shillrr") return "home";
   if (p === "/recap" || p.startsWith("/recap/")) return "recap";
   if (p === "/missed" || p.startsWith("/missed/")) return "missed";
-  if (p === "/kols" || p === "/top-kols") return "kols";
+  if (p === "/kols" || p === "/top-kols" || p === "/versus") return "kols";
   if (p.startsWith("/kol/")) return "kol";
   if (p === "/coins" || p.startsWith("/coin/")) return "coins";
   if (p === "/map") return "map";

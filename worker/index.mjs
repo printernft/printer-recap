@@ -20,7 +20,7 @@ import { BUILD, VIEW_SCRIPT_HASH } from "./build-id.mjs"; // written by tools/bu
 
 const PRO = "https://pro-api.coingecko.com/api/v3";
 const IMG_HOSTS = ["assets.geckoterminal.com", "coin-images.coingecko.com", "assets.coingecko.com", "kolscan-images.pump.fun", "socialimages.pump.fun", "images.pump.fun"];
-const PAGE = /^\/($|printer\/?$|recap$|missed$|kols$|top-kols$|coins$|map$|ecosystem$|shillrr$|t\/printer$|log$|status$|(recap|missed|coin|kol|w|t)\/[^/]+$)/i;
+const PAGE = /^\/($|printer\/?$|recap$|missed$|kols$|top-kols$|versus$|coins$|map$|ecosystem$|shillrr$|t\/printer$|log$|status$|(recap|missed|coin|kol|w|t)\/[^/]+$)/i;
 let schemaReady = false;
 // the KOL directory (full version, server side only) keyed by wallet, for labelling token holders
 let idsCache = null;
