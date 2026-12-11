@@ -1,7 +1,7 @@
 // printer.fyi front end. Routes: /, /w/<wallet>, /t/printer, /status, /log
-import { navigate } from './nav.js?v=2101e51d2b';
-import { identities } from './access.js?v=2101e51d2b';
-import { getJSON } from './data.js?v=2101e51d2b';
+import { navigate } from './nav.js?v=9aef8db25c';
+import { identities } from './access.js?v=9aef8db25c';
+import { getJSON } from './data.js?v=9aef8db25c';
 const main = document.getElementById('main');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const B58 = /^[1-9A-HJ-NP-Za-km-z]{32,44}$/;
@@ -253,7 +253,7 @@ async function walletPage(addr) {
     if (!h) return;
     h.insertAdjacentHTML('beforebegin', `<a class="w-pump" href="/kol/${encodeURIComponent(p.u)}">${p.p ? `<img src="${esc(p.p)}" alt="" width="44" height="44" referrerpolicy="no-referrer" data-hide-broken>` : ''}<span><b>${esc(p.u)}</b><small>${p.x ? '@' + esc(p.x) + ' · ' : ''}${fmt.int(p.f || 0)} followers on pump.fun</small></span><i>Profile and card</i></a>`);
   }).catch(() => {});
-  import('/missed.js?v=2101e51d2b').then(m => m.mountMissed(main.querySelector('[data-w-missed]'), addr)).catch(() => {});
+  import('/missed.js?v=9aef8db25c').then(m => m.mountMissed(main.querySelector('[data-w-missed]'), addr)).catch(() => {});
   const hEl = main.querySelector('[data-holdings]');
   try {
     const h = await getJ('/api/holdings/' + encodeURIComponent(addr));

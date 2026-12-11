@@ -1,9 +1,9 @@
 // Every KOL: the cross-referenced directory. Each person, every wallet tied to them with a % match,
 // and pump.fun's public callout stats with time filters.
-import { identities, lockHtml, lockIcon, me } from "./access.js?v=2101e51d2b";
-import { onView } from "./nav.js?v=2101e51d2b";
-import { localPfps } from "./data.js?v=2101e51d2b";
-import { rekt, rektStamp } from "./stamp.js?v=2101e51d2b";
+import { identities, lockHtml, lockIcon, me } from "./access.js?v=9aef8db25c";
+import { onView } from "./nav.js?v=9aef8db25c";
+import { localPfps } from "./data.js?v=9aef8db25c";
+import { rekt, rektStamp } from "./stamp.js?v=9aef8db25c";
 const $ = (s, el = document) => el.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const usd = (v) => {
@@ -36,14 +36,15 @@ const extractedIn = (i, p) => {
 const SORTS = [
   { id: "wallets", label: "Most wallets tied", value: (i) => i.wallets.length, show: (v) => `${v} wallet${v === 1 ? "" : "s"}` },
   { id: "extracted", label: "Sold after the KOL bought", value: (i, p) => extractedIn(i, p), show: (v) => usd(v), unit: "sold by likely linked wallets after the KOL bought", tone: "bad", periods: true },
-  { id: "followers_lost", label: "Followers lost most", value: (i, p) => { const v = i.callouts?.[p]?.tailPnl24h; return v < 0 ? -v : null; }, show: (v) => "-" + usd(v), unit: "lost by their buyers, 24h later", tone: "bad", periods: true },
-  { id: "followers_made", label: "Followers made most", value: (i, p) => { const v = i.callouts?.[p]?.tailPnl24h; return v > 0 ? v : null; }, show: (v) => "+" + usd(v), unit: "made by their buyers, 24h later", periods: true },
+  { id: "followers_lost", whale: true, label: "Followers lost most", value: (i, p) => { const v = i.callouts?.[p]?.tailPnl24h; return v < 0 ? -v : null; }, show: (v) => "-" + usd(v), unit: "lost by their buyers, 24h later", tone: "bad", periods: true },
+  { id: "followers_made", whale: true, label: "Followers made most", value: (i, p) => { const v = i.callouts?.[p]?.tailPnl24h; return v > 0 ? v : null; }, show: (v) => "+" + usd(v), unit: "made by their buyers, 24h later", periods: true },
   { id: "calls", label: "Most callouts", value: (i, p) => i.callouts?.[p]?.calls || null, show: (v) => `${v} calls`, periods: true },
   { id: "twox", label: "Best 2x rate", value: (i, p) => (i.callouts?.[p]?.calls >= 3 ? i.callouts[p].twoX : null), show: (v) => Math.round(v) + "% hit 2x", periods: true },
   { id: "tail", label: "Most followers tailing", value: (i, p) => i.callouts?.[p]?.tailBuyers || null, show: (v) => v.toLocaleString("en-US") + " buyers", periods: true },
   { id: "followers", label: "Most followers", value: (i) => i.followers || null, show: (v) => (v >= 1000 ? (v / 1000).toFixed(0) + "K" : v) + " followers" },
 ];
-let sort = SORTS[0], period = "allTime", query = "", limit = 60, DATA = [], PFP = new Map();
+let sort = SORTS[0], period = "allTime", query = "", limit = 60, DATA = [], PFP = new Map(), TIER = "free";
+const WHALE_LOCK = "the KOLs ranked by what their followers made or lost 24h after each call (Printers vs Drainers)";
 
 function render() {
   const q = query.trim().toLowerCase().replace(/^@/, "");
@@ -53,7 +54,8 @@ function render() {
   $("[data-dir-count]").textContent = `${list.length.toLocaleString("en-US")} people, ${DATA.reduce((n, i) => n + i.wallets.length, 0).toLocaleString("en-US")} wallets`;
   $("[data-dir-sorts]").replaceChildren(...SORTS.map((s) => {
     const b = document.createElement("button");
-    b.type = "button"; b.className = "fchip"; b.setAttribute("aria-pressed", String(s === sort)); b.textContent = s.label;
+    b.type = "button"; b.className = "fchip"; b.setAttribute("aria-pressed", String(s === sort));
+    if (s.whale && TIER !== "whale") b.innerHTML = `${lockIcon} ${esc(s.label)}`; else b.textContent = s.label;
     b.onclick = () => { sort = s; limit = 60; render(); window.syncMapFromDir?.(s.id, period); };
     return b;
   }));
@@ -65,6 +67,7 @@ function render() {
     b.onclick = () => { period = id; render(); window.syncMapFromDir?.(sort.id, id); };
     return b;
   }));
+  if (sort.whale && TIER !== "whale") { $("[data-dir-list]").innerHTML = `<li class="dir-lock">${lockHtml("whale", WHALE_LOCK)}</li>`; $("[data-dir-more]").hidden = true; return; }
   $("[data-dir-list]").innerHTML = list.slice(0, limit).map((i, n) => {
     const v = val(i);
     const name = i.names[0] || i.username || (i.x ? "@" + i.x : "unknown");
@@ -75,7 +78,7 @@ function render() {
       ${pfp ? `<img class="dir-pfp" src="${esc(pfp)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">` : `<span class="dir-pfp none"></span>`}
       <div class="dir-who"><a class="dir-name" href="/kol/${encodeURIComponent(i.x || i.key)}">${esc(name)}</a>${rektStamp(rekt(i), true)}${i.x ? ` <a href="https://x.com/${esc(i.x)}" target="_blank" rel="noopener">@${esc(i.x)}</a>` : ""}
         <div class="dir-soc">${socialsHtml(i.socials)}</div>
-        <div class="dir-sub">${i.followers ? `${i.followers.toLocaleString("en-US")} followers · ` : ""}${c?.calls ? `${c.calls} calls, ${Math.round(c.twoX ?? 0)}% hit 2x${c.tailPnl24h != null ? `, followers ${c.tailPnl24h < 0 ? "lost" : "made"} ${usd(Math.abs(c.tailPnl24h))}` : ""}` : "no callouts seen"}</div></div>
+        <div class="dir-sub">${i.followers ? `${i.followers.toLocaleString("en-US")} followers · ` : ""}${c?.calls ? `${c.calls} calls, ${Math.round(c.twoX ?? 0)}% hit 2x${c.tailPnl24h != null && TIER === "whale" ? `, followers ${c.tailPnl24h < 0 ? "lost" : "made"} ${usd(Math.abs(c.tailPnl24h))}` : ""}` : "no callouts seen"}</div></div>
       <div class="dir-val ${sort.tone === "bad" && v != null ? "bad" : ""}">${v == null ? "" : esc(sort.show(v))}${sort.unit && v != null ? `<small>${esc(sort.unit)}</small>` : ""}</div>
       <div class="dir-wallets">${i.wallets.slice(0, 6).map((w) => `${w.locked ? `<button type="button" class="wchip locked" data-signin title="Holders only: a wallet found by ${esc((w.sources || []).map((x) => SRC[x] || x).join(" + "))}">${lockIcon} hidden <b>${w.match}%</b></button>` : `<a class="wchip m${w.match >= 85 ? "hi" : w.match >= 60 ? "mid" : "lo"}" href="/recap/${w.wallet}" title="${esc(`${w.match}% match from ${w.sources.map((s) => SRC[s] || s).join(" + ")}${w.notes.length ? ". " + w.notes.join("; ") : ""}${w.disputed ? ". Also claimed for @" + w.disputed.join(", @") : ""}. Click to print this wallet.`)}">${short(w.wallet)} <b>${w.match}%</b>${w.disputed ? " ⚠" : ""}</a>`}`).join("")}${i.wallets.length > 6 ? `<span class="wmore">+${i.wallets.length - 6}</span>` : ""}</div>
     </li>`;
@@ -97,6 +100,7 @@ export async function initDirectory() {
   if (!note) { note = document.createElement("div"); note.setAttribute("data-dir-lock", ""); }
   $("[data-dir-list]").before(note);
   const m = await me();
+  TIER = m?.tier || "free";
   if (g.locked) note.innerHTML = lockHtml(g.locked, `${DATA.reduce((n, i) => n + i.wallets.filter((w) => w.locked).length, 0)} wallets we found by trading patterns and money moving`, { compact: true });
   else if (m?.tier === "whale") note.innerHTML = `<p class="fine whale-dl">Whale access: download the raw data <a href="/data/identities.json" download>identities.json</a> · <a href="/data/hidden.json" download>hidden-wallet scan</a> · <a href="/data/graph.json" download>bubble map graph</a></p>`;
   $("[data-dir-q]").addEventListener("input", (e) => { query = e.target.value; limit = 60; render(); });

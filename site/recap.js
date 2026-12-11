@@ -1,10 +1,10 @@
 // Printer Recap 2026: cards, the print animation, KOL board, bubble map, share.
-import { gated, lockHtml, identities, me } from "./access.js?v=2101e51d2b";
-import { openDesk, closeDesk } from "./desk.js?v=2101e51d2b";
-import { mountComments } from "./community.js?v=2101e51d2b";
-import { onView, navigate } from "./nav.js?v=2101e51d2b";
-import { getJSON } from "./data.js?v=2101e51d2b";
-import { track } from "./track.js?v=2101e51d2b";
+import { gated, lockHtml, lockIcon, identities, me } from "./access.js?v=9aef8db25c";
+import { openDesk, closeDesk } from "./desk.js?v=9aef8db25c";
+import { mountComments } from "./community.js?v=9aef8db25c";
+import { onView, navigate } from "./nav.js?v=9aef8db25c";
+import { getJSON } from "./data.js?v=9aef8db25c";
+import { track } from "./track.js?v=9aef8db25c";
 const $ = (s, el = document) => el.querySelector(s);
 const W = 1200, H = 675;
 const C = { paper: "#fffcf5", ink: "#1d2327", muted: "#59646f", line: "#e6dece", hole: "#efe7d4", blue: "#2f4bff", gold: "#d9a93a", bad: "#b3261e", sunk: "#f6f1e6", card: "#ffffff" };
@@ -34,7 +34,7 @@ async function dataUri(url, type) {
 let assetsP = null;
 function loadAssets() {
   return (assetsP ||= Promise.all([
-    dataUri("/assets/Geist.woff2?v=2101e51d2b", "font/woff2"),
+    dataUri("/assets/Geist.woff2?v=9aef8db25c", "font/woff2"),
     dataUri("/assets/lil-printer-builder.webp", "image/webp"), // same art as the png, a quarter of the size
     dataUri("/assets/printer-wordmark.svg", "image/svg+xml"),
     // CoinGecko's own "coingecko API" logo from their brand kit (CGAPI-Lockup.svg, unaltered), per their attribution guide
@@ -1554,8 +1554,8 @@ const MAP_STATS = [
   { id: "profit", label: "Most profit", periods: false, show: (v) => "+" + usd(v) },
   { id: "extracted", label: "Sold after the KOL bought", periods: true, show: (v) => usd(v) },
   { id: "wallets", label: "Most linked wallets", periods: false, show: (v) => String(v) },
-  { id: "followers_lost", label: "Followers lost most", periods: true, show: (v) => "-" + usd(v) },
-  { id: "followers_made", label: "Followers made most", periods: true, show: (v) => "+" + usd(v) },
+  { id: "followers_lost", whale: true, label: "Followers lost most", periods: true, show: (v) => "-" + usd(v) },
+  { id: "followers_made", whale: true, label: "Followers made most", periods: true, show: (v) => "+" + usd(v) },
   { id: "calls", label: "Most callouts", periods: true, show: (v) => v.toLocaleString("en-US") },
   { id: "followers", label: "Most followers", periods: false, show: (v) => (v >= 1000 ? Math.round(v / 1000) + "K" : String(v)) },
 ];
@@ -1600,17 +1600,23 @@ function drawMapChips() {
   const el = $("[data-map-stats]");
   if (!el) return;
   const stat = MAP_STATS.find((s) => s.id === mapSel.id) || MAP_STATS[0];
-  el.innerHTML = `<div class="map-chips">${MAP_STATS.map((s) => `<button type="button" class="fchip" aria-pressed="${s.id === stat.id}" data-ms="${s.id}">${s.label}</button>`).join("")}</div>
+  const locked = (s) => s.whale && mapTier !== "whale";
+  el.innerHTML = `<div class="map-chips">${MAP_STATS.map((s) => `<button type="button" class="fchip" aria-pressed="${s.id === stat.id}" data-ms="${s.id}">${locked(s) ? lockIcon + " " : ""}${s.label}</button>`).join("")}</div>
+    ${locked(stat) ? lockHtml("whale", "the map sized by what each KOL's followers made or lost 24h after the call", { compact: true }) : ""}
     ${stat.periods ? `<div class="map-chips per">${MAP_PERIODS.map(([id, l]) => `<button type="button" class="pchip" aria-pressed="${id === mapSel.period}" data-mp="${id}">${l}</button>`).join("")}</div>` : ""}`;
   el.querySelectorAll("[data-ms]").forEach((b) => (b.onclick = () => { track("map", "chip:" + b.dataset.ms); setMapStat(b.dataset.ms, mapSel.period); }));
   el.querySelectorAll("[data-mp]").forEach((b) => (b.onclick = () => { track("map", "period:" + b.dataset.mp); setMapStat(mapSel.id, b.dataset.mp); }));
 }
 // called by the map chips, the KOL board and the Every KOL list
+let mapTier = "free";
 async function setMapStat(id, period) {
   if (!id) return;
   const sel = (mapSel = { id, period: period || mapSel.period });
+  mapTier = (await me())?.tier || "free";
+  if (sel !== mapSel) return;
   drawMapChips();
   if (!mapGraph) return;
+  if (MAP_STATS.find((s) => s.id === sel.id)?.whale && mapTier !== "whale") { if (window.mapMetric) window.mapMetric(null); else window.__mapPending = null; return; }
   // Most profit is the map's own default (KOLs sized by realized profit); the other stats resize and fade
   const m = sel.id === "profit" ? null : await mapValues(sel);
   if (sel !== mapSel) return; // a newer choice was made while this one loaded
@@ -1675,6 +1681,7 @@ async function initMap() {
   const gg = await gated("/data/graph.json");
   const g = gg.data;
   if (g) {
+    mapTier = (await me())?.tier || "free";
     mapGraph = g; drawMapChips(); bubbleMap(g);
     $("[data-built]").textContent = `Built ${new Date(g.meta.builtAt).toLocaleString()}.`;
     if (mapSel.id !== "profit") setMapStat(mapSel.id, mapSel.period); // a ranking picked on the boards before the map was opened
