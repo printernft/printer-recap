@@ -177,7 +177,7 @@ async function walletPage(addr) {
   document.title = 'Wallet ' + fmt.short(addr) + ' | Printer.fyi';
   main.innerHTML = `<p class="crumbs"><a href="/" data-link>printer.fyi</a> / Wallet</p>
   <div class="page-head"><div><h1>Wallet ${esc(fmt.short(addr))}</h1><p class="sub"><span class="addr">${esc(addr)}</span> <button class="copy" type="button" data-copy="${esc(addr)}">Copy</button></p></div>
-  <div class="actions"><a class="btn ghost sm" href="https://solscan.io/account/${esc(addr)}">Solscan</a><a class="btn sm" href="https://trade.printer.fyi/">Trade</a></div></div>
+  <div class="actions"><a class="btn sm" href="/recap/${esc(addr)}">Print their 2026 recap</a><a class="btn ghost sm" href="https://solscan.io/account/${esc(addr)}">Solscan</a><a class="btn ghost sm" href="https://trade.printer.fyi/">Trade</a></div></div>
   <div data-body><p class="loading">Reading the chain and the reward record...</p></div>`;
   let w;
   try {
@@ -293,14 +293,35 @@ document.addEventListener('click', async e => {
     if (r?.wallet) go('/w/' + r.wallet);
   }
 });
-document.addEventListener('submit', e => {
+// search also finds KOLs (name or @handle) and KOL coins ($ticker)
+let FIND = null;
+async function finder() {
+  if (FIND) return FIND;
+  const [ids, coins] = await Promise.all([fetch('/data/identities-public.json').then(r => r.json()).catch(() => ({ identities: [] })), fetch('/data/coins.json').then(r => r.json()).catch(() => ({ coins: [] }))]);
+  FIND = { ids: ids.identities || [], coins: coins.coins || [] };
+  return FIND;
+}
+document.addEventListener('submit', async e => {
   const f = e.target.closest('[data-search]'); if (!f) return;
   e.preventDefault();
   const q = f.q.value.trim().replace(/^\$/, '');
+  if (q && !B58.test(q) && q.toLowerCase() !== 'printer') {
+    const { ids, coins } = await finder();
+    const k = q.toLowerCase().replace(/^@/, '');
+    const coin = coins.find(c => c.symbol.toLowerCase() === k);
+    if (coin) { f.q.value = ''; location.href = '/coin/' + coin.address; return; }
+    const kol = ids.find(i => i.x === k || i.key === k) || ids.find(i => i.names.some(n => n.toLowerCase() === k)) || ids.find(i => i.names.some(n => n.toLowerCase().startsWith(k)) || (i.x || '').startsWith(k));
+    if (kol) { f.q.value = ''; location.href = '/kol/' + encodeURIComponent(kol.x || kol.key); return; }
+  }
+  if (B58.test(q)) {
+    const { ids } = await finder();
+    const kol = ids.find(i => i.wallets.some(w => w.wallet === q));
+    if (kol) { f.q.value = ''; location.href = '/kol/' + encodeURIComponent(kol.x || kol.key); return; }
+  }
   f.parentElement.querySelector('.form-error')?.remove();
   if (B58.test(q)) { f.q.value = ''; return go('/w/' + q); }
   if (q.toLowerCase() === 'printer') { f.q.value = ''; return go('/printer'); }
-  const msg = 'Paste a Solana wallet address, or type $Printer. Other launches get pages in the release.';
+  const msg = 'Paste a Solana wallet, a KOL name or @handle, or a $ticker (like $Printer).';
   if (f.classList.contains('lookup')) f.insertAdjacentHTML('afterend', `<p class="form-error" role="alert">${msg}</p>`);
   else { f.q.setCustomValidity(msg); f.q.reportValidity(); f.q.addEventListener('input', () => f.q.setCustomValidity(''), { once: true }); }
 });

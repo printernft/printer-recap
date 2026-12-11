@@ -1,16 +1,20 @@
-// Printer Recap on Cloudflare Workers: the static site plus a small API.
-//   /api/recap/<wallet>  live wallet recap from CoinGecko (key is the COINGECKO_API_KEY secret)
-//   /api/img?u=          logo and profile-picture proxy, allowlisted hosts only, so cards can bake images in
-//   /api/overview ...    printer.fyi's public reward numbers (read-only)
-//   /api/community/*     read-only in this deploy: threads open when the shared Printer sign-in ships
-// Page routes (/, /kols, /kol/<handle>, /coin/<mint>, /recap/<wallet> ...) serve index.html.
+// printer.fyi on Cloudflare Workers: the Printer public record with Printer Recap at the front.
+//   /api/recap/<wallet>    live wallet recap from CoinGecko (key is the COINGECKO_API_KEY secret)
+//   /api/img?u=            logo and profile-picture proxy, allowlisted hosts only, so cards can bake images in
+//   /api/overview ...      printer.fyi's reward numbers (fyi-api.mjs, carried over from the Dec 9 Worker)
+//   /api/auth/*, /api/community/*   Printer wallet sign-in and comments (lib/commune.mjs, D1)
+//   /data/<holder files>   gated by the signed-in wallet's $Printer balance
+// Pages (/, /recap, /kols, /kol/<handle>, /coins, /coin/<mint>, /map, /printer, /w/<wallet>, /log, /status) serve
+// index.html. Any other path forwards to printerlaunch.com, as printer.fyi always has. www, http and
+// recap.printer.fyi (when CANONICAL_HOST is set) redirect to https://printer.fyi.
 import { buildRecap } from "../lib/stats.mjs";
 import { attachLogos } from "../lib/logos.mjs";
 import { handle as commune, SCHEMA, gate, needFor, RANK } from "../lib/commune.mjs";
+import { fyiApi, FYI_API } from "./fyi-api.mjs";
 
 const PRO = "https://pro-api.coingecko.com/api/v3";
 const IMG_HOSTS = ["assets.geckoterminal.com", "coin-images.coingecko.com", "assets.coingecko.com", "kolscan-images.pump.fun", "socialimages.pump.fun", "images.pump.fun"];
-const PAGE = /^\/($|printer$|recap$|kols$|top-kols$|coins$|map$|ecosystem$|shillrr$|t\/printer$|log$|status$|(recap|coin|kol|w)\/[^/]+$)/i;
+const PAGE = /^\/($|printer\/?$|recap$|kols$|top-kols$|coins$|map$|ecosystem$|shillrr$|t\/printer$|log$|status$|(recap|coin|kol|w)\/[^/]+$)/i;
 let schemaReady = false;
 const PRINTER_MINT = "3e6to4qrHByU19Sij9DVKPB4AQD5RuyhH2Sj2ESLpump";
 function communeCtx(env, ctx) {
@@ -92,19 +96,30 @@ async function img(u) {
   return new Response(r.body, { headers: { "content-type": r.headers.get("content-type") || "image/png", "cache-control": "public, max-age=86400" } });
 }
 
+// security headers on every page and file (images may come from the coin and profile hosts)
+const CSP = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'";
+function harden(res) {
+  const h = new Headers(res.headers);
+  h.set("x-content-type-options", "nosniff"); h.set("referrer-policy", "strict-origin-when-cross-origin");
+  h.set("x-frame-options", "DENY"); h.set("x-printer-domain-role", "record");
+  if ((h.get("content-type") || "").includes("text/html")) h.set("content-security-policy", CSP);
+  return new Response(res.body, { status: res.status, headers: h });
+}
+
 export default {
   async fetch(req, env, ctx) {
     const u = new URL(req.url);
+    // one address: https://printer.fyi (www, http and, once switched over, recap.printer.fyi redirect here)
+    const canon = env.CANONICAL_HOST;
+    if (canon && (u.hostname === "www." + canon || (u.hostname.endsWith("." + canon) && u.hostname !== canon) || (u.hostname === canon && u.protocol !== "https:"))) {
+      u.protocol = "https:"; u.host = canon; return Response.redirect(u.href, 308);
+    }
+    if (FYI_API.test(u.pathname)) return fyiApi(req, u.pathname);
     const m = u.pathname.match(/^\/api\/recap\/([1-9A-HJ-NP-Za-km-z]{32,44})$/);
     if (m) return recap(req, env, ctx, m[1]);
     if (u.pathname === "/api/img") return img(u);
-    if (/^\/api\/(overview|top-wallet|wallet\/[^/]+)$/.test(u.pathname)) {
-      const r = await fetch("https://printer.fyi" + u.pathname).catch(() => null);
-      return r ? new Response(r.body, { status: r.status, headers: { "content-type": "application/json", "cache-control": "public, max-age=60" } }) : json({ error: "printer.fyi did not answer" }, 502);
-    }
     if (u.pathname.startsWith("/api/community/") || u.pathname.startsWith("/api/auth/")) {
       if (!env.DB || !env.SESSION_SECRET) return json({ me: null, comments: [], readOnly: true });
-      if (!schemaReady) { await env.DB.batch(SCHEMA.map((s) => env.DB.prepare(s))); schemaReady = true; }
       if (!schemaReady) { await env.DB.batch(SCHEMA.map((s) => env.DB.prepare(s))); schemaReady = true; }
       const r = await commune(req, communeCtx(env, ctx));
       if (r) return r;
@@ -117,7 +132,12 @@ export default {
       const res = await env.ASSETS.fetch(req);
       return new Response(res.body, { status: res.status, headers: { "content-type": "application/json", "cache-control": "private, no-store" } });
     }
-    if (PAGE.test(u.pathname)) return env.ASSETS.fetch(new URL("/index.html", req.url));
-    return env.ASSETS.fetch(req);
+    if (u.pathname.startsWith("/api/")) return json({ error: "Not found." }, 404);
+    if (u.pathname === "/favicon.ico") return harden(await env.ASSETS.fetch(new URL("/assets/printer-icon.svg", req.url)));
+    if (PAGE.test(u.pathname)) return harden(await env.ASSETS.fetch(new URL("/index.html", req.url)));
+    const res = await env.ASSETS.fetch(req);
+    // anything printer.fyi doesn't serve still goes to the same path on printerlaunch.com, as it always has
+    if (res.status === 404 && !/^\/(data|assets)\//.test(u.pathname)) return Response.redirect("https://printerlaunch.com" + u.pathname + u.search, 302);
+    return harden(res);
   },
 };

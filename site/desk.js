@@ -31,6 +31,7 @@ export async function openDesk(address, { kolBy }) {
   el.hidden = false;
   const side = d.marks.filter((m) => m.kind !== "kol");
   el.innerHTML = `
+    <p class="crumbs rc-crumbs"><a href="/">printer.fyi</a> / <a href="/kols">KOLs</a> / $${esc(d.symbol)}</p>
     <div class="desk-head">
       ${d.image ? `<img class="desk-logo" src="${esc(d.image)}" alt="" referrerpolicy="no-referrer">` : ""}
       <div><h2>$${esc(d.symbol)} <span>${esc(d.name)}</span></h2>

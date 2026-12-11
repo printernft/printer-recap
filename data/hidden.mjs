@@ -22,10 +22,15 @@ const kols = [...seedKols];
 if (fs.existsSync(IDS)) {
   const seen = new Set(kols.map((k) => k.address));
   for (const id of JSON.parse(fs.readFileSync(IDS, "utf8")).identities) {
-    const w = id.wallets.find((x) => x.match >= 75 && !x.sources.every((s) => s === "trading_behaviour" || s === "money_link"));
-    if (!w || seen.has(w.wallet)) continue;
-    seen.add(w.wallet);
-    kols.push({ rank: 0, name: id.names[0] || id.username || (id.x ? "@" + id.x : w.wallet.slice(0, 6)), address: w.wallet, x: id.x });
+    // every wallet the person is publicly listed with (their pump.fun profile, Kolscan, CabalSpy), not just the first:
+    // a KOL's main trading wallet is often not the one on their profile
+    const listed = id.wallets.filter((x) => x.match >= 60 && !x.sources.every((s) => s === "trading_behaviour" || s === "money_link"));
+    const base = id.names[0] || id.username || (id.x ? "@" + id.x : null);
+    listed.forEach((w, i) => {
+      if (seen.has(w.wallet)) return;
+      seen.add(w.wallet);
+      kols.push({ rank: 0, name: i === 0 && base ? base : `${base || "KOL"} · ${w.wallet.slice(0, 4)}`, address: w.wallet, x: id.x });
+    });
   }
 }
 const ALL_KOL_WALLETS = new Map(kols.map((k) => [k.address, k.name]));

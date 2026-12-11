@@ -116,3 +116,6 @@ function drawPill() {
       <a href="/recap/${ME.wallet}">Print my recap</a><a href="/printer">$Printer holders</a><button type="button" data-refresh>Check my balance again</button><button type="button" data-signout>Sign out</button></div></details>`;
 }
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", () => me()); else me();
+
+// broken profile pictures disappear (no inline handlers: the page's security policy blocks them)
+document.addEventListener("error", (e) => { const t = e.target; if (t?.tagName === "IMG" && t.hasAttribute("data-hide-broken")) t.style.visibility = "hidden"; }, true);

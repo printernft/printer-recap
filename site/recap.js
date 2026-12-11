@@ -236,7 +236,7 @@ function cardSvg(card, sum, { holder = false } = {}) {
       if (f.tag) body += `<g class="a-tag" ${FB}><rect x="${cx - 32}" y="${cy + 24}" width="64" height="22" rx="11" fill="${f.tag === "first out" ? C.bad : C.ink}"/><text x="${cx}" y="${cy + 40}" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">${f.tag}</text></g>`;
     });
     body += `</g>`;
-    body += `<text x="${W - 70}" y="${H - 58}" text-anchor="end" font-size="20" font-weight="800" fill="${C.ink}">recap.printer.fyi</text>`;
+    body += `<text x="${W - 70}" y="${H - 58}" text-anchor="end" font-size="20" font-weight="800" fill="${C.ink}">printer.fyi/recap</text>`;
   } else if (card.kind === "final" || card.kind === "custom") {
     const custom = card.kind === "custom";
     if (custom) {
@@ -265,8 +265,8 @@ function cardSvg(card, sum, { holder = false } = {}) {
     if (custom) {
       const fx = sum._pfp ? 132 : 90;
       if (sum._pfp) body += circleImg(sum._pfp, 106, H - 42, 18, "fp");
-      body += `<text x="${fx}" y="${H - 34}" font-size="22" font-weight="800" fill="${C.ink}">${esc(sum.name || "")}${sum.x ? `<tspan fill="${C.blue}" font-weight="700"> @${esc(sum.x)}</tspan>` : ""}<tspan fill="${C.muted}" font-weight="600">  ·  recap.printer.fyi/kol/${esc(sum.x || "")}</tspan></text>`;
-    } else body += `<text x="90" y="${H - 34}" font-size="22" font-weight="800" fill="${C.ink}">print yours: <tspan fill="${C.blue}">recap.printer.fyi</tspan><tspan fill="${C.muted}" font-weight="600">  ·  launch a coin on printerlaunch.com</tspan></text>`;
+      body += `<text x="${fx}" y="${H - 34}" font-size="22" font-weight="800" fill="${C.ink}">${esc(sum.name || "")}${sum.x ? `<tspan fill="${C.blue}" font-weight="700"> @${esc(sum.x)}</tspan>` : ""}<tspan fill="${C.muted}" font-weight="600">  ·  printer.fyi/kol/${esc(sum.x || "")}</tspan></text>`;
+    } else body += `<text x="90" y="${H - 34}" font-size="22" font-weight="800" fill="${C.ink}">print yours: <tspan fill="${C.blue}">printer.fyi/recap</tspan><tspan fill="${C.muted}" font-weight="600">  ·  launch a coin on printerlaunch.com</tspan></text>`;
     body += card.sceneUri ? scenePanel(card.sceneUri, { caption: custom ? card.caption || "" : CAPTION.party, rot: -2 }) : lilSvg;
   } else {
     const tw = card.sceneUri ? 580 : 680;
@@ -287,7 +287,7 @@ function cardSvg(card, sum, { holder = false } = {}) {
     }
     const fxx = sum._pfp ? 132 : 90;
     if (sum._pfp) body += circleImg(sum._pfp, 106, H - 42, 18, "fp");
-    body += `<text x="${fxx}" y="${H - 34}" font-size="22" font-weight="800" fill="${C.ink}">${esc(sum.name || short(sum.address))}${sum.x ? `<tspan fill="${C.blue}" font-weight="700"> @${esc(sum.x)}</tspan>` : ""}<tspan fill="${C.muted}" font-weight="600">  ·  recap.printer.fyi</tspan></text>`;
+    body += `<text x="${fxx}" y="${H - 34}" font-size="22" font-weight="800" fill="${C.ink}">${esc(sum.name || short(sum.address))}${sum.x ? `<tspan fill="${C.blue}" font-weight="700"> @${esc(sum.x)}</tspan>` : ""}<tspan fill="${C.muted}" font-weight="600">  ·  printer.fyi/recap</tspan></text>`;
     if (card.kind === "cover" && sum._pfp) {
       body += `<g class="a-pfp" ${FB}>${circleImg(sum._pfp, 150, 470, 62, "cp")}</g>`;
       body += `<g class="a-who"><text x="232" y="462" font-size="34" font-weight="850" fill="${C.ink}">${esc(sum.username || sum.name || "")}</text>`;
@@ -518,7 +518,7 @@ function shareText(card, s) {
     default: return (s.x ? `@${s.x}'s 2026, printed by Lil Printer. idek what to say` : `my 2026, printed by Lil Printer. idek what to say`) + tail;
   }
 }
-const recapUrl = () => `https://recap.printer.fyi${current.url || "/recap/" + current.summary.address}`;
+const recapUrl = () => `https://printer.fyi${current.url || "/recap/" + current.summary.address}`;
 
 // Copy the card as an image, ready to paste into an X post or a DM
 async function copyImage() {

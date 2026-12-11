@@ -463,3 +463,14 @@ h1 em { font-style: normal; color: var(--blue); display: inline-block; animation
 .rekt.sm { position: static; transform: rotate(-6deg); display: inline-block; margin-left: 8px; padding: 1px 7px; border-width: 2.5px; vertical-align: 2px; animation: none; }
 .rekt.sm b { font-size: 10.5px; }
 @keyframes stampIn { from { opacity: 0; transform: translateY(-50%) rotate(-8deg) scale(2.2); } to { opacity: 1; transform: translateY(-50%) rotate(-8deg) scale(1); } }
+
+.rc-crumbs { font-size: 13px; color: var(--muted); margin: 0 0 10px; font-weight: 600; }
+.rc-crumbs a { color: var(--blue-ink); text-decoration: none; }
+.rc-crumbs a:hover { text-decoration: underline; }
+
+.kp-coins { margin-top: 14px; }
+.kp-coins ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px; }
+.kp-coins a { display: grid; grid-template-columns: 36px 1fr; column-gap: 10px; align-items: center; text-decoration: none; color: var(--ink); border: 1.5px solid var(--line); border-radius: 12px; padding: 8px 10px; background: var(--paper); }
+.kp-coins a:hover { border-color: var(--ink); }
+.kp-coins img { grid-row: 1 / 4; width: 36px; height: 36px; border-radius: 50%; object-fit: cover; }
+.kp-coins b { font-weight: 900; } .kp-coins span { font-size: 13px; font-weight: 800; } .kp-coins small { font-size: 12px; color: var(--muted); }

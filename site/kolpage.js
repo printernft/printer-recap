@@ -1,4 +1,4 @@
-// KOL profile: recap.printer.fyi/kol/<x handle>. Who they are, their twin, a report card anyone can read in
+// KOL profile: printer.fyi/kol/<x handle>. Who they are, their twin, a report card anyone can read in
 // five seconds, every wallet tied to them with a % match, their callout record, a card maker to share
 // any of it, and the community's comments.
 import { mountComments } from "./community.js";
@@ -97,6 +97,22 @@ function walletMap(id, name) {
 
 let STATE = null;
 let LOCKED = null;
+
+// the KOL coins this person was in (pump.fun coins two or more KOLs traded), each linking to its chart
+async function coinsOf(id) {
+  const j = await fetch("/data/coins.json").then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  const mine = new Set(id.wallets.map((w) => w.wallet).filter(Boolean));
+  return (j?.coins || []).map((c) => ({ c, me: (c.kols || []).find((k) => mine.has(k.address)) })).filter((x) => x.me);
+}
+function coinsBox(list, name) {
+  if (!list.length) return "";
+  const pct = (v) => (v == null ? "?" : Math.round(v * 100) + "%");
+  return `<div class="kp-box kp-coins"><h3>Coins ${esc(name)} was in with other KOLs</h3><ul>${list.map(({ c, me }) => {
+    const firstIn = c.firstIn?.name === me.name, firstOut = c.firstOut?.name === me.name;
+    return `<li><a href="/coin/${c.address}">${c.image ? `<img src="${esc(c.image)}" alt="" loading="lazy" referrerpolicy="no-referrer" data-hide-broken>` : ""}<b>$${esc(c.symbol)}</b>
+      <span class="neg">${pct(c.fromPeak)} from peak</span><small>${c.kolCount} KOLs in · bought ${usd(me.buyUsd || 0)}, sold ${usd(me.sellUsd || 0)}${firstIn ? " · <b>first in</b>" : ""}${firstOut ? " · <b>first out</b>" : ""}</small></a></li>`;
+  }).join("")}</ul><p class="fine">Tap a coin for its chart with every KOL trade on it.</p></div>`;
+}
 function headlines(id, p) {
   const name = id.names[0] || "they";
   const { c, extracted, perBuyer } = stats(id, p);
@@ -182,7 +198,7 @@ async function drawSheet(animate) {
 
 async function act(what) {
   const { id } = STATE;
-  const link = `https://recap.printer.fyi/kol/${id.x || id.key}`;
+  const link = `https://printer.fyi/kol/${id.x || id.key}`;
   const text = `${STATE.customHead || STATE.headline}${id.x ? ` @${id.x}` : ""}\n\nthe on-chain record:`;
   if (what === "replay") return drawSheet(true);
   if (what === "link") { await navigator.clipboard.writeText(link); return flash("Link copied"); }
@@ -213,6 +229,7 @@ async function show(key) {
   STATE = { id, period: "allTime", scene: type?.scene || "detective", theme: "paper", headline: null, customHead: "", stats: null, pfp: undefined };
   el.hidden = false;
   el.innerHTML = `
+    <p class="crumbs rc-crumbs"><a href="/">printer.fyi</a> / <a href="/kols">KOLs</a> / ${esc(name)}</p>
     <div class="kp-head">
       ${id.pfp || id.pumpPfp ? `<img class="kp-pfp" src="${esc(id.pfp || id.pumpPfp)}" alt="" referrerpolicy="no-referrer">` : ""}
       <div class="kp-who"><p class="kicker">KOL profile${type ? ` · Printer type: ${type.name}` : ""}</p><h2 class="kp-name">${esc(name)}${rektStamp(rekt(id))}</h2>
@@ -237,6 +254,7 @@ async function show(key) {
         <tr><td>Those buyers, 24h later</td>${PER.map(([p]) => { const v = id.callouts[p]?.tailPnl24h; return `<td class="${v < 0 ? "neg" : v > 0 ? "pos" : ""}">${v != null ? usd(v) : "-"}</td>`; }).join("")}</tr>
       </tbody></table><p class="fine">pump.fun's public callout stats.</p>` : `<p class="fine">No pump.fun callouts seen for this wallet yet.</p>`}</div>
     </div>
+    <div data-kp-coins></div>
     <div class="kp-box kp-mapbox"><h3>${esc(name)}'s wallets, mapped</h3><div class="kp-mapin" data-kp-map></div></div>
     <div class="kp-comments" data-kp-comments></div>`;
   const drawReport = (p) => {
@@ -248,6 +266,7 @@ async function show(key) {
   };
   el.querySelectorAll("[data-kp-per]").forEach((b) => (b.onclick = () => { drawReport(b.dataset.kpPer); STATE.period = b.dataset.kpPer; renderMaker(); }));
   drawReport("allTime");
+  coinsOf(id).then((list) => { const box = $("[data-kp-coins]"); if (box) box.innerHTML = coinsBox(list, name); });
   { const m = walletMap(id, name); const hidden = m.ws.filter((w) => w.locked).length; $("[data-kp-map]").innerHTML = m.svg + `<div>${m.sum}${LOCKED && hidden ? lockHtml(LOCKED, `the ${hidden} wallet${hidden === 1 ? "" : "s"} we found for ${name}, and what each one did`, { compact: true }) : ""}</div>`; }
   renderMaker();
   mountComments($("[data-kp-comments]"), "kol:" + id.key.replace(/[^a-z0-9_.-]/gi, "-").slice(0, 60), { title: `The community on ${name}` });

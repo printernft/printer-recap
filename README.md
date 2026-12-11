@@ -4,7 +4,7 @@
 
 Built for the Long Tail hackathon (Coingecko API x Superteam), **Analytics, Data & Media** track. It lives inside printer.fyi, the public record for the Printer ecosystem on Solana.
 
-**Live:** https://recap.printer.fyi · **Demo video:** _link added after recording_
+**Live:** https://printer.fyi · **Demo video:** _link added after recording_
 
 ![KOL profile: report card, twin, card maker](docs/kol-profile.png)
 

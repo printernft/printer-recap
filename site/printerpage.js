@@ -1,4 +1,4 @@
-// The $Printer page (recap.printer.fyi/printer): the coin, its chart with holders' trades on it,
+// The $Printer page (printer.fyi/printer): the coin, its chart with holders' trades on it,
 // every holder with a face where we can find one, the reward record, and the KOLs in it.
 import { mountComments } from "./community.js";
 
@@ -35,7 +35,7 @@ function avatar(h, size = 40) {
   const f = face(h);
   const init = esc((h.name || h.x || h.wallet).replace(/^@/, "").slice(0, 2).toUpperCase());
   const hue = parseInt(h.wallet.slice(0, 6), 36) % 360;
-  return `<span class="pp-av" style="width:${size}px;height:${size}px;--h:${hue}">${f ? `<img src="${esc(f)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ""}<i>${init}</i></span>`;
+  return `<span class="pp-av" style="width:${size}px;height:${size}px;--h:${hue}">${f ? `<img src="${esc(f)}" alt="" loading="lazy" referrerpolicy="no-referrer" data-hide-broken>` : ""}<i>${init}</i></span>`;
 }
 
 function head() {
@@ -175,7 +175,7 @@ export async function showPrinter() {
   document.title = "$Printer holders, chart and rewards | Printer.fyi";
   const holding = D.holders.filter((h) => h.held > 0);
   el.hidden = false;
-  el.innerHTML = `${head()}
+  el.innerHTML = `<p class="crumbs rc-crumbs"><a href="/">printer.fyi</a> / $Printer</p>${head()}
   <div class="pp-chart" data-pp-chart>
     <div class="pp-tools">${[["7d", "7 days"], ["30d", "30 days"], ["all", "Since launch"]].map(([k, l]) => `<button class="pchip" type="button" data-pp-range="${k}" aria-pressed="${k === range}">${l}</button>`).join("")}
       <span class="fine"><i class="dot buy"></i> holder bought <i class="dot sell"></i> holder sold · hover a dot, click it for the transaction · ${CG}</span></div>

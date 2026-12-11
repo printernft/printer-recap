@@ -1,16 +1,21 @@
 {
-  // Printer Recap: static site + small API on Cloudflare Workers, served at recap.printer.fyi.
+  // printer.fyi: the Printer public record with Printer Recap, on Cloudflare Workers.
   // Secrets: wrangler secret put COINGECKO_API_KEY / SESSION_SECRET / OWNER_WALLETS
   "name": "printer-recap",
   "main": "worker/index.mjs",
   "compatibility_date": "2026-10-03",
   "assets": { "directory": "./site", "binding": "ASSETS", "run_worker_first": true },
-  "routes": [{ "pattern": "recap.printer.fyi", "custom_domain": true }],
+  // printer.fyi is the main site; www and recap.printer.fyi redirect to it (CANONICAL_HOST)
+  "routes": [
+    { "pattern": "printer.fyi", "custom_domain": true },
+    { "pattern": "www.printer.fyi", "custom_domain": true },
+    { "pattern": "recap.printer.fyi", "custom_domain": true }
+  ],
   "workers_dev": false,
   "preview_urls": false,
   // sign-in sessions and comments (lib/commune.mjs)
   "d1_databases": [{ "binding": "DB", "database_name": "printer-recap-community", "database_id": "24959d4c-143c-4b40-b115-9d83e581bbf1" }],
   // $Printer needed for each access tier. Secrets: COINGECKO_API_KEY, SESSION_SECRET, OWNER_WALLETS (moderators)
-  "vars": { "HOLDER_MIN": "1000000", "WHALE_MIN": "10000000" },
+  "vars": { "HOLDER_MIN": "1000000", "WHALE_MIN": "10000000", "CANONICAL_HOST": "printer.fyi" },
   "observability": { "enabled": true }
 }
