@@ -541,3 +541,9 @@ main { padding: 24px 24px 56px; }
 .chain-pill { display: inline-block; vertical-align: middle; font-size: 12px; font-weight: 750; letter-spacing: 0; color: var(--muted); background: var(--sunk); border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px; white-space: nowrap; }
 h2 .chain-pill { margin-left: 10px; font-size: 12px; }
 .chain-note { margin: 8px 0 0; }
+
+/* token page */
+#recap .tk-sum { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 10px; }
+#recap .tk-sum span { background: var(--sunk); border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; font-size: 13px; color: var(--muted); }
+#recap .tk-sum b { color: var(--ink); font-weight: 900; }
+#recap .tokenpage .mono { font-family: ui-monospace, monospace; font-size: 12px; }

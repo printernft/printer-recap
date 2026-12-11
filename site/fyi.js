@@ -319,7 +319,7 @@ function route() {
   const p = location.pathname.replace(/\/+$/, '') || '/';
   document.querySelectorAll('[data-nav]').forEach(a => a.toggleAttribute('aria-current', false));
   const nav = document.querySelector(`[data-nav="${p.slice(1)}"]`); if (nav) nav.setAttribute('aria-current', 'page');
-  const isHome = p === '/' || /^\/(recap|coin|kol)\//.test(p) || /^\/(printer|t\/printer)$/i.test(p) || ['/recap', '/kols', '/top-kols', '/coins', '/map', '/ecosystem', '/shillrr'].includes(p);
+  const isHome = p === '/' || /^\/(recap|coin|kol)\//.test(p) || /^\/t\/[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(p) || /^\/(printer|t\/printer)$/i.test(p) || ['/recap', '/kols', '/top-kols', '/coins', '/map', '/ecosystem', '/shillrr'].includes(p);
   document.getElementById('recap')?.classList.toggle('off', !isHome);
   document.querySelector('[data-eco-head]')?.classList.toggle('off', !isHome);
   if (isHome) return home();

@@ -6,7 +6,7 @@
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 export const RANK = { free: 0, holder: 1, whale: 2 };
 export let TIERS = { holder: 1e6, whale: 1e7 };
-const big = (v) => (v >= 1e9 ? (v / 1e9).toFixed(1).replace(/\.0$/, "") + "B" : v >= 1e6 ? (v / 1e6).toFixed(1).replace(/\.0$/, "") + "M" : v >= 1e3 ? Math.round(v / 1e3) + "K" : String(Math.round(v)));
+const big = (v) => { const r = (x, d) => x.toFixed(d).replace(/\.?0+$/, ""); return v >= 1e9 ? r(v / 1e9, 2) + "B" : v >= 1e6 ? r(Math.floor(v / 1e4) / 100, 2) + "M" : v >= 1e3 ? Math.floor(v / 1e3) + "K" : String(Math.round(v)); };
 const LOCK = `<svg viewBox="0 0 24 24" aria-hidden="true" class="lk"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>`;
 export const lockIcon = LOCK;
 

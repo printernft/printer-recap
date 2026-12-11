@@ -12,14 +12,17 @@ function load() {
     fetch("/data/identities-public.json").then((r) => r.json()).catch(() => ({ identities: [] })),
     fetch("/data/coins.json").then((r) => r.json()).catch(() => ({ coins: [] })),
     fetch("/api/launches").then((r) => (r.ok ? r.json() : { rows: [] })).catch(() => ({ rows: [] })),
-  ]).then(([ids, coins, launches]) => {
+    fetch("/data/pump-users.json").then((r) => (r.ok ? r.json() : [])).catch(() => []),
+  ]).then(([ids, coins, launches, pumpUsers]) => {
     const kols = ids.identities.map((i) => ({ kind: "kol", name: i.names[0] || i.username || "@" + i.x, x: i.x, key: i.x || i.key, pfp: i.pfp || i.pumpPfp, followers: i.followers || 0, wallets: i.wallets.filter((w) => w.wallet).map((w) => w.wallet), hay: [i.x, i.key, ...i.names].filter(Boolean).join(" ").toLowerCase() }));
     const coinList = [
       { kind: "coin", symbol: "Printer", name: "Printer", href: "/printer", image: "/assets/printer-icon.svg", hay: "printer $printer" },
       ...(coins.coins || []).map((c) => ({ kind: "coin", symbol: c.symbol, name: c.name, href: "/coin/" + c.address, image: c.image, note: "KOL coin", hay: `${c.symbol} ${c.name}`.toLowerCase() })),
       ...(launches.rows || []).map((r) => ({ kind: "coin", symbol: r.symbol, name: r.name, href: "https://printerlaunch.com/explore", image: r.image, note: "Printer launch", hay: `${r.symbol} ${r.name}`.toLowerCase() })),
     ];
-    return { kols, coinList };
+    const known = new Set(kols.flatMap((k) => k.wallets));
+    const pump = pumpUsers.filter((p) => !known.has(p.a)).map((p) => ({ kind: "pump", name: p.u, a: p.a, x: p.x, pfp: p.p, followers: p.f, hay: [p.u, p.x].filter(Boolean).join(" ").toLowerCase() }));
+    return { kols, coinList, pump };
   });
   return DATA;
 }
@@ -29,7 +32,7 @@ function score(hay, q, extra = 0) {
   return (i === 0 ? 100 : hay[i - 1] === " " || hay[i - 1] === "@" ? 60 : 20) + extra;
 }
 async function results(q) {
-  const { kols, coinList } = await load();
+  const { kols, coinList, pump } = await load();
   const raw = q.trim();
   const s = raw.toLowerCase().replace(/^[@$]/, "");
   if (!s) return [];
@@ -43,10 +46,20 @@ async function results(q) {
   const coinsHit = raw.startsWith("@") ? [] : coinList.map((c) => ({ c, sc: score(c.hay, s, raw.startsWith("$") ? 50 : 0) })).filter((x) => x.sc >= 0).sort((a, b) => b.sc - a.sc).slice(0, raw.startsWith("$") ? 6 : 3).map((x) => x.c);
   const kolHit = raw.startsWith("$") ? [] : kols.map((k) => ({ k, sc: score(k.hay, s, Math.log10(1 + k.followers) * 4) })).filter((x) => x.sc >= 0).sort((a, b) => b.sc - a.sc).slice(0, 6).map((x) => x.k);
   if (s.length >= 3) for (const k of kols) for (const w of k.wallets) if (w.toLowerCase().startsWith(s) && out.length < 3) out.push({ kind: "wallet", label: short(w), href: "/w/" + w, sub: `${k.name}'s wallet` });
-  return [...kolHit, ...coinsHit, ...out].slice(0, 9);
+  const pumpHit = raw.startsWith("$") ? [] : pump.map((p) => ({ p, sc: score(p.hay, s, Math.log10(1 + p.followers) * 3) })).filter((x) => x.sc >= 0).sort((a, b) => b.sc - a.sc).slice(0, 4).map((x) => x.p);
+  return [...kolHit, ...pumpHit, ...coinsHit, ...out].slice(0, 10);
+}
+// slower lookups after a pause in typing: any exact pump.fun username, and any Solana token by ticker or name
+async function remote(q) {
+  const raw = q.trim(), s = raw.replace(/^[@$]/, "");
+  const jobs = [];
+  if (!raw.startsWith("$") && /^[A-Za-z0-9_.]{3,32}$/.test(s)) jobs.push(fetch(`/api/pump-user/${encodeURIComponent(s)}`).then((r) => r.json()).then((j) => (j.user ? [{ kind: "pump", name: j.user.u, a: j.user.a, x: j.user.x, pfp: j.user.p, followers: j.user.f, live: true }] : [])).catch(() => []));
+  if (!raw.startsWith("@") && s.length >= 2) jobs.push(fetch(`/api/token-search?q=${encodeURIComponent(s)}`).then((r) => r.json()).then((j) => (j.tokens || []).map((t) => ({ kind: "coin", symbol: t.symbol, name: t.name, href: "/t/" + t.mint, image: t.image, note: `${t.liquidity >= 1000 ? "$" + Math.round(t.liquidity / 1000) + "K" : "$" + t.liquidity} in the pool` }))).catch(() => []));
+  return (await Promise.all(jobs)).flat();
 }
 function row(r, i) {
   if (r.kind === "kol") return `<a role="option" id="sg-${i}" class="sg-row" href="/kol/${encodeURIComponent(r.key)}">${r.pfp ? `<img src="${esc(r.pfp)}" alt="" referrerpolicy="no-referrer" data-hide-broken>` : `<span class="sg-ph"></span>`}<span><b>${esc(r.name)}</b><small>${r.x ? "@" + esc(r.x) + " · " : ""}${r.sub ? esc(r.sub) : r.followers ? Math.round(r.followers / 1000) + "K followers" : "KOL"}</small></span><i>KOL</i></a>`;
+  if (r.kind === "pump") return `<a role="option" id="sg-${i}" class="sg-row" href="/w/${esc(r.a)}">${r.pfp ? `<img src="${esc(r.pfp)}" alt="" referrerpolicy="no-referrer" data-hide-broken>` : `<span class="sg-ph"></span>`}<span><b>${esc(r.name)}</b><small>${r.x ? "@" + esc(r.x) + " · " : ""}${r.followers ? r.followers.toLocaleString("en-US") + " followers · " : ""}${short(r.a)}</small></span><i>pump.fun</i></a>`;
   if (r.kind === "coin") return `<a role="option" id="sg-${i}" class="sg-row" href="${esc(r.href)}">${r.image ? `<img src="${esc(r.image)}" alt="" referrerpolicy="no-referrer" data-hide-broken>` : `<span class="sg-ph"></span>`}<span><b>$${esc(r.symbol)}</b><small>${esc(r.name)}${r.note ? " · " + esc(r.note) : ""}</small></span><i>Coin</i></a>`;
   return `<a role="option" id="sg-${i}" class="sg-row" href="${esc(r.href)}"><span class="sg-ph w"></span><span><b>${esc(r.label)}</b><small>${esc(r.sub || "")}</small></span><i>Wallet</i></a>`;
 }
@@ -73,11 +86,25 @@ function attach(form) {
     const mine = ++seq;
     const list = await results(input.value);
     if (mine !== seq) return;
-    items = list; at = list.length ? 0 : -1;
-    box.innerHTML = list.length ? list.map(row).join("") : input.value.trim() ? `<p class="sg-none">No match yet. Paste a full wallet address to look it up.</p>` : "";
-    box.hidden = !input.value.trim();
-    input.setAttribute("aria-expanded", String(!box.hidden));
-    mark();
+    const draw = (list) => {
+      items = list; at = list.length ? 0 : -1;
+      box.innerHTML = list.length ? list.map(row).join("") : input.value.trim() ? `<p class="sg-none">Searching pump.fun names and Solana tokens...</p>` : "";
+      box.hidden = !input.value.trim();
+      input.setAttribute("aria-expanded", String(!box.hidden));
+      mark();
+    };
+    draw(list);
+    clearTimeout(attach.t);
+    const q = input.value;
+    attach.t = setTimeout(async () => {
+      const more = await remote(q);
+      if (mine !== seq) return;
+      const seen = new Set(list.map((r) => r.href || r.a || r.key));
+      const add = more.filter((r) => !seen.has(r.href || r.a));
+      const merged = [...list, ...add].slice(0, 12);
+      if (!merged.length) { box.innerHTML = `<p class="sg-none">No match. Try a full pump.fun username, a $ticker or a wallet address.</p>`; return; }
+      draw(merged);
+    }, 280);
   });
   input.addEventListener("keydown", (e) => {
     if (box.hidden || !items.length) return;

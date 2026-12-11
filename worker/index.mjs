@@ -13,11 +13,22 @@ import { handle as commune, SCHEMA, MIGRATIONS, gate, needFor, RANK } from "../l
 import { fyiApi, FYI_API } from "./fyi-api.mjs";
 import { liveApi, LIVE_API } from "./fyi-live.mjs";
 import { beacon, recordLoad } from "./stats.mjs";
+import { pumpUser, tokenSearch, tokenBasic, tokenHolders } from "./token.mjs";
 
 const PRO = "https://pro-api.coingecko.com/api/v3";
 const IMG_HOSTS = ["assets.geckoterminal.com", "coin-images.coingecko.com", "assets.coingecko.com", "kolscan-images.pump.fun", "socialimages.pump.fun", "images.pump.fun"];
-const PAGE = /^\/($|printer\/?$|recap$|kols$|top-kols$|coins$|map$|ecosystem$|shillrr$|t\/printer$|log$|status$|(recap|coin|kol|w)\/[^/]+$)/i;
+const PAGE = /^\/($|printer\/?$|recap$|kols$|top-kols$|coins$|map$|ecosystem$|shillrr$|t\/printer$|log$|status$|(recap|coin|kol|w|t)\/[^/]+$)/i;
 let schemaReady = false;
+// the KOL directory (full version, server side only) keyed by wallet, for labelling token holders
+let idsCache = null;
+async function identitiesByWallet(env, req) {
+  if (idsCache) return idsCache;
+  const j = await (await env.ASSETS.fetch(new URL("/data/identities.json", req.url))).json();
+  const weight = (i) => (i.extracted?.length || 0) + (i.wallets?.length || 0) + (i.callouts ? 1 : 0);
+  const m = new Map();
+  for (const i of j.identities) for (const w of i.wallets) if (w.wallet) { const cur = m.get(w.wallet); if (!cur || weight(i) > weight(cur)) m.set(w.wallet, i); }
+  return (idsCache = m);
+}
 const PRINTER_MINT = "3e6to4qrHByU19Sij9DVKPB4AQD5RuyhH2Sj2ESLpump";
 function communeCtx(env, ctx) {
   return {
@@ -153,6 +164,17 @@ export default {
       u.protocol = "https:"; u.host = canon; return Response.redirect(u.href, 308);
     }
     if (u.pathname === "/api/t") return beacon(env, ctx, req, async () => (env.DB && env.SESSION_SECRET ? gate(req, communeCtx(env, ctx)) : "none"));
+    // search and token pages
+    const pu = u.pathname.match(/^\/api\/pump-user\/([^/]+)$/);
+    if (pu) return pumpUser(decodeURIComponent(pu[1]));
+    if (u.pathname === "/api/token-search") return tokenSearch((x) => cg(env, ctx, x), u.searchParams.get("q"));
+    const tk = u.pathname.match(/^\/api\/token\/([1-9A-HJ-NP-Za-km-z]{32,44})(\/holders)?$/);
+    if (tk && !tk[2]) return tokenBasic((x) => cg(env, ctx, x), tk[1]);
+    if (tk && tk[2]) {
+      const tier = env.DB && env.SESSION_SECRET ? await (async () => { if (!schemaReady) { await env.DB.batch(SCHEMA.map((q) => env.DB.prepare(q))); schemaReady = true; } return gate(req, communeCtx(env, ctx)); })() : "free";
+      if (RANK[tier] < RANK.whale) return json({ locked: "whale", tier, need: communeCtx(env, ctx).whaleMin }, 403);
+      return tokenHolders((x) => cg(env, ctx, x), tk[1], await identitiesByWallet(env, req), pumpProfile);
+    }
     if (FYI_API.test(u.pathname)) return fyiApi(req, u.pathname);
     if (LIVE_API.test(u.pathname)) return liveApi(u.pathname);
     const hm = u.pathname.match(/^\/api\/holdings\/([1-9A-HJ-NP-Za-km-z]{32,44})$/);

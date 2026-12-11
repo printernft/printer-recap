@@ -22,6 +22,7 @@ export function viewOf(path) {
   if (p === "/coins" || p.startsWith("/coin/")) return "coins";
   if (p === "/map") return "map";
   if (p === "/printer" || p === "/t/printer") return "printer";
+  if (/^\/t\/[1-9a-z]{32,44}$/i.test(p)) return "token";
   return "";
 }
 

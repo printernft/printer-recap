@@ -132,7 +132,7 @@ http
       }
     }
     // printer.fyi's own read-only API, forwarded from the live site for local preview
-    if (/^\/api\/(overview|top-wallet|wallet\/[^/]+|launches|shillrr|status|holdings\/[^/]+)$/.test(u.pathname)) {
+    if (/^\/api\/(overview|top-wallet|wallet\/[^/]+|launches|shillrr|status|holdings\/[^/]+|pump-user\/[^/]+|token-search|token\/[^/]+(\/holders)?)$/.test(u.pathname)) {
       const r = await fetch("https://printer.fyi" + u.pathname).catch(() => null);
       res.writeHead(r?.status || 502, { "content-type": "application/json", "cache-control": "no-store" });
       return res.end(r ? Buffer.from(await r.arrayBuffer()) : JSON.stringify({ error: "printer.fyi did not answer" }));
@@ -148,7 +148,7 @@ http
       res.writeHead(200, { "content-type": r.headers.get("content-type") || "image/png", "cache-control": "public, max-age=86400" });
       return res.end(Buffer.from(await r.arrayBuffer()));
     }
-    const page = u.pathname === "/" || /^\/(recap|coin|w|kol)\//.test(u.pathname) || /^\/(printer|t\/printer|log|status|recap|kols|top-kols|coins|map|ecosystem|shillrr)\/?$/i.test(u.pathname);
+    const page = u.pathname === "/" || /^\/(recap|coin|w|kol|t)\//.test(u.pathname) || /^\/(printer|t\/printer|log|status|recap|kols|top-kols|coins|map|ecosystem|shillrr)\/?$/i.test(u.pathname);
     let p = page ? "/index.html" : u.pathname;
     const file = path.join(SITE, path.normalize(p).replace(/^([/\\])+/, ""));
     if (!file.startsWith(SITE) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) {
