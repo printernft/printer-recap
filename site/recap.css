@@ -1,4 +1,4 @@
-@font-face { font-family: Geist; src: url('/assets/Geist.woff2?v=ba60cae976') format('woff2'); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: Geist; src: url('/assets/Geist.woff2?v=1c1a576acb') format('woff2'); font-weight: 100 900; font-display: swap; }
 
 :root {
   color-scheme: light;
@@ -573,3 +573,29 @@ h1 em { font-style: normal; color: var(--blue); display: inline-block; animation
   .rc-tile span { font-size: 12px; }
   .rc-tile small { font-size: 11px; }
 }
+
+/* profile: best wins, still holding, Printer community */
+.pf-grid { margin-top: 14px; }
+.pf-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; counter-reset: pf; }
+.pf-list li a { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border: 1.5px solid var(--line, #e6dece); border-radius: 12px; text-decoration: none; color: var(--ink); background: var(--paper); }
+.pf-list li a:hover { border-color: var(--ink); }
+.pf-list img, .pf-ph { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; flex: none; }
+.pf-ph { display: grid; place-items: center; background: var(--ink); color: var(--paper); font-weight: 900; }
+.pf-sym { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+.pf-sym b { font-weight: 900; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pf-sym small { font-size: 12px; color: var(--muted); }
+.pf-list em { font-style: normal; font-weight: 900; font-size: 17px; white-space: nowrap; }
+.pf-list em.pos, .pf-sym .pos { color: #13804a; }
+.pf-sym .neg { color: var(--bad); }
+.pf-comm { margin-top: 14px; }
+.pf-count { font-size: 12px; font-weight: 800; padding: 2px 8px; border-radius: 99px; background: var(--ink); color: var(--paper); vertical-align: middle; margin-left: 6px; }
+.pf-badges { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 8px; }
+.pf-badges li > a, .pf-badges li > div { display: flex; gap: 10px; align-items: center; padding: 10px 12px; border-radius: 12px; border: 2px solid var(--ink); text-decoration: none; color: var(--ink); background: #eef1ff; height: 100%; }
+.pf-badges li.gold > a, .pf-badges li.gold > div { background: #fff4d6; }
+.pf-badges svg { flex: none; color: #2f4bff; }
+.pf-badges li.gold svg { color: #b07d00; }
+.pf-badges span { display: flex; flex-direction: column; min-width: 0; }
+.pf-badges b { font-weight: 900; }
+.pf-badges small { font-size: 12px; color: var(--muted); }
+.pf-cta { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: 12px 0 0; }
+@media (max-width: 560px) { .pf-list em { font-size: 15px; } .pf-badges { grid-template-columns: 1fr; } }

@@ -1,14 +1,14 @@
 // KOL profile: printer.fyi/kol/<x handle>. Who they are, their twin, a report card anyone can read in
 // five seconds, every wallet tied to them with a % match, their callout record, a card maker to share
 // any of it, and the community's comments.
-import { mountComments } from "./community.js?v=ba60cae976";
-import { mountMissed } from "./missed.js?v=ba60cae976";
-import { rekt, rektStamp } from "./stamp.js?v=ba60cae976";
-import { identities, lockHtml, lockIcon } from "./access.js?v=ba60cae976";
-import { socialsHtml } from "./directory.js?v=ba60cae976";
-import { cardSvg, playCard, svgToPng, sceneUri, imgUri, pfpUri, loadAssets, themed, THEMES, screenSvg } from "./recap.js?v=ba60cae976";
-import { getJSON, localPfps } from "./data.js?v=ba60cae976";
-import { track } from "./track.js?v=ba60cae976";
+import { mountComments } from "./community.js?v=1c1a576acb";
+import { mountMissed } from "./missed.js?v=1c1a576acb";
+import { rekt, rektStamp } from "./stamp.js?v=1c1a576acb";
+import { identities, lockHtml, lockIcon } from "./access.js?v=1c1a576acb";
+import { socialsHtml } from "./directory.js?v=1c1a576acb";
+import { cardSvg, playCard, svgToPng, sceneUri, imgUri, pfpUri, loadAssets, themed, THEMES, screenSvg } from "./recap.js?v=1c1a576acb";
+import { getJSON, localPfps } from "./data.js?v=1c1a576acb";
+import { track } from "./track.js?v=1c1a576acb";
 
 const $ = (s, el = document) => el.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -368,6 +368,36 @@ async function show(key, { print = false } = {}) {
   mountComments($("[data-kp-comments]"), "kol:" + id.key.replace(/[^a-z0-9_.-]/gi, "-").slice(0, 60), { title: `The community on ${name}` });
 }
 
+// Best wins and Still holding (from their live recap), and their place in the Printer community
+const big = (v) => (v >= 1e9 ? (v / 1e9).toFixed(2) + "B" : v >= 1e6 ? (Math.floor(v / 1e4) / 100) + "M" : v >= 1e3 ? Math.floor(v / 1e3) + "K" : String(Math.round(v)));
+const coinRow = (t, right, sub, cls = "") => `<li><a href="/t/${encodeURIComponent(t.address)}">${t.logo ? `<img src="${esc(t.logo)}" alt="" width="34" height="34" loading="lazy" referrerpolicy="no-referrer" data-hide-broken>` : `<span class="pf-ph">${esc((t.symbol || "?")[0])}</span>`}<span class="pf-sym"><b>$${esc(t.symbol)}</b>${sub ? `<small>${sub}</small>` : ""}</span><em class="${cls}">${right}</em></a></li>`;
+function winsBox(s, name) {
+  const w = s?.topWins || [];
+  return `<div class="kp-box pf-box"><h3>Best wins</h3>${w.length ? `<ol class="pf-list">${w.map((t, i) => coinRow(t, "+" + usd(t.usd), i === 0 ? "best of 2026" : "", "pos")).join("")}</ol>` : `<p class="fine">No winning sells we can read for ${esc(name)} yet.</p>`}</div>`;
+}
+function holdBox(s, name) {
+  const h = s?.held || [];
+  return `<div class="kp-box pf-box"><h3>Still holding</h3>${h.length ? `<ol class="pf-list">${h.map((t) => coinRow(t, usd(t.usd), t.unrealized != null && Math.abs(t.unrealized) >= 1 ? `<span class="${t.unrealized < 0 ? "neg" : "pos"}">${t.unrealized < 0 ? "down " + usd(-t.unrealized) : "up " + usd(t.unrealized)}</span>` : "")).join("")}</ol>` : `<p class="fine">${esc(name)} holds no coins worth a dollar right now.</p>`}</div>`;
+}
+async function communityBox(box, addr, name, s) {
+  const [m, w] = await Promise.all([fetch(`/api/member/${addr}`).then((r) => r.json()).catch(() => null), fetch(`/api/wallet/${addr}`).then((r) => r.json()).catch(() => null)]);
+  if (!box.isConnected) return;
+  const amt = s?.printerBalance || 0, hMin = m?.holderMin || 1e6, wMin = m?.whaleMin || 1e7;
+  const tier = amt >= wMin ? "Whale" : amt >= hMin ? "Holder" : amt > 0 ? "Holds some" : "";
+  const rw = w?.rewards && !w.rewards.none && w.rewards.printer > 0 ? w.rewards : null;
+  const b = [];
+  if (amt > 0) b.push(["coin", `$Printer ${tier.toLowerCase() === "holds some" ? "holder" : tier.toLowerCase()}`, `${big(amt)} $Printer`, "/t/printer", tier === "Whale" ? "gold" : "on"]);
+  if (rw) b.push(["gift", "Earns hourly rewards", `${big(rw.printer)} $Printer paid in ${rw.transfers.toLocaleString("en-US")} rewards`, `/w/${addr}`, "on"]);
+  if (m?.profile) b.push(["user", "Printer profile", m.profile.x ? "@" + m.profile.x : m.profile.name, "https://printerlaunch.com/community", "on"]);
+  if (m?.signedIn) b.push(["key", "On printer.fyi", m.comments ? `${m.comments} comment${m.comments === 1 ? "" : "s"}` : "signed in", "", "on"]);
+  const ICON = { coin: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm0 4v10M9 9.5c0-1 1.3-1.8 3-1.8s3 .8 3 1.8-1.3 1.6-3 2-3 1-3 2 1.3 1.8 3 1.8 3-.8 3-1.8", gift: "M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7c-2-3-5-3-5-1s3 1 5 1c2 0 5 1 5-1s-3-2-5 1", user: "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 8c1-4 4-6 7-6s6 2 7 6", key: "M14 10a4 4 0 1 0-3 3.9V17h2v2h2v-2h2v-3.1" };
+  const svg = (k) => `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${ICON[k]}"/></svg>`;
+  box.innerHTML = `<div class="kp-box pf-comm"><h3>Part of the Printer community${b.length ? ` <span class="pf-count">${b.length}/4</span>` : ""}</h3>${b.length
+    ? `<ul class="pf-badges">${b.map(([i, t, sub, href, c]) => `<li class="${c}">${href ? `<a href="${esc(href)}"${/^https/.test(href) ? ' target="_blank" rel="noopener"' : ""}>` : "<div>"}${svg(i)}<span><b>${esc(t)}</b><small>${esc(sub)}</small></span>${href ? "</a>" : "</div>"}</li>`).join("")}</ul>`
+    : `<p class="fine">${esc(name)} is not in the Printer community yet: no $Printer, no rewards, no Printer profile.</p>`}
+    ${amt < hMin ? `<p class="pf-cta"><a class="btn sm" href="https://trade.printer.fyi/">Buy $Printer</a><span class="fine">Hold ${big(hMin)} $Printer to unlock holder tools on printer.fyi.</span></p>` : ""}</div>`;
+}
+
 // a pump.fun profile, branded like a KOL: who they are, their 2026 in tiles, the card maker, their Missed Brrr
 async function showPump(id, el, tok) {
   const name = id.names[0];
@@ -393,6 +423,8 @@ async function showPump(id, el, tok) {
     <p class="fine kp-attr"><span class="chain-pill">Solana only · Multichain coming soon</span> Profile: pump.fun. Trades: 2026, read live. <a class="cg-attr" href="https://www.coingecko.com/en/api" target="_blank" rel="noopener">Data by CoinGecko API</a></p>
     <h3 class="kp-sub">Make a card</h3>
     <div class="maker" data-maker></div><div class="mk-flash" data-mk-flash role="status"></div>
+    <div class="kp-grid pf-grid">${winsBox(sum, name)}${holdBox(sum, name)}</div>
+    <div data-pf-comm></div>
     <div class="kp-grid">
       <div class="kp-box"><h3>${esc(name)}'s wallet</h3><ul class="kp-wallets"><li><a class="wchip mhi" href="/w/${id.address}">${short(id.address)} <b>100%</b></a><span>their own pump.fun profile</span><a class="fine" href="https://solscan.io/account/${id.address}" target="_blank" rel="noopener">Solscan</a></li></ul></div>
       <div class="kp-box"><h3>Their 2026 recap</h3><p class="fine">Every card from ${esc(name)}'s year: profit, best and worst coin, speed, bags.</p><p><a class="btn sm" href="/recap/${id.address}">Print ${esc(name)}'s recap</a></p></div>
@@ -406,6 +438,7 @@ async function showPump(id, el, tok) {
   makerIO?.disconnect();
   makerIO = new IntersectionObserver((es) => { if (!es.some((e) => e.isIntersecting)) return; makerIO.disconnect(); STATE.makerOn = true; mk.style.minHeight = ""; renderMaker(); }, { rootMargin: "300px" });
   makerIO.observe(mk);
+  communityBox($("[data-pf-comm]"), id.address, name, sum);
   mountMissed($("[data-kp-missed]"), id.address, { name });
   mountComments($("[data-kp-comments]"), "wallet:" + id.address, { title: `The community on ${name}` });
 }

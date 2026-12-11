@@ -2,8 +2,8 @@
 // and the home page stays about Printer (print box, the sections, the ecosystem). Clean addresses, no #.
 // Every printer.fyi address opens in the page (pushState): a KOL, a coin, a wallet's recap, a token, /w/, /log.
 // Views own the sections (data-in); modules hear "fyi:view" (the view changed) and "fyi:route" (the address changed).
-import { identities } from "./access.js?v=ba60cae976";
-import { getJSON } from "./data.js?v=ba60cae976";
+import { identities } from "./access.js?v=1c1a576acb";
+import { getJSON } from "./data.js?v=1c1a576acb";
 
 export const SECTION_PATHS = {
   "/recap": "print",

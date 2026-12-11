@@ -149,6 +149,13 @@ async function missed(req, env, ctx, addr) {
 }
 
 // a wallet's tokens right now, biggest first, and its $Printer (CoinGecko balances, cached 10 minutes)
+// a wallet's place in the Printer community: Printer profile (public ones only), printer.fyi account, comments
+async function member(env, addr) {
+  const q = (sql) => env.DB.prepare(sql).bind(addr).first().catch(() => null);
+  const [profile, user, said] = await Promise.all([printerProfile(env, addr).catch(() => null), q("SELECT printer FROM users WHERE wallet = ?"), q("SELECT COUNT(*) AS n FROM comments WHERE wallet = ? AND hidden IS NULL")]);
+  return new Response(JSON.stringify({ profile: profile ? { name: profile.name, x: profile.x } : null, signedIn: !!user, comments: said?.n || 0, holderMin: Number(env.HOLDER_MIN || 1e6), whaleMin: Number(env.WHALE_MIN || 1e7) }), { headers: { "content-type": "application/json", "cache-control": "public, max-age=60" } });
+}
+
 async function holdings(env, ctx, addr) {
   if (!env.COINGECKO_API_KEY) return json({ error: "Holdings are not switched on in this deploy." }, 503);
   try {
@@ -201,6 +208,8 @@ export default {
     }
     if (FYI_API.test(u.pathname)) return fyiApi(req, u.pathname);
     if (LIVE_API.test(u.pathname)) return liveApi(u.pathname);
+    const mb = u.pathname.match(/^\/api\/member\/([1-9A-HJ-NP-Za-km-z]{32,44})$/);
+    if (mb) return member(env, mb[1]);
     const hm = u.pathname.match(/^\/api\/holdings\/([1-9A-HJ-NP-Za-km-z]{32,44})$/);
     if (hm) return holdings(env, ctx, hm[1]);
     const m = u.pathname.match(/^\/api\/recap\/([1-9A-HJ-NP-Za-km-z]{32,44})$/);
