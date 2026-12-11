@@ -10,12 +10,14 @@ const EVENTS = new Set([
   "load", "nav", "print", "card", "share", "signin", "search", "map", "comment", "out", "unlock", "error", "maker", "lookup", "printer",
 ]);
 const clip = (s, n = 80) => String(s ?? "").replace(/[\u0000-\u001f]/g, " ").slice(0, n);
-const deviceOf = (ua = "") => /bot|crawl|spider|preview|facebookexternalhit|slurp|bingpreview/i.test(ua) ? "bot" : /ipad|tablet/i.test(ua) ? "tablet" : /mobi|iphone|android/i.test(ua) ? "phone" : "desktop";
+const deviceOf = (ua = "") => /bot|crawl|spider|preview|facebookexternalhit|slurp|bingpreview|headless|phantomjs|puppeteer|playwright|lighthouse|python|curl|wget|go-http|okhttp|axios|node-fetch|undici|java\/|httpclient|scrapy|monitor|uptime|pingdom|^$/i.test(ua) ? "bot" : /ipad|tablet/i.test(ua) ? "tablet" : /mobi|iphone|android/i.test(ua) ? "phone" : "desktop";
 const refHost = (r) => { try { const h = new URL(r).hostname.replace(/^www\./, ""); return h.endsWith("printer.fyi") ? "" : h; } catch { return ""; } };
 // what kind of page a path is, without the wallet or handle in it (handles go to detail for KOL pages only)
 export function viewOfPath(p) {
   p = (p || "/").toLowerCase().replace(/\/+$/, "") || "/";
   if (p === "/") return "home";
+  if (p === "/t/printer") return "printer";
+  if (/^\/t\/[^/]+$/.test(p)) return "token";
   const m = p.match(/^\/(recap|kol|coin|w)\/(.+)$/);
   if (m) return { recap: "recap-wallet", kol: "kol", coin: "coin", w: "wallet" }[m[1]];
   return p.slice(1).replace(/\//g, "-").slice(0, 20);

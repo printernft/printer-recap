@@ -5,6 +5,8 @@ const clean = (s) => String(s ?? "").replace(WALLET, "wallet").slice(0, 80);
 const viewOf = (p) => {
   p = (p || "/").toLowerCase().replace(/\/+$/, "") || "/";
   if (p === "/") return "home";
+  if (p === "/t/printer") return "printer";
+  if (/^\/t\/[^/]+$/.test(p)) return "token";
   const m = p.match(/^\/(recap|kol|coin|w)\//);
   if (m) return { recap: "recap-wallet", kol: "kol", coin: "coin", w: "wallet" }[m[1]];
   return p.slice(1).replace(/\//g, "-").slice(0, 20);
