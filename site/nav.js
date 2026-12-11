@@ -29,14 +29,16 @@ export function applyView(path) {
   const view = viewOf(path);
   document.documentElement.dataset.view = view;
   for (const el of document.querySelectorAll("[data-in]")) el.classList.toggle("view-off", !!view && !el.dataset.in.split(" ").includes(view));
-  document.querySelectorAll("[data-tab]").forEach((a) => a.toggleAttribute("aria-current", a.dataset.tab === view));
+  document.querySelectorAll("[data-tab]").forEach((a) => (a.dataset.tab === view ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current")));
   return view;
 }
 
 function go(path, push) {
   if (push) history.pushState(null, "", path);
   const view = applyView(path);
+  if (view !== "map") window.mapCollapse?.();
   if (view === "printer") window.showPrinter?.();
+  if (view === "map") window.mapFocus?.(new URLSearchParams(location.search).get("focus"));
   const id = SECTION_PATHS[clean(path)];
   // /top-kols and /ecosystem land on their part of a view; everything else starts at the top
   const el = (id === "kols" || id === "ecosystem" || id === "shillrr") && document.getElementById(id);
@@ -52,7 +54,7 @@ document.addEventListener("click", (e) => {
   e.preventDefault();
   e.stopPropagation();
   const recap = document.getElementById("recap");
-  history.pushState(null, "", url.pathname);
+  history.pushState(null, "", url.pathname + url.search);
   if (!recap || recap.classList.contains("off")) dispatchEvent(new PopStateEvent("popstate"));
   go(url.pathname, false);
 }, true);

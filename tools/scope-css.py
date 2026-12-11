@@ -1,5 +1,20 @@
 # Scope recap.css under .rc so it can live next to printer.fyi's fyi.css.
 # Drops page-level rules printer.fyi already owns (body, header, footer, toast, root vars).
+def split_top(sel):
+    out, depth, cur = [], 0, ''
+    for ch in sel:
+        if ch == '(':
+            depth += 1
+        elif ch == ')':
+            depth -= 1
+        if ch == ',' and depth == 0:
+            out.append(cur)
+            cur = ''
+        else:
+            cur += ch
+    out.append(cur)
+    return [p.strip() for p in out]
+
 import re, sys
 
 src, out = sys.argv[1], sys.argv[2]
@@ -23,7 +38,7 @@ def blocks(s):
         i = k
 
 def scope(sel):
-    parts = [p.strip() for p in sel.split(',')]
+    parts = split_top(sel)
     if all(DROP.match(p) for p in parts): return None
     return ', '.join((p if p.startswith('.rc') else '.rc ' + p) for p in parts if not DROP.match(p))
 

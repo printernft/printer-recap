@@ -52,7 +52,7 @@ function head() {
   <div class="pp-head">
     <img class="pp-logo" src="/assets/printer-icon.svg" alt="">
     <div class="pp-title"><p class="kicker">The Printer coin on Solana</p><h2>$Printer <span>${price(c.price)}</span> <em class="${c.change24 < 0 ? "neg" : "pos"}">${c.change24 >= 0 ? "+" : ""}${c.change24.toFixed(1)}% 24h</em></h2>
-      <p class="fine">Hold an original Printer NFT and 25,000 $Printer in the same wallet and Printer pays you every hour. ${CG}</p></div>
+      <p class="fine">Hold an original Printer NFT plus 25,000 $Printer in the same wallet to earn every hour. ${CG}</p></div>
     <div class="pp-acts"><button class="fbtn" type="button" data-pp-copy>Copy CA</button><a class="fbtn x" href="https://trade.printer.fyi/">Trade $Printer</a><a class="fbtn" href="https://printerlaunch.com/nft">Printer NFTs</a></div>
   </div>
   <div class="pp-stats">
@@ -162,7 +162,7 @@ function drawBoard() {
 
 function kols() {
   const ks = D.holders.filter((h) => h.kol);
-  if (!ks.length) return `<p class="fine">No KOL from our directory holds or traded $Printer yet. The first one to buy shows up here.</p>`;
+  if (!ks.length) return `<p class="fine">No KOLs in $Printer yet.</p>`;
   return `<ul class="pp-kols">${ks.map((h) => `<li><a href="/kol/${encodeURIComponent(h.kol.key)}">${avatar(h, 48)}<span><b>${esc(h.name || "@" + h.x)}</b>
     <small>${h.held > 0 ? `holds ${big(h.held)}` : "traded it, holds none now"}${h.kol.calls ? ` · ${h.kol.calls.toLocaleString("en-US")} callouts, ${Math.round(h.kol.twoX ?? 0)}% hit 2x` : ""}${h.kol.twin ? ` · twin ${esc(h.kol.twin)}` : ""}</small></span></a></li>`).join("")}</ul>`;
 }
@@ -178,18 +178,18 @@ export async function showPrinter() {
   el.innerHTML = `<p class="crumbs rc-crumbs"><a href="/">printer.fyi</a> / $Printer</p>${head()}
   <div class="pp-chart" data-pp-chart>
     <div class="pp-tools">${[["7d", "7 days"], ["30d", "30 days"], ["all", "Since launch"]].map(([k, l]) => `<button class="pchip" type="button" data-pp-range="${k}" aria-pressed="${k === range}">${l}</button>`).join("")}
-      <span class="fine"><i class="dot buy"></i> holder bought <i class="dot sell"></i> holder sold · hover a dot, click it for the transaction · ${CG}</span></div>
+      <span class="fine"><i class="dot buy"></i> holder bought <i class="dot sell"></i> holder sold · click a dot for the tx · ${CG}</span></div>
     <canvas aria-label="$Printer price chart with holder trades"></canvas><div class="tip" data-pp-tip hidden></div>
     <p class="fine" data-pp-chart-note></p>
   </div>
   <h3 class="kp-sub">Every holder we can see <span class="fine" data-pp-count></span></h3>
-  <p class="fine">${holding.length.toLocaleString("en-US")} wallets holding now, from the reward record, CoinGecko's top traders and our KOL directory. Faces from pump.fun and X where the wallet has a profile. Tap anyone to print their recap.</p>
+  <p class="fine">${holding.length.toLocaleString("en-US")} wallets holding now. Tap anyone to print their recap.</p>
   <div class="pp-sorts">${SORTS.map((s) => `<button class="pchip" type="button" data-pp-sort="${s.id}">${s.label}</button>`).join("")}<input class="pp-search" type="search" placeholder="Name, @handle or wallet" data-pp-search></div>
   <ol class="pp-list" data-pp-list></ol>
   <button class="fbtn pp-more" type="button" data-pp-more>Show more</button>
   <h3 class="kp-sub">KOLs and callers in $Printer</h3>
   <div data-pp-kols>${kols()}</div>
-  <p class="fine">Built ${date(D.builtAt)}. Holder balances and trades: ${CG}. Rewards: Printer's public reward record. Profiles: pump.fun.</p>
+  <p class="fine">Built ${date(D.builtAt)}. ${CG}, pump.fun and Printer's reward record.</p>
   <div data-pp-comments></div>`;
   $("[data-pp-copy]").onclick = async () => { try { await navigator.clipboard.writeText(D.mint); $("[data-pp-copy]").textContent = "Copied"; } catch {} };
   el.querySelectorAll("[data-pp-range]").forEach((b) => (b.onclick = () => { range = b.dataset.ppRange; el.querySelectorAll("[data-pp-range]").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); drawChart(); }));

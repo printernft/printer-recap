@@ -597,13 +597,13 @@ function dataSpan() {
 const firstOutBy = (name) => COINS?.summary.firstOut.find((x) => x.name === name)?.n || 0;
 const METRICS = [
   { id: "profit", label: "Most profit", value: (s) => s.realized, show: (v) => (v >= 0 ? "+" : "") + usd(v), unit: "realized profit, all time", note: "Realized profit on CoinGecko, all time." },
-  { id: "extracted", label: "Sold after the KOL bought", periods: true, value: (s) => extractedIn(s), show: (v) => usd(v), unit: "likely linked wallets sold within 30 min after the KOL's wallet bought", tone: "down", note: "Kolscan shows the main wallet buying. This adds up what wallets likely linked to the KOL (each an estimate with a % and its transactions) sold within 30 minutes after that buy, on the same coins." },
-  { id: "side", label: "Most linked wallets", value: (s) => s.linked.length || null, show: (v) => String(v), unit: "likely linked wallets", tone: "down", note: "Wallets that moved SOL or USDC both ways with the KOL, plus hidden wallets that trade like them (link score 50%+)." },
-  { id: "firstout", label: "Sold first most", value: (s) => firstOutBy(s.name) || null, show: (v) => v + "x", unit: "sold a shared coin first while other KOLs still bought", tone: "down", note: "From the KOL coins this week: how often this KOL was first to sell and at least one other KOL bought after." },
-  { id: "clip", label: "Biggest one clip", value: (s) => s.clip?.usd || null, show: (v) => usd(v), unit: "out of one coin in a single sell", note: "The largest single sell of a memecoin in one transaction, from the trades we read. Click through to the coin and the transaction." },
-  { id: "coins", label: "Most coins", value: (s) => s.tokens, show: (v) => v.toLocaleString("en-US"), unit: "different coins traded", note: "Different coins this wallet has traded on CoinGecko's record." },
-  { id: "free", label: "Most free coins", value: (s) => s.freebies || null, show: (v) => String(v), unit: "coins devs sent in, unasked", note: "Coins sent into the wallet that it never bought, in the transfers we read." },
-  { id: "bag", label: "Biggest bag held", value: (s) => (s.bag?.usd < 0 ? -s.bag.usd : null), show: (v) => "-" + usd(v), unit: "still down on one coin", tone: "down", note: "The largest unrealized loss on a single coin the wallet still holds." },
+  { id: "extracted", label: "Sold after the KOL bought", periods: true, value: (s) => extractedIn(s), show: (v) => usd(v), unit: "sold by likely linked wallets after the KOL bought", tone: "down", note: "What likely linked wallets sold within 30 min of the KOL's buy." },
+  { id: "side", label: "Most linked wallets", value: (s) => s.linked.length || null, show: (v) => String(v), unit: "likely linked wallets", tone: "down", note: "Wallets that move money with the KOL or trade like them." },
+  { id: "firstout", label: "Sold first most", value: (s) => firstOutBy(s.name) || null, show: (v) => v + "x", unit: "sold a shared coin first while other KOLs still bought", tone: "down", note: "How often they sold first while other KOLs still bought." },
+  { id: "clip", label: "Biggest one clip", value: (s) => s.clip?.usd || null, show: (v) => usd(v), unit: "out of one coin in a single sell", note: "Their largest single sell of one coin." },
+  { id: "coins", label: "Most coins", value: (s) => s.tokens, show: (v) => v.toLocaleString("en-US"), unit: "different coins traded", note: "Different coins traded." },
+  { id: "free", label: "Most free coins", value: (s) => s.freebies || null, show: (v) => String(v), unit: "coins devs sent in, unasked", note: "Coins sent in that they never bought." },
+  { id: "bag", label: "Biggest bag held", value: (s) => (s.bag?.usd < 0 ? -s.bag.usd : null), show: (v) => "-" + usd(v), unit: "still down on one coin", tone: "down", note: "Their biggest unrealized loss on one coin." },
   { id: "followers", label: "Most followers", value: (s) => s.followers || null, show: (v) => (v / 1000).toFixed(0) + "K", unit: "followers on pump.fun", note: "Followers on the KOL's pump.fun profile." },
 ];
 let metric = METRICS[0];
@@ -614,7 +614,7 @@ function renderFilters() {
     b.type = "button"; b.className = "fchip"; b.setAttribute("role", "tab");
     b.setAttribute("aria-selected", String(m === metric));
     b.textContent = m.label;
-    b.onclick = () => { metric = m; renderFilters(); renderBoard(); };
+    b.onclick = () => { metric = m; boardLimit = 24; renderFilters(); renderBoard(); window.syncMapFromBoard?.(m.id, period.id); };
     return b;
   }));
   const per = $("[data-periods]");
@@ -624,13 +624,14 @@ function renderFilters() {
       const b = document.createElement("button");
       b.type = "button"; b.className = "pchip"; b.setAttribute("aria-pressed", String(p === period));
       b.textContent = p.label;
-      b.onclick = () => { period = p; renderFilters(); renderBoard(); };
+      b.onclick = () => { period = p; renderFilters(); renderBoard(); window.syncMapFromBoard?.(metric.id, p.id); };
       return b;
     }));
   }
-  $("[data-filter-note]").textContent = metric.note + (metric.periods && dataSpan() ? ` Trades read so far: ${dataSpan()}.` : "");
+  $("[data-filter-note]").textContent = metric.note + (metric.periods && dataSpan() ? ` ${dataSpan()}.` : "");
 }
 
+let boardLimit = 24;
 function renderBoard() {
   const val = (r) => metric.value(r.summary);
   const sorted = [...KOLS].sort((a, b) => {
@@ -639,7 +640,10 @@ function renderBoard() {
     if (vb === null || vb === undefined) return -1;
     return metric.low ? va - vb : vb - va;
   });
-  $("[data-board]").replaceChildren(...sorted.map((r, i) => {
+  const shown = sorted.slice(0, boardLimit);
+  const more = $("[data-board-more]");
+  if (more) { more.hidden = sorted.length <= boardLimit; more.textContent = `Show more (${sorted.length - boardLimit} more KOLs)`; more.onclick = () => { boardLimit += 24; renderBoard(); }; }
+  $("[data-board]").replaceChildren(...shown.map((r, i) => {
     const s = r.summary;
     const b = document.createElement("button");
     b.className = "kol";
@@ -656,8 +660,8 @@ function renderBoard() {
     b.onclick = () => openPress(r, `Printing ${s.name}`);
     return b;
   }));
-  const byProfit = [...KOLS].sort((a, b) => b.summary.realized - a.summary.realized);
-  $("[data-chips]").replaceChildren(...byProfit.slice(0, 6).map((r) => {
+  const famous = [...KOLS].sort((a, b) => (b.summary.followers || 0) - (a.summary.followers || 0));
+  $("[data-chips]").replaceChildren(...famous.slice(0, 8).map((r) => {
     const c = document.createElement("button");
     c.type = "button"; c.className = "kchip"; c.textContent = r.summary.name;
     c.onclick = () => openPress(r, `Printing ${r.summary.name}`);
@@ -722,7 +726,7 @@ function renderCoins() {
   }));
   const fo = s.firstOut.slice(0, 6);
   $("[data-first-out]").innerHTML = `<h3>First out, while others were still buying</h3>
-    <p>How often a KOL was the first to sell a shared coin and at least one other KOL bought it after that. From the trades we read this week.</p>
+    <p>Sold a shared coin first while other KOLs still bought. This week.</p>
     ${fo.map((r) => { const k = kolBy(r.name); return `<div class="fo-row">${k.pfp ? `<img class="face" src="${k.pfp}" alt="">` : ""}<div><b>${esc(r.name)}</b>${k.x ? ` <span class="hx">@${esc(k.x)}</span>` : ""}</div><span class="n">${r.n}x</span></div>`; }).join("")}`;
 }
 
@@ -735,116 +739,451 @@ function showReceipts(c) {
     $("[data-press]").append(el);
   }
   const tx = (h, t) => (h ? `<a href="https://solscan.io/tx/${h}" target="_blank" rel="noopener">${t}</a>` : "");
-  el.innerHTML = `<table><thead><tr><th>KOL</th><th>First buy</th><th>Bought</th><th>First sell</th><th>Sold</th><th>Net in the trades we read</th></tr></thead><tbody>
+  el.innerHTML = `<table><thead><tr><th>KOL</th><th>First buy</th><th>Bought</th><th>First sell</th><th>Sold</th><th>Net</th></tr></thead><tbody>
     ${c.kols.map((k) => `<tr><td><b>${esc(k.name)}</b></td><td>${tx(k.firstBuyTx, ago(k.firstBuy))}</td><td>${usd(k.buyUsd)}</td><td>${k.firstSell ? tx(k.firstSellTx, ago(k.firstSell)) : "still holding or not seen"}</td><td>${usd(k.sellUsd)}</td><td class="${k.net < 0 ? "neg" : "pos"}">${k.net >= 0 ? "+" : ""}${usd(k.net)}</td></tr>`).join("")}
   </tbody></table>
   <p class="fine" style="margin-top:6px">$${esc(c.symbol)} now ${c.price ? "$" + c.price.toPrecision(3) : "?"}, peak ${c.peak ? "$" + c.peak.toPrecision(3) : "?"} (${c.peakAt ? ago(c.peakAt) : "?"}), money in the pool $${Math.round(c.liquidity).toLocaleString("en-US")}. <a href="https://solscan.io/token/${c.address}" target="_blank" rel="noopener">Token</a></p>`;
 }
 
-// ---------- bubble map (small force layout on a canvas) ----------
+// ---------- bubble map: force layout on a canvas. Drag to pan, wheel or pinch to zoom, tap for the receipts ----------
 function bubbleMap(graph) {
   const cv = $("[data-map]"), ctx = cv.getContext("2d");
-  const dpr = Math.min(2, devicePixelRatio || 1);
-  let w = 0, h = 0;
-  const nodes = graph.nodes.map((n) => ({ ...n, x: 0, y: 0, vx: 0, vy: 0 }));
-  const byId = new Map(nodes.map((n) => [n.id, n]));
-  const links = graph.links.filter((l) => byId.has(l.source) && byId.has(l.target)).map((l) => ({ ...l, s: byId.get(l.source), t: byId.get(l.target) }));
-  for (const n of nodes) {
-    if (n.pfp) { n.img = new Image(); n.img.src = n.pfp; }
+  const wrap = cv.closest(".map-wrap"), ev = $("[data-evidence]"), intro = ev.innerHTML;
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const mac = /Mac|iPhone|iPad/.test(navigator.platform);
+  // controls + hint sit on the canvas
+  const stage = document.createElement("div");
+  stage.className = "map-stage";
+  cv.replaceWith(stage);
+  stage.innerHTML = `<div class="map-ctl" role="group" aria-label="Map controls">
+      <button type="button" data-z="in" aria-label="Zoom in">+</button>
+      <button type="button" data-z="out" aria-label="Zoom out">&minus;</button>
+      <button type="button" data-z="fit" aria-label="Show the whole map">Fit</button>
+      <button type="button" data-z="full" class="map-full" aria-label="Full screen map">Expand</button>
+    </div><div class="map-hint" aria-live="polite"></div>`;
+  stage.prepend(cv);
+  cv.tabIndex = 0;
+  const hintEl = stage.querySelector(".map-hint"), fullBtn = stage.querySelector(".map-full");
+  const sizedEl = document.createElement("div");
+  sizedEl.className = "map-sized";
+  sizedEl.hidden = true;
+  stage.append(sizedEl);
+
+  // ----- state -----
+  let w = 0, h = 0, dpr = 1, started = false, settling = false, userMoved = false, expanded = false, engaged = false;
+  let raf = 0, visible = false, hover = null, picked = null, goal = null, kMin = 0.3, heat = 1, gx = 0.0036, gy = 0.0056, dragI = -1;
+  let pendingFocus = new URLSearchParams(location.search).get("focus");
+  const view = { x: 0, y: 0, k: 1 }, K_MAX = 4, COOL = 0.005;
+
+  // ----- data + physics (typed arrays: ~15x faster than object fields at a few hundred nodes) -----
+  const nodes = graph.nodes.map((n) => ({ ...n }));
+  const N = nodes.length, idx = new Map(nodes.map((n, i) => [n.id, i]));
+  const X = new Float64Array(N), Y = new Float64Array(N), VX = new Float64Array(N), VY = new Float64Array(N), CR = new Float64Array(N), PIN = new Uint8Array(N);
+  nodes.forEach((n, i) => {
+    n.i = i;
     n.r = n.kind === "kol" ? 16 + 7 * Math.log10(Math.max(1, (n.realized || 0) / 1e4)) : n.kind === "bridge" ? 10 : 7;
-    const a = Math.random() * Math.PI * 2;
-    n.x = Math.cos(a) * 200; n.y = Math.sin(a) * 160;
+    CR[i] = n.r + (n.kind === "kol" ? 9 : 3); // collision radius: a little air round every bubble
+    n.label = n.kind === "kol" ? n.name : short(n.id);
+    if (n.pfp) { n.img = new Image(); n.img.onload = () => kick(); n.img.src = n.pfp; } // on-demand drawing: repaint when a face arrives
+  });
+  const links = graph.links.filter((l) => idx.has(l.source) && idx.has(l.target)).map((l) => {
+    const s = nodes[idx.get(l.source)], t = nodes[idx.get(l.target)];
+    return { ...l, s, t, want: t.kind === "kol" ? 160 : 70 + s.r };
+  });
+  const labelOrder = nodes.filter((n) => n.kind === "kol").sort((a, b) => b.r - a.r);
+
+  // ----- filter sync: KOLs sized by the active stat (the same filters as the KOL boards), the rest fade -----
+  const baseR = nodes.map((n) => n.r);
+  function applyMetric(m) {
+    const kols = nodes.filter((n) => n.kind === "kol");
+    const vals = m ? kols.map((n) => m.values.get(n.id)).filter((v) => v > 0) : [];
+    const max = Math.max(1, ...vals);
+    for (const n of kols) {
+      const v = m ? m.values.get(n.id) : null;
+      n.dim = !!m && !(v > 0);
+      n.r = !m ? baseR[n.i] : v > 0 ? 12 + 24 * Math.sqrt(v / max) : 9;
+      n.stat = m && v > 0 ? m.show(v) : null;
+      CR[n.i] = n.r + 9;
+    }
+    for (const n of nodes) if (n.kind !== "kol") n.dim = !!m && !links.some((l) => (l.s === n && !l.t.dim && l.t.kind === "kol") || (l.t === n && !l.s.dim && l.s.kind === "kol"));
+    labelOrder.sort((a, b) => b.r - a.r);
+    sizedEl.innerHTML = m ? `Sized by <b>${m.label}</b>${vals.length ? ` · ${vals.length} KOLs` : " · nobody yet"}` : "";
+    sizedEl.hidden = !m;
+    heat = Math.max(heat, 0.3); settling = !userMoved; kick();
   }
-  let view = { x: 0, y: 0, k: 1 }, hover = null, picked = null, drag = null, heat = 1;
-  function size() {
-    const r = cv.getBoundingClientRect();
-    w = r.width; h = r.height;
-    cv.width = w * dpr; cv.height = h * dpr;
+  window.mapMetric = applyMetric;
+
+  function seed(aspect) { // sunflower spiral: same picture every visit, no two bubbles start on top of each other
+    gx = 0.0045 / Math.sqrt(aspect); gy = 0.0045 * Math.sqrt(aspect); // wide canvas, wide layout; tall phone, tall layout
+    for (let i = 0; i < N; i++) { const a = i * 2.39996, rr = 18 * Math.sqrt(i + 0.5); X[i] = Math.cos(a) * rr * Math.sqrt(aspect); Y[i] = Math.sin(a) * rr / Math.sqrt(aspect); }
   }
   function tick() {
-    if (heat < 0.002) return;
-    for (let i = 0; i < nodes.length; i++) for (let j = i + 1; j < nodes.length; j++) {
-      const a = nodes[i], b = nodes[j];
-      let dx = b.x - a.x, dy = b.y - a.y, d2 = dx * dx + dy * dy || 1;
-      const min = (a.r + b.r + 14) ** 2;
-      const f = (d2 < min ? 900 : 360) / d2 * heat;
-      const d = Math.sqrt(d2);
-      dx /= d; dy /= d;
-      a.vx -= dx * f * 6; a.vy -= dy * f * 6; b.vx += dx * f * 6; b.vy += dy * f * 6;
+    for (let i = 0; i < N; i++) {
+      const xi = X[i], yi = Y[i], ci = CR[i];
+      for (let j = i + 1; j < N; j++) {
+        let dx = X[j] - xi, dy = Y[j] - yi;
+        const d2 = Math.max(dx * dx + dy * dy, 100), d = Math.sqrt(d2); // floor: close bubbles no longer fling each other off the map
+        dx /= d; dy /= d;
+        const f = 1400 / d2 * heat;
+        VX[i] -= dx * f; VY[i] -= dy * f; VX[j] += dx * f; VY[j] += dy * f;
+        const min = ci + CR[j];
+        if (d < min) { // hard collision, not scaled by heat: a settled map never overlaps
+          const p = (min - d) * 0.5;
+          if (i !== dragI && !PIN[i]) { X[i] -= dx * p; Y[i] -= dy * p; }
+          if (j !== dragI && !PIN[j]) { X[j] += dx * p; Y[j] += dy * p; }
+        }
+      }
     }
     for (const l of links) {
-      const dx = l.t.x - l.s.x, dy = l.t.y - l.s.y, d = Math.hypot(dx, dy) || 1;
-      const want = l.t.kind === "kol" ? 160 : 70 + l.s.r;
-      const f = (d - want) * 0.02 * heat;
-      l.s.vx += dx / d * f; l.s.vy += dy / d * f; l.t.vx -= dx / d * f; l.t.vy -= dy / d * f;
+      const s = l.s.i, t = l.t.i, dx = X[t] - X[s], dy = Y[t] - Y[s], d = Math.hypot(dx, dy) || 1;
+      const f = (d - l.want) * 0.02 * heat;
+      VX[s] += dx / d * f; VY[s] += dy / d * f; VX[t] -= dx / d * f; VY[t] -= dy / d * f;
     }
-    for (const n of nodes) {
-      if (n === drag) continue;
-      n.vx -= n.x * 0.004 * heat; n.vy -= n.y * 0.005 * heat;
-      n.x += n.vx; n.y += n.vy; n.vx *= 0.82; n.vy *= 0.82;
+    for (let i = 0; i < N; i++) {
+      if (i === dragI || PIN[i]) { VX[i] = VY[i] = 0; continue; }
+      VX[i] -= X[i] * gx * heat; VY[i] -= Y[i] * gy * heat;
+      const v = Math.hypot(VX[i], VY[i]);
+      if (v > 30) { VX[i] *= 30 / v; VY[i] *= 30 / v; }
+      X[i] += VX[i]; Y[i] += VY[i]; VX[i] *= 0.82; VY[i] *= 0.82;
     }
-    heat *= 0.992;
+    heat *= 0.99;
+  }
+  function settleFor(ms) { const until = performance.now() + ms; while (heat > COOL && performance.now() < until) tick(); settling = heat > COOL; }
+
+  // ----- view: screen = centre + view + world * k -----
+  const sx = (i) => w / 2 + view.x + X[i] * view.k, sy = (i) => h / 2 + view.y + Y[i] * view.k;
+  const local = (e) => { const r = cv.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
+  const toWorld = (p) => ({ x: (p.x - w / 2 - view.x) / view.k, y: (p.y - h / 2 - view.y) / view.k });
+  function bounds(list = nodes) {
+    let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+    for (const n of list) { const i = n.i; x0 = Math.min(x0, X[i] - n.r); x1 = Math.max(x1, X[i] + n.r); y0 = Math.min(y0, Y[i] - n.r); y1 = Math.max(y1, Y[i] + n.r + (n.kind === "kol" ? 20 : 0)); }
+    return { x0, y0, x1, y1 };
+  }
+  function fitView(list = nodes) {
+    const b = bounds(list), pad = 36;
+    const k = Math.min(1.6, (w - pad * 2) / Math.max(1, b.x1 - b.x0), (h - pad * 2) / Math.max(1, b.y1 - b.y0));
+    if (list === nodes) kMin = Math.min(1, k * 0.75); // can zoom a bit past "whole map", never to a speck
+    return { k, x: -((b.x0 + b.x1) / 2) * k, y: -((b.y0 + b.y1) / 2) * k };
+  }
+  function clampView(v) { // zoom kMin..4, and at least 80px of the map stays on screen
+    v.k = Math.min(K_MAX, Math.max(kMin, v.k));
+    const b = bounds(), m = Math.min(80, w / 4, h / 4);
+    v.x = Math.min(w / 2 - m - b.x0 * v.k, Math.max(m - w / 2 - b.x1 * v.k, v.x));
+    v.y = Math.min(h / 2 - m - b.y0 * v.k, Math.max(m - h / 2 - b.y1 * v.k, v.y));
+    return v;
+  }
+  function setView(v, animate) {
+    clampView(v); userMoved = true;
+    if (animate && !reduce) goal = v; else { goal = null; Object.assign(view, v); }
+    kick();
+  }
+  function zoomAt(p, factor, animate) { // the world point under p stays under p (same idea as desk.js)
+    const from = goal || view;
+    const k = Math.min(K_MAX, Math.max(kMin, from.k * factor));
+    const wx = (p.x - w / 2 - from.x) / from.k, wy = (p.y - h / 2 - from.y) / from.k;
+    setView({ k, x: p.x - w / 2 - wx * k, y: p.y - h / 2 - wy * k }, animate);
+  }
+  function fit() { setView(fitView(), true); userMoved = false; }
+
+  // ----- drawing, on demand only -----
+  function kick() { if (!raf && visible && w) raf = requestAnimationFrame(frame); }
+  function frame(t) {
+    raf = 0;
+    if (heat > COOL) { tick(); if (settling && !userMoved) Object.assign(view, fitView()); } else settling = false;
+    if (goal) {
+      view.x += (goal.x - view.x) * 0.22; view.y += (goal.y - view.y) * 0.22; view.k += (goal.k - view.k) * 0.22;
+      if (Math.abs(goal.k - view.k) < 0.002 && Math.abs(goal.x - view.x) < 0.5 && Math.abs(goal.y - view.y) < 0.5) { Object.assign(view, goal); goal = null; }
+    }
+    draw(t);
+    if (heat > COOL || goal || ((picked || hover) && !reduce)) kick(); // money dots only move while something is in focus
   }
   function draw(t) {
+    const k = view.k, sw = (v) => v * Math.min(1.3, Math.max(0.6, k)) / k; // strokes stay 0.6x..1.3x on screen
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, w, h);
     ctx.translate(w / 2 + view.x, h / 2 + view.y);
-    ctx.scale(view.k, view.k);
-    const focus = picked || hover;
-    const near = new Set();
+    ctx.scale(k, k);
+    const focus = picked || hover, near = new Set();
     if (focus) { near.add(focus); for (const l of links) if (l.s === focus || l.t === focus) { near.add(l.s); near.add(l.t); } }
+    const vx0 = (-w / 2 - view.x) / k, vx1 = (w / 2 - view.x) / k, vy0 = (-h / 2 - view.y) / k, vy1 = (h / 2 - view.y) / k;
     for (const l of links) {
-      const on = !focus || (near.has(l.s) && near.has(l.t));
+      const a = l.s.i, b = l.t.i;
+      if (Math.max(X[a], X[b]) < vx0 || Math.min(X[a], X[b]) > vx1 || Math.max(Y[a], Y[b]) < vy0 || Math.min(Y[a], Y[b]) > vy1) continue;
+      const on = !focus ? !(l.s.dim && l.t.dim) : near.has(l.s) && near.has(l.t);
       ctx.strokeStyle = on ? (l.t.kind === "bridge" ? "#1d2327" : "#c79a2f") : "#e6dece";
       ctx.globalAlpha = on ? 0.75 : 0.5;
-      ctx.lineWidth = Math.min(8, 1 + Math.log2(l.n + 1));
-      if (l.hidden) ctx.setLineDash([6, 5]);
-      ctx.beginPath(); ctx.moveTo(l.s.x, l.s.y); ctx.lineTo(l.t.x, l.t.y); ctx.stroke();
+      ctx.lineWidth = sw(Math.min(8, 1 + Math.log2(l.n + 1)));
+      if (l.hidden) ctx.setLineDash([sw(6), sw(5)]);
+      ctx.beginPath(); ctx.moveTo(X[a], Y[a]); ctx.lineTo(X[b], Y[b]); ctx.stroke();
       ctx.setLineDash([]);
-      if (on && focus) { // money moving: dots along the line
+      if (on && focus && !reduce) {
         const p = (t / 1400 + (l.n % 7) / 7) % 1;
         ctx.fillStyle = "#d9a93a"; ctx.globalAlpha = 1;
-        ctx.beginPath(); ctx.arc(l.s.x + (l.t.x - l.s.x) * p, l.s.y + (l.t.y - l.s.y) * p, 3, 0, 7); ctx.fill();
+        ctx.beginPath(); ctx.arc(X[a] + (X[b] - X[a]) * p, Y[a] + (Y[b] - Y[a]) * p, sw(3), 0, 7); ctx.fill();
       }
     }
-    ctx.globalAlpha = 1;
     for (const n of nodes) {
-      const dim = focus && !near.has(n);
-      const pulse = n.kind === "kol" ? 1 + Math.sin(t / 600 + n.x) * 0.02 : 1;
-      ctx.globalAlpha = dim ? 0.25 : 1;
+      const x = X[n.i], y = Y[n.i], r = n.r;
+      if (x + r < vx0 || x - r > vx1 || y + r < vy0 || y - r > vy1) continue;
+      ctx.globalAlpha = focus && !near.has(n) ? 0.25 : !focus && n.dim ? 0.16 : 1;
       ctx.fillStyle = n.kind === "kol" ? "#2f4bff" : n.kind === "bridge" ? "#1d2327" : "#d9a93a";
-      ctx.beginPath(); ctx.arc(n.x, n.y, n.r * pulse, 0, 7); ctx.fill();
-      if (n.img?.complete && n.img.naturalWidth) {
-        ctx.save(); ctx.beginPath(); ctx.arc(n.x, n.y, n.r * pulse - 2, 0, 7); ctx.clip();
-        ctx.drawImage(n.img, n.x - n.r * pulse, n.y - n.r * pulse, n.r * pulse * 2, n.r * pulse * 2);
-        ctx.restore();
-        ctx.beginPath(); ctx.arc(n.x, n.y, n.r * pulse, 0, 7);
+      ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill();
+      if (n.img?.complete && n.img.naturalWidth && r * k > 5) {
+        ctx.save(); ctx.beginPath(); ctx.arc(x, y, r - sw(2), 0, 7); ctx.clip();
+        ctx.drawImage(n.img, x - r, y - r, r * 2, r * 2); ctx.restore();
       }
-      ctx.lineWidth = n === focus ? 4 : 2; ctx.strokeStyle = "#fffcf5"; ctx.stroke();
-      if (n.kind === "kol") {
-        ctx.fillStyle = "#1d2327"; ctx.font = "800 13px Geist, system-ui"; ctx.textAlign = "center";
-        ctx.fillText(n.name, n.x, n.y + n.r + 16);
-      }
+      ctx.beginPath(); ctx.arc(x, y, r, 0, 7);
+      ctx.lineWidth = sw(n === focus ? 4 : n === hover ? 3 : 2);
+      ctx.strokeStyle = n === hover && n !== picked ? "#d9a93a" : "#fffcf5"; ctx.stroke();
     }
+    // labels in screen pixels: same size at every zoom, biggest KOLs first, never on top of each other
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.globalAlpha = 1;
+    ctx.font = "800 12px Geist, system-ui"; ctx.textAlign = "center"; ctx.textBaseline = "top";
+    ctx.lineJoin = "round"; ctx.lineWidth = 4; ctx.strokeStyle = "rgba(255,252,245,.92)"; ctx.fillStyle = "#1d2327";
+    const taken = [];
+    const put = (n, must) => {
+      const rr = n.r * k, x = sx(n.i), y = sy(n.i) + rr + 4;
+      if (!must && rr < 8) return; // too small to name at this zoom
+      const text = n.stat ? `${n.label} · ${n.stat}` : n.label;
+      const tw = ctx.measureText(text).width;
+      const b = [x - tw / 2 - 2, y, x + tw / 2 + 2, y + 15];
+      if (b[2] < 0 || b[0] > w || b[1] > h || b[3] < 0) return;
+      if (!must && taken.some((o) => o[0] < b[2] && b[0] < o[2] && o[1] < b[3] && b[1] < o[3])) return;
+      taken.push(b);
+      ctx.strokeText(text, x, y); ctx.fillText(text, x, y);
+    };
+    if (focus) near.forEach((n) => put(n, true)); else labelOrder.forEach((n) => { if (!n.dim) put(n, false); });
   }
-  function loop(t) { tick(); draw(t); requestAnimationFrame(loop); }
-  const toWorld = (e) => { const r = cv.getBoundingClientRect(); return { x: (e.clientX - r.left - w / 2 - view.x) / view.k, y: (e.clientY - r.top - h / 2 - view.y) / view.k }; };
-  const hit = (p) => nodes.find((n) => Math.hypot(n.x - p.x, n.y - p.y) < n.r + 4);
-  cv.addEventListener("pointermove", (e) => {
-    const p = toWorld(e);
-    if (drag) { drag.x = p.x; drag.y = p.y; heat = Math.max(heat, 0.3); return; }
-    hover = hit(p) || null;
-    cv.style.cursor = hover ? "pointer" : "grab";
+
+  // ----- picking -----
+  function hit(p, touch) { // screen pixels, nearest wins, finger-sized slop on touch
+    let best = null, bd = touch ? 14 : 4;
+    for (let i = N - 1; i >= 0; i--) {
+      const n = nodes[i], d = Math.hypot(sx(i) - p.x, sy(i) - p.y) - Math.max(n.r * view.k, touch ? 12 : 5);
+      if (d < bd) { bd = d; best = n; }
+    }
+    return best;
+  }
+  function select(n) {
+    picked = n;
+    if (n) showEvidence(n, links); else ev.innerHTML = intro;
+    if (n && !expanded && matchMedia("(max-width: 860px)").matches) ev.scrollIntoView({ block: "nearest", behavior: reduce ? "auto" : "smooth" });
+    kick();
+  }
+  function focusIds(ids) { // /map?focus=addr1,addr2: frame that KOL and its wallets
+    const found = ids.map((id) => nodes[idx.get(id)]).filter(Boolean);
+    const n = found.find((x) => x.kind === "kol") || found[0];
+    if (!n) return;
+    const list = [n, ...links.filter((l) => l.s === n || l.t === n).map((l) => (l.s === n ? l.t : l.s))];
+    select(n); setView(fitView(list), true);
+  }
+  window.mapFocus = (q) => { if (!q) return; if (started) focusIds(q.split(",")); else pendingFocus = q; };
+
+  let hintT = 0, hints = 0;
+  function hint(text) {
+    if (hintEl.classList.contains("on")) { clearTimeout(hintT); hintT = setTimeout(() => hintEl.classList.remove("on"), 1600); return; }
+    if (hints >= 3) return;
+    hints++; hintEl.textContent = text; hintEl.classList.add("on");
+    hintT = setTimeout(() => hintEl.classList.remove("on"), 1600);
+  }
+
+  // ----- pointers: mouse, pen and touch in one path -----
+  const pts = new Map();
+  let gest = null, downPt = null, moved = false, lastTap = { t: 0, x: 0, y: 0 };
+  function startPinch() {
+    const [a, b] = [...pts.values()];
+    dragI = -1; moved = true; // a pinch is never a tap
+    gest = { kind: "pinch", d: Math.hypot(a.x - b.x, a.y - b.y) || 1, m: { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }, v: { ...view } };
+  }
+  cv.addEventListener("pointerdown", (e) => {
+    if (e.button > 0) return;
+    const p = local(e);
+    pts.set(e.pointerId, p);
+    try { cv.setPointerCapture(e.pointerId); } catch {}
+    if (e.pointerType === "mouse") engaged = true; // from now on the wheel zooms the map
+    goal = null;
+    if (pts.size === 2) return startPinch();
+    if (pts.size > 2) return;
+    downPt = p; moved = false;
+    const n = hit(p, e.pointerType !== "mouse");
+    if (n) { const q = toWorld(p); gest = { kind: "node", n, ox: X[n.i] - q.x, oy: Y[n.i] - q.y }; }
+    else gest = { kind: "pan", x: p.x, y: p.y, v: { ...view } };
   });
-  cv.addEventListener("pointerdown", (e) => { const n = hit(toWorld(e)); if (n) { drag = n; cv.setPointerCapture(e.pointerId); } });
-  cv.addEventListener("pointerup", (e) => { if (drag) { picked = drag; showEvidence(drag, links); } drag = null; });
-  cv.addEventListener("wheel", (e) => { e.preventDefault(); view.k = Math.min(3, Math.max(0.4, view.k * (e.deltaY < 0 ? 1.1 : 0.9))); }, { passive: false });
-  addEventListener("resize", size);
-  size();
-  for (let i = 0; i < 400; i++) tick();
-  requestAnimationFrame(loop);
+  cv.addEventListener("pointermove", (e) => {
+    const p = local(e);
+    if (pts.has(e.pointerId)) pts.set(e.pointerId, p);
+    if (gest?.kind === "pinch") {
+      if (pts.size < 2) return;
+      const [a, b] = [...pts.values()], g = gest;
+      const k = Math.min(K_MAX, Math.max(kMin, g.v.k * Math.hypot(a.x - b.x, a.y - b.y) / g.d));
+      const m = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
+      const wx = (g.m.x - w / 2 - g.v.x) / g.v.k, wy = (g.m.y - h / 2 - g.v.y) / g.v.k; // zoom around the fingers, and pan with them
+      Object.assign(view, clampView({ k, x: m.x - w / 2 - wx * k, y: m.y - h / 2 - wy * k }));
+      userMoved = true; kick(); return;
+    }
+    if (gest && !moved && Math.hypot(p.x - downPt.x, p.y - downPt.y) > (e.pointerType === "mouse" ? 4 : 10)) moved = true;
+    if (gest?.kind === "pan" && moved) {
+      Object.assign(view, clampView({ k: view.k, x: gest.v.x + p.x - gest.x, y: gest.v.y + p.y - gest.y }));
+      userMoved = true; cv.style.cursor = "grabbing"; kick(); return;
+    }
+    if (gest?.kind === "node" && moved) { // drag a bubble; it stays where you drop it
+      const q = toWorld(p), i = gest.n.i;
+      dragI = i; X[i] = q.x + gest.ox; Y[i] = q.y + gest.oy;
+      heat = Math.max(heat, 0.08); userMoved = true; kick(); return;
+    }
+    if (!gest && e.pointerType === "mouse") {
+      const n = hit(p, false);
+      if (n !== hover) { hover = n; kick(); }
+      cv.style.cursor = n ? "pointer" : "grab";
+    }
+  });
+  function end(e) {
+    if (!pts.has(e.pointerId)) return;
+    pts.delete(e.pointerId);
+    if (gest?.kind === "pinch") {
+      if (pts.size === 1) { const [p] = pts.values(); gest = { kind: "pan", x: p.x, y: p.y, v: { ...view } }; downPt = p; }
+      else if (!pts.size) gest = null;
+      return;
+    }
+    const g = gest; gest = null; cv.style.cursor = "grab";
+    if (dragI >= 0) { PIN[dragI] = 1; dragI = -1; }
+    if (!g) return;
+    if (e.type === "pointercancel") { if (e.pointerType === "touch" && !expanded) hint("Use two fingers to move the map, or tap Expand"); return; }
+    if (moved) return;
+    const p = local(e), now = performance.now();
+    if (now - lastTap.t < 320 && Math.hypot(p.x - lastTap.x, p.y - lastTap.y) < 30) { lastTap.t = 0; zoomAt(p, e.shiftKey ? 0.5 : 2, true); return; }
+    lastTap = { t: now, x: p.x, y: p.y };
+    select(g.kind === "node" ? g.n : null); // tap empty space to clear
+  }
+  cv.addEventListener("pointerup", end);
+  cv.addEventListener("pointercancel", end);
+  cv.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") { engaged = false; if (hover) { hover = null; kick(); } } });
+  // two fingers: stop the page from scrolling so the pinch reaches us (one finger still scrolls the page)
+  cv.addEventListener("touchmove", (e) => { if (e.touches.length > 1) e.preventDefault(); }, { passive: false });
+  cv.addEventListener("wheel", (e) => {
+    if (!engaged && !expanded && !e.ctrlKey && !e.metaKey) { hint(`Click the map, or hold ${mac ? "Cmd" : "Ctrl"}, to zoom`); return; } // let the page scroll
+    e.preventDefault();
+    const dy = e.deltaMode === 1 ? e.deltaY * 16 : e.deltaMode === 2 ? e.deltaY * h : e.deltaY;
+    zoomAt(local(e), Math.exp(-dy * (e.ctrlKey ? 0.01 : 0.0015)), false); // smooth on trackpads, ~15% per mouse notch
+  }, { passive: false });
+  cv.addEventListener("keydown", (e) => {
+    const c = { x: w / 2, y: h / 2 }, s = 60, v = goal || view;
+    const act = { "+": () => zoomAt(c, 1.4, true), "=": () => zoomAt(c, 1.4, true), "-": () => zoomAt(c, 1 / 1.4, true), "0": fit,
+      ArrowLeft: () => setView({ ...v, x: v.x + s }, true), ArrowRight: () => setView({ ...v, x: v.x - s }, true),
+      ArrowUp: () => setView({ ...v, y: v.y + s }, true), ArrowDown: () => setView({ ...v, y: v.y - s }, true),
+      Escape: () => (expanded ? setExpanded(false) : select(null)) }[e.key];
+    if (act) { e.preventDefault(); act(); }
+  });
+
+  // ----- buttons + full screen -----
+  function setExpanded(on) {
+    expanded = on;
+    wrap.classList.toggle("map-full-on", on);
+    document.documentElement.style.overflow = on ? "hidden" : ""; // inline: scoped CSS cannot reach <html>
+    fullBtn.textContent = on ? "Done" : "Expand";
+    fullBtn.setAttribute("aria-label", on ? "Close full screen" : "Full screen map");
+    if (on) cv.focus({ preventScroll: true });
+  }
+  addEventListener("keydown", (e) => { if (e.key === "Escape" && expanded) setExpanded(false); });
+  addEventListener("popstate", () => { if (expanded) setExpanded(false); });
+  window.mapCollapse = () => { if (expanded) setExpanded(false); };
+  stage.querySelector(".map-ctl").addEventListener("click", (e) => {
+    const z = e.target.closest("[data-z]")?.dataset.z, c = { x: w / 2, y: h / 2 };
+    if (z === "in") zoomAt(c, 1.5, true);
+    else if (z === "out") zoomAt(c, 1 / 1.5, true);
+    else if (z === "fit") fit();
+    else if (z === "full") setExpanded(!expanded);
+  });
+
+  // ----- size: wait until the section is actually shown (nav.js hides it with display:none) -----
+  function size() {
+    const r = cv.getBoundingClientRect();
+    if (r.width < 2 || r.height < 2) return;
+    dpr = Math.min(2, devicePixelRatio || 1);
+    w = r.width; h = r.height;
+    cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+    if (!started) { started = true; seed(w / h); settleFor(reduce ? 2000 : 120); } // ~60ms for today's 146 nodes; bigger graphs finish settling live
+    const f = fitView();
+    if (!userMoved) Object.assign(view, f); else clampView(view);
+    if (pendingFocus) { const q = pendingFocus; pendingFocus = null; focusIds(q.split(",")); }
+    if (window.__mapPending) { applyMetric(window.__mapPending); window.__mapPending = null; }
+    draw(performance.now()); // resizing wiped the bitmap: repaint now, no blank frame
+    kick();
+  }
+  new ResizeObserver(size).observe(cv);
+  addEventListener("resize", size); // also catches devicePixelRatio changes (browser zoom, other monitor)
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) kick(); }).observe(cv);
 }
+
+// ---------- map stats: the same filters as the boards, kept in sync both ways ----------
+const MAP_STATS = [
+  { id: "profit", label: "Most profit", periods: false, show: (v) => "+" + usd(v) },
+  { id: "extracted", label: "Sold after the KOL bought", periods: true, show: (v) => usd(v) },
+  { id: "wallets", label: "Most linked wallets", periods: false, show: (v) => String(v) },
+  { id: "followers_lost", label: "Followers lost most", periods: true, show: (v) => "-" + usd(v) },
+  { id: "calls", label: "Most callouts", periods: true, show: (v) => v.toLocaleString("en-US") },
+  { id: "followers", label: "Most followers", periods: false, show: (v) => (v >= 1000 ? Math.round(v / 1000) + "K" : String(v)) },
+];
+const MAP_PERIODS = [["24h", "24h", 864e5, "daily"], ["7d", "7 days", 7 * 864e5, "weekly"], ["30d", "30 days", 30 * 864e5, "monthly"], ["2026", "All of 2026", null, "allTime"]];
+const BOARD_TO_MAP = { profit: "profit", extracted: "extracted", side: "wallets", followers: "followers" };
+const DIR_TO_MAP = { wallets: "wallets", extracted: "extracted", followers_lost: "followers_lost", calls: "calls", followers: "followers" };
+const DIR_PERIOD = { daily: "24h", weekly: "7d", monthly: "30d", allTime: "2026" };
+let mapSel = { id: "profit", period: "2026" }, mapGraph = null, mapIds = null;
+async function mapIdentities() {
+  if (!mapIds) mapIds = fetch("/data/identities-public.json").then((r) => r.json()).then((j) => {
+    const byWallet = new Map();
+    // a wallet claimed by two people: keep the one with the most data (the directory makes the same call)
+    const weight = (i) => (i.extracted?.length || 0) + (i.wallets?.length || 0) + (i.callouts ? 1 : 0);
+    for (const i of j.identities) for (const w of i.wallets) if (w.wallet) { const cur = byWallet.get(w.wallet); if (!cur || weight(i) > weight(cur)) byWallet.set(w.wallet, i); }
+    return byWallet;
+  }).catch(() => new Map());
+  return mapIds;
+}
+async function mapValues(sel) {
+  const stat = MAP_STATS.find((s) => s.id === sel.id) || MAP_STATS[0];
+  const per = MAP_PERIODS.find((p) => p[0] === sel.period) || MAP_PERIODS[3];
+  const since = per[2] ? Date.now() - per[2] : Date.parse("2026-01-01T00:00:00Z");
+  const byWallet = await mapIdentities();
+  const values = new Map();
+  for (const n of mapGraph?.nodes || []) {
+    if (n.kind !== "kol") continue;
+    const i = byWallet.get(n.id);
+    let v = null;
+    if (stat.id === "profit") v = n.realized > 0 ? n.realized : null;
+    else if (stat.id === "followers") v = n.followers || i?.followers || null;
+    else if (i && stat.id === "wallets") v = i.wallets.length > 1 ? i.wallets.length - 1 : null;
+    else if (i && stat.id === "extracted") v = (i.extracted || []).filter(([at]) => Date.parse(at) >= since).reduce((a, [, u]) => a + u, 0) || null;
+    else if (i && stat.id === "followers_lost") { const t = i.callouts?.[per[3]]?.tailPnl24h; v = t < 0 ? -t : null; }
+    else if (i && stat.id === "calls") v = i.callouts?.[per[3]]?.calls || null;
+    if (v > 0) values.set(n.id, v);
+  }
+  const label = stat.periods ? `${stat.label}, ${per[1]}` : stat.label;
+  return { id: stat.id, label, values, show: stat.show };
+}
+function drawMapChips() {
+  const el = $("[data-map-stats]");
+  if (!el) return;
+  const stat = MAP_STATS.find((s) => s.id === mapSel.id) || MAP_STATS[0];
+  el.innerHTML = `<div class="map-chips">${MAP_STATS.map((s) => `<button type="button" class="fchip" aria-pressed="${s.id === stat.id}" data-ms="${s.id}">${s.label}</button>`).join("")}</div>
+    ${stat.periods ? `<div class="map-chips per">${MAP_PERIODS.map(([id, l]) => `<button type="button" class="pchip" aria-pressed="${id === mapSel.period}" data-mp="${id}">${l}</button>`).join("")}</div>` : ""}`;
+  el.querySelectorAll("[data-ms]").forEach((b) => (b.onclick = () => setMapStat(b.dataset.ms, mapSel.period)));
+  el.querySelectorAll("[data-mp]").forEach((b) => (b.onclick = () => setMapStat(mapSel.id, b.dataset.mp)));
+}
+// called by the map chips, the KOL board and the Every KOL list
+async function setMapStat(id, period) {
+  if (!id) return;
+  const sel = (mapSel = { id, period: period || mapSel.period });
+  drawMapChips();
+  if (!mapGraph) return;
+  // Most profit is the map's own default (KOLs sized by realized profit); the other stats resize and fade
+  const m = sel.id === "profit" ? null : await mapValues(sel);
+  if (sel !== mapSel) return; // a newer choice was made while this one loaded
+  if (window.mapMetric) window.mapMetric(m); else window.__mapPending = m;
+}
+window.setMapStat = setMapStat;
+window.syncMapFromBoard = (metricId, periodId) => { const id = BOARD_TO_MAP[metricId]; if (id) setMapStat(id, periodId); };
+window.syncMapFromDir = (sortId, period) => { const id = DIR_TO_MAP[sortId]; if (id) setMapStat(id, DIR_PERIOD[period] || mapSel.period); };
 
 function showEvidence(n, links) {
   const el = $("[data-evidence]");
@@ -853,7 +1192,7 @@ function showEvidence(n, links) {
     const mine = links.filter((l) => l.s === n);
     const kol = KOLS.find((k) => k.summary.address === n.id);
     el.innerHTML = `<h3>${esc(n.name)}</h3><p>+${usd(n.realized || 0).replace("$-", "-$")} realized, ${(n.tokens || 0).toLocaleString("en-US")} coins. <a href="${solscan(n.id)}" target="_blank" rel="noopener">${short(n.id)}</a></p>
-      <p style="margin-top:8px">${mine.length ? `${mine.length} likely linked wallet${mine.length > 1 ? "s" : ""} in the transfers we read:` : "No wallet moved money with them both ways in the transfers we read."}</p>
+      <p style="margin-top:8px">${mine.length ? `${mine.length} likely linked wallet${mine.length > 1 ? "s" : ""}:` : "No linked wallets found."}</p>
       <ul>${mine.map((l) => `<li><b><a href="${solscan(l.t.id)}" target="_blank" rel="noopener">${short(l.t.id)}</a></b> · ${l.n} transfers (${l.in} in, ${l.out} out)</li>`).join("")}</ul>
       ${kol ? `<p style="margin-top:12px"><button class="ghost" type="button" data-print-kol>Print ${esc(n.name)}'s recap</button></p>` : ""}`;
     const btn = el.querySelector("[data-print-kol]");
@@ -865,7 +1204,7 @@ function showEvidence(n, links) {
   if (hid) {
     el.innerHTML = `<h3>Possible hidden wallet of ${esc((n.kols || []).join(" and "))}</h3>
       <p><a href="${solscan(n.id)}" target="_blank" rel="noopener">${n.id}</a></p>
-      <p style="margin-top:8px"><b style="font-size:28px;color:var(--bad)">${Math.round(hid.score * 100)}%</b> link score (an estimate from trading behaviour, not proof)</p>
+      <p style="margin-top:8px"><b style="font-size:28px;color:var(--bad)">${Math.round(hid.score * 100)}%</b> link score</p>
       <ul>
         <li><b>${hid.sameBlocks}</b> of ${hid.shared} shared coins bought in the same block as the KOL</li>
         <li><b>${Math.round((hid.exclusivity || 0) * 100)}%</b> of the coins this wallet trades are the KOL's coins</li>
@@ -877,7 +1216,7 @@ function showEvidence(n, links) {
   el.innerHTML = `<h3>${n.kind === "bridge" ? "Shared by " + (n.kols || []).join(" and ") : "Likely linked wallet of " + esc((n.kols || [])[0] || "")}</h3>
     <p><a href="${solscan(n.id)}" target="_blank" rel="noopener">${n.id}</a></p>
     <ul>${mine.map((l) => `<li><b>${esc(l.s.name)}</b>: ${l.n} transfers, ${l.in} in and ${l.out} out, ${l.first?.slice(0, 10)} to ${l.last?.slice(0, 10)}<br>${l.txs.map((t) => `<a href="${solscan(t.tx, "tx")}" target="_blank" rel="noopener">${t.dir === "in" ? "sent to KOL" : "sent by KOL"} ${(+t.amount).toFixed(2)} ${esc(t.symbol)}</a>`).join("<br>")}</li>`).join("")}</ul>
-    <p style="margin-top:10px">A plain wallet that moved money both ways with this KOL more than once. That is all it shows.</p>`;
+    `;
 }
 
 // ---------- hero sprite (45 frames, 9 x 5) ----------
@@ -903,8 +1242,8 @@ async function boot() {
   COINS = await fetch("/data/coins.json").then((r) => (r.ok ? r.json() : null)).catch(() => null);
   renderCoins();
   renderBoard(); // the "sold first" ranking needs the coins
-  if (g) { bubbleMap(g); $("[data-built]").textContent = `Built ${new Date(g.meta.builtAt).toLocaleString()}.`; }
-  else if (gg.locked) { const box = $("[data-map]")?.closest(".map-box") || $("[data-map]")?.parentElement; box?.classList.add("map-locked"); box?.insertAdjacentHTML("afterbegin", lockHtml(gg.locked, "the live bubble map: every KOL, every wallet they move money with, every likely linked wallet")); }
+  if (g) { mapGraph = g; drawMapChips(); bubbleMap(g); $("[data-built]").textContent = `Built ${new Date(g.meta.builtAt).toLocaleString()}.`; }
+  else if (gg.locked) { const box = $("[data-map]")?.closest(".map-box") || $("[data-map]")?.parentElement; box?.classList.add("map-locked"); box?.insertAdjacentHTML("afterbegin", lockHtml(gg.locked, "the live bubble map")); }
   $("[data-ask]").addEventListener("submit", (e) => { e.preventDefault(); printWallet($("#wallet").value); });
   $("[data-next]").onclick = nextSheet;
   $("[data-save]").onclick = savePng;

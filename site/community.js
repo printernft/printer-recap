@@ -21,8 +21,8 @@ export async function mountComments(el, target, { title = "What people are sayin
     el.innerHTML = `
       <div class="cm-head"><h3>${esc(title)}</h3><span class="fine">${list.length} comment${list.length === 1 ? "" : "s"}</span></div>
       ${j.readOnly ? `<div class="cm-signin"><p>Comments are warming up. Check back in a minute.</p></div>`
-        : who ? `<form class="cm-form"><span class="cm-as">Posting as <b>${esc(nameOf(who))}</b>${who.holder ? ' <i class="holder-b">$Printer holder</i>' : ""}</span><textarea maxlength="500" rows="2" placeholder="Add to the record. Receipts beat opinions."></textarea><div class="cm-row"><span class="fine">Be fair: no threats, no doxxing, no private info. Your wallet shows on every post.</span><button type="submit">Post</button></div></form>`
-        : `<div class="cm-signin"><p>Sign in with your wallet to comment. It's the same Printer sign-in as printerlaunch.com: free, no transaction.</p><button type="button" class="fbtn x" data-cm-signin>Sign in with wallet</button></div>`}
+        : who ? `<form class="cm-form"><span class="cm-as">Posting as <b>${esc(nameOf(who))}</b>${who.holder ? ' <i class="holder-b">$Printer holder</i>' : ""}</span><textarea maxlength="500" rows="2" placeholder="Add to the record. Receipts beat opinions."></textarea><div class="cm-row"><span class="fine">No threats, no doxxing. Your wallet shows on every post.</span><button type="submit">Post</button></div></form>`
+        : `<div class="cm-signin"><p>Sign in with your wallet to comment. Free, no transaction.</p><button type="button" class="fbtn x" data-cm-signin>Sign in with wallet</button></div>`}
       <ol class="cm-list">${list.map((c) => `<li data-id="${c.id}">
         ${faceOf(c) ? `<img src="${esc(faceOf(c))}" alt="" loading="lazy" referrerpolicy="no-referrer" data-hide-broken>` : `<span class="cm-noface"></span>`}
         <div><div class="cm-meta"><a href="/recap/${esc(c.wallet)}">${esc(nameOf(c))}</a>${c.holder ? ' <i class="holder-b">holder</i>' : ""}${c.x && c.name ? ` <a class="fine" href="https://x.com/${esc(c.x)}" target="_blank" rel="noopener">@${esc(c.x)}</a>` : ""} <span>${ago(c.at)}</span></div>

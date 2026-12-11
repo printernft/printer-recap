@@ -7,7 +7,7 @@ import { cacheFile } from "./data/pull.mjs";
 import { buildRecap } from "./lib/stats.mjs";
 import { profile } from "./data/profiles.mjs";
 import { attachLogos } from "./lib/logos.mjs";
-import { handle as commune, SCHEMA, gate, needFor, RANK } from "./lib/commune.mjs";
+import { handle as commune, SCHEMA, MIGRATIONS, gate, needFor, RANK } from "./lib/commune.mjs";
 import { DatabaseSync } from "node:sqlite";
 import crypto from "node:crypto";
 
@@ -64,6 +64,7 @@ async function recap(addr) {
 fs.mkdirSync(path.join(ROOT, "data", "community"), { recursive: true });
 const sqlite = new DatabaseSync(path.join(ROOT, "data", "community", "community.db"));
 for (const s of SCHEMA) sqlite.exec(s);
+for (const m of MIGRATIONS) { try { sqlite.exec(m); } catch {} }
 const SECRET_FILE = path.join(ROOT, "data", "community", ".session-secret");
 if (!fs.existsSync(SECRET_FILE)) fs.writeFileSync(SECRET_FILE, crypto.randomBytes(32).toString("hex"));
 const communeCtx = {

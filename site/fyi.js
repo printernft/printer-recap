@@ -1,4 +1,5 @@
 // printer.fyi front end. Routes: /, /w/<wallet>, /t/printer, /status, /log
+import { applyView } from './nav.js';
 const main = document.getElementById('main');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const B58 = /^[1-9A-HJ-NP-Za-km-z]{32,44}$/;
@@ -155,7 +156,7 @@ async function fillStatus(el, big = false) {
     el.classList.remove('loading');
     el.innerHTML = `<ul class="stat-list">${s.apps.map(a => `<li><span class="dotst ${a.up ? 'up' : 'down'}" aria-hidden="true"></span><a href="${esc(a.url)}">${esc(a.name)}</a><span class="fine">${a.up ? (a.ms ? a.ms + ' ms' : 'up') : 'not answering'}</span></li>`).join('')}
       ${snap ? `<li><span class="dotst ${snap.saved ? 'up' : 'down'}" aria-hidden="true"></span><span>Hourly holder snapshot</span><span class="fine">${esc(ago2(snap.checkedAt || snap.hourAt))} · ${fmt.int(snap.holders)} holders, ${fmt.int(snap.nfts)} NFTs</span></li>` : ''}</ul>
-      <p class="sec-note">Checked ${esc(ago2(s.checkedAt))} from Cloudflare.${big ? ' Each app is loaded the way a visitor would; the snapshot time comes from printerlaunch.com\'s public reward record.' : ''}</p>`;
+      <p class="sec-note">Checked ${esc(ago2(s.checkedAt))}.</p>`;
   } catch { el.classList.remove('loading'); el.innerHTML = '<p class="empty">The status check did not answer. Try again in a minute.</p>'; }
 }
 async function fillShillrr(el) {
@@ -163,7 +164,7 @@ async function fillShillrr(el) {
     const j = await getJ('/api/shillrr');
     el.innerHTML = j.campaigns.length
       ? `<ul class="shill-list">${j.campaigns.map(c => `<li><b>${esc(c.title || c.name || 'Campaign')}</b><span class="fine">${c.prize ? esc(String(c.prize)) + ' prize pool' : ''}</span></li>`).join('')}</ul>`
-      : `<div class="panel shill-empty"><p><b>No live campaigns yet.</b> Put up a prize pool and people make memes, clips, art and threads for your project. The best entries get paid in public.</p><a class="btn sm" href="https://shillrr.com/">Start the first campaign</a></div>`;
+      : `<div class="panel shill-empty"><p><b>No live campaigns yet.</b> Be the first.</p><a class="btn sm" href="https://shillrr.com/">Start the first campaign</a></div>`;
   } catch { el.innerHTML = '<p class="empty">Shillrr did not answer. Try again in a minute.</p>'; }
 }
 async function fillLaunches(el, n = 12) {
@@ -173,7 +174,7 @@ async function fillLaunches(el, n = 12) {
       <span class="lg-name"><b>$${esc(r.symbol)}</b> ${esc(r.name)}</span>
       <span class="fine">${usdS(r.marketCap)} · ${fmt.int(r.holders || 0)} holder${r.holders === 1 ? '' : 's'}</span>
       ${r.rewards.length ? `<span class="lg-pays">pays ${r.rewards.slice(0, 3).map(esc).join(' + ')}</span>` : ''}</a></li>`).join('')}</ul>
-      <p class="sec-note">${fmt.int(j.total)} confirmed launches on Printer, busiest first. From printerlaunch.com's public launch gallery.</p>`;
+      <p class="sec-note">${fmt.int(j.total)} launches on Printer, busiest first.</p>`;
   } catch { el.innerHTML = '<p class="empty">The launch list did not answer. Try again in a minute.</p>'; }
 }
 
@@ -189,7 +190,7 @@ async function home() {
   </div>
   <section class="sec shillrr" id="shillrr" aria-labelledby="h-shillrr" tabindex="-1">
     <div class="shill-head">
-      <div><h2 id="h-shillrr" class="shill-word"><span class="sw"><span>Shill</span><span class="rr">rr</span></span><small>by Printer</small></h2><p>Projects put up a prize pool. People make memes, clips, art, threads and gameplay. The best entries get paid in public.</p></div>
+      <div><h2 id="h-shillrr" class="shill-word"><span class="sw"><span>Shill</span><span class="rr">rr</span></span><small>by Printer</small></h2><p>Projects post a prize pool. The best memes, clips and art get paid.</p></div>
     </div>
     <div data-shill><p class="loading">Reading Shillrr...</p></div>
   </section>
@@ -203,7 +204,7 @@ async function home() {
   fillLaunches(main.querySelector('[data-launches]'), 10);
   try {
     const o = await overview();
-    main.querySelector('[data-stats]').outerHTML = statsBlock(o) + `<p class="sec-note">Totals from printerlaunch.com's reward record (checked ${esc(fmt.date(o.checkedAt))} ${esc(fmt.time(o.checkedAt))}). Price from ${esc(o.price.via)}.</p>`;
+    main.querySelector('[data-stats]').outerHTML = statsBlock(o) + `<p class="sec-note">Checked ${esc(fmt.date(o.checkedAt))} ${esc(fmt.time(o.checkedAt))}.</p>`;
     main.querySelector('[data-chip]').outerHTML = chip(o.source, o.checkedAt);
   } catch {
     main.querySelector('[data-stats]').innerHTML = '<p class="empty">The reward record did not answer. Try again in a minute.</p>';
@@ -233,7 +234,7 @@ async function walletPage(addr) {
   <section class="sec" aria-labelledby="h-earned"><div class="sec-head"><h2 id="h-earned">Rewards received</h2>${chip('through', rw.through)}</div>
     ${rw.none ? `<div class="panel"><p class="empty"><b>No holder rewards on record for this wallet.</b> Hold an original Printer NFT and ${fmt.int(PER_NFT)} $Printer to start earning every hour.</p></div>`
       : `<dl class="stats four"><div class="stat"><dt>$Printer received</dt><dd>${fmt.big(rw.printer)}</dd></div><div class="stat"><dt>Reward transfers</dt><dd>${fmt.int(rw.transfers)}</dd></div><div class="stat"><dt>Verified through</dt><dd>${esc(fmt.date(rw.through))}</dd></div><div class="stat"><dt>Receipts</dt><dd><a class="dd-link" href="https://solscan.io/account/${esc(addr)}#transfers">On Solscan</a></dd></div></dl>`}
-    <p class="sec-note">From the public reward leaderboard on printerlaunch.com. It is verified through ${esc(fmt.dateY(rw.through))}; later payments show once the record catches up.</p>
+    <p class="sec-note">Verified through ${esc(fmt.dateY(rw.through))}.</p>
   </section>
   <div class="cols sec">
     <section aria-labelledby="h-world"><div class="sec-head"><h2 id="h-world">In Printer World</h2></div>${soon('Your World', 'Characters, Ink, land and packs for this wallet.', { size: 'small', rows: 2 })}</section>
@@ -248,7 +249,7 @@ async function walletPage(addr) {
       <div class="stat"><dt>Earning hourly?</dt><dd>${h.printer >= PER_NFT ? 'Has the $Printer' : 'Needs ' + fmt.int(PER_NFT)}<small>plus an original Printer NFT</small></dd></div>
       <div class="stat"><dt>Biggest bag</dt><dd>${h.top[0] ? '$' + esc(h.top[0].symbol) : '-'}<small>${h.top[0] ? usdS(h.top[0].usd) : ''}</small></dd></div></dl>
       ${h.top.length ? `<ul class="hold-list">${h.top.map(t => `<li><b>$${esc(t.symbol)}</b><span>${esc(t.name || '')}</span><span>${usdS(t.usd)}</span></li>`).join('')}</ul>` : ''}
-      <p class="sec-note">Live from CoinGecko's wallet balances. Printer NFTs are on <a href="https://printerlaunch.com/nft">printerlaunch.com/nft</a>.</p>`;
+      <p class="sec-note"><a class="cg-attr" href="https://www.coingecko.com/en/api" target="_blank" rel="noopener">Data by CoinGecko API</a></p>`;
   } catch { hEl.innerHTML = '<p class="empty">The token balances did not answer. Try again in a minute.</p>'; }
 }
 
@@ -313,6 +314,7 @@ async function copyText(text, label) {
 
 // ---------- router ----------
 function route() {
+  applyView(location.pathname); // pages like /log and /w/ are not sections: show <main> again
   const p = location.pathname.replace(/\/+$/, '') || '/';
   document.querySelectorAll('[data-nav]').forEach(a => a.toggleAttribute('aria-current', false));
   const nav = document.querySelector(`[data-nav="${p.slice(1)}"]`); if (nav) nav.setAttribute('aria-current', 'page');
@@ -328,7 +330,7 @@ function route() {
   if (p === '/status') return statusPage();
   if (p === '/log') return logPage();
   document.title = 'Not found | Printer.fyi';
-  main.innerHTML = `<div class="page-head"><div><h1>Nothing here yet</h1><p class="sub">Only $Printer has a page in this mockup. <a href="/" data-link>Back to printer.fyi</a></p></div></div>`;
+  main.innerHTML = `<div class="page-head"><div><h1>Nothing here yet</h1><p class="sub"><a href="/" data-link>Back to printer.fyi</a></p></div></div>`;
 }
 function go(path) { history.pushState(null, '', path); route(); if (path === '/') { scrollTo(0, 0); return; } main.focus({ preventScroll: true }); scrollTo(0, 0); }
 

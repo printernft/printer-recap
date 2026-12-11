@@ -481,3 +481,42 @@ h1 em { font-style: normal; color: var(--blue); display: inline-block; animation
   .pp-title h2 em { white-space: nowrap; display: inline-block; margin-top: 4px; }
 }
 @media (max-width: 560px) { .rekt:not(.sm) b { font-size: 15px; } .rekt:not(.sm) i { font-size: 10px; } }
+
+/* spacing v2: the stack gap does the spacing (fyi.css #recap.rc) */
+.hero { padding: 16px 0 0; margin: 0; }
+.press, .follow, .kolpage, .desk { margin: 0; }
+.directory { margin-top: 0; }
+.sec-head { margin: 0 0 16px; align-items: flex-end; gap: 8px 24px; }
+.sec-head p { max-width: 52ch; font-size: 14px; }
+@media (max-width: 560px) { .hero { padding-top: 0; } .kolpage, .desk, .press { padding: 16px; } }
+
+/* bubble map: controls on the canvas, phone full screen */
+.map-stage { position: relative; min-width: 0; }
+.map canvas { touch-action: pan-x pan-y; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; outline: none; }
+.map canvas:focus-visible { box-shadow: 0 0 0 3px var(--blue); }
+.map-ctl { position: absolute; top: 10px; right: 10px; z-index: 2; display: flex; flex-direction: column; gap: 6px; }
+.map-ctl button { min-width: 38px; height: 38px; padding: 0 10px; border: 1.5px solid var(--line-strong); border-radius: 10px; background: var(--surface); color: var(--ink); font: 800 15px/1 Geist, system-ui; cursor: pointer; box-shadow: 0 2px 0 var(--line-strong); }
+.map-ctl button:hover { background: var(--sunk); }
+.map-ctl button:active { translate: 0 1px; box-shadow: 0 1px 0 var(--line-strong); }
+.map-ctl .map-full { display: none; }
+.map-hint { position: absolute; left: 50%; bottom: 14px; z-index: 2; translate: -50% 6px; max-width: calc(100% - 24px); padding: 7px 12px; border-radius: 999px; background: rgba(29, 35, 39, .9); color: #fff; font-size: 13px; font-weight: 650; text-align: center; opacity: 0; pointer-events: none; transition: opacity .2s, translate .2s; }
+.map-hint.on { opacity: 1; translate: -50% 0; }
+@media (max-width: 860px), (pointer: coarse) { .map-ctl .map-full { display: block; } }
+/* z-index 65: above the phone tab bar (.mtabs is 60) */
+.map-wrap.map-full-on { position: fixed; inset: 0; z-index: 65; margin: 0; padding: 10px 10px calc(10px + env(safe-area-inset-bottom)); gap: 10px; background: var(--paper); grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) auto; }
+.map-wrap.map-full-on .map-stage { min-height: 0; }
+.map-wrap.map-full-on canvas { position: absolute; inset: 0; height: 100%; touch-action: none; }
+.map-wrap.map-full-on .evidence { max-height: 34vh; }
+.kp-mapsvg { width: 100%; height: auto; max-height: 420px; }
+.kp-mapsvg a { transition: opacity .15s; outline: none; }
+.kp-mapsvg:has(a:hover, a:focus-visible) a:not(:hover, :focus-visible) { opacity: .3; } /* hover one wallet: the rest fade, its line stays */
+.kp-mapsvg a:focus-visible .kp-bub { stroke: var(--blue); }
+/* map stats row + "sized by" tag */
+.map-stats { display: grid; gap: 8px; margin: 0 0 12px; }
+.map-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.map-sized { position: absolute; left: 10px; top: 10px; z-index: 2; padding: 6px 10px; border-radius: 10px; background: rgba(255, 252, 245, .92); border: 1.5px solid var(--line-strong); font-size: 12.5px; color: var(--muted); }
+.map-sized b { color: var(--ink); }
+.map-locked ~ .map-stats, .map-stats:has(+ .map-locked) { display: none; }
+.chart-box canvas { touch-action: pan-y; }
+
+.board-more { margin: 14px auto 0; display: flex; }

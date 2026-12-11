@@ -1,7 +1,7 @@
 // Build site/data/kols.json (recaps) and site/data/graph.json (bubble map) from the cached pulls.
 import fs from "node:fs";
 import path from "node:path";
-import { kols, cacheFile } from "./pull.mjs";
+import { boardKols as kols, cacheFile } from "./pull.mjs";
 import { buildRecap } from "../lib/stats.mjs";
 import { profile } from "./profiles.mjs";
 import { attachLogos } from "../lib/logos.mjs";
@@ -140,9 +140,16 @@ for (const n of nodes.values()) if (n.kind === "wallet" && n.kols.length > 1) n.
 for (const r of recaps) await attachLogos(r, async (u) => (await cgGet(u))?.json);
 
 // pump.fun profiles (picture, X handle, followers) for KOLs and for every wallet on the map
+const boardBy = new Map(kols.map((k) => [k.address, k]));
 for (const r of recaps) {
   const p = await profile(r.summary.address);
+  const k = boardBy.get(r.summary.address);
   if (p) Object.assign(r.summary, { pfp: p.pfp, x: p.x, followers: p.followers, username: p.username });
+  if (k) {
+    if (!r.summary.pfp && k.pfp) r.summary.pfp = k.pfp;
+    if (k.x) r.summary.x = k.x; // the directory's X (the person's own) beats a username guess
+    if (!r.summary.followers && k.followers) r.summary.followers = k.followers;
+  }
 }
 for (const n of nodes.values()) {
   const p = await profile(n.id);

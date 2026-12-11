@@ -41,7 +41,7 @@ export async function gated(path, publicPath) {
 export function lockHtml(need, what, { compact = false } = {}) {
   const amt = big(need === "whale" ? TIERS.whale : TIERS.holder);
   const who = need === "whale" ? "Whales" : "Holders";
-  return `<div class="lockbox${compact ? " compact" : ""}">${LOCK}<div><b>${who} only: ${esc(what)}</b><span>Hold ${amt} $Printer in your wallet and sign in to see it.${ME ? ` You hold ${big(ME.printer || 0)}.` : ""}</span></div>
+  return `<div class="lockbox${compact ? " compact" : ""}">${LOCK}<div><b>${who} only: ${esc(what)}</b><span>Hold ${amt} $Printer and sign in to see it.${ME ? ` You hold ${big(ME.printer || 0)}.` : ""}</span></div>
     <div class="lock-acts">${ME ? `<button type="button" class="fbtn" data-refresh>I just bought: check again</button>` : `<button type="button" class="fbtn x" data-signin>Sign in with wallet</button>`}<a class="fbtn" href="https://trade.printer.fyi/">Buy $Printer</a></div></div>`;
 }
 // any lock box on the page works without extra wiring
@@ -136,7 +136,7 @@ function choose(list) {
   return new Promise((done) => {
     const d = document.createElement("dialog");
     d.className = "wpick";
-    d.innerHTML = `<h3>Sign in to Printer</h3><p>Pick your wallet. You sign a message that names this site: free, no transaction.</p>${list.map((o, i) => `<button type="button" class="fbtn wbtn" data-i="${i}">${o.icon ? `<img src="${esc(o.icon)}" alt="">` : ""}${esc(o.name)}</button>`).join("")}<button type="button" class="ghost" data-i="-1">Cancel</button>`;
+    d.innerHTML = `<h3>Sign in to Printer</h3><p>Pick your wallet. Free, no transaction.</p>${list.map((o, i) => `<button type="button" class="fbtn wbtn" data-i="${i}">${o.icon ? `<img src="${esc(o.icon)}" alt="">` : ""}${esc(o.name)}</button>`).join("")}<button type="button" class="ghost" data-i="-1">Cancel</button>`;
     document.body.append(d);
     d.onclick = (e) => { const b = e.target.closest("[data-i]"); if (!b) return; d.close(); d.remove(); done(list[+b.dataset.i] || null); };
     d.showModal();
@@ -161,16 +161,23 @@ export function toast(t, ms = 2600) {
 }
 
 // ---------- the header pill ----------
+const CHEV = `<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>`;
+const WAL = `<svg class="wal" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M16 12h2M3 9h15"/></svg>`;
 function drawPill() {
   const el = document.querySelector("[data-me]");
   if (!el) return;
-  if (!ME) { el.innerHTML = `<button type="button" class="me-pill" data-signin>Sign in</button>`; return; }
-  const nm = ME.name || (ME.x ? "@" + ME.x : ME.wallet.slice(0, 4) + "..." + ME.wallet.slice(-4));
+  if (!ME) { el.innerHTML = `<button type="button" class="me-pill" data-signin>${WAL}Sign in</button>`; return; }
+  const shortW = ME.wallet.slice(0, 4) + "..." + ME.wallet.slice(-4);
+  const nm = ME.x ? "@" + ME.x : ME.name || shortW;
   const face = ME.pfp || (ME.x ? `https://unavatar.io/x/${encodeURIComponent(ME.x)}` : null);
-  el.innerHTML = `<details class="me-menu"><summary class="me-pill on">${face ? `<img src="${esc(face)}" alt="" referrerpolicy="no-referrer">` : ""}<span>${esc(nm)}</span><i class="tier t-${ME.tier}">${ME.tier}</i></summary>
-    <div class="me-drop"><p><b>${big(ME.printer || 0)} $Printer</b> in this wallet. ${ME.tier === "whale" ? "Full access." : ME.tier === "holder" ? `Holder access. ${big(TIERS.whale)} for everything.` : `Hold ${big(TIERS.holder)} to unlock the wallet maps.`}</p>
-      <a href="/recap/${ME.wallet}">Print my recap</a><a href="/printer">$Printer holders</a><button type="button" data-refresh>Check my balance again</button><button type="button" data-signout>Sign out</button></div></details>`;
+  const next = ME.tier === "whale" ? "Full access" : ME.tier === "holder" ? `${big(TIERS.whale)} unlocks everything` : `${big(TIERS.holder)} unlocks the wallet maps`;
+  el.innerHTML = `<details class="me-menu"><summary class="me-pill on" aria-label="Account: ${esc(nm)}">${face ? `<img src="${esc(face)}" alt="" referrerpolicy="no-referrer" data-hide-broken>` : WAL}<span>${esc(nm)}</span><i class="tier t-${ME.tier}">${ME.tier}</i>${CHEV}</summary>
+    <div class="me-drop"><p>${ME.name && ME.x ? `<b>${esc(ME.name)}</b><br>` : ""}${big(ME.printer || 0)} $Printer · ${next}</p>
+      <a href="/recap/${ME.wallet}">Print my recap</a><a href="/w/${ME.wallet}" data-link>My wallet page</a><button type="button" data-refresh>Check my balance again</button><button type="button" data-signout>Sign out</button></div></details>`;
 }
+// menus close on an outside click or Escape
+document.addEventListener("click", (e) => { for (const d of document.querySelectorAll(".me-menu[open], .top-more[open]")) if (!d.contains(e.target) || e.target.closest(".me-drop a")) d.open = false; }, true);
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") document.querySelectorAll(".me-menu[open], .top-more[open]").forEach((d) => (d.open = false)); });
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", () => me()); else me();
 
 // broken profile pictures disappear (no inline handlers: the page's security policy blocks them)

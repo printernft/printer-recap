@@ -33,8 +33,8 @@ const extractedIn = (i, p) => {
 };
 const SORTS = [
   { id: "wallets", label: "Most wallets tied", value: (i) => i.wallets.length, show: (v) => `${v} wallet${v === 1 ? "" : "s"}` },
-  { id: "extracted", label: "Sold after the KOL bought", value: (i, p) => extractedIn(i, p), show: (v) => usd(v), unit: "likely linked wallets sold within 30 min after the KOL's wallet bought", tone: "bad", periods: true },
-  { id: "followers_lost", label: "Followers lost most", value: (i, p) => { const v = i.callouts?.[p]?.tailPnl24h; return v < 0 ? -v : null; }, show: (v) => "-" + usd(v), unit: "what buyers after their calls lost, 24h later", tone: "bad", periods: true },
+  { id: "extracted", label: "Sold after the KOL bought", value: (i, p) => extractedIn(i, p), show: (v) => usd(v), unit: "sold by likely linked wallets after the KOL bought", tone: "bad", periods: true },
+  { id: "followers_lost", label: "Followers lost most", value: (i, p) => { const v = i.callouts?.[p]?.tailPnl24h; return v < 0 ? -v : null; }, show: (v) => "-" + usd(v), unit: "lost by their buyers, 24h later", tone: "bad", periods: true },
   { id: "calls", label: "Most callouts", value: (i, p) => i.callouts?.[p]?.calls || null, show: (v) => `${v} calls`, periods: true },
   { id: "twox", label: "Best 2x rate", value: (i, p) => (i.callouts?.[p]?.calls >= 3 ? i.callouts[p].twoX : null), show: (v) => Math.round(v) + "% hit 2x", periods: true },
   { id: "tail", label: "Most followers tailing", value: (i, p) => i.callouts?.[p]?.tailBuyers || null, show: (v) => v.toLocaleString("en-US") + " buyers", periods: true },
@@ -51,7 +51,7 @@ function render() {
   $("[data-dir-sorts]").replaceChildren(...SORTS.map((s) => {
     const b = document.createElement("button");
     b.type = "button"; b.className = "fchip"; b.setAttribute("aria-pressed", String(s === sort)); b.textContent = s.label;
-    b.onclick = () => { sort = s; limit = 60; render(); };
+    b.onclick = () => { sort = s; limit = 60; render(); window.syncMapFromDir?.(s.id, period); };
     return b;
   }));
   const per = $("[data-dir-periods]");
@@ -59,7 +59,7 @@ function render() {
   per.replaceChildren(...PERIODS.map(([id, label]) => {
     const b = document.createElement("button");
     b.type = "button"; b.className = "pchip"; b.setAttribute("aria-pressed", String(id === period)); b.textContent = label;
-    b.onclick = () => { period = id; render(); };
+    b.onclick = () => { period = id; render(); window.syncMapFromDir?.(sort.id, id); };
     return b;
   }));
   $("[data-dir-list]").innerHTML = list.slice(0, limit).map((i, n) => {

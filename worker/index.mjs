@@ -9,7 +9,7 @@
 // recap.printer.fyi (when CANONICAL_HOST is set) redirect to https://printer.fyi.
 import { buildRecap } from "../lib/stats.mjs";
 import { attachLogos } from "../lib/logos.mjs";
-import { handle as commune, SCHEMA, gate, needFor, RANK } from "../lib/commune.mjs";
+import { handle as commune, SCHEMA, MIGRATIONS, gate, needFor, RANK } from "../lib/commune.mjs";
 import { fyiApi, FYI_API } from "./fyi-api.mjs";
 import { liveApi, LIVE_API } from "./fyi-live.mjs";
 
@@ -25,7 +25,15 @@ function communeCtx(env, ctx) {
     owners: new Set(String(env.OWNER_WALLETS || "").split(",").map((s) => s.trim()).filter(Boolean)),
     holderMin: Number(env.HOLDER_MIN || 1e6),
     whaleMin: Number(env.WHALE_MIN || 1e7),
-    profile: async (w) => { const p = await pumpProfile(w); return p && { name: p.username, x: p.x, pfp: p.pfp }; },
+    // an answer (even "nothing public") replaces the cached identity; a failed lookup throws and keeps it
+    profile: async (w) => (await printerProfile(env, w)) || (async () => { const p = await pumpProfile(w, true); return p ? { name: p.username, x: p.x, pfp: p.pfp, source: "pump" } : { name: null, x: null, pfp: null, source: "none" }; })(),
+    // which of these wallets still show a Printer-linked X publicly (old comments follow a later opt-out)
+    visible: async (wallets) => {
+      if (!env.PRINTER_PROFILES || !wallets.length) return null;
+      const q = `SELECT m.wallet FROM lounge_members m JOIN lounge_person_links l ON l.member_id = m.id AND l.revoked_at IS NULL JOIN lounge_profiles p ON p.participant_hash = l.participant_hash JOIN lounge_x_accounts x ON x.profile_id = p.id WHERE x.public_visible = 1 AND m.blocked = 0 AND m.wallet IN (${wallets.map(() => "?").join(",")})`;
+      const r = await env.PRINTER_PROFILES.prepare(q).bind(...wallets).all();
+      return new Set((r.results || []).map((x) => x.wallet));
+    },
     // live $Printer balance from CoinGecko (cached 10 minutes)
     balance: async (w) => { if (!env.COINGECKO_API_KEY) return null; const b = await cg(env, ctx, `/onchain/wallets/${w}/balances?networks=solana`); if (!b) return null; const row = (b.data?.attributes?.balances || []).find((x) => x.address === PRINTER_MINT); return row ? Number(row.balance) || 0 : 0; },
   };
@@ -57,13 +65,29 @@ async function pages(env, ctx, base, n) {
   }
   return out;
 }
-async function pumpProfile(addr) {
+// The X account a wallet linked in its Printer profile (printerlaunch.com and printer.world share it), only when the
+// person left "show X publicly" on. Read only. The private Printer alias is never shown. Falls back to pump.fun.
+// A database error throws (keep the cached identity); "no public X" returns null (use pump.fun).
+const PROFILE_SQL = `SELECT x.username, x.display_name, x.profile_image_url, x.public_visible
+  FROM lounge_members m
+  JOIN lounge_person_links l ON l.member_id = m.id AND l.revoked_at IS NULL
+  JOIN lounge_profiles p ON p.participant_hash = l.participant_hash
+  LEFT JOIN lounge_x_accounts x ON x.profile_id = p.id
+  WHERE m.wallet = ? AND m.blocked = 0 LIMIT 1`;
+async function printerProfile(env, wallet) {
+  if (!env.PRINTER_PROFILES) return null;
+  const r = await env.PRINTER_PROFILES.prepare(PROFILE_SQL).bind(wallet).first();
+  if (r?.username && r.public_visible === 1) return { name: r.display_name || r.username, x: r.username, pfp: r.profile_image_url || null, source: "printer" };
+  return null;
+}
+async function pumpProfile(addr, strict = false) {
   try {
     const r = await fetch(`https://frontend-api-v3.pump.fun/users/${addr}`, { headers: { "user-agent": "Mozilla/5.0", accept: "*/*" } });
-    if (!r.ok) return null;
+    if (r.status === 404) return null;
+    if (!r.ok) { if (strict) throw new Error("pump.fun " + r.status); return null; }
     const u = await r.json();
     return { pfp: u.profile_image ? `/api/img?u=${encodeURIComponent(u.profile_image)}` : null, x: u.x_username || null, followers: u.followers ?? null, username: u.username || null };
-  } catch { return null; }
+  } catch (e) { if (strict) throw e; return null; }
 }
 
 async function recap(req, env, ctx, addr) {
@@ -136,14 +160,14 @@ export default {
     if (u.pathname === "/api/img") return img(u);
     if (u.pathname.startsWith("/api/community/") || u.pathname.startsWith("/api/auth/")) {
       if (!env.DB || !env.SESSION_SECRET) return json({ me: null, comments: [], readOnly: true });
-      if (!schemaReady) { await env.DB.batch(SCHEMA.map((s) => env.DB.prepare(s))); schemaReady = true; }
+      if (!schemaReady) { await env.DB.batch(SCHEMA.map((s) => env.DB.prepare(s))); for (const m of MIGRATIONS) await env.DB.prepare(m).run().catch(() => {}); schemaReady = true; }
       const r = await commune(req, communeCtx(env, ctx));
       if (r) return r;
     }
     // the juicy files: holders and whales only (checked against the signed-in wallet's live $Printer balance)
     const need = needFor(u.pathname);
     if (need) {
-      const tier = env.DB && env.SESSION_SECRET ? await (async () => { if (!schemaReady) { await env.DB.batch(SCHEMA.map((s) => env.DB.prepare(s))); schemaReady = true; } return gate(req, communeCtx(env, ctx)); })() : "free";
+      const tier = env.DB && env.SESSION_SECRET ? await (async () => { if (!schemaReady) { await env.DB.batch(SCHEMA.map((s) => env.DB.prepare(s))); for (const m of MIGRATIONS) await env.DB.prepare(m).run().catch(() => {}); schemaReady = true; } return gate(req, communeCtx(env, ctx)); })() : "free";
       if (RANK[tier] < RANK[need]) return json({ locked: need, tier, need: need === "whale" ? communeCtx(env, ctx).whaleMin : communeCtx(env, ctx).holderMin }, 403);
       const res = await env.ASSETS.fetch(req);
       return new Response(res.body, { status: res.status, headers: { "content-type": "application/json", "cache-control": "private, no-store" } });

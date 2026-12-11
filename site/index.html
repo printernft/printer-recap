@@ -34,22 +34,27 @@
     <nav class="top-nav" aria-label="printer.fyi">
       <a href="/recap" data-tab="recap">Recap</a>
       <a href="/kols" data-tab="kols">KOLs</a>
-      <a href="/map" data-tab="map">Map</a>
       <a href="/printer" data-tab="printer">$Printer</a>
-      <a href="/log" data-link data-nav="log">Changelog</a>
+      <a href="/map" data-tab="map">Map</a>
     </nav>
     <form class="top-search" role="search" data-search>
-      <label class="sr-only" for="q-top">Look up a wallet or coin</label>
+      <label class="sr-only" for="q-top">Look up a wallet, KOL or coin</label>
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
-      <input id="q-top" name="q" type="search" autocomplete="off" spellcheck="false" placeholder="Search" title="A wallet, a KOL name or @handle, or a $ticker">
+      <input id="q-top" name="q" type="search" autocomplete="off" spellcheck="false" placeholder="Wallet, KOL or $ticker">
     </form>
-    <button class="ca-pill" type="button" data-copy="3e6to4qrHByU19Sij9DVKPB4AQD5RuyhH2Sj2ESLpump" data-copy-label="$Printer address" aria-label="Copy the $Printer address"><b>$Printer</b><span>3e6t...pump</span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg></button>
+    <button class="ca-pill" type="button" data-copy="3e6to4qrHByU19Sij9DVKPB4AQD5RuyhH2Sj2ESLpump" data-copy-label="$Printer address" title="3e6to4qrHByU19Sij9DVKPB4AQD5RuyhH2Sj2ESLpump" aria-label="Copy the $Printer address"><b>$Printer</b><span>CA</span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg></button>
+    <details class="top-more">
+      <summary class="hbtn">More<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+      <div class="me-drop">
+        <a href="https://printerlaunch.com/">Printer Launch<small>printerlaunch.com</small></a>
+        <a href="https://printer.world/">Printer World<small>printer.world</small></a>
+        <a href="https://shillrr.com/">Shillrr<small>shillrr.com</small></a>
+        <a href="/status" data-link>Status</a>
+        <a href="/log" data-link data-nav="log">Changelog</a>
+      </div>
+    </details>
+    <a class="top-trade" href="https://trade.printer.fyi/">Trade</a>
     <div class="top-me" data-me></div>
-    <nav class="top-apps" aria-label="Printer apps">
-      <a href="https://printerlaunch.com/">Launch</a>
-      <a href="https://printer.world/">World</a>
-      <a class="trade" href="https://trade.printer.fyi/">Trade</a>
-    </nav>
   </div>
 </header>
 <nav class="mtabs" aria-label="Sections">
@@ -64,7 +69,7 @@
     <div class="hero-copy">
       <p class="kicker">Printer Recap 2026</p>
       <h1>the year in <em>brrr</em></h1>
-      <p class="sub">Paste any Solana wallet. Lil Printer prints your 2026 as meme cards, one sheet at a time. Post them, tag your friends, roast your KOL.</p>
+      <p class="sub">Paste any Solana wallet. Lil Printer prints your 2026 as meme cards.</p>
       <form class="ask" data-ask>
         <label class="sr-only" for="wallet">Solana wallet address</label>
         <input id="wallet" name="wallet" autocomplete="off" spellcheck="false" placeholder="Paste a Solana wallet">
@@ -122,18 +127,19 @@
   <section class="kols" id="kols" data-in="kols">
     <div class="sec-head">
       <h2>KOL recaps</h2>
-      <p>The top pump.fun KOLs on Kolscan this month, printed. Rank them by the fun stuff, tap one to print their year. <a class="cg-attr" href="https://www.coingecko.com/en/api" target="_blank" rel="noopener">Data by CoinGecko API</a></p>
+      <p>This month's top pump.fun KOLs. Tap one to print their year. <a class="cg-attr" href="https://www.coingecko.com/en/api" target="_blank" rel="noopener">Data by CoinGecko API</a></p>
     </div>
     <div class="filters" data-filters role="tablist" aria-label="Rank the KOLs by"></div>
     <div class="periods" data-periods hidden aria-label="Time period"></div>
     <p class="filter-note" data-filter-note></p>
     <div class="board" data-board></div>
+    <button type="button" class="fbtn board-more" data-board-more hidden>Show more</button>
   </section>
 
   <section class="directory" id="every-kol" data-in="kols">
     <div class="sec-head">
       <h2>Every KOL</h2>
-      <p>Cross-checked from Kolscan, CabalSpy, pump.fun profiles and on-chain links. Each wallet shows how sure we are it is theirs. Hover a wallet for why, tap it to print it. <a class="cg-attr" href="https://www.coingecko.com/en/api" target="_blank" rel="noopener">Data by CoinGecko API</a></p>
+      <p>Every KOL and their wallets, with a % match. Tap one to print it. <a class="cg-attr" href="https://www.coingecko.com/en/api" target="_blank" rel="noopener">Data by CoinGecko API</a></p>
     </div>
     <div class="dir-bar">
       <input type="search" data-dir-q placeholder="Search a name, @handle or wallet" aria-label="Search KOLs">
@@ -143,13 +149,13 @@
     <div class="periods" data-dir-periods hidden aria-label="Callout period"></div>
     <ol class="dir-list" data-dir-list></ol>
     <button class="ghost" type="button" data-dir-more hidden>Show more</button>
-    <p class="fine dir-note">How the % works: each source that ties a wallet to a person counts (its own pump.fun profile 90%, Kolscan 85%, CabalSpy 75%, money moving both ways 45%, trading like them up to 80%). Agreeing sources stack; conflicting ones split. Callout stats are pump.fun's public numbers. An estimate, not proof.</p>
+    
   </section>
 
   <section class="coins" id="coins" data-in="coins">
     <div class="sec-head">
       <h2>The KOL coins</h2>
-      <p>pump.fun coins that two or more of these KOLs traded this week, and where they are now. Every buy and sell links to the chain. <a class="cg-attr" href="https://www.coingecko.com/en/api" target="_blank" rel="noopener">Data by CoinGecko API</a></p>
+      <p>Coins 2+ KOLs traded this week, and where they are now. <a class="cg-attr" href="https://www.coingecko.com/en/api" target="_blank" rel="noopener">Data by CoinGecko API</a></p>
     </div>
     <div class="coin-hero" data-coin-hero></div>
     <div class="coin-grid" data-coin-grid></div>
@@ -159,13 +165,14 @@
   <section class="map" id="map" data-in="map">
     <div class="sec-head">
       <h2>Bubble map</h2>
-      <p>KOLs and the wallets they move SOL and USDC with, both ways, more than once. Pools, apps and swaps are filtered out. Tap a bubble for the receipts. <a class="cg-attr" href="https://www.coingecko.com/en/api" target="_blank" rel="noopener">Data by CoinGecko API</a></p>
+      <p>KOLs and the wallets they move money with. Tap a bubble for receipts. <a class="cg-attr" href="https://www.coingecko.com/en/api" target="_blank" rel="noopener">Data by CoinGecko API</a></p>
     </div>
+    <div class="map-stats" data-map-stats></div>
     <div class="map-wrap">
       <canvas data-map aria-label="Bubble map of KOLs and likely linked wallets"></canvas>
       <aside class="evidence" data-evidence>
         <h3>Tap a bubble</h3>
-        <p>Blue bubbles are KOLs, sized by realized profit. Gold bubbles are likely linked wallets, each an estimate. Ink bubbles are wallets linked to two or more KOLs.</p>
+        
       </aside>
     </div>
     <p class="legend"><span class="dot k"></span>KOL <span class="dot w"></span>Likely linked wallet <span class="dot b"></span>Shared by 2+ KOLs <span class="fine" data-built></span></p>
@@ -175,16 +182,14 @@
 <div class="eco-head" id="ecosystem" data-in="home" data-eco-head>
   <p class="kicker">The Printer ecosystem</p>
   <h2>Make, play, trade. Every payout on the record.</h2>
-  <p>Printer is a launchpad where coins and NFT collections pay their holders, a browser world to hang out in, and this page: the public record for all of it.</p>
+  <p>A launchpad that pays holders, a browser world, and the public record.</p>
 </div>
 <main id="main" data-in="home" tabindex="-1"></main>
 <div class="toast" role="status" aria-live="polite" data-toast hidden></div>
 <footer class="foot">
   <div class="foot-in">
-    <p class="foot-links"><a href="https://t.me/printerstreet">Telegram</a><a href="https://discord.gg/6V6NwzPXZK">Discord</a><a href="https://x.com/printer_launch">X</a><a href="https://trade.printer.fyi/">Trade</a><a href="https://printerlaunch.com/">Launch</a><a href="https://printer.world/">World</a></p>
-    <p><strong>printer.fyi</strong> is the public record for Printer: numbers, receipts and lookups. Make things on <a href="https://printerlaunch.com/">printerlaunch.com</a>, play on <a href="https://printer.world/">printer.world</a>.</p>
-    <p class="mock-note">Recap and KOL data by <a href="https://www.coingecko.com/en/api" rel="noopener">CoinGecko API</a> and pump.fun profiles. KOL list from Kolscan's public leaderboard. "Likely linked wallet" is an estimate from public on-chain activity, shown with its % and transactions; it is not a claim about who owns a wallet or why it traded. Not financial advice.</p>
-    <p class="mock-note">Every number says where it comes from: <b>Live</b> is read now from a public source, <b>Verified</b> is checked on-chain up to the date shown.</p>
+    <nav class="foot-links" aria-label="Printer links"><a href="https://x.com/printer_launch">X</a><a href="https://t.me/printerstreet">Telegram</a><a href="https://discord.gg/6V6NwzPXZK">Discord</a><a href="https://trade.printer.fyi/">Trade</a><a href="https://printerlaunch.com/">Launch</a><a href="https://printer.world/">World</a><a href="/log" data-link>Changelog</a></nav>
+    <p class="foot-fine">KOL wallets are estimates from public on-chain data, not 100% guarantees. Use the information on this site at your own discretion. Not financial advice. Data by <a href="https://www.coingecko.com/en/api" rel="noopener">CoinGecko API</a>, pump.fun and Kolscan.</p>
   </div>
 </footer>
 </body>

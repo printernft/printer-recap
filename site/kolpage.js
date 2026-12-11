@@ -45,7 +45,7 @@ function reportCard(id, p) {
   if (c?.calls) tiles.push({ g: grade(c.twoX ?? 0, [60, 45, 30, 15]), big: `${Math.round(c.twoX ?? 0)}%`, label: "of their calls hit 2x", line: `${inN(c.twoX)} (${c.calls.toLocaleString("en-US")} calls)` });
   if (perBuyer != null) tiles.push({ g: grade(perBuyer, [5, 0, -5, -15]), big: usd(c.tailPnl24h), label: "people who bought after their calls, a day later", line: `${c.tailBuyers.toLocaleString("en-US")} buyers, about ${usd(perBuyer)} each`, bad: c.tailPnl24h < 0 });
   tiles.push({ big: String(id.wallets.length), label: `wallet${id.wallets.length === 1 ? "" : "s"} we can tie to them`, line: hidden ? `${hidden} found by following the money or trading patterns` : "only the ones they list publicly" });
-  if (extracted) tiles.push({ big: usd(extracted), label: "their likely linked wallets sold within 30 min after the KOL's wallet bought", line: "estimate: wallets linked to them by trading patterns or money moving", bad: true });
+  if (extracted) tiles.push({ big: usd(extracted), label: "sold by likely linked wallets after the KOL bought", line: "within 30 min of the buy", bad: true });
   if (id.twin) tiles.push({ big: id.twin.name, label: "their KOL twin", line: `${id.twin.score}% the same trading style`, twin: id.twin });
   return tiles;
 }
@@ -68,11 +68,19 @@ function walletMap(id, name) {
     const r = 13 + Math.min(26, Math.sqrt(w.sold) / 6) + (w.kind === "listed" ? 4 : 0);
     return { w, x: cx + Math.cos(a) * rr * 1.35, y: cy + Math.sin(a) * Math.min(rr, 140), r };
   });
+  const pad = 12, half = 38; // half a label ("ABCD...WXYZ" at 11px)
+  let x0 = cx - 40, x1 = cx + 40, y0 = cy - 40, y1 = cy + 40;
+  for (const p of pts) { x0 = Math.min(x0, p.x - Math.max(p.r, half)); x1 = Math.max(x1, p.x + Math.max(p.r, half)); y0 = Math.min(y0, p.y - p.r); y1 = Math.max(y1, p.y + p.r + 18); }
+  let vw = x1 - x0 + pad * 2; const vh = y1 - y0 + pad * 2;
+  if (vw / vh < 1.3) { x0 -= (vh * 1.3 - vw) / 2; vw = vh * 1.3; } // one or two wallets: no tall strip
+  const vb = `${Math.round(x0 - pad)} ${Math.round(y0 - pad)} ${Math.round(vw)} ${Math.round(vh)}`;
   const pfp = id.pfp || id.pumpPfp;
-  const svg = `<svg viewBox="0 0 ${W} ${H}" class="kp-mapsvg" role="img" aria-label="${esc(name)}'s wallets">
+  const svg = `<svg viewBox="${vb}" class="kp-mapsvg" role="img" aria-label="${esc(name)}'s wallets">
     <defs><clipPath id="kpc"><circle cx="${cx}" cy="${cy}" r="34"/></clipPath></defs>
-    ${pts.map((p) => `<line x1="${cx}" y1="${cy}" x2="${p.x}" y2="${p.y}" stroke="${KCOL[p.w.kind]}" stroke-width="${1 + p.w.match / 30}" ${p.w.kind === "listed" ? "" : 'stroke-dasharray="5 5"'} opacity=".7"/>`).join("")}
-    ${pts.map((p, i) => `<a ${p.w.locked ? 'href="#" data-signin' : `href="/recap/${p.w.wallet}"`} data-kpw="${i}"><circle class="kp-bub" cx="${p.x}" cy="${p.y}" r="${p.r}" fill="${KCOL[p.w.kind]}" fill-opacity="${p.w.locked ? .45 : p.w.kind === "listed" ? 1 : .85}" stroke="#fff" stroke-width="3"/>
+    ${pts.map((p, i) => `<a ${p.w.locked ? 'href="#" data-signin' : `href="/recap/${p.w.wallet}"`} data-kpw="${i}" aria-label="${p.w.locked ? "hidden wallet" : short(p.w.wallet)}, ${p.w.match}%">
+      <line x1="${cx}" y1="${cy}" x2="${p.x}" y2="${p.y}" stroke="${KCOL[p.w.kind]}" stroke-width="${1 + p.w.match / 30}" ${p.w.kind === "listed" ? "" : 'stroke-dasharray="5 5"'} opacity=".7"/>
+      <circle cx="${p.x}" cy="${p.y}" r="${p.r + 10}" fill="transparent"/>
+      <circle class="kp-bub" cx="${p.x}" cy="${p.y}" r="${p.r}" fill="${KCOL[p.w.kind]}" fill-opacity="${p.w.locked ? .45 : p.w.kind === "listed" ? 1 : .85}" stroke="#fff" stroke-width="3"/>
       <text x="${p.x}" y="${p.y + 4}" text-anchor="middle" font-size="11" font-weight="850" fill="#fff">${p.w.match}%</text>
       <text x="${p.x}" y="${p.y + p.r + 14}" text-anchor="middle" font-size="11" font-weight="700" fill="#1d2327">${p.w.locked ? "hidden" : short(p.w.wallet)}</text></a>`).join("")}
     <circle cx="${cx}" cy="${cy}" r="37" fill="#fff" stroke="#1d2327" stroke-width="3"/>
@@ -85,12 +93,12 @@ function walletMap(id, name) {
   const coins = new Set(ev.map((e) => e[3])).size;
   const sum = `<ul class="kp-sum">
     <li><b>${n}</b><span>wallet${n === 1 ? "" : "s"} tied: ${by("listed")} listed as theirs, ${by("pattern")} by trading patterns, ${by("money")} by money moving</span></li>
-    ${sold ? `<li class="bad"><b>${usd(sold)}</b><span>likely linked wallets sold within 30 min after ${esc(name)}'s wallet bought, across ${coins} coin${coins === 1 ? "" : "s"}</span></li>` : ""}
+    ${sold ? `<li class="bad"><b>${usd(sold)}</b><span>sold by likely linked wallets after ${esc(name)} bought, ${coins} coin${coins === 1 ? "" : "s"}</span></li>` : ""}
     ${topBlock?.block ? `<li><b>${topBlock.block}</b><span>buys in the very same block as ${esc(name)}, by ${topBlock.locked ? "a hidden wallet" : short(topBlock.wallet)} (${topBlock.match}%)</span></li>` : ""}
     ${topSold?.sold && !topSold.locked ? `<li><b>${usd(topSold.sold)}</b><span>sold after their buys by one wallet: ${short(topSold.wallet)}, on ${topSold.coins} coin${topSold.coins === 1 ? "" : "s"}</span></li>` : ""}
     <li class="legend2"><i style="background:${KCOL.listed}"></i>listed as theirs <i style="background:${KCOL.pattern}"></i>trades like them <i style="background:${KCOL.money}"></i>money both ways · bubble size = sold after their buys</li>
   </ul>
-  <p class="fine">Every link is an estimate with its %. Tap a bubble to print that wallet. <a href="/map">Open the full bubble map</a>.</p>`;
+  <p class="fine">Tap a bubble to print that wallet. <a href="/map${(() => { const f = ws.filter((w) => !w.locked && w.wallet).map((w) => w.wallet).join(","); return f ? "?focus=" + encodeURIComponent(f) : ""; })()}">Full bubble map</a></p>`;
   return { svg, sum, ws };
 }
 
@@ -111,7 +119,7 @@ function coinsBox(list, name) {
     const firstIn = c.firstIn?.name === me.name, firstOut = c.firstOut?.name === me.name;
     return `<li><a href="/coin/${c.address}">${c.image ? `<img src="${esc(c.image)}" alt="" loading="lazy" referrerpolicy="no-referrer" data-hide-broken>` : ""}<b>$${esc(c.symbol)}</b>
       <span class="neg">${pct(c.fromPeak)} from peak</span><small>${c.kolCount} KOLs in · bought ${usd(me.buyUsd || 0)}, sold ${usd(me.sellUsd || 0)}${firstIn ? " · <b>first in</b>" : ""}${firstOut ? " · <b>first out</b>" : ""}</small></a></li>`;
-  }).join("")}</ul><p class="fine">Tap a coin for its chart with every KOL trade on it.</p></div>`;
+  }).join("")}</ul><p class="fine">Tap a coin for its chart.</p></div>`;
 }
 function headlines(id, p) {
   const name = id.names[0] || "they";
@@ -239,20 +247,20 @@ async function show(key) {
     </div>
     <div class="kp-pers">${PER.map(([p, l]) => `<button type="button" class="pchip" aria-pressed="${p === "allTime"}" data-kp-per="${p}">${l}</button>`).join("")}</div>
     <div class="kp-report" data-kp-report></div>
-    <p class="fine kp-attr">Callout numbers from pump.fun's public stats${id.calloutsAt ? `, updated ${ago(id.calloutsAt)}` : ""}. Trades, prices and wallets: <a class="cg-attr" href="https://www.coingecko.com/en/api" target="_blank" rel="noopener">Data by CoinGecko API</a>. Linked wallets are estimates, each with its % and transactions.</p>
+    <p class="fine kp-attr">Callouts: pump.fun${id.calloutsAt ? `, updated ${ago(id.calloutsAt)}` : ""}. <a class="cg-attr" href="https://www.coingecko.com/en/api" target="_blank" rel="noopener">Data by CoinGecko API</a></p>
     <h3 class="kp-sub">Make a card</h3>
     <div class="maker" data-maker></div><div class="mk-flash" data-mk-flash role="status"></div>
     <div class="kp-grid">
       <div class="kp-box"><h3>Wallets tied to ${esc(name)}</h3><ul class="kp-wallets">${id.wallets.map((w) => `<li>
         ${w.locked ? `<button type="button" class="wchip locked" data-signin>${lockIcon} hidden <b>${w.match}%</b></button>` : `<a class="wchip m${w.match >= 85 ? "hi" : w.match >= 60 ? "mid" : "lo"}" href="/recap/${w.wallet}">${short(w.wallet)} <b>${w.match}%</b></a>`}
         <span>${w.sources.map((s) => SRC[s] || s).join(" + ")}${w.notes.length ? `<br><small>${esc(w.notes.join("; "))}</small>` : ""}${(w.links || []).map((u) => ` <a class="fine" href="${esc(u)}" target="_blank" rel="noopener">source</a>`).join("")}${w.disputed ? `<br><small class="warn">also claimed for @${esc(w.disputed.join(", @"))}</small>` : ""}</span>
-        ${w.locked ? `<span class="fine">holders only</span>` : `<a class="fine" href="https://solscan.io/account/${w.wallet}" target="_blank" rel="noopener">Solscan</a>`}</li>`).join("")}</ul>${(id.denied || []).map((d) => `<p class="fine kp-denied">${short(d.wallet)} is listed for ${esc(name)} by a KOL directory, but ${esc(name)} publicly said it is not theirs (${esc(d.date || "")}), so it is not counted. <a href="${esc(d.url)}" target="_blank" rel="noopener">Source</a></p>`).join("")}</div>
+        ${w.locked ? `<span class="fine">holders only</span>` : `<a class="fine" href="https://solscan.io/account/${w.wallet}" target="_blank" rel="noopener">Solscan</a>`}</li>`).join("")}</ul>${(id.denied || []).map((d) => `<p class="fine kp-denied">${short(d.wallet)}: ${esc(name)} said it is not theirs (${esc(d.date || "")}). Not counted. <a href="${esc(d.url)}" target="_blank" rel="noopener">Source</a></p>`).join("")}</div>
       <div class="kp-box"><h3>Callout record</h3>${id.callouts ? `<table class="kp-table"><thead><tr><th></th>${PER.map(([, l]) => `<th>${l}</th>`).join("")}</tr></thead><tbody>
         <tr><td>Callouts</td>${PER.map(([p]) => `<td>${id.callouts[p]?.calls ?? "-"}</td>`).join("")}</tr>
         <tr><td>Hit 2x</td>${PER.map(([p]) => `<td>${id.callouts[p]?.twoX != null ? Math.round(id.callouts[p].twoX) + "%" : "-"}</td>`).join("")}</tr>
         <tr><td>Buyers after the call</td>${PER.map(([p]) => `<td>${id.callouts[p]?.tailBuyers?.toLocaleString("en-US") ?? "-"}</td>`).join("")}</tr>
         <tr><td>Those buyers, 24h later</td>${PER.map(([p]) => { const v = id.callouts[p]?.tailPnl24h; return `<td class="${v < 0 ? "neg" : v > 0 ? "pos" : ""}">${v != null ? usd(v) : "-"}</td>`; }).join("")}</tr>
-      </tbody></table><p class="fine">pump.fun's public callout stats.</p>` : `<p class="fine">No pump.fun callouts seen for this wallet yet.</p>`}</div>
+      </tbody></table><p class="fine">Source: pump.fun.</p>` : `<p class="fine">No callouts yet.</p>`}</div>
     </div>
     <div data-kp-coins></div>
     <div class="kp-box kp-mapbox"><h3>${esc(name)}'s wallets, mapped</h3><div class="kp-mapin" data-kp-map></div></div>

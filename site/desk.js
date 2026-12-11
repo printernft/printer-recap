@@ -54,7 +54,7 @@ export async function openDesk(address, { kolBy }) {
           <label><input type="checkbox" data-f="side" checked> Linked wallets</label>
           <label><input type="checkbox" data-f="buy" checked> Buys</label>
           <label><input type="checkbox" data-f="sell" checked> Sells</label>
-          <span class="fine">5 min candles · log scale · hover a dot, click it for the transaction · <a class="cg-attr" href="https://www.coingecko.com/en/api" target="_blank" rel="noopener">Data by CoinGecko API</a></span>
+          <span class="fine">5 min candles · click a dot for the tx · <a class="cg-attr" href="https://www.coingecko.com/en/api" target="_blank" rel="noopener">Data by CoinGecko API</a></span>
         </div>
         <canvas data-chart></canvas>
         <div class="tip" data-tip hidden></div>
@@ -63,7 +63,7 @@ export async function openDesk(address, { kolBy }) {
     </div>
     <div class="desk-grid two">
       <div class="who-box"><h3>Who is connected in this coin</h3><svg data-web viewBox="0 0 600 460" aria-label="Connections between wallets in this coin"></svg>
-        <p class="fine">Center: the coin. Blue: KOLs. Gold: likely linked wallets (an estimate, with a %). Grey: other top wallets. Line weight = money traded.</p></div>
+        <p class="fine">Blue: KOLs. Gold: likely linked. Grey: top wallets.</p></div>
       <div class="traders-box"><h3>Top wallets in $${esc(d.symbol)}</h3><table class="traders"><thead><tr><th>Wallet</th><th>Bought</th><th>Sold</th><th>Profit</th></tr></thead><tbody data-traders></tbody></table></div>
     </div>
     <div data-desk-comments></div>`;

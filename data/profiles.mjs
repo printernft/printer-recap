@@ -3,7 +3,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
-import { kols } from "./pull.mjs";
+import { boardKols as kols } from "./pull.mjs";
 
 const HERE = path.dirname(new URL(import.meta.url).pathname.replace(/^\/(\w:)/, "$1"));
 const FILE = path.join(HERE, "profiles.json");
