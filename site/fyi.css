@@ -1,4 +1,4 @@
-@font-face { font-family: Geist; src: url('/assets/Geist.woff2?v=3106a1d63d') format('woff2'); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: Geist; src: url('/assets/Geist.woff2?v=bf2eb2564c') format('woff2'); font-weight: 100 900; font-display: swap; }
 
 :root {
   color-scheme: light;
@@ -612,3 +612,8 @@ html[data-view=""] #recap, html[data-view=""] .eco-head { display: none; }
 .w-pump small { color: var(--muted, #6b6b6b); }
 .w-pump i { font-style: normal; font-weight: 700; color: var(--blue, #2f4bff); white-space: nowrap; }
 .w-pump:hover { border-color: var(--blue, #2f4bff); }
+
+/* phones: 16px text in every field, so tapping one (search, wallet box, comments) never zooms the page */
+@media (max-width: 900px), (pointer: coarse) {
+  input, select, textarea, .top-search input, .mk-own { font-size: 16px !important; }
+}
