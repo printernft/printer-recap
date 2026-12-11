@@ -1,5 +1,5 @@
 /* generated from recap.css by tools/scope-css.py: edit recap.css */
-@font-face { font-family: Geist; src: url('/assets/Geist.woff2?v=1c1a576acb') format('woff2'); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: Geist; src: url('/assets/Geist.woff2?v=0bb1b57ea5') format('woff2'); font-weight: 100 900; font-display: swap; }
 .rc h1, .rc h2, .rc h3, .rc p { margin: 0; }
 .rc button, .rc input { font: inherit; color: inherit; }
 .rc .hero { display: grid; grid-template-columns: 1.15fr .85fr; gap: 32px; align-items: center; padding: 56px 0 40px; }
@@ -552,3 +552,9 @@
   .rc .pf-list em { font-size: 15px; }
   .rc .pf-badges { grid-template-columns: 1fr; }
 }
+.rc .pf-box h3 .pf-count, .rc .pf-links h3 .pf-count { margin-left: 4px; }
+.rc .pf-more { list-style: none; }
+.rc .pf-more .lockbox { margin: 2px 0 0; }
+.rc .pf-links { margin-top: 14px; }
+.rc .pf-links .pf-ph { font-size: 13px; }
+.rc .pf-links em { font-size: 14px; }

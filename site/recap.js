@@ -1,10 +1,10 @@
 // Printer Recap 2026: cards, the print animation, KOL board, bubble map, share.
-import { gated, lockHtml, identities, me } from "./access.js?v=1c1a576acb";
-import { openDesk, closeDesk } from "./desk.js?v=1c1a576acb";
-import { mountComments } from "./community.js?v=1c1a576acb";
-import { onView, navigate } from "./nav.js?v=1c1a576acb";
-import { getJSON } from "./data.js?v=1c1a576acb";
-import { track } from "./track.js?v=1c1a576acb";
+import { gated, lockHtml, identities, me } from "./access.js?v=0bb1b57ea5";
+import { openDesk, closeDesk } from "./desk.js?v=0bb1b57ea5";
+import { mountComments } from "./community.js?v=0bb1b57ea5";
+import { onView, navigate } from "./nav.js?v=0bb1b57ea5";
+import { getJSON } from "./data.js?v=0bb1b57ea5";
+import { track } from "./track.js?v=0bb1b57ea5";
 const $ = (s, el = document) => el.querySelector(s);
 const W = 1200, H = 675;
 const C = { paper: "#fffcf5", ink: "#1d2327", muted: "#59646f", line: "#e6dece", hole: "#efe7d4", blue: "#2f4bff", gold: "#d9a93a", bad: "#b3261e", sunk: "#f6f1e6", card: "#ffffff" };
@@ -34,7 +34,7 @@ async function dataUri(url, type) {
 let assetsP = null;
 function loadAssets() {
   return (assetsP ||= Promise.all([
-    dataUri("/assets/Geist.woff2?v=1c1a576acb", "font/woff2"),
+    dataUri("/assets/Geist.woff2?v=0bb1b57ea5", "font/woff2"),
     dataUri("/assets/lil-printer-builder.webp", "image/webp"), // same art as the png, a quarter of the size
     dataUri("/assets/printer-wordmark.svg", "image/svg+xml"),
   ]).then(([font, lil, mark]) => Object.assign(asset, { font, lil, mark })));

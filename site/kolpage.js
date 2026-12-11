@@ -1,14 +1,14 @@
 // KOL profile: printer.fyi/kol/<x handle>. Who they are, their twin, a report card anyone can read in
 // five seconds, every wallet tied to them with a % match, their callout record, a card maker to share
 // any of it, and the community's comments.
-import { mountComments } from "./community.js?v=1c1a576acb";
-import { mountMissed } from "./missed.js?v=1c1a576acb";
-import { rekt, rektStamp } from "./stamp.js?v=1c1a576acb";
-import { identities, lockHtml, lockIcon } from "./access.js?v=1c1a576acb";
-import { socialsHtml } from "./directory.js?v=1c1a576acb";
-import { cardSvg, playCard, svgToPng, sceneUri, imgUri, pfpUri, loadAssets, themed, THEMES, screenSvg } from "./recap.js?v=1c1a576acb";
-import { getJSON, localPfps } from "./data.js?v=1c1a576acb";
-import { track } from "./track.js?v=1c1a576acb";
+import { mountComments } from "./community.js?v=0bb1b57ea5";
+import { mountMissed } from "./missed.js?v=0bb1b57ea5";
+import { rekt, rektStamp } from "./stamp.js?v=0bb1b57ea5";
+import { identities, lockHtml, lockIcon } from "./access.js?v=0bb1b57ea5";
+import { socialsHtml } from "./directory.js?v=0bb1b57ea5";
+import { cardSvg, playCard, svgToPng, sceneUri, imgUri, pfpUri, loadAssets, themed, THEMES, screenSvg } from "./recap.js?v=0bb1b57ea5";
+import { getJSON, localPfps } from "./data.js?v=0bb1b57ea5";
+import { track } from "./track.js?v=0bb1b57ea5";
 
 const $ = (s, el = document) => el.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -166,7 +166,7 @@ async function pumpIdentity(key) {
   const user = await fetch(`/api/pump-user/${encodeURIComponent(key)}`).then((r) => r.json()).then((j) => j.user).catch(() => null);
   if (!user) return null;
   const p = { key: user.u.toLowerCase(), pump: true, names: [user.u], username: user.u, x: user.x, pfp: user.p, followers: user.f, bio: user.bio, address: user.a, socials: {}, wallets: [{ wallet: user.a, match: 100, sources: ["pump_profile"], notes: [] }] };
-  p.recap = fetch(`/api/recap/${user.a}`).then((r) => (r.ok ? r.json() : null)).then((r) => r?.summary || null).catch(() => null);
+  p.recap = recapOf(user.a);
   return p;
 }
 function pumpTiles(id) {
@@ -342,6 +342,7 @@ async function show(key, { print = false } = {}) {
         <tr><td>Those buyers, 24h later</td>${PER.map(([p]) => { const v = id.callouts[p]?.tailPnl24h; return `<td class="${v < 0 ? "neg" : v > 0 ? "pos" : ""}">${v != null ? usd(v) : "-"}</td>`; }).join("")}</tr>
       </tbody></table><p class="fine">Source: pump.fun.</p>` : `<p class="fine">No callouts yet.</p>`}</div>
     </div>
+    <div data-pf-extras></div>
     <div data-kp-coins></div>
     <div data-kp-missed></div>
     <div class="kp-box kp-mapbox"><h3>${esc(name)}'s wallets, mapped</h3><div class="kp-mapin" data-kp-map></div></div>
@@ -363,22 +364,44 @@ async function show(key, { print = false } = {}) {
   makerIO?.disconnect();
   makerIO = new IntersectionObserver((es) => { if (!es.some((e) => e.isIntersecting)) return; makerIO.disconnect(); STATE.makerOn = true; mk.style.minHeight = ""; renderMaker(); }, { rootMargin: "300px" });
   makerIO.observe(mk);
-  // Missed Brrr for their main wallet (the callout wallet, else the best publicly listed one)
-  mountMissed($("[data-kp-missed]"), id.calloutWallet || id.wallets.filter((w) => w.wallet).sort((a, b) => b.match - a.match)[0]?.wallet, { name });
+  // their main wallet (the callout wallet, else the best publicly listed one): wins, bags, community, Missed Brrr
+  const main = id.calloutWallet || id.wallets.filter((w) => w.wallet).sort((a, b) => b.match - a.match)[0]?.wallet;
+  mountExtras($("[data-pf-extras]"), main, name, main && recapOf(main));
+  mountMissed($("[data-kp-missed]"), main, { name });
   mountComments($("[data-kp-comments]"), "kol:" + id.key.replace(/[^a-z0-9_.-]/gi, "-").slice(0, 60), { title: `The community on ${name}` });
 }
 
 // Best wins and Still holding (from their live recap), and their place in the Printer community
 const big = (v) => (v >= 1e9 ? (v / 1e9).toFixed(2) + "B" : v >= 1e6 ? (Math.floor(v / 1e4) / 100) + "M" : v >= 1e3 ? Math.floor(v / 1e3) + "K" : String(Math.round(v)));
 const coinRow = (t, right, sub, cls = "") => `<li><a href="/t/${encodeURIComponent(t.address)}">${t.logo ? `<img src="${esc(t.logo)}" alt="" width="34" height="34" loading="lazy" referrerpolicy="no-referrer" data-hide-broken>` : `<span class="pf-ph">${esc((t.symbol || "?")[0])}</span>`}<span class="pf-sym"><b>$${esc(t.symbol)}</b>${sub ? `<small>${sub}</small>` : ""}</span><em class="${cls}">${right}</em></a></li>`;
+function moreLock(need, n, what) {
+  return n > 0 ? `<li class="pf-more">${lockHtml(need, `${n} more ${what}`, { compact: true })}</li>` : "";
+}
 function winsBox(s, name) {
-  const w = s?.topWins || [];
-  return `<div class="kp-box pf-box"><h3>Best wins</h3>${w.length ? `<ol class="pf-list">${w.map((t, i) => coinRow(t, "+" + usd(t.usd), i === 0 ? "best of 2026" : "", "pos")).join("")}</ol>` : `<p class="fine">No winning sells we can read for ${esc(name)} yet.</p>`}</div>`;
+  const w = s?.topWins || [], g = s?.gate || {};
+  return `<div class="kp-box pf-box"><h3>Best wins${g.wins ? ` <span class="pf-count">${g.wins}</span>` : ""}</h3>${w.length ? `<ol class="pf-list">${w.map((t, i) => coinRow(t, "+" + usd(t.usd), i === 0 ? "best of 2026" : "", "pos")).join("")}${moreLock("holder", (g.wins || 0) - w.length, `wins: every coin ${name} printed on`)}</ol>` : `<p class="fine">No winning sells we can read for ${esc(name)} yet.</p>`}</div>`;
 }
 function holdBox(s, name) {
-  const h = s?.held || [];
-  return `<div class="kp-box pf-box"><h3>Still holding</h3>${h.length ? `<ol class="pf-list">${h.map((t) => coinRow(t, usd(t.usd), t.unrealized != null && Math.abs(t.unrealized) >= 1 ? `<span class="${t.unrealized < 0 ? "neg" : "pos"}">${t.unrealized < 0 ? "down " + usd(-t.unrealized) : "up " + usd(t.unrealized)}</span>` : "")).join("")}</ol>` : `<p class="fine">${esc(name)} holds no coins worth a dollar right now.</p>`}</div>`;
+  const h = s?.held || [], g = s?.gate || {};
+  return `<div class="kp-box pf-box"><h3>Still holding${g.held ? ` <span class="pf-count">${g.held}</span>` : ""}</h3>${h.length ? `<ol class="pf-list">${h.map((t) => coinRow(t, usd(t.usd), t.unrealized != null && Math.abs(t.unrealized) >= 1 ? `<span class="${t.unrealized < 0 ? "neg" : "pos"}">${t.unrealized < 0 ? "down " + usd(-t.unrealized) : "up " + usd(t.unrealized)}</span>` : "")).join("")}${moreLock("holder", (g.held || 0) - h.length, `bags: what else ${name} is holding and how each is doing`)}</ol>` : `<p class="fine">${esc(name)} holds no coins worth a dollar right now.</p>`}</div>`;
 }
+function linksBox(s, name) {
+  const l = s?.linked || [];
+  if (!l.length) return "";
+  if (l[0].locked) return `<div class="kp-box pf-box pf-links"><h3>Money moves with <span class="pf-count">${l.length}</span></h3>${lockHtml("whale", `the ${l.length} wallet${l.length === 1 ? "" : "s"} ${name} sends money to and gets money from, and how much`, { compact: true })}</div>`;
+  return `<div class="kp-box pf-box pf-links"><h3>Money moves with <span class="pf-count">${l.length}</span></h3><ul class="pf-list">${l.slice(0, 8).map((x) => `<li><a href="/w/${x.address}"><span class="pf-ph">${x.n}</span><span class="pf-sym"><b>${short(x.address)}</b><small>${x.n} transfer${x.n === 1 ? "" : "s"}${x.first ? " since " + new Date(x.first).toLocaleDateString("en-US", { month: "short", day: "numeric" }) : ""}</small></span><em>${x.in ? `<span class="pos">in ${usd(x.in)}</span>` : ""}${x.in && x.out ? " · " : ""}${x.out ? `<span class="neg">out ${usd(x.out)}</span>` : ""}</em></a></li>`).join("")}</ul><p class="fine">Likely linked, not proof: wallets that sent money both ways.</p></div>`;
+}
+// the shared profile block: Best wins, Still holding, Money moves with, Printer community
+function mountExtras(box, addr, name, sumP) {
+  if (!box || !addr) return;
+  box.innerHTML = `<p class="loading">Reading ${esc(name)}'s wins and bags...</p>`;
+  Promise.resolve(sumP).then((s) => {
+    if (!box.isConnected) return;
+    box.innerHTML = `<div class="kp-grid pf-grid">${winsBox(s, name)}${holdBox(s, name)}</div>${linksBox(s, name)}<div data-pf-comm></div>`;
+    communityBox(box.querySelector("[data-pf-comm]"), addr, name, s);
+  });
+}
+const recapOf = (addr) => fetch(`/api/recap/${addr}`).then((r) => (r.ok ? r.json() : null)).then((r) => r?.summary || null).catch(() => null);
 async function communityBox(box, addr, name, s) {
   const [m, w] = await Promise.all([fetch(`/api/member/${addr}`).then((r) => r.json()).catch(() => null), fetch(`/api/wallet/${addr}`).then((r) => r.json()).catch(() => null)]);
   if (!box.isConnected) return;
@@ -423,8 +446,7 @@ async function showPump(id, el, tok) {
     <p class="fine kp-attr"><span class="chain-pill">Solana only · Multichain coming soon</span> Profile: pump.fun. Trades: 2026, read live. <a class="cg-attr" href="https://www.coingecko.com/en/api" target="_blank" rel="noopener">Data by CoinGecko API</a></p>
     <h3 class="kp-sub">Make a card</h3>
     <div class="maker" data-maker></div><div class="mk-flash" data-mk-flash role="status"></div>
-    <div class="kp-grid pf-grid">${winsBox(sum, name)}${holdBox(sum, name)}</div>
-    <div data-pf-comm></div>
+    <div data-pf-extras></div>
     <div class="kp-grid">
       <div class="kp-box"><h3>${esc(name)}'s wallet</h3><ul class="kp-wallets"><li><a class="wchip mhi" href="/w/${id.address}">${short(id.address)} <b>100%</b></a><span>their own pump.fun profile</span><a class="fine" href="https://solscan.io/account/${id.address}" target="_blank" rel="noopener">Solscan</a></li></ul></div>
       <div class="kp-box"><h3>Their 2026 recap</h3><p class="fine">Every card from ${esc(name)}'s year: profit, best and worst coin, speed, bags.</p><p><a class="btn sm" href="/recap/${id.address}">Print ${esc(name)}'s recap</a></p></div>
@@ -438,7 +460,7 @@ async function showPump(id, el, tok) {
   makerIO?.disconnect();
   makerIO = new IntersectionObserver((es) => { if (!es.some((e) => e.isIntersecting)) return; makerIO.disconnect(); STATE.makerOn = true; mk.style.minHeight = ""; renderMaker(); }, { rootMargin: "300px" });
   makerIO.observe(mk);
-  communityBox($("[data-pf-comm]"), id.address, name, sum);
+  mountExtras($("[data-pf-extras]"), id.address, name, sum);
   mountMissed($("[data-kp-missed]"), id.address, { name });
   mountComments($("[data-kp-comments]"), "wallet:" + id.address, { title: `The community on ${name}` });
 }

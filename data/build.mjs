@@ -53,6 +53,8 @@ for (const r of recaps) {
   });
   r.summary = again.summary;
   r.cards = again.cards;
+  // the wins and bags lists are tiered (the live /api/recap gates them), so they stay out of the public file
+  delete r.summary.topWins; delete r.summary.held; delete r.summary.printerBalance;
 }
 
 // Bubble map: KOL nodes + their possible side wallets; a wallet linked to 2+ KOLs becomes a bridge.

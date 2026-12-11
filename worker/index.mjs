@@ -121,6 +121,7 @@ async function recap(req, env, ctx, addr) {
     await attachLogos(r, get);
     const p = await pumpProfile(addr);
     if (r && p) Object.assign(r.summary, p);
+    if (r) gateProfile(r.summary, await tierOfReq(req, env, ctx));
     return json(r);
   } catch (e) {
     return json({ error: e.message }, e.status || 500);
@@ -130,6 +131,27 @@ async function recap(req, env, ctx, addr) {
 // Missed Brrr (lib/missed.mjs): the last 500 trades, each sell against the coin's peak after it (CoinGecko answers are
 // cached 10 minutes). Everyone gets the totals; which coins ran goes only to a signed-in wallet holding MISSED_MIN+
 // $Printer (default 1: any holder).
+// the signed-in visitor's tier: free, holder (HOLDER_MIN $Printer) or whale (WHALE_MIN); owners count as whales
+async function tierOfReq(req, env, ctx) {
+  if (!env.DB || !env.SESSION_SECRET) return "free";
+  try {
+    if (!schemaReady) { await env.DB.batch(SCHEMA.map((q) => env.DB.prepare(q))); for (const m of MIGRATIONS) await env.DB.prepare(m).run().catch(() => {}); schemaReady = true; }
+    const c = communeCtx(env, ctx);
+    const w = await session(req, c.secret);
+    const who = w ? await userOf(w, c) : null;
+    if (!who) return "free";
+    if (who.owner || who.printer >= Number(env.WHALE_MIN || 1e7)) return "whale";
+    return who.printer >= Number(env.HOLDER_MIN || 1e6) ? "holder" : "free";
+  } catch { return "free"; }
+}
+// profile lists by tier: everyone sees the best win and the biggest bag; holders see every win and bag;
+// whales see the wallets money moves with (others keep only how many there are)
+function gateProfile(s, tier) {
+  s.gate = { tier, wins: (s.topWins || []).length, held: (s.held || []).length, linked: (s.linked || []).length };
+  if (tier === "free") { s.topWins = (s.topWins || []).slice(0, 1); s.held = (s.held || []).slice(0, 1); }
+  if (tier !== "whale") s.linked = (s.linked || []).map(() => ({ locked: true }));
+}
+
 async function missed(req, env, ctx, addr) {
   if (!env.COINGECKO_API_KEY) return json({ error: "Missed Brrr is not switched on in this deploy." }, 503);
   try {
