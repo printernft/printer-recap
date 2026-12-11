@@ -1,10 +1,10 @@
 // Printers vs Drainers: what happened to the people who bought right after a KOL's call, 24 hours later.
 // KOLs whose buyers made money on one side, KOLs whose buyers lost it on the other, with the totals as a
 // tug of war. Source: pump.fun callout stats (identities-public.json). Every row opens the KOL's profile.
-import { identities } from "./access.js?v=9ba5e2a062";
-import { onView } from "./nav.js?v=9ba5e2a062";
-import { localPfps } from "./data.js?v=9ba5e2a062";
-import { track } from "./track.js?v=9ba5e2a062";
+import { identities } from "./access.js?v=6b5caee556";
+import { onView } from "./nav.js?v=6b5caee556";
+import { localPfps } from "./data.js?v=6b5caee556";
+import { track } from "./track.js?v=6b5caee556";
 
 const $ = (s, el = document) => el.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -52,8 +52,8 @@ function draw() {
   const made = printers.reduce((s, x) => s + x.c.tailPnl24h, 0), lost = -drainers.reduce((s, x) => s + x.c.tailPnl24h, 0);
   const buyersP = printers.reduce((s, x) => s + x.c.tailBuyers, 0), buyersD = drainers.reduce((s, x) => s + x.c.tailBuyers, 0);
   const pct = made + lost ? Math.max(4, Math.min(96, Math.round((made / (made + lost)) * 100))) : 50;
-  const top10 = printers.slice(0, 10).reduce((s, x) => s + x.c.tailPnl24h, 0);
-  const worst = drainers[0];
+  const nm = (r) => esc(r.i.names?.[0] || r.i.username || "@" + r.i.x);
+  const all24 = all.reduce((s, x) => s + x.c.tailPnl24h, 0), allBuyers = all.reduce((s, x) => s + x.c.tailBuyers, 0);
   const label = PER.find(([p]) => p === period)[1].toLowerCase();
   const list = (arr, side) => {
     const shown = arr.slice(0, open[side] ? MAX : SHOW);
@@ -66,15 +66,15 @@ function draw() {
     <div class="vs-score">
       <div class="vs-side print"><small>KOLs that print</small><b>${printers.length}</b><span>their buyers made <em>${signed(made)}</em></span><span class="fine">${buyersP.toLocaleString("en-US")} buyers</span></div>
       <div class="vs-mid"><div class="vs-bar" role="img" aria-label="Made ${usd(made)} against lost ${usd(lost)}"><i style="width:${pct}%"></i></div>
-        <p>${lost > made ? `For every $1 followers made, followers of drainers lost <b>$${(lost / Math.max(1, made)).toFixed(2)}</b>` : `For every $1 lost, followers of printers made <b>$${(made / Math.max(1, lost)).toFixed(2)}</b>`} in the last ${label}.</p>
-        ${worst && top10 ? `<p class="fine">${esc(worst.i.names?.[0] || "@" + worst.i.x)}'s buyers alone lost ${usd(-worst.c.tailPnl24h)}${-worst.c.tailPnl24h > top10 ? `, more than the top 10 printers' buyers made together (${usd(top10)})` : ""}.</p>` : ""}</div>
+        <p>Buyers after ${printers.length} KOLs made <b>${usd(made)}</b>; buyers after ${drainers.length} KOLs lost <b>${usd(lost)}</b>. Net for all ${allBuyers.toLocaleString("en-US")} buyers: <b>${signed(all24)}</b>, ${signed(all24 / Math.max(1, allBuyers))} each, in the last ${label}.</p>
+        ${printers[0] && drainers[0] ? `<p class="fine">Biggest each way: ${nm(printers[0])} ${signed(printers[0].c.tailPnl24h)}, ${nm(drainers[0])} ${signed(drainers[0].c.tailPnl24h)}.</p>` : ""}</div>
       <div class="vs-side drain"><small>KOLs that drain</small><b>${drainers.length}</b><span>their buyers lost <em>${usd(lost)}</em></span><span class="fine">${buyersD.toLocaleString("en-US")} buyers</span></div>
     </div>
     <div class="vs-cols">
       <section class="vs-col print"><h3>KOLs that print <small>buyers up 24h after the call</small></h3>${printers.length ? list(printers, "print") : `<p class="fine">No KOL's buyers came out ahead in the last ${label}.</p>`}</section>
       <section class="vs-col drain"><h3>KOLs that drain <small>buyers down 24h after the call</small></h3>${drainers.length ? list(drainers, "drain") : `<p class="fine">No KOL's buyers lost money in the last ${label}.</p>`}</section>
     </div>
-    <p class="fine vs-note">Buyers = wallets that bought the coin after the KOL's call. Their profit or loss is counted 1 hour and 24 hours later. Not financial advice; KOL wallets are estimates.</p>`;
+    <p class="fine vs-note">On-chain data only, ranked by the numbers. Buyers = wallets that bought the coin after the KOL's call; their combined profit or loss 1 hour and 24 hours later, as pump.fun reports it. Not financial advice.</p>`;
   box.querySelectorAll("[data-vs-per]").forEach((b) => (b.onclick = () => { period = b.dataset.vsPer; open = { print: false, drain: false }; track("versus", period); draw(); }));
   box.querySelectorAll("[data-vs-more]").forEach((b) => (b.onclick = () => { open[b.dataset.vsMore] = !open[b.dataset.vsMore]; draw(); }));
 }
