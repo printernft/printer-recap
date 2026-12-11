@@ -2,15 +2,12 @@
 // and the home page stays about Printer (print box, the sections, the ecosystem). Clean addresses, no #.
 // Every printer.fyi address opens in the page (pushState): a KOL, a coin, a wallet's recap, a token, /w/, /log.
 // Views own the sections (data-in); modules hear "fyi:view" (the view changed) and "fyi:route" (the address changed).
-import { identities } from "./access.js?v=e746c4a27a";
-import { getJSON } from "./data.js?v=e746c4a27a";
+import { identities } from "./access.js?v=58664ceab1";
+import { getJSON } from "./data.js?v=58664ceab1";
 
 export const SECTION_PATHS = {
   "/recap": "print",
   "/missed": "missed",
-  "/top-kols": "kol-top",
-  "/kols": "every-kol",
-  "/versus": "versus",
   "/coins": "coins",
   "/map": "map",
   "/printer": "printer",
@@ -26,7 +23,9 @@ export function viewOf(path) {
   if (p === "/" || p === "/ecosystem" || p === "/shillrr") return "home";
   if (p === "/recap" || p.startsWith("/recap/")) return "recap";
   if (p === "/missed" || p.startsWith("/missed/")) return "missed";
-  if (p === "/kols" || p === "/top-kols" || p === "/versus") return "kols";
+  if (p === "/kols" || p === "/top-kols") return "kols";
+  if (p === "/versus") return "versus";
+  if (p === "/every-kol") return "every";
   if (p.startsWith("/kol/")) return "kol";
   if (p === "/coins" || p.startsWith("/coin/")) return "coins";
   if (p === "/map") return "map";
@@ -50,7 +49,7 @@ export function applyView(path, view = viewOf(path)) {
   const root = document.documentElement, prev = root.dataset.view;
   root.dataset.view = view;
   for (const el of document.querySelectorAll("[data-in]")) el.classList.toggle("view-off", !!view && !el.dataset.in.split(" ").includes(view));
-  document.querySelectorAll("[data-tab]").forEach((a) => (a.dataset.tab === view ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current")));
+  document.querySelectorAll("[data-tab]").forEach((a) => (a.dataset.tab.split(" ").includes(view) ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current")));
   if (prev !== view) dispatchEvent(new CustomEvent("fyi:view", { detail: view }));
   runInits(view);
   return view;
@@ -125,7 +124,7 @@ const warm = (e) => {
   try { u = new URL(a.href, location.href); } catch { return; }
   if (u.origin !== location.origin) return;
   const view = viewOf(u.pathname);
-  if (view === "kol" || view === "kols") identities();
+  if (view === "kol" || view === "kols" || view === "versus" || view === "every") identities();
   else if (view === "printer") getJSON("/data/printer.json");
 };
 addEventListener("pointerover", warm, { passive: true });

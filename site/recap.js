@@ -1,10 +1,10 @@
 // Printer Recap 2026: cards, the print animation, KOL board, bubble map, share.
-import { gated, lockHtml, lockIcon, identities, me } from "./access.js?v=e746c4a27a";
-import { openDesk, closeDesk } from "./desk.js?v=e746c4a27a";
-import { mountComments } from "./community.js?v=e746c4a27a";
-import { onView, navigate } from "./nav.js?v=e746c4a27a";
-import { getJSON } from "./data.js?v=e746c4a27a";
-import { track } from "./track.js?v=e746c4a27a";
+import { gated, lockHtml, lockIcon, identities, me } from "./access.js?v=58664ceab1";
+import { openDesk, closeDesk } from "./desk.js?v=58664ceab1";
+import { mountComments } from "./community.js?v=58664ceab1";
+import { onView, navigate } from "./nav.js?v=58664ceab1";
+import { getJSON } from "./data.js?v=58664ceab1";
+import { track } from "./track.js?v=58664ceab1";
 const $ = (s, el = document) => el.querySelector(s);
 const W = 1200, H = 675;
 const C = { paper: "#fffcf5", ink: "#1d2327", muted: "#59646f", line: "#e6dece", hole: "#efe7d4", blue: "#2f4bff", gold: "#d9a93a", bad: "#b3261e", sunk: "#f6f1e6", card: "#ffffff" };
@@ -34,7 +34,7 @@ async function dataUri(url, type) {
 let assetsP = null;
 function loadAssets() {
   return (assetsP ||= Promise.all([
-    dataUri("/assets/Geist.woff2?v=e746c4a27a", "font/woff2"),
+    dataUri("/assets/Geist.woff2?v=58664ceab1", "font/woff2"),
     dataUri("/assets/lil-printer-builder.webp", "image/webp"), // same art as the png, a quarter of the size
     dataUri("/assets/printer-wordmark.svg", "image/svg+xml"),
     // CoinGecko's own "coingecko API" logo from their brand kit (CGAPI-Lockup.svg, unaltered), per their attribution guide

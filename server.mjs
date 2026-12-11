@@ -170,7 +170,7 @@ http
       res.writeHead(200, { "content-type": r.headers.get("content-type") || "image/png", "cache-control": "public, max-age=86400" });
       return res.end(Buffer.from(await r.arrayBuffer()));
     }
-    const page = u.pathname === "/" || /^\/(recap|coin|w|kol|t|missed)\//.test(u.pathname) || /^\/(printer|t\/printer|log|status|recap|missed|kols|top-kols|versus|coins|map|ecosystem|shillrr)\/?$/i.test(u.pathname);
+    const page = u.pathname === "/" || /^\/(recap|coin|w|kol|t|missed)\//.test(u.pathname) || /^\/(printer|t\/printer|log|status|recap|missed|kols|top-kols|versus|every-kol|coins|map|ecosystem|shillrr)\/?$/i.test(u.pathname);
     let p = page ? "/index.html" : u.pathname;
     const file = path.join(SITE, path.normalize(p).replace(/^([/\\])+/, ""));
     if (!file.startsWith(SITE) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) {

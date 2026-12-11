@@ -1,10 +1,10 @@
 // Printers vs Drainers: what happened to the people who bought right after a KOL's call, 24 hours later.
 // KOLs whose buyers made money on one side, KOLs whose buyers lost it on the other, with the totals as a
 // tug of war. Source: pump.fun callout stats (identities-public.json). Every row opens the KOL's profile.
-import { lockHtml } from "./access.js?v=e746c4a27a";
-import { onView } from "./nav.js?v=e746c4a27a";
-import { localPfps } from "./data.js?v=e746c4a27a";
-import { track } from "./track.js?v=e746c4a27a";
+import { lockHtml } from "./access.js?v=58664ceab1";
+import { onView } from "./nav.js?v=58664ceab1";
+import { localPfps } from "./data.js?v=58664ceab1";
+import { track } from "./track.js?v=58664ceab1";
 
 const $ = (s, el = document) => el.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -85,7 +85,7 @@ async function init() {
   PFPS = await localPfps();
   load();
 }
-onView("kols", init);
-function markTabs() { document.querySelectorAll("[data-kol-tab]").forEach((a) => (a.pathname === location.pathname ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"))); }
+onView("versus", init);
+function markTabs() { document.querySelectorAll("[data-kol-tab]").forEach((a) => ((a.pathname === location.pathname || (a.pathname === "/kols" && location.pathname === "/top-kols")) ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"))); }
 addEventListener("fyi:route", markTabs);
 markTabs();

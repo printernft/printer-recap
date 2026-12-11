@@ -1,14 +1,14 @@
 // KOL profile: printer.fyi/kol/<x handle>. Who they are, their twin, a report card anyone can read in
 // five seconds, every wallet tied to them with a % match, their callout record, a card maker to share
 // any of it, and the community's comments.
-import { mountComments } from "./community.js?v=e746c4a27a";
-import { mountMissed } from "./missed.js?v=e746c4a27a";
-import { rekt, rektStamp } from "./stamp.js?v=e746c4a27a";
-import { identities, lockHtml, lockIcon, me } from "./access.js?v=e746c4a27a";
-import { socialsHtml } from "./directory.js?v=e746c4a27a";
-import { cardSvg, playCard, svgToPng, sceneUri, imgUri, pfpUri, loadAssets, themed, THEMES, screenSvg } from "./recap.js?v=e746c4a27a";
-import { getJSON, localPfps } from "./data.js?v=e746c4a27a";
-import { track } from "./track.js?v=e746c4a27a";
+import { mountComments } from "./community.js?v=58664ceab1";
+import { mountMissed } from "./missed.js?v=58664ceab1";
+import { rekt, rektStamp } from "./stamp.js?v=58664ceab1";
+import { identities, lockHtml, lockIcon, me } from "./access.js?v=58664ceab1";
+import { socialsHtml } from "./directory.js?v=58664ceab1";
+import { cardSvg, playCard, svgToPng, sceneUri, imgUri, pfpUri, loadAssets, themed, THEMES, screenSvg } from "./recap.js?v=58664ceab1";
+import { getJSON, localPfps } from "./data.js?v=58664ceab1";
+import { track } from "./track.js?v=58664ceab1";
 
 const $ = (s, el = document) => el.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -311,7 +311,7 @@ async function show(key, { print = false } = {}) {
     el.innerHTML = `<p class="loading">Looking up ${esc(key)} on pump.fun...</p>`;
     id = await pumpIdentity(key);
     if (tok !== show.tok) return;
-    if (!id) { el.innerHTML = `<p>No KOL or pump.fun profile found for "${esc(key)}". <a href="/kols">See every KOL</a>.</p>`; return; }
+    if (!id) { el.innerHTML = `<p>No KOL or pump.fun profile found for "${esc(key)}". <a href="/every-kol">See every KOL</a>.</p>`; return; }
     if (print) window.printKolRecap?.([id.address], el);
   }
   if (id.pump) return showPump(id, el, tok);
