@@ -1,6 +1,6 @@
 {
  "meta": {
-  "builtAt": "2026-12-11T00:16:57.714Z",
+  "builtAt": "2026-12-11T01:16:33.975Z",
   "source": "CoinGecko API: onchain wallet pnl, balances, trades, transfers (Solana)",
   "kolList": "Kolscan KOL leaderboard, Solana, monthly, read 2026-12-10"
  },
@@ -18,8 +18,8 @@
     "medianTradeUsd": 5.589785847929886,
     "tradesPerHour": 8.476990856623473,
     "fastestSecs": 1,
-    "holdingsUsd": 306878.983685521,
-    "holdingsCount": 153,
+    "holdingsUsd": 287213.782096536,
+    "holdingsCount": 166,
     "printerHolder": false,
     "bestToken": {
      "symbol": "TOAD",
@@ -94,6 +94,14 @@
      0.9397940008672038
     ],
     "persona": "whale",
+    "clip": {
+     "usd": 9141.639695874466,
+     "symbol": "Niko",
+     "address": "En8bperPMXR6QZHowH9BhZPz2aa4pTvrakpR2muCpump",
+     "tx": null,
+     "at": null,
+     "coinProfit": 9141.639695874466
+    },
     "twin": {
      "name": "West",
      "address": "JDd3hy3gQn2V982mi1zqhNqUw1GfV2UL6g76STojCJPN",
@@ -150,10 +158,16 @@
      "logo": "https://coin-images.coingecko.com/coins/images/102175460/large/2d6kj21foqb3982ba85mr71cf04r.?1786371694"
     },
     {
-     "kind": "speed",
-     "big": "in and out in 1 second.",
-     "stat": "brrr.",
-     "label": "fastest round trip we saw"
+     "kind": "clip",
+     "tone": "up",
+     "big": "one clip.",
+     "stat": "$9.1K",
+     "label": "out of $Niko in a single sell, +$9.1K on the coin",
+     "token": "En8bperPMXR6QZHowH9BhZPz2aa4pTvrakpR2muCpump",
+     "symbol": "Niko",
+     "tx": null,
+     "needsName": false,
+     "logo": "https://assets.geckoterminal.com/5g3cyu1swjbt8d63tkd82g2swmh6"
     },
     {
      "kind": "free",
@@ -187,8 +201,8 @@
     "medianTradeUsd": 119.66971697839602,
     "tradesPerHour": 38.83662725468197,
     "fastestSecs": 2,
-    "holdingsUsd": 53036.1504636163,
-    "holdingsCount": 15137,
+    "holdingsUsd": 55133.8118127022,
+    "holdingsCount": 15148,
     "printerHolder": false,
     "bestToken": {
      "symbol": "FLAME",
@@ -224,6 +238,14 @@
      0.9045757490560675
     ],
     "persona": "whale",
+    "clip": {
+     "usd": 541.0564605355747,
+     "symbol": "PUMPCHAN",
+     "address": "2uin5vkWvGf8zMqrFRmFkPjKfMphLKjJDiw1KDTWpump",
+     "tx": "AV1MBbvdm49D4bTcgT1w5nqaBEQQ2Lx8ocn3Eywwn7tW1vPPC4hy9LF91ymxKzy5cGw28fvyuXEzhUCVx9FUfbe",
+     "at": "2026-12-10T17:23:41Z",
+     "coinProfit": 0
+    },
     "twin": {
      "name": "ban",
      "address": "EqiFgyNw6kgrmYstWyrP8VjKhka7XEmKTZzHSmwpr1Zb",
@@ -270,10 +292,15 @@
      "logo": "https://assets.geckoterminal.com/2vqjso6zdjh06rvm6n1l0dpds1xr"
     },
     {
-     "kind": "speed",
-     "big": "in and out in 2 seconds.",
-     "stat": "brrr.",
-     "label": "fastest round trip we saw"
+     "kind": "clip",
+     "tone": "up",
+     "big": "one clip.",
+     "stat": "$541",
+     "label": "out of $PUMPCHAN in a single sell",
+     "token": "2uin5vkWvGf8zMqrFRmFkPjKfMphLKjJDiw1KDTWpump",
+     "symbol": "PUMPCHAN",
+     "tx": "AV1MBbvdm49D4bTcgT1w5nqaBEQQ2Lx8ocn3Eywwn7tW1vPPC4hy9LF91ymxKzy5cGw28fvyuXEzhUCVx9FUfbe",
+     "logo": "https://assets.geckoterminal.com/sc6jx3lbnhwspcllh42tlwqc2dvu"
     },
     {
      "kind": "free",
@@ -307,8 +334,8 @@
     "medianTradeUsd": 114.65417862339804,
     "tradesPerHour": 7.037008802125177,
     "fastestSecs": 2,
-    "holdingsUsd": 32252.9849217019,
-    "holdingsCount": 1038,
+    "holdingsUsd": 32070.1181156208,
+    "holdingsCount": 1047,
     "printerHolder": false,
     "bestToken": {
      "symbol": "SPCX",
@@ -344,6 +371,14 @@
      0.9045757490560675
     ],
     "persona": "degen",
+    "clip": {
+     "usd": 621.5154503329173,
+     "symbol": "SPCX",
+     "address": "SPCXxcqXj6e5dJDVNovHN8744zkbhM2bYudU45BimGb",
+     "tx": "5xaKLWahQM7BroJ31qgtsJg6GMzspHw5Hw9ktpeBBmPoQrczZagjoSx6oKP8k2R4PyHH45ZFTMdqCMpFphQWxBrz",
+     "at": "2026-12-07T20:07:50Z",
+     "coinProfit": 18967.55600152021
+    },
     "twin": {
      "name": "Megga",
      "address": "H31vEBxSJk1nQdUN11qZgZyhScyShhscKhvhZZU3dQoU",
@@ -390,10 +425,16 @@
      "logo": "https://coin-images.coingecko.com/coins/images/102173747/large/HbrI04tM_400x400.jpg?1781237061"
     },
     {
-     "kind": "speed",
-     "big": "in and out in 2 seconds.",
-     "stat": "brrr.",
-     "label": "fastest round trip we saw"
+     "kind": "clip",
+     "tone": "up",
+     "big": "one clip.",
+     "stat": "$622",
+     "label": "out of $SPCX in a single sell, +$19.0K on the coin",
+     "token": "SPCXxcqXj6e5dJDVNovHN8744zkbhM2bYudU45BimGb",
+     "symbol": "SPCX",
+     "tx": "5xaKLWahQM7BroJ31qgtsJg6GMzspHw5Hw9ktpeBBmPoQrczZagjoSx6oKP8k2R4PyHH45ZFTMdqCMpFphQWxBrz",
+     "needsName": false,
+     "logo": "https://coin-images.coingecko.com/coins/images/102173747/large/HbrI04tM_400x400.jpg?1781237061"
     },
     {
      "kind": "free",
@@ -427,8 +468,8 @@
     "medianTradeUsd": 314.6842146801955,
     "tradesPerHour": 1.0452169120978496,
     "fastestSecs": 1,
-    "holdingsUsd": 525.156461507836,
-    "holdingsCount": 6007,
+    "holdingsUsd": 495.87621894366,
+    "holdingsCount": 6008,
     "printerHolder": false,
     "bestToken": {
      "symbol": "兔斯基",
@@ -660,6 +701,14 @@
      0.9397940008672038
     ],
     "persona": "discoverer",
+    "clip": {
+     "usd": 739.3122063719833,
+     "symbol": "丁未",
+     "address": "BWnU9J6uKbD4duUEEzwSm2BUi1ryjZ32zZGB62aupump",
+     "tx": "38sA5ujiesJkoFnC3HyP7Huu4UcahDC4nqEy76VVS7DG6JDkad6a5cuZKDBtv31X2f1aQYnwUwTJX185DiQGgNBp",
+     "at": "2026-12-07T09:28:38Z",
+     "coinProfit": 0
+    },
     "twin": {
      "name": "gr3g",
      "address": "J23qr98GjGJJqKq9CBEnyRhHbmkaVxtTJNNxKu597wsA",
@@ -979,10 +1028,15 @@
      "logo": "https://assets.geckoterminal.com/ev1isuaowctuc6vwimkz0chpk4kv"
     },
     {
-     "kind": "speed",
-     "big": "in and out in 1 second.",
-     "stat": "brrr.",
-     "label": "fastest round trip we saw"
+     "kind": "clip",
+     "tone": "up",
+     "big": "one clip.",
+     "stat": "$739",
+     "label": "out of $丁未 in a single sell",
+     "token": "BWnU9J6uKbD4duUEEzwSm2BUi1ryjZ32zZGB62aupump",
+     "symbol": "丁未",
+     "tx": "38sA5ujiesJkoFnC3HyP7Huu4UcahDC4nqEy76VVS7DG6JDkad6a5cuZKDBtv31X2f1aQYnwUwTJX185DiQGgNBp",
+     "logo": "https://assets.geckoterminal.com/wpt0izdn6uuw9mqk3p6g6o728h0k"
     },
     {
      "kind": "free",
@@ -1016,8 +1070,8 @@
     "medianTradeUsd": 176.81850171416792,
     "tradesPerHour": 0.6994430983236904,
     "fastestSecs": 1,
-    "holdingsUsd": 315693.218212852,
-    "holdingsCount": 7267,
+    "holdingsUsd": 331996.898104084,
+    "holdingsCount": 7282,
     "printerHolder": false,
     "bestToken": {
      "symbol": "PENGUIN",
@@ -1053,6 +1107,14 @@
      0.9397940008672038
     ],
     "persona": "whale",
+    "clip": {
+     "usd": 34032.56630992838,
+     "symbol": "CATE",
+     "address": "Ai66LHZG9MCzg1WKdawwqduVAXpNDUuV8M3uyq5ppump",
+     "tx": null,
+     "at": null,
+     "coinProfit": 17032.780837250855
+    },
     "twin": {
      "name": "Wugi",
      "address": "862TYSvRYoiHAK3F3WwTRYAfuGiQaGdxedN9AGvRGWo2",
@@ -1109,10 +1171,16 @@
      "logo": "https://coin-images.coingecko.com/coins/images/66756/large/gor.jpg?1750505363"
     },
     {
-     "kind": "speed",
-     "big": "in and out in 1 second.",
-     "stat": "brrr.",
-     "label": "fastest round trip we saw"
+     "kind": "clip",
+     "tone": "up",
+     "big": "one clip.",
+     "stat": "$34.0K",
+     "label": "out of $CATE in a single sell, +$17.0K on the coin",
+     "token": "Ai66LHZG9MCzg1WKdawwqduVAXpNDUuV8M3uyq5ppump",
+     "symbol": "CATE",
+     "tx": null,
+     "needsName": false,
+     "logo": "https://assets.geckoterminal.com/a0g5k3pvfiamtkx7olvnchrdsa4e"
     },
     {
      "kind": "free",
@@ -1146,14 +1214,14 @@
     "medianTradeUsd": 194.52212971810525,
     "tradesPerHour": 0.33798902787470625,
     "fastestSecs": 6,
-    "holdingsUsd": 5393.59514053659,
-    "holdingsCount": 4232,
+    "holdingsUsd": 4793.6035250663,
+    "holdingsCount": 4233,
     "printerHolder": false,
     "bestToken": {
-     "symbol": "SOL",
-     "usd": 33314.304182375694,
-     "address": "jk1T35eWK41MBMM8AWoYVaNbjHEEQzMDetTsfnqpump",
-     "logo": "https://coin-images.coingecko.com/coins/images/71760/large/SOL_%282200_x_2200_px%29_%28400_x_400_px%29_%282%29_%282%29.png?1769237770"
+     "symbol": "KABOSU",
+     "usd": 16179.471665886565,
+     "address": "85wiEiRVoBKcLWvn7sUJQ5dNndddC1rYsZAn21p3pump",
+     "logo": "https://assets.geckoterminal.com/76umqohomy1g3wpl4y4d4b48oafc"
     },
     "worstToken": null,
     "bag": {
@@ -1329,6 +1397,14 @@
      0.8309803919971486
     ],
     "persona": "fisherman",
+    "clip": {
+     "usd": 1303.4108912343775,
+     "symbol": "a1lon9",
+     "address": "Ey9kac39Jaks2zSJmrD4KFztBpsxfgHrNCM5bswFpump",
+     "tx": null,
+     "at": null,
+     "coinProfit": 1303.4108912343775
+    },
     "twin": {
      "name": "Schoen",
      "address": "5hAgYC8TJCcEZV7LTXAzkTrm7YL29YXyQQJPCNrG84zM",
@@ -1368,11 +1444,11 @@
     {
      "kind": "best",
      "big": "the one that printed",
-     "stat": "+$33.3K",
-     "label": "on $SOL",
-     "token": "jk1T35eWK41MBMM8AWoYVaNbjHEEQzMDetTsfnqpump",
-     "symbol": "SOL",
-     "logo": "https://coin-images.coingecko.com/coins/images/71760/large/SOL_%282200_x_2200_px%29_%28400_x_400_px%29_%282%29_%282%29.png?1769237770"
+     "stat": "+$16.2K",
+     "label": "on $KABOSU",
+     "token": "85wiEiRVoBKcLWvn7sUJQ5dNndddC1rYsZAn21p3pump",
+     "symbol": "KABOSU",
+     "logo": "https://assets.geckoterminal.com/76umqohomy1g3wpl4y4d4b48oafc"
     },
     {
      "kind": "bag",
@@ -1385,10 +1461,16 @@
      "logo": "https://assets.geckoterminal.com/bnwfqrcqstr22g9vxvx80qzniu6b"
     },
     {
-     "kind": "speed",
-     "big": "in and out in 6 seconds.",
-     "stat": "brrr.",
-     "label": "fastest round trip we saw"
+     "kind": "clip",
+     "tone": "up",
+     "big": "one clip.",
+     "stat": "$1.3K",
+     "label": "out of $a1lon9 in a single sell, +$1.3K on the coin",
+     "token": "Ey9kac39Jaks2zSJmrD4KFztBpsxfgHrNCM5bswFpump",
+     "symbol": "a1lon9",
+     "tx": null,
+     "needsName": false,
+     "logo": "https://assets.geckoterminal.com/jctbs6fm55f1ydjfeyboe3ui0iy8"
     },
     {
      "kind": "free",
@@ -1422,8 +1504,8 @@
     "medianTradeUsd": 1983.1956490029836,
     "tradesPerHour": 0.4826168558405577,
     "fastestSecs": null,
-    "holdingsUsd": 311019.345355234,
-    "holdingsCount": 3727,
+    "holdingsUsd": 303486.403054035,
+    "holdingsCount": 3730,
     "printerHolder": false,
     "bestToken": {
      "symbol": "DOLAN",
@@ -1512,6 +1594,14 @@
      0.3
     ],
     "persona": "fisherman",
+    "clip": {
+     "usd": 31401.098957810103,
+     "symbol": "FRIDGE",
+     "address": "EswvJvhPy8A8rWPdLJ5ATYW6cY5x483oS4QWWroZpump",
+     "tx": null,
+     "at": null,
+     "coinProfit": 22352.832063940237
+    },
     "twin": {
      "name": "LJC",
      "address": "6HJetMbdHBuk3mLUainxAPpBpWzDgYbHGTS2TqDAUSX2",
@@ -1568,6 +1658,18 @@
      "logo": "https://coin-images.coingecko.com/coins/images/39596/large/wdog-logo.png?1723037567"
     },
     {
+     "kind": "clip",
+     "tone": "up",
+     "big": "one clip.",
+     "stat": "$31.4K",
+     "label": "out of $FRIDGE in a single sell, +$22.4K on the coin",
+     "token": "EswvJvhPy8A8rWPdLJ5ATYW6cY5x483oS4QWWroZpump",
+     "symbol": "FRIDGE",
+     "tx": null,
+     "needsName": false,
+     "logo": "https://assets.geckoterminal.com/qhy8lovgws3bo0rl0gmbt9t6p23l"
+    },
+    {
      "kind": "free",
      "big": "devs sent Mitch free coins",
      "stat": "55",
@@ -1599,8 +1701,8 @@
     "medianTradeUsd": 14913.929288549358,
     "tradesPerHour": 0.1811548622468235,
     "fastestSecs": null,
-    "holdingsUsd": 1049121.22522271,
-    "holdingsCount": 5507,
+    "holdingsUsd": 1042034.09448873,
+    "holdingsCount": 5508,
     "printerHolder": false,
     "bestToken": {
      "symbol": "STONK",
@@ -1636,6 +1738,14 @@
      0.3
     ],
     "persona": "whale",
+    "clip": {
+     "usd": 5856.4095904918495,
+     "symbol": "titcoin",
+     "address": "FtUEW73K6vEYHfbkfpdBZfWpxgQar2HipGdbutEhpump",
+     "tx": null,
+     "at": null,
+     "coinProfit": 5856.4095904918495
+    },
     "twin": {
      "name": "Mitch",
      "address": "4Be9CvxqHW6BYiRAxW9Q3xu1ycTMWaL5z8NX4HR3ha7t",
@@ -1692,6 +1802,18 @@
      "logo": "https://coin-images.coingecko.com/coins/images/102176814/large/py06q25yq8stxt5wkkfwl77jsp8o.?1788774792"
     },
     {
+     "kind": "clip",
+     "tone": "up",
+     "big": "one clip.",
+     "stat": "$5.9K",
+     "label": "out of $titcoin in a single sell, +$5.9K on the coin",
+     "token": "FtUEW73K6vEYHfbkfpdBZfWpxgQar2HipGdbutEhpump",
+     "symbol": "titcoin",
+     "tx": null,
+     "needsName": false,
+     "logo": "https://assets.geckoterminal.com/2qk0csd72gokg7pvz5u94a5wdmoe"
+    },
+    {
      "kind": "free",
      "big": "devs sent LJC free coins",
      "stat": "22",
@@ -1723,8 +1845,8 @@
     "medianTradeUsd": 29.629750172430516,
     "tradesPerHour": 27.974636329727712,
     "fastestSecs": 1,
-    "holdingsUsd": 21772.1346725748,
-    "holdingsCount": 5221,
+    "holdingsUsd": 23570.0555284403,
+    "holdingsCount": 5218,
     "printerHolder": false,
     "bestToken": {
      "symbol": "TTWO",
@@ -1841,12 +1963,6 @@
      "logo": "https://coin-images.coingecko.com/coins/images/102174753/large/agxok12clrlxpt7lwn3o9vcj976r.?1784783426"
     },
     {
-     "kind": "speed",
-     "big": "in and out in 1 second.",
-     "stat": "brrr.",
-     "label": "fastest round trip we saw"
-    },
-    {
      "kind": "free",
      "big": "devs sent ban free coins",
      "stat": "15",
@@ -1878,8 +1994,8 @@
     "medianTradeUsd": 1.39057067900155,
     "tradesPerHour": 21.657652671411295,
     "fastestSecs": 1,
-    "holdingsUsd": 1824.94886279499,
-    "holdingsCount": 174,
+    "holdingsUsd": 2102.65349958297,
+    "holdingsCount": 175,
     "printerHolder": false,
     "bestToken": {
      "symbol": "SPYx",
@@ -2033,6 +2149,14 @@
      0.9397940008672038
     ],
     "persona": "fisherman",
+    "clip": {
+     "usd": 12614.264496776917,
+     "symbol": "Rudi",
+     "address": "Hc2CZzfiuBuSjTg6mpUByHVryy5e4yu8L7L4vtppump",
+     "tx": null,
+     "at": null,
+     "coinProfit": 4811.043658817645
+    },
     "twin": {
      "name": "Emmyk",
      "address": "7QBQLNXfCHNhuCsvzBWH3kMMh6NAiKyZSfb1NYjfVXNi",
@@ -2438,10 +2562,16 @@
      "logo": "https://assets.geckoterminal.com/77zbpq745alpccxb38029ye8t818"
     },
     {
-     "kind": "speed",
-     "big": "in and out in 1 second.",
-     "stat": "brrr.",
-     "label": "fastest round trip we saw"
+     "kind": "clip",
+     "tone": "up",
+     "big": "one clip.",
+     "stat": "$12.6K",
+     "label": "out of $Rudi in a single sell, +$4.8K on the coin",
+     "token": "Hc2CZzfiuBuSjTg6mpUByHVryy5e4yu8L7L4vtppump",
+     "symbol": "Rudi",
+     "tx": null,
+     "needsName": false,
+     "logo": "https://assets.geckoterminal.com/77zbpq745alpccxb38029ye8t818"
     },
     {
      "kind": "twin",
@@ -2469,8 +2599,8 @@
     "medianTradeUsd": 181.828365418303,
     "tradesPerHour": 1.6343956905321793,
     "fastestSecs": 2,
-    "holdingsUsd": 214577.824075364,
-    "holdingsCount": 7239,
+    "holdingsUsd": 202686.398958132,
+    "holdingsCount": 7245,
     "printerHolder": false,
     "bestToken": {
      "symbol": "Grandma",
@@ -2506,6 +2636,14 @@
      0.9045757490560675
     ],
     "persona": "fisherman",
+    "clip": {
+     "usd": 4805.003718234461,
+     "symbol": "Kimchi",
+     "address": "9EQbGTfud1wELEndcU92G4xabRrPNSqxijrA5o3ipump",
+     "tx": null,
+     "at": null,
+     "coinProfit": 2694.684334269855
+    },
     "twin": {
      "name": "gr3g",
      "address": "J23qr98GjGJJqKq9CBEnyRhHbmkaVxtTJNNxKu597wsA",
@@ -2562,10 +2700,16 @@
      "logo": "https://coin-images.coingecko.com/coins/images/102174035/large/IMG_9497.jpeg?1782005339"
     },
     {
-     "kind": "speed",
-     "big": "in and out in 2 seconds.",
-     "stat": "brrr.",
-     "label": "fastest round trip we saw"
+     "kind": "clip",
+     "tone": "up",
+     "big": "one clip.",
+     "stat": "$4.8K",
+     "label": "out of $Kimchi in a single sell, +$2.7K on the coin",
+     "token": "9EQbGTfud1wELEndcU92G4xabRrPNSqxijrA5o3ipump",
+     "symbol": "Kimchi",
+     "tx": null,
+     "needsName": false,
+     "logo": "https://assets.geckoterminal.com/820vatfqpdcwy8u71nhb60cf9ann"
     },
     {
      "kind": "free",
@@ -2599,8 +2743,8 @@
     "medianTradeUsd": 81.95484694277437,
     "tradesPerHour": 14.089633552114034,
     "fastestSecs": 1,
-    "holdingsUsd": 11563.9110816797,
-    "holdingsCount": 7542,
+    "holdingsUsd": 10897.5945238875,
+    "holdingsCount": 7543,
     "printerHolder": false,
     "bestToken": {
      "symbol": "Jane",
@@ -2636,6 +2780,14 @@
      0.9397940008672038
     ],
     "persona": "speedrunner",
+    "clip": {
+     "usd": 1279.0874072293666,
+     "symbol": "QNTS",
+     "address": "BBMpZ9mse6hiG2SyWVBSgZFwNqRQSoZ8PaarMzvZpump",
+     "tx": "2ztLCao5mH3HQseoLHkbgwpraZ81HrUmLr4YPDz1G4TUSUF2JERsbTEicMu6ZVaZNFieL9FpFGirKyUiBNzxMZ5t",
+     "at": "2026-12-09T21:11:32Z",
+     "coinProfit": 0
+    },
     "twin": {
      "name": "Limfork.eth",
      "address": "BQVz7fQ1WsQmSTMY3umdPEPPTm1sdcBcX9sP7o6kPRmB",
@@ -2692,10 +2844,15 @@
      "logo": "https://coin-images.coingecko.com/coins/images/55463/large/gork-logo.jpg?1746178959"
     },
     {
-     "kind": "speed",
-     "big": "in and out in 1 second.",
-     "stat": "brrr.",
-     "label": "fastest round trip we saw"
+     "kind": "clip",
+     "tone": "up",
+     "big": "one clip.",
+     "stat": "$1.3K",
+     "label": "out of $QNTS in a single sell",
+     "token": "BBMpZ9mse6hiG2SyWVBSgZFwNqRQSoZ8PaarMzvZpump",
+     "symbol": "QNTS",
+     "tx": "2ztLCao5mH3HQseoLHkbgwpraZ81HrUmLr4YPDz1G4TUSUF2JERsbTEicMu6ZVaZNFieL9FpFGirKyUiBNzxMZ5t",
+     "logo": "https://assets.geckoterminal.com/a8l3vvkudon1jm8h5bz5agc0va38"
     },
     {
      "kind": "free",
@@ -2729,7 +2886,7 @@
     "medianTradeUsd": 171.6589430060113,
     "tradesPerHour": 13.539993756558436,
     "fastestSecs": 1,
-    "holdingsUsd": 3116.09565260169,
+    "holdingsUsd": 2951.56008448086,
     "holdingsCount": 44,
     "printerHolder": false,
     "bestToken": {
@@ -2805,6 +2962,14 @@
      0.9397940008672038
     ],
     "persona": "degen",
+    "clip": {
+     "usd": 1880.2073638570348,
+     "symbol": "USCBDC",
+     "address": "FWjewQaC7A12zh63nrPVzdgkUNhaVmspLrefftMspump",
+     "tx": null,
+     "at": null,
+     "coinProfit": 1880.2073638570348
+    },
     "twin": {
      "name": "Megga",
      "address": "H31vEBxSJk1nQdUN11qZgZyhScyShhscKhvhZZU3dQoU",
@@ -2861,10 +3026,16 @@
      "logo": "https://assets.geckoterminal.com/76djfrejs2qhwfqu2fg3iud2e7xm"
     },
     {
-     "kind": "speed",
-     "big": "in and out in 1 second.",
-     "stat": "brrr.",
-     "label": "fastest round trip we saw"
+     "kind": "clip",
+     "tone": "up",
+     "big": "one clip.",
+     "stat": "$1.9K",
+     "label": "out of $USCBDC in a single sell, +$1.9K on the coin",
+     "token": "FWjewQaC7A12zh63nrPVzdgkUNhaVmspLrefftMspump",
+     "symbol": "USCBDC",
+     "tx": null,
+     "needsName": false,
+     "logo": "https://assets.geckoterminal.com/mkqhcburm5hm6ghmn6l5czna5y96"
     },
     {
      "kind": "free",
@@ -2898,8 +3069,8 @@
     "medianTradeUsd": 46.597366688514825,
     "tradesPerHour": 9.316022782851272,
     "fastestSecs": 1,
-    "holdingsUsd": 46605.5639273384,
-    "holdingsCount": 108,
+    "holdingsUsd": 40250.1681472252,
+    "holdingsCount": 109,
     "printerHolder": false,
     "bestToken": {
      "symbol": "MELANIA",
@@ -2935,6 +3106,14 @@
      0.9397940008672038
     ],
     "persona": "whale",
+    "clip": {
+     "usd": 19071.203329875298,
+     "symbol": "FARTS",
+     "address": "BXuXgHyKDCB8Fri9yAFuQ8zjcDQjxGbWBFPW5zXSpump",
+     "tx": null,
+     "at": null,
+     "coinProfit": 19071.203329875298
+    },
     "twin": {
      "name": "Megga",
      "address": "H31vEBxSJk1nQdUN11qZgZyhScyShhscKhvhZZU3dQoU",
@@ -2991,10 +3170,16 @@
      "logo": "https://assets.geckoterminal.com/m21j4476q14odxu51qgdjyxmdf16"
     },
     {
-     "kind": "speed",
-     "big": "in and out in 1 second.",
-     "stat": "brrr.",
-     "label": "fastest round trip we saw"
+     "kind": "clip",
+     "tone": "up",
+     "big": "one clip.",
+     "stat": "$19.1K",
+     "label": "out of $FARTS in a single sell, +$19.1K on the coin",
+     "token": "BXuXgHyKDCB8Fri9yAFuQ8zjcDQjxGbWBFPW5zXSpump",
+     "symbol": "FARTS",
+     "tx": null,
+     "needsName": false,
+     "logo": "https://assets.geckoterminal.com/05azhjqqpwp61qdgncw4nac23m6y"
     },
     {
      "kind": "free",
@@ -3028,8 +3213,8 @@
     "medianTradeUsd": 59.41563193079378,
     "tradesPerHour": 20.021912871309155,
     "fastestSecs": 1,
-    "holdingsUsd": 82640.7073211638,
-    "holdingsCount": 11103,
+    "holdingsUsd": 84653.4645552582,
+    "holdingsCount": 11101,
     "printerHolder": false,
     "bestToken": {
      "symbol": "SURGE",
@@ -3065,6 +3250,14 @@
      0.9397940008672038
     ],
     "persona": "degen",
+    "clip": {
+     "usd": 1136.6168606671636,
+     "symbol": "PUMPCHAN",
+     "address": "2uin5vkWvGf8zMqrFRmFkPjKfMphLKjJDiw1KDTWpump",
+     "tx": "2wXemnXZMKQct8jouJ2ych3faCXDEF43PfXVtUmpbe85wwbQVTugwMHB5imG1xT9eYqL29o1PJmSxJmNtsL34BAb",
+     "at": "2026-12-10T18:23:25Z",
+     "coinProfit": 0
+    },
     "twin": {
      "name": "Megga",
      "address": "H31vEBxSJk1nQdUN11qZgZyhScyShhscKhvhZZU3dQoU",
@@ -3121,10 +3314,15 @@
      "logo": "https://coin-images.coingecko.com/coins/images/102172342/large/TripleT.png?1772991763"
     },
     {
-     "kind": "speed",
-     "big": "in and out in 1 second.",
-     "stat": "brrr.",
-     "label": "fastest round trip we saw"
+     "kind": "clip",
+     "tone": "up",
+     "big": "one clip.",
+     "stat": "$1.1K",
+     "label": "out of $PUMPCHAN in a single sell",
+     "token": "2uin5vkWvGf8zMqrFRmFkPjKfMphLKjJDiw1KDTWpump",
+     "symbol": "PUMPCHAN",
+     "tx": "2wXemnXZMKQct8jouJ2ych3faCXDEF43PfXVtUmpbe85wwbQVTugwMHB5imG1xT9eYqL29o1PJmSxJmNtsL34BAb",
+     "logo": "https://assets.geckoterminal.com/sc6jx3lbnhwspcllh42tlwqc2dvu"
     },
     {
      "kind": "free",
@@ -3158,8 +3356,8 @@
     "medianTradeUsd": 96.23788318437737,
     "tradesPerHour": 2.5786544713207338,
     "fastestSecs": 68,
-    "holdingsUsd": 12639.8729127792,
-    "holdingsCount": 2562,
+    "holdingsUsd": 12442.3825909922,
+    "holdingsCount": 2563,
     "printerHolder": false,
     "bestToken": {
      "symbol": "CHARLIE",
@@ -3195,6 +3393,14 @@
      0.632230181852549
     ],
     "persona": "fisherman",
+    "clip": {
+     "usd": 722.5582608280239,
+     "symbol": "MATOR",
+     "address": "EK6NnLLjKHMGitnCTeoxiWLcPuLhnh7iTz3HFvDDpump",
+     "tx": "5PGCy2F1aYt7Jhd4VGM3bwux4USkzYhwBcHRAKvYthKfV7DfBK64xbqMtvLGG15i5duk9vWNC9BQuvsYoY54NZbX",
+     "at": "2026-12-06T14:47:47Z",
+     "coinProfit": 0
+    },
     "twin": {
      "name": "Hermes",
      "address": "5dzH7gh5FjtrxUwtfBufJyTBA4fyCUGheZsdYQsE9vag",
@@ -3251,10 +3457,15 @@
      "logo": "https://coin-images.coingecko.com/coins/images/51123/large/Tate_Terminal.png?1730179826"
     },
     {
-     "kind": "speed",
-     "big": "in and out in 1 min.",
-     "stat": "brrr.",
-     "label": "fastest round trip we saw"
+     "kind": "clip",
+     "tone": "up",
+     "big": "one clip.",
+     "stat": "$723",
+     "label": "out of $MATOR in a single sell",
+     "token": "EK6NnLLjKHMGitnCTeoxiWLcPuLhnh7iTz3HFvDDpump",
+     "symbol": "MATOR",
+     "tx": "5PGCy2F1aYt7Jhd4VGM3bwux4USkzYhwBcHRAKvYthKfV7DfBK64xbqMtvLGG15i5duk9vWNC9BQuvsYoY54NZbX",
+     "logo": "https://assets.geckoterminal.com/29m51tcs51dac2zdkrebukns7t3o"
     },
     {
      "kind": "free",
@@ -3288,7 +3499,7 @@
     "medianTradeUsd": 12.130649797636337,
     "tradesPerHour": 41.099174591576954,
     "fastestSecs": 1,
-    "holdingsUsd": 11699.8190547789,
+    "holdingsUsd": 14203.3251131402,
     "holdingsCount": 94,
     "printerHolder": false,
     "bestToken": {
@@ -3325,6 +3536,14 @@
      0.9397940008672038
     ],
     "persona": "speedrunner",
+    "clip": {
+     "usd": 2063.8705972325993,
+     "symbol": "Max",
+     "address": "5qaP7oKUqKffwwo5DaEqDoTtsBLMpdbQTxEkCDaTpump",
+     "tx": null,
+     "at": null,
+     "coinProfit": 2063.8705972325993
+    },
     "twin": {
      "name": "ban",
      "address": "EqiFgyNw6kgrmYstWyrP8VjKhka7XEmKTZzHSmwpr1Zb",
@@ -3381,10 +3600,16 @@
      "logo": "https://assets.geckoterminal.com/cqmxgqt0lvlw1dwbtf3r14j5zk5o"
     },
     {
-     "kind": "speed",
-     "big": "in and out in 1 second.",
-     "stat": "brrr.",
-     "label": "fastest round trip we saw"
+     "kind": "clip",
+     "tone": "up",
+     "big": "one clip.",
+     "stat": "$2.1K",
+     "label": "out of $Max in a single sell, +$2.1K on the coin",
+     "token": "5qaP7oKUqKffwwo5DaEqDoTtsBLMpdbQTxEkCDaTpump",
+     "symbol": "Max",
+     "tx": null,
+     "needsName": false,
+     "logo": "https://coin-images.coingecko.com/coins/images/102180261/large/sogru6vjtk49dphptl7n6828ipym.?1794554370"
     },
     {
      "kind": "free",
@@ -3418,8 +3643,8 @@
     "medianTradeUsd": 59.32430959926038,
     "tradesPerHour": 11.713602420811167,
     "fastestSecs": 2,
-    "holdingsUsd": 5209.39492086121,
-    "holdingsCount": 62,
+    "holdingsUsd": 5672.60013779648,
+    "holdingsCount": 63,
     "printerHolder": false,
     "bestToken": {
      "symbol": "MEME COIN",
@@ -3472,6 +3697,14 @@
      0.9045757490560675
     ],
     "persona": "speedrunner",
+    "clip": {
+     "usd": 641.7935157412081,
+     "symbol": "OSMA",
+     "address": "4MT4NAgPGXLa6ZCPdCyRWPKZsyD22Y3rUcUZhLjyqJar",
+     "tx": null,
+     "at": null,
+     "coinProfit": 641.7935157412081
+    },
     "twin": {
      "name": "Megga",
      "address": "H31vEBxSJk1nQdUN11qZgZyhScyShhscKhvhZZU3dQoU",
@@ -4117,10 +4350,15 @@
      "logo": "https://assets.geckoterminal.com/99g7pjyzwfjchufdc7v17phsm47e"
     },
     {
-     "kind": "speed",
-     "big": "in and out in 2 seconds.",
-     "stat": "brrr.",
-     "label": "fastest round trip we saw"
+     "kind": "clip",
+     "tone": "up",
+     "big": "one clip.",
+     "stat": "$642",
+     "label": "out of $OSMA in a single sell, +$642 on the coin",
+     "token": "4MT4NAgPGXLa6ZCPdCyRWPKZsyD22Y3rUcUZhLjyqJar",
+     "symbol": "OSMA",
+     "tx": null,
+     "needsName": false
     },
     {
      "kind": "free",

@@ -7,7 +7,9 @@ import { cacheFile } from "./data/pull.mjs";
 import { buildRecap } from "./lib/stats.mjs";
 import { profile } from "./data/profiles.mjs";
 import { attachLogos } from "./lib/logos.mjs";
-import { community } from "./lib/community.mjs";
+import { handle as commune, SCHEMA, gate, needFor, RANK } from "./lib/commune.mjs";
+import { DatabaseSync } from "node:sqlite";
+import crypto from "node:crypto";
 
 const ROOT = path.dirname(new URL(import.meta.url).pathname.replace(/^\/(\w:)/, "$1"));
 const SITE = path.join(ROOT, "site");
@@ -58,11 +60,51 @@ async function recap(addr) {
   return r;
 }
 
-const communityApi = community(ROOT);
+// sign-in + comments: the same code as the Worker, on a local SQLite file
+fs.mkdirSync(path.join(ROOT, "data", "community"), { recursive: true });
+const sqlite = new DatabaseSync(path.join(ROOT, "data", "community", "community.db"));
+for (const s of SCHEMA) sqlite.exec(s);
+const SECRET_FILE = path.join(ROOT, "data", "community", ".session-secret");
+if (!fs.existsSync(SECRET_FILE)) fs.writeFileSync(SECRET_FILE, crypto.randomBytes(32).toString("hex"));
+const communeCtx = {
+  db: { all: async (sql, ...a) => sqlite.prepare(sql).all(...a), run: async (sql, ...a) => sqlite.prepare(sql).run(...a) },
+  secret: fs.readFileSync(SECRET_FILE, "utf8").trim(),
+  owners: new Set((process.env.OWNER_WALLETS || "").split(",").map((s) => s.trim()).filter(Boolean)),
+  profile: async (w) => { const p = await profile(w).catch(() => null); return p && { name: p.username, x: p.x, pfp: p.pfp }; },
+  holderMin: Number(process.env.HOLDER_MIN || 1e6),
+  whaleMin: Number(process.env.WHALE_MIN || 1e7),
+  // local: the $Printer snapshot (data/printer.mjs); TEST_PRINTER=<amount> pretends every signed-in wallet holds that much
+  balance: async (w) => { if (process.env.TEST_PRINTER) return Number(process.env.TEST_PRINTER); try { const j = JSON.parse(fs.readFileSync(path.join(SITE, "data", "printer.json"), "utf8")); return j.holders.find((h) => h.wallet === w)?.held || 0; } catch { return 0; } },
+};
+// the juicy files, same rule as the Worker
+async function gated(req, res, u) {
+  const need = needFor(u.pathname);
+  if (!need) return false;
+  const request = new Request(`http://${req.headers.host || "localhost"}${u.pathname}`, { headers: req.headers });
+  const tier = await gate(request, communeCtx);
+  if (RANK[tier] >= RANK[need]) return false;
+  res.writeHead(403, { "content-type": "application/json", "cache-control": "no-store" });
+  res.end(JSON.stringify({ locked: need, tier, need: need === "whale" ? communeCtx.whaleMin : communeCtx.holderMin }));
+  return true;
+}
+async function communityApi(req, res, u) {
+  if (!u.pathname.startsWith("/api/auth/") && !u.pathname.startsWith("/api/community/")) return false;
+  let body;
+  if (req.method === "POST") { let b = ""; for await (const ch of req) { b += ch; if (b.length > 20000) break; } body = b; }
+  const host = req.headers.host || "localhost";
+  const request = new Request(`http://${host}${u.pathname}${u.search}`, { method: req.method, headers: req.headers, body });
+  const r = await commune(request, communeCtx);
+  if (!r) return false;
+  const headers = Object.fromEntries(r.headers);
+  res.writeHead(r.status, headers);
+  res.end(await r.text());
+  return true;
+}
 http
   .createServer(async (req, res) => {
     const u = new URL(req.url, "http://x");
     if (await communityApi(req, res, u)) return;
+    if (await gated(req, res, u)) return;
     const m = u.pathname.match(/^\/api\/recap\/([1-9A-HJ-NP-Za-km-z]{32,44})$/);
     if (m) {
       try {
@@ -105,7 +147,7 @@ http
       res.writeHead(200, { "content-type": r.headers.get("content-type") || "image/png", "cache-control": "public, max-age=86400" });
       return res.end(Buffer.from(await r.arrayBuffer()));
     }
-    const page = u.pathname === "/" || /^\/(recap|coin|w|kol)\//.test(u.pathname) || /^\/(t\/printer|log|status|recap|kols|top-kols|coins|map|ecosystem|shillrr)\/?$/i.test(u.pathname);
+    const page = u.pathname === "/" || /^\/(recap|coin|w|kol)\//.test(u.pathname) || /^\/(printer|t\/printer|log|status|recap|kols|top-kols|coins|map|ecosystem|shillrr)\/?$/i.test(u.pathname);
     let p = page ? "/index.html" : u.pathname;
     const file = path.join(SITE, path.normalize(p).replace(/^([/\\])+/, ""));
     if (!file.startsWith(SITE) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) {

@@ -6,10 +6,25 @@
 // Page routes (/, /kols, /kol/<handle>, /coin/<mint>, /recap/<wallet> ...) serve index.html.
 import { buildRecap } from "../lib/stats.mjs";
 import { attachLogos } from "../lib/logos.mjs";
+import { handle as commune, SCHEMA, gate, needFor, RANK } from "../lib/commune.mjs";
 
 const PRO = "https://pro-api.coingecko.com/api/v3";
 const IMG_HOSTS = ["assets.geckoterminal.com", "coin-images.coingecko.com", "assets.coingecko.com", "kolscan-images.pump.fun", "socialimages.pump.fun", "images.pump.fun"];
-const PAGE = /^\/($|recap$|kols$|top-kols$|coins$|map$|ecosystem$|shillrr$|t\/printer$|log$|status$|(recap|coin|kol|w)\/[^/]+$)/i;
+const PAGE = /^\/($|printer$|recap$|kols$|top-kols$|coins$|map$|ecosystem$|shillrr$|t\/printer$|log$|status$|(recap|coin|kol|w)\/[^/]+$)/i;
+let schemaReady = false;
+const PRINTER_MINT = "3e6to4qrHByU19Sij9DVKPB4AQD5RuyhH2Sj2ESLpump";
+function communeCtx(env, ctx) {
+  return {
+    db: { all: async (sql, ...a) => (await env.DB.prepare(sql).bind(...a).all()).results || [], run: async (sql, ...a) => env.DB.prepare(sql).bind(...a).run() },
+    secret: env.SESSION_SECRET,
+    owners: new Set(String(env.OWNER_WALLETS || "").split(",").map((s) => s.trim()).filter(Boolean)),
+    holderMin: Number(env.HOLDER_MIN || 1e6),
+    whaleMin: Number(env.WHALE_MIN || 1e7),
+    profile: async (w) => { const p = await pumpProfile(w); return p && { name: p.username, x: p.x, pfp: p.pfp }; },
+    // live $Printer balance from CoinGecko (cached 10 minutes)
+    balance: async (w) => { if (!env.COINGECKO_API_KEY) return null; const b = await cg(env, ctx, `/onchain/wallets/${w}/balances?networks=solana`); if (!b) return null; const row = (b.data?.attributes?.balances || []).find((x) => x.address === PRINTER_MINT); return row ? Number(row.balance) || 0 : 0; },
+  };
+}
 const json = (obj, status = 200, extra = {}) => new Response(JSON.stringify(obj), { status, headers: { "content-type": "application/json", "cache-control": "no-store", ...extra } });
 
 async function cg(env, ctx, url) {
@@ -87,10 +102,20 @@ export default {
       const r = await fetch("https://printer.fyi" + u.pathname).catch(() => null);
       return r ? new Response(r.body, { status: r.status, headers: { "content-type": "application/json", "cache-control": "public, max-age=60" } }) : json({ error: "printer.fyi did not answer" }, 502);
     }
-    if (u.pathname.startsWith("/api/community/")) {
-      if (u.pathname === "/api/community/me") return json({ me: null, readOnly: true });
-      if (u.pathname === "/api/community/comments" && req.method === "GET") return json({ me: null, comments: [], readOnly: true });
-      return json({ error: "Comments open when Printer sign-in launches." }, 403);
+    if (u.pathname.startsWith("/api/community/") || u.pathname.startsWith("/api/auth/")) {
+      if (!env.DB || !env.SESSION_SECRET) return json({ me: null, comments: [], readOnly: true });
+      if (!schemaReady) { await env.DB.batch(SCHEMA.map((s) => env.DB.prepare(s))); schemaReady = true; }
+      if (!schemaReady) { await env.DB.batch(SCHEMA.map((s) => env.DB.prepare(s))); schemaReady = true; }
+      const r = await commune(req, communeCtx(env, ctx));
+      if (r) return r;
+    }
+    // the juicy files: holders and whales only (checked against the signed-in wallet's live $Printer balance)
+    const need = needFor(u.pathname);
+    if (need) {
+      const tier = env.DB && env.SESSION_SECRET ? await (async () => { if (!schemaReady) { await env.DB.batch(SCHEMA.map((s) => env.DB.prepare(s))); schemaReady = true; } return gate(req, communeCtx(env, ctx)); })() : "free";
+      if (RANK[tier] < RANK[need]) return json({ locked: need, tier, need: need === "whale" ? communeCtx(env, ctx).whaleMin : communeCtx(env, ctx).holderMin }, 403);
+      const res = await env.ASSETS.fetch(req);
+      return new Response(res.body, { status: res.status, headers: { "content-type": "application/json", "cache-control": "private, no-store" } });
     }
     if (PAGE.test(u.pathname)) return env.ASSETS.fetch(new URL("/index.html", req.url));
     return env.ASSETS.fetch(req);

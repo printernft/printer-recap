@@ -1,4 +1,5 @@
 // Printer Recap 2026: cards, the print animation, KOL board, bubble map, share.
+import { gated, lockHtml } from "./access.js";
 import { openDesk } from "./desk.js";
 import { mountComments } from "./community.js";
 const $ = (s, el = document) => el.querySelector(s);
@@ -63,29 +64,40 @@ const usd = (v) => {
 const short = (a) => (a ? a.slice(0, 4) + "..." + a.slice(-4) : "");
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 
-// Wrap text into lines that fit a width, using Geist's rough advance (0.56em at weight 900).
+// Text width: measured with the real font when the browser can, else Geist's rough advance at weight 900
+const measureCtx = typeof document !== "undefined" ? document.createElement("canvas").getContext("2d") : null;
+function textW(t, size) {
+  if (measureCtx) { measureCtx.font = `900 ${size}px Geist, system-ui, sans-serif`; return measureCtx.measureText(t).width * 1.04; }
+  return [...t].length * size * 0.6;
+}
+// Wrap text into lines that fit a width
 function wrap(text, size, maxW) {
   const words = String(text).split(" ");
   const lines = [];
   let cur = "";
   for (const w of words) {
     const next = cur ? cur + " " + w : w;
-    if (next.length * size * 0.56 > maxW && cur) { lines.push(cur); cur = w; } else cur = next;
+    if (textW(next, size) > maxW && cur) { lines.push(cur); cur = w; } else cur = next;
   }
   if (cur) lines.push(cur);
   return lines;
 }
+// Biggest size whose lines all fit; past the smallest size, the last line is cut with "..."
 function fitText(text, maxW, sizes, maxLines = 2) {
   for (const s of sizes) {
     const l = wrap(text, s, maxW);
-    if (l.length <= maxLines) return { size: s, lines: l };
+    if (l.length <= maxLines && l.every((x) => textW(x, s) <= maxW)) return { size: s, lines: l };
   }
   const s = sizes.at(-1);
-  return { size: s, lines: wrap(text, s, maxW).slice(0, maxLines) };
+  const lines = wrap(text, s, maxW).slice(0, maxLines);
+  let last = lines[lines.length - 1];
+  while (last.length > 1 && textW(last + "...", s) > maxW) last = last.slice(0, -1);
+  if (last !== lines[lines.length - 1] || wrap(text, s, maxW).length > maxLines) lines[lines.length - 1] = last.trimEnd() + "...";
+  return { size: s, lines };
 }
 
 // ---------- the card (one SVG: animated on screen, its final frame is the PNG) ----------
-const KIND_LABEL = { custom: "KOL REPORT CARD", persona: "YOUR PRINTER TYPE", coin: "KOL COIN", cover: "PRINTER RECAP", pnl: "PROFIT", coins: "COINS TRADED", best: "BEST COIN", bag: "STILL HOLDING", worst: "SOLD AT A LOSS", speed: "FASTEST FLIP", free: "FREE COINS", twin: "KOL TWIN", final: "THE WHOLE YEAR" };
+const KIND_LABEL = { custom: "KOL REPORT CARD", persona: "YOUR PRINTER TYPE", coin: "KOL COIN", cover: "PRINTER RECAP", pnl: "PROFIT", coins: "COINS TRADED", best: "BEST COIN", bag: "STILL HOLDING", worst: "SOLD AT A LOSS", speed: "FASTEST FLIP", clip: "BIGGEST ONE CLIP", free: "FREE COINS", twin: "KOL TWIN", final: "THE WHOLE YEAR" };
 const FB = `style="transform-box:fill-box;transform-origin:center"`;
 const FBL = `style="transform-box:fill-box;transform-origin:left center"`;
 const FBB = `style="transform-box:fill-box;transform-origin:center bottom"`;
@@ -110,7 +122,7 @@ function coinBadge(uri, sym, cx, cy, r, ring, id) {
 // which scene goes with which card
 function sceneFor(card, sum) {
   if (card.scene) return card.scene;
-  const m = { coins: "coinrain", best: "explorer", bag: "fishing", worst: "paperhands", speed: "breathless", free: "gift", twin: "mirror", final: "party", coin: "detective" };
+  const m = { coins: "coinrain", best: "explorer", bag: "fishing", worst: "paperhands", speed: "breathless", clip: "rocket", free: "gift", twin: "mirror", final: "party", coin: "detective" };
   if (card.kind === "pnl") return card.tone === "down" ? "jammed" : "rocket";
   if (card.kind === "cover") return "builder";
   return m[card.kind] || "builder";
@@ -172,7 +184,7 @@ function fxLayer(card, sum) {
       s += `<g class="fx-drop" data-delay="${i * 150}" opacity="0" ${FB}><circle cx="${x}" cy="-30" r="16" fill="${C.gold}" stroke="#b88a22" stroke-width="3"/><text x="${x}" y="-24" text-anchor="middle" font-size="15" font-weight="900" fill="#8a6614">$</text></g>`;
     }
   }
-  if (card.kind === "speed") {
+  if (card.kind === "speed" || card.kind === "clip") {
     for (let i = 0; i < 5; i++) s += `<rect class="fx-line" x="60" y="${170 + i * 46 + r() * 10}" width="${180 + r() * 220}" height="${4 + r() * 4}" rx="3" fill="${i % 2 ? C.blue : C.gold}" opacity="0" ${FBL}/>`;
   }
   if (card.kind === "final" || card.kind === "cover") {
@@ -193,7 +205,7 @@ function cardSvg(card, sum, { holder = false } = {}) {
   let body = `<rect width="${W}" height="${H}" fill="${C.paper}"/>${tractor(0)}${tractor(W - 46)}`;
   if (holder) body += `<rect x="58" y="12" width="${W - 116}" height="${H - 24}" rx="6" fill="none" stroke="${C.gold}" stroke-width="5"/>`;
   const fx = fxLayer(card, sum);
-  if (card.kind === "coins" || card.kind === "speed") body += `<g class="fx-back">${fx}</g>`; // behind the words
+  if (card.kind === "coins" || card.kind === "speed" || card.kind === "clip") body += `<g class="fx-back">${fx}</g>`; // behind the words
   body += `<image href="${asset.mark}" x="84" y="40" width="148" height="40"${C.markFilter ? ` style="filter:${C.markFilter}"` : ""}/>`;
   body += `<text class="a-kind" x="92" y="122" font-size="20" font-weight="800" fill="${C.muted}" letter-spacing="3">${KIND_LABEL[card.kind] || ""}</text>`;
   // rubber stamp: double border, text with room on every side
@@ -244,7 +256,7 @@ function cardSvg(card, sum, { holder = false } = {}) {
       const cw = card.sceneUri ? 286 : 310;
       const x = 90 + (i % 2) * (cw + 14), y = (custom ? 296 : 300) + Math.floor(i / 2) * 120;
       const logo = !custom && i === 2 && sum._bestLogo;
-      const vs = fitText(v, logo ? cw - 70 : cw - 24, [52, 44, 36], 1);
+      const vs = fitText(v, logo ? cw - 84 : cw - 36, [52, 44, 36, 30, 26], 1);
       body += `<g class="a-cell" ${FB}><rect x="${x}" y="${y}" width="${cw}" height="104" rx="12" fill="${C.card}" stroke="${C.line}" stroke-width="2"/>`;
       body += `<text x="${x + 18}" y="${y + 34}" font-size="18" font-weight="700" fill="${C.muted}">${k}</text>`;
       if (logo) body += circleImg(sum._bestLogo, x + 40, y + 70, 22, "bl");
@@ -293,7 +305,7 @@ function cardSvg(card, sum, { holder = false } = {}) {
     }
     if (card.kind !== "final" && !card.sceneUri) body += `<g class="a-brrr" fill="${C.gold}" font-weight="900" font-size="26"><text class="a-b1" x="${W - 420}" y="300" transform="rotate(-10 ${W - 420} 300)">brrr</text><text class="a-b2" x="${W - 110}" y="250" transform="rotate(8 ${W - 110} 250)">brrr</text></g>`;
   }
-  if (card.kind !== "coins" && card.kind !== "speed") body += `<g class="fx-front">${fx}</g>`;
+  if (card.kind !== "coins" && card.kind !== "speed" && card.kind !== "clip") body += `<g class="fx-front">${fx}</g>`;
   body += `<text x="${W - 70}" y="${H - 34}" text-anchor="end" font-size="16" font-weight="600" fill="${C.muted}">Data by Coingecko API${card.kind === "coin" || card.kind === "cover" ? " · pump.fun" : ""}</text>`;
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" class="card k-${card.kind}">${head}${body}</svg>`;
 }
@@ -479,6 +491,7 @@ async function openPress(recap, title) {
   if (recap.url?.startsWith("/coin/")) wc.replaceChildren();
   else mountComments(wc, "wallet:" + recap.summary.address, { title: `Comments on ${recap.summary.name || "this wallet"}` });
   press.scrollIntoView({ behavior: "smooth", block: "start" });
+  if (!/^\/(recap|coin)\//.test(location.pathname)) window.__pressFrom = location.pathname;
   history.replaceState(null, "", recap.url || "/recap/" + recap.summary.address);
   printSheet();
 }
@@ -498,6 +511,7 @@ function shareText(card, s) {
     case "bag": return `brrr plz hold. ${card.label}` + tail;
     case "worst": return `brrr y u sell. ${card.label}` + tail;
     case "speed": return `${card.big} brrr.` + tail;
+    case "clip": return `one clip: ${card.stat} out of $${card.symbol} in a single sell` + tail;
     case "twin": return `apparently i trade like ${s.twin?.name} (${card.stat} match)` + tail;
     case "free": return `devs sent me ${card.stat} coins for free this year` + tail;
     case "coin": return `${card.big}. ${card.stat} ${card.label}. ${(card.faces || []).filter((f) => f.x).map((f) => "@" + f.x).slice(0, 6).join(" ")}` + tail;
@@ -586,7 +600,7 @@ const METRICS = [
   { id: "extracted", label: "Sold after the KOL bought", periods: true, value: (s) => extractedIn(s), show: (v) => usd(v), unit: "likely linked wallets sold within 30 min after the KOL's wallet bought", tone: "down", note: "Kolscan shows the main wallet buying. This adds up what wallets likely linked to the KOL (each an estimate with a % and its transactions) sold within 30 minutes after that buy, on the same coins." },
   { id: "side", label: "Most linked wallets", value: (s) => s.linked.length || null, show: (v) => String(v), unit: "likely linked wallets", tone: "down", note: "Wallets that moved SOL or USDC both ways with the KOL, plus hidden wallets that trade like them (link score 50%+)." },
   { id: "firstout", label: "Sold first most", value: (s) => firstOutBy(s.name) || null, show: (v) => v + "x", unit: "sold a shared coin first while other KOLs still bought", tone: "down", note: "From the KOL coins this week: how often this KOL was first to sell and at least one other KOL bought after." },
-  { id: "fast", label: "Fastest flip", value: (s) => s.fastestSecs, low: true, show: (v) => v + "s", unit: "fastest buy to sell we saw", note: "Shortest time from a buy to a sell of the same coin, in the trades we read." },
+  { id: "clip", label: "Biggest one clip", value: (s) => s.clip?.usd || null, show: (v) => usd(v), unit: "out of one coin in a single sell", note: "The largest single sell of a memecoin in one transaction, from the trades we read. Click through to the coin and the transaction." },
   { id: "coins", label: "Most coins", value: (s) => s.tokens, show: (v) => v.toLocaleString("en-US"), unit: "different coins traded", note: "Different coins this wallet has traded on CoinGecko's record." },
   { id: "free", label: "Most free coins", value: (s) => s.freebies || null, show: (v) => String(v), unit: "coins devs sent in, unasked", note: "Coins sent into the wallet that it never bought, in the transfers we read." },
   { id: "bag", label: "Biggest bag held", value: (s) => (s.bag?.usd < 0 ? -s.bag.usd : null), show: (v) => "-" + usd(v), unit: "still down on one coin", tone: "down", note: "The largest unrealized loss on a single coin the wallet still holds." },
@@ -633,7 +647,7 @@ function renderBoard() {
     b.dataset.metric = metric.id;
     const none = val(r) === null || val(r) === undefined;
     if (none) b.classList.add("dim");
-    const prefs = [["speed", "coins"], ["bag", "free"], ["coins", "speed"], ["free", "bag"], ["twin", "coins"]][i % 5];
+    const prefs = [["clip", "coins"], ["bag", "free"], ["coins", "clip"], ["free", "bag"], ["twin", "coins"]][i % 5];
     const line = prefs.map((k) => r.cards.find((c) => c.kind === k)).find(Boolean) || r.cards.find((c) => c.kind === "coins");
     b.innerHTML = `<span class="rank">${none ? "" : i + 1}</span><div class="who">${s.pfp ? `<img src="${s.pfp}" alt="" width="40" height="40">` : ""}<div><div class="nm">${esc(s.name)}</div>${s.x ? `<div class="hx">@${esc(s.x)}${s.followers ? ` · ${(s.followers / 1000).toFixed(0)}K` : ""}</div>` : ""}</div></div>
       ${(() => { const v = val(r); const none = v === null || v === undefined; const down = metric.tone === "down" || (metric.id === "profit" && v < 0); return `<div class="pnl ${down && !none ? "down" : ""} ${none ? "none" : ""}">${none ? "none seen" : metric.show(v)}</div><div class="unit">${esc(metric.unit)}</div>`; })()}
@@ -881,22 +895,23 @@ function waveSprite() {
 async function boot() {
   waveSprite();
   await loadAssets();
-  const [k, g] = await Promise.all([fetch("/data/kols.json").then((r) => r.json()), fetch("/data/graph.json").then((r) => r.json())]);
+  const [k, gg] = await Promise.all([fetch("/data/kols.json").then((r) => r.json()), gated("/data/graph.json")]);
+  const g = gg.data;
   KOLS = k.recaps;
   renderFilters();
   renderBoard();
   COINS = await fetch("/data/coins.json").then((r) => (r.ok ? r.json() : null)).catch(() => null);
   renderCoins();
   renderBoard(); // the "sold first" ranking needs the coins
-  bubbleMap(g);
-  $("[data-built]").textContent = `Built ${new Date(g.meta.builtAt).toLocaleString()}.`;
+  if (g) { bubbleMap(g); $("[data-built]").textContent = `Built ${new Date(g.meta.builtAt).toLocaleString()}.`; }
+  else if (gg.locked) { const box = $("[data-map]")?.closest(".map-box") || $("[data-map]")?.parentElement; box?.classList.add("map-locked"); box?.insertAdjacentHTML("afterbegin", lockHtml(gg.locked, "the live bubble map: every KOL, every wallet they move money with, every likely linked wallet")); }
   $("[data-ask]").addEventListener("submit", (e) => { e.preventDefault(); printWallet($("#wallet").value); });
   $("[data-next]").onclick = nextSheet;
   $("[data-save]").onclick = savePng;
   $("[data-copyimg]").onclick = copyImage;
   $("[data-share]").onclick = share;
   $("[data-copy]").onclick = async () => { if (!current) return; await navigator.clipboard.writeText(recapUrl()); toast("Link copied"); };
-  $("[data-close]").onclick = () => { $("[data-press]").hidden = true; current = null; history.replaceState(null, "", "/"); };
+  $("[data-close]").onclick = () => { $("[data-press]").hidden = true; current = null; history.replaceState(null, "", window.__pressFrom || "/"); };
   const m = location.pathname.match(/^\/recap\/([1-9A-HJ-NP-Za-km-z]{32,44})/);
   if (m) printWallet(m[1]);
   const mc = location.pathname.match(/^\/coin\/([1-9A-HJ-NP-Za-km-z]{32,44})/);

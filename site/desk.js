@@ -1,3 +1,4 @@
+import { gated, lockIcon } from "./access.js";
 import { mountComments } from "./community.js";
 // The coin desk: a DEX-style chart with every KOL and side-wallet trade on it, the tape,
 // the coin's top wallets with labels, and a map of who is connected to whom in this coin.
@@ -24,7 +25,8 @@ function img(src) {
 export async function openDesk(address, { kolBy }) {
   kolInfo = kolBy;
   const el = $("[data-desk]");
-  const d = await fetch(`/data/coin/${address}.json`).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  const g = await gated(`/data/coin/${address}.json`, `/data/coin-public/${address}.json`);
+  const d = g.data;
   if (!d) { el.hidden = true; return; }
   el.hidden = false;
   const side = d.marks.filter((m) => m.kind !== "kol");
@@ -38,6 +40,7 @@ export async function openDesk(address, { kolBy }) {
           <span class="chip2">Money in the pool <b>${usd(d.liquidity)}</b></span>
           <span class="chip2">${d.kolCount} KOLs in</span>
           ${side.length ? `<span class="chip2 gold">${new Set(side.map((m) => m.wallet)).size} likely linked wallets traded it</span>` : ""}
+          ${d.locked && d.lockedMarks ? `<button type="button" class="chip2 gold locked" data-signin>${lockIcon} ${d.lockedMarks} trades by ${d.lockedWallets} likely linked wallets: holders only</button>` : ""}
           ${d.sameBlock.length ? `<span class="chip2 ink">${d.sameBlock.length} same-block buys with a KOL</span>` : ""}
         </div>
       </div>
@@ -94,10 +97,11 @@ function drawTraders(d) {
     const tag = l
       ? l.kind === "kol"
         ? `<span class="tag kol">KOL</span>`
+        : l.kind === "locked" ? `<button type="button" class="tag side locked" data-signin>${lockIcon} likely linked${l.score ? " · " + Math.round(l.score * 100) + "%" : ""}</button>`
         : `<span class="tag side" title="${esc(l.how || "")}">${esc(l.of)}'s likely linked wallet${l.score ? " · " + Math.round(l.score * 100) + "%" : ""}</span>`
       : t.buys + t.sells > 150 ? `<span class="tag bot">bot-like</span>` : "";
-    const nm = l?.kind === "kol" ? l.name : t.pump?.username || short(t.address);
-    return `<tr><td><a class="wal" href="https://solscan.io/account/${t.address}" target="_blank" rel="noopener">${face}<span>${esc(nm)}</span></a> ${tag}</td><td>${usd(t.boughtUsd)}</td><td>${usd(t.soldUsd)}</td><td class="${t.realized < 0 ? "neg" : "pos"}">${t.realized >= 0 ? "+" : ""}${usd(t.realized)}</td></tr>`;
+    const nm = l?.kind === "kol" ? l.name : t.pump?.username || (t.address ? short(t.address) : "hidden wallet");
+    return `<tr><td>${t.address ? `<a class="wal" href="https://solscan.io/account/${t.address}" target="_blank" rel="noopener">${face}<span>${esc(nm)}</span></a>` : `<span class="wal">${face}<span>${esc(nm)}</span></span>`} ${tag}</td><td>${usd(t.boughtUsd)}</td><td>${usd(t.soldUsd)}</td><td class="${t.realized < 0 ? "neg" : "pos"}">${t.realized >= 0 ? "+" : ""}${usd(t.realized)}</td></tr>`;
   }).join("");
 }
 
@@ -112,6 +116,7 @@ function drawWeb(d) {
     nodes.set(m.wallet, n);
   }
   for (const t of d.traders.slice(0, 18)) {
+    if (!t.address) continue;
     const n = nodes.get(t.address) || { id: t.address, kind: t.label?.kind || "other", name: t.label?.kind === "kol" ? t.label.name : t.pump?.username || short(t.address), of: t.label?.of, score: t.label?.score, vol: 0 };
     n.vol = Math.max(n.vol, t.boughtUsd + t.soldUsd);
     nodes.set(t.address, n);

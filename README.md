@@ -14,9 +14,22 @@ Built for the Long Tail hackathon (Coingecko API x Superteam), **Analytics, Data
 - **Likely linked wallets.** For each KOL we list the top traders of the coins they bought and score the wallets that keep showing up: share of the KOL's coins, how much of the wallet's own trading is the KOL's coins, buying in the same block, selling right after, shared funding. Sniper bots, copy-trade bots and other KOLs are scored down. Every link is an **estimate** with its % and the transactions behind it.
 - **"Sold after the KOL bought."** Followers see a KOL's main wallet buy on Kolscan. This adds up what that KOL's likely linked wallets sold within 30 minutes afterwards, on the same coins, with 24h / 7 days / 30 days / 2026 filters.
 - **The KOL coins.** pump.fun coins that two or more top KOLs traded, how far each fell from its peak (14 of 24 down 90%+, median -92% when built), who bought first, who sold first while others were still buying, and a **coin desk**: 5 minute candles with every KOL and linked-wallet trade as a dot you can hover and click to the transaction, the tape, the top wallets with labels, and a who-is-connected map.
-- **KOL profiles** (`/kol/<x handle>`): a report card with letter grades from public numbers (how often calls hit 2x; how people who bought after the calls did 24h later, from pump.fun's public callout stats), every wallet with its %, every social we can find, their **KOL twin** (the KOL with the closest trading style), and a **card maker** to share any of it as an animated card.
+- **KOL profiles** (`/kol/<x handle>`): their wallets mapped as a small bubble map with a plain summary (how many wallets, how they were found, what the linked ones sold after the KOL bought, same-block buys), a "FOLLOWERS REKT" stamp when pump.fun's own numbers show the people who bought their calls were down $50K+ a day later (about $5+ each), a report card with letter grades from public numbers (how often calls hit 2x; how people who bought after the calls did 24h later, from pump.fun's public callout stats), every wallet with its %, every social we can find, their **KOL twin** (the KOL with the closest trading style), and a **card maker** to share any of it as an animated card.
 - **Bubble map** of KOLs and the wallets they move money with, pools, apps and swaps filtered out.
-- **And your own recap.** Paste any Solana wallet and Lil Printer prints your year as meme cards, each with its own scene and animation.
+- **$Printer** (`/printer`): the coin's chart with holders' trades on it, every holder we can see (from Printer's public reward record, Coingecko's top traders and the KOL directory) with faces from pump.fun and X, sorted by biggest holders, most rewards earned, diamond hands, day one, biggest buyers and who left, plus the KOLs who traded it.
+- **And your own recap.** Paste any Solana wallet and Lil Printer prints your year as meme cards, each with its own scene and animation, including your **biggest one clip** (the largest single sell of a memecoin).
+
+## Sign in and access
+
+Sign-in is the same wallet sign-in as printerlaunch.com: the wallet signs a message that names this site (free, no transaction). The Worker checks the signature (Ed25519) and keeps a signed session cookie; challenges are stateless, so signing in writes nothing to the database. Your name and picture come from your pump.fun profile.
+
+| Tier | Who | What it opens |
+|---|---|---|
+| Free | everyone | recaps and cards, every KOL with their callout stats and stamps, report cards, $Printer, comments (signed in) |
+| Holder | 1M+ $Printer | the wallets we found for each KOL, profile wallet maps, the bubble map, linked-wallet trades on coin charts |
+| Whale | 10M+ $Printer | everything, including the raw hidden-wallet scan and data downloads |
+
+The balance is read live from Coingecko's wallet balances endpoint. Locked files are enforced by the Worker, not hidden in the page: free visitors get versions with the found wallets' addresses removed (`data/public.mjs`). Cutoffs are Worker variables (`HOLDER_MIN`, `WHALE_MIN`).
 
 ![Coin desk with KOL and linked-wallet trades](docs/coin-desk.png)
 ![Every KOL with % matches](docs/every-kol.png)
@@ -34,7 +47,9 @@ Coingecko data drives every number on the page. The browser never calls Coingeck
 | `/onchain/networks/solana/wallets/{address}/transfers` | Money moving between wallets (SOL/USDC both ways), free coins sent in, funding links |
 | `/onchain/networks/solana/tokens/{address}/top_traders` | The wallets that keep showing up in a KOL's coins: the start of the linked-wallet search |
 | `/onchain/networks/solana/tokens/multi/{addresses}` | Logos, price, FDV, liquidity, pump.fun launchpad status, top pool |
-| `/onchain/networks/solana/pools/{pool}/ohlcv/minute` and `/hour` | 5 minute candles for the coin desk, peaks for "down X% from peak" |
+| `/onchain/networks/solana/pools/{pool}/ohlcv/minute`, `/hour`, `/day` | 5 minute candles for the coin desk, hourly and daily $Printer candles, peaks for "down X% from peak" |
+| `/onchain/networks/solana/tokens/{address}/holders_chart` and `/info` | $Printer holder count over 30 days and how concentrated it is |
+| `/onchain/wallets/{address}/balances` (again, live) | each signed-in wallet's $Printer balance, which sets its access tier |
 
 "Data by CoinGecko API" is shown on every section and inside every exported card.
 
@@ -55,12 +70,15 @@ cp .env.example .env          # add COINGECKO_API_KEY
 node server.mjs               # http://localhost:20910
 ```
 
-The repository ships with a data snapshot (`site/data`), so the KOL pages work offline; the live wallet recap needs the key.
+The repository ships with the free data snapshot (`site/data`, with the found wallets' addresses removed), so every page works offline; the holder-only files (`identities.json`, `graph.json`, `hidden.json`, `coin/`) come from running the pipeline below with your own key. The live wallet recap needs the key.
 
 Cloudflare Workers (how the live site runs):
 
 ```bash
+npx wrangler d1 create printer-recap-community   # put its id in wrangler.jsonc
 npx wrangler secret put COINGECKO_API_KEY
+npx wrangler secret put SESSION_SECRET            # any long random string
+npx wrangler secret put OWNER_WALLETS             # moderator wallets, comma separated
 npx wrangler deploy
 ```
 
@@ -76,6 +94,8 @@ node data/crossref.mjs          # % matches
 POOL=5 node data/hidden.mjs --all
 node data/styles.mjs            # trading style and KOL twin
 node data/crossref.mjs && node data/build.mjs && node data/coindetail.mjs
+node data/printer.mjs           # the $Printer page
+node data/public.mjs            # free versions of the holder-only files
 ```
 
 ## Built from Dec 1
@@ -85,12 +105,14 @@ Everything here was built for this hackathon. printer.fyi itself (the header, fo
 ## Project layout
 
 ```
-worker/index.mjs   Cloudflare Worker: site + /api/recap, /api/img, read-only comments
-server.mjs         the same for local development (plus a test sign-in for comments)
+worker/index.mjs   Cloudflare Worker: site, /api/recap, /api/img, sign-in, comments, holder-gated data (D1)
+server.mjs         the same for local development (node:sqlite; TEST_PRINTER=<amount> fakes a balance)
+lib/commune.mjs    wallet sign-in, access tiers and comments, shared by both
 lib/stats.mjs      recap maths, Printer types, KOL twin vector (pure, no network)
 lib/logos.mjs      coin logos for cards
 lib/community.mjs  comments (local build)
 data/*.mjs         data pipeline (see Run it)
 site/              the page: recap.js (cards and animation), desk.js (coin desk), directory.js,
-                   kolpage.js (profiles, report card, card maker), community.js, nav.js
+                   kolpage.js (profiles, wallet map, report card, card maker), printerpage.js ($Printer),
+                   access.js (sign-in and tiers), community.js, stamp.js, nav.js (one section at a time)
 ```

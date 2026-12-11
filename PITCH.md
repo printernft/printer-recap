@@ -17,6 +17,9 @@ Pick the headline "buying Shawty's calls cost people $164.8K", toggle a stat, sw
 **1:55 - 2:30 · A KOL coin** (Coins in the header, open $durio)
 "Coins two or more KOLs traded this week: 14 of 24 are down 90% or more. On the desk, each dot is a trade. Here's Wugi buying, two likely linked wallets buying in the same block, and the sells a minute later." Hover a dot to show the tooltip, click through to Solscan.
 
+**2:20 - 2:30 · $Printer** (the $Printer tab)
+"And the Printer coin itself: every holder with their face, the chart with their trades on it, 53M $Printer paid to holders. Hold a million and the wallet maps unlock."
+
 **2:30 - 2:50 · Your own recap** (Recap, paste a wallet)
 "And anyone can paste a wallet. Lil Printer prints your year as meme cards. Fisherman, Whale, Speedrunner." Let two sheets print.
 

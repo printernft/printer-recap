@@ -2,6 +2,8 @@
 // five seconds, every wallet tied to them with a % match, their callout record, a card maker to share
 // any of it, and the community's comments.
 import { mountComments } from "./community.js";
+import { rekt, rektStamp } from "./stamp.js";
+import { gated, lockHtml, lockIcon } from "./access.js";
 import { socialsHtml } from "./directory.js";
 import { cardSvg, playCard, svgToPng, sceneUri, imgUri, loadAssets, themed, THEMES } from "./recap.js";
 
@@ -48,7 +50,53 @@ function reportCard(id, p) {
   return tiles;
 }
 
+
+// ---------- their wallets, mapped: a small bubble map plus the summary ----------
+const KIND = (w) => w.sources.some((s) => s === "kolscan" || s === "cabalspy" || s === "pump_profile") ? "listed" : w.sources.includes("trading_behaviour") ? "pattern" : "money";
+const KCOL = { listed: "#2f4bff", pattern: "#d9a93a", money: "#59646f" };
+const KTXT = { listed: "listed as theirs", pattern: "trades like them", money: "money moves both ways" };
+function walletMap(id, name) {
+  const ev = id.extracted || [];
+  const soldBy = new Map(), coinsBy = new Map();
+  for (const [, u, w, coin] of ev) { soldBy.set(w, (soldBy.get(w) || 0) + u); (coinsBy.get(w) || coinsBy.set(w, new Set()).get(w)).add(coin); }
+  const ws = id.wallets.map((w) => ({ ...w, kind: KIND(w), sold: soldBy.get(w.wallet) || 0, coins: coinsBy.get(w.wallet)?.size || 0, block: +((w.notes.join(" ").match(/(\d+) same-block buys/) || [])[1] || 0) }));
+  const W = 560, H = 380, cx = W / 2, cy = H / 2;
+  const n = ws.length;
+  const pts = ws.map((w, i) => {
+    const a = -Math.PI / 2 + (i / Math.max(1, n)) * Math.PI * 2 + (n === 1 ? 0 : 0.3);
+    const rr = 112 + (100 - w.match) * 1.3 + (i % 2) * 14;
+    const r = 13 + Math.min(26, Math.sqrt(w.sold) / 6) + (w.kind === "listed" ? 4 : 0);
+    return { w, x: cx + Math.cos(a) * rr * 1.35, y: cy + Math.sin(a) * Math.min(rr, 140), r };
+  });
+  const pfp = id.pfp || id.pumpPfp;
+  const svg = `<svg viewBox="0 0 ${W} ${H}" class="kp-mapsvg" role="img" aria-label="${esc(name)}'s wallets">
+    <defs><clipPath id="kpc"><circle cx="${cx}" cy="${cy}" r="34"/></clipPath></defs>
+    ${pts.map((p) => `<line x1="${cx}" y1="${cy}" x2="${p.x}" y2="${p.y}" stroke="${KCOL[p.w.kind]}" stroke-width="${1 + p.w.match / 30}" ${p.w.kind === "listed" ? "" : 'stroke-dasharray="5 5"'} opacity=".7"/>`).join("")}
+    ${pts.map((p, i) => `<a ${p.w.locked ? 'href="#" data-signin' : `href="/recap/${p.w.wallet}"`} data-kpw="${i}"><circle class="kp-bub" cx="${p.x}" cy="${p.y}" r="${p.r}" fill="${KCOL[p.w.kind]}" fill-opacity="${p.w.locked ? .45 : p.w.kind === "listed" ? 1 : .85}" stroke="#fff" stroke-width="3"/>
+      <text x="${p.x}" y="${p.y + 4}" text-anchor="middle" font-size="11" font-weight="850" fill="#fff">${p.w.match}%</text>
+      <text x="${p.x}" y="${p.y + p.r + 14}" text-anchor="middle" font-size="11" font-weight="700" fill="#1d2327">${p.w.locked ? "hidden" : short(p.w.wallet)}</text></a>`).join("")}
+    <circle cx="${cx}" cy="${cy}" r="37" fill="#fff" stroke="#1d2327" stroke-width="3"/>
+    ${pfp ? `<image href="${esc(pfp)}" x="${cx - 34}" y="${cy - 34}" width="68" height="68" clip-path="url(#kpc)" preserveAspectRatio="xMidYMid slice"/>` : `<text x="${cx}" y="${cy + 6}" text-anchor="middle" font-size="18" font-weight="900">${esc(name.slice(0, 2))}</text>`}
+  </svg>`;
+  const by = (k) => ws.filter((w) => w.kind === k).length;
+  const sold = ev.reduce((s, e) => s + e[1], 0);
+  const topBlock = [...ws].sort((a, b) => b.block - a.block)[0];
+  const topSold = [...ws].sort((a, b) => b.sold - a.sold)[0];
+  const coins = new Set(ev.map((e) => e[3])).size;
+  const sum = `<ul class="kp-sum">
+    <li><b>${n}</b><span>wallet${n === 1 ? "" : "s"} tied: ${by("listed")} listed as theirs, ${by("pattern")} by trading patterns, ${by("money")} by money moving</span></li>
+    ${sold ? `<li class="bad"><b>${usd(sold)}</b><span>likely linked wallets sold within 30 min after ${esc(name)}'s wallet bought, across ${coins} coin${coins === 1 ? "" : "s"}</span></li>` : ""}
+    ${topBlock?.block ? `<li><b>${topBlock.block}</b><span>buys in the very same block as ${esc(name)}, by ${topBlock.locked ? "a hidden wallet" : short(topBlock.wallet)} (${topBlock.match}%)</span></li>` : ""}
+    ${topSold?.sold && !topSold.locked ? `<li><b>${usd(topSold.sold)}</b><span>sold after their buys by one wallet: ${short(topSold.wallet)}, on ${topSold.coins} coin${topSold.coins === 1 ? "" : "s"}</span></li>` : ""}
+    <li class="legend2"><i style="background:${KCOL.listed}"></i>listed as theirs <i style="background:${KCOL.pattern}"></i>trades like them <i style="background:${KCOL.money}"></i>money both ways · bubble size = sold after their buys</li>
+  </ul>
+  <p class="fine">Every link is an estimate with its %. Tap a bubble to print that wallet. <a href="/map">Open the full bubble map</a>.</p>`;
+  return { svg, sum, ws };
+}
+
+
 let STATE = null;
+let LOCKED = null;
 function headlines(id, p) {
   const name = id.names[0] || "they";
   const { c, extracted, perBuyer } = stats(id, p);
@@ -153,7 +201,9 @@ async function act(what) {
 function flash(t) { const el = $("[data-mk-flash]"); el.textContent = t; el.classList.add("on"); clearTimeout(flash.t); flash.t = setTimeout(() => el.classList.remove("on"), 1800); }
 
 async function show(key) {
-  const j = await fetch("/data/identities.json").then((r) => r.json()).catch(() => null);
+  const g = await gated("/data/identities.json", "/data/identities-public.json");
+  const j = g.data;
+  LOCKED = g.locked;
   const id = j?.identities.find((i) => i.key === key.toLowerCase() || i.x === key.toLowerCase());
   const el = $("[data-kolpage]");
   if (!id) { el.hidden = false; el.innerHTML = `<p>No KOL found for "${esc(key)}". <a href="/kols">See every KOL</a>.</p>`; return; }
@@ -165,7 +215,7 @@ async function show(key) {
   el.innerHTML = `
     <div class="kp-head">
       ${id.pfp || id.pumpPfp ? `<img class="kp-pfp" src="${esc(id.pfp || id.pumpPfp)}" alt="" referrerpolicy="no-referrer">` : ""}
-      <div class="kp-who"><p class="kicker">KOL profile${type ? ` · Printer type: ${type.name}` : ""}</p><h2>${esc(name)}</h2>
+      <div class="kp-who"><p class="kicker">KOL profile${type ? ` · Printer type: ${type.name}` : ""}</p><h2 class="kp-name">${esc(name)}${rektStamp(rekt(id))}</h2>
         <div class="kp-line">${id.x ? `<a class="fbtn x sm" href="https://x.com/intent/follow?screen_name=${esc(id.x)}" target="_blank" rel="noopener">Follow @${esc(id.x)}</a>` : ""}<div class="dir-soc">${socialsHtml(id.socials)}</div>${id.followers ? `<span class="fine">${id.followers.toLocaleString("en-US")} followers on pump.fun</span>` : ""}</div>
         ${id.bio ? `<p class="kp-bio">${esc(id.bio)}</p>` : ""}</div>
       ${id.twin ? `<a class="kp-twin" href="/kol/${encodeURIComponent(id.twin.x || id.twin.key || "")}">${id.twin.pfp ? `<img src="${esc(id.twin.pfp)}" alt="" referrerpolicy="no-referrer">` : ""}<span><small>KOL twin</small><b>${esc(id.twin.name)}</b><em>${id.twin.score}% same style</em></span></a>` : ""}
@@ -177,9 +227,9 @@ async function show(key) {
     <div class="maker" data-maker></div><div class="mk-flash" data-mk-flash role="status"></div>
     <div class="kp-grid">
       <div class="kp-box"><h3>Wallets tied to ${esc(name)}</h3><ul class="kp-wallets">${id.wallets.map((w) => `<li>
-        <a class="wchip m${w.match >= 85 ? "hi" : w.match >= 60 ? "mid" : "lo"}" href="/recap/${w.wallet}">${short(w.wallet)} <b>${w.match}%</b></a>
+        ${w.locked ? `<button type="button" class="wchip locked" data-signin>${lockIcon} hidden <b>${w.match}%</b></button>` : `<a class="wchip m${w.match >= 85 ? "hi" : w.match >= 60 ? "mid" : "lo"}" href="/recap/${w.wallet}">${short(w.wallet)} <b>${w.match}%</b></a>`}
         <span>${w.sources.map((s) => SRC[s] || s).join(" + ")}${w.notes.length ? `<br><small>${esc(w.notes.join("; "))}</small>` : ""}${w.disputed ? `<br><small class="warn">also claimed for @${esc(w.disputed.join(", @"))}</small>` : ""}</span>
-        <a class="fine" href="https://solscan.io/account/${w.wallet}" target="_blank" rel="noopener">Solscan</a></li>`).join("")}</ul></div>
+        ${w.locked ? `<span class="fine">holders only</span>` : `<a class="fine" href="https://solscan.io/account/${w.wallet}" target="_blank" rel="noopener">Solscan</a>`}</li>`).join("")}</ul></div>
       <div class="kp-box"><h3>Callout record</h3>${id.callouts ? `<table class="kp-table"><thead><tr><th></th>${PER.map(([, l]) => `<th>${l}</th>`).join("")}</tr></thead><tbody>
         <tr><td>Callouts</td>${PER.map(([p]) => `<td>${id.callouts[p]?.calls ?? "-"}</td>`).join("")}</tr>
         <tr><td>Hit 2x</td>${PER.map(([p]) => `<td>${id.callouts[p]?.twoX != null ? Math.round(id.callouts[p].twoX) + "%" : "-"}</td>`).join("")}</tr>
@@ -187,6 +237,7 @@ async function show(key) {
         <tr><td>Those buyers, 24h later</td>${PER.map(([p]) => { const v = id.callouts[p]?.tailPnl24h; return `<td class="${v < 0 ? "neg" : v > 0 ? "pos" : ""}">${v != null ? usd(v) : "-"}</td>`; }).join("")}</tr>
       </tbody></table><p class="fine">pump.fun's public callout stats.</p>` : `<p class="fine">No pump.fun callouts seen for this wallet yet.</p>`}</div>
     </div>
+    <div class="kp-box kp-mapbox"><h3>${esc(name)}'s wallets, mapped</h3><div class="kp-mapin" data-kp-map></div></div>
     <div class="kp-comments" data-kp-comments></div>`;
   const drawReport = (p) => {
     $("[data-kp-report]").innerHTML = reportCard(id, p).map((t) => {
@@ -197,6 +248,7 @@ async function show(key) {
   };
   el.querySelectorAll("[data-kp-per]").forEach((b) => (b.onclick = () => { drawReport(b.dataset.kpPer); STATE.period = b.dataset.kpPer; renderMaker(); }));
   drawReport("allTime");
+  { const m = walletMap(id, name); const hidden = m.ws.filter((w) => w.locked).length; $("[data-kp-map]").innerHTML = m.svg + `<div>${m.sum}${LOCKED && hidden ? lockHtml(LOCKED, `the ${hidden} wallet${hidden === 1 ? "" : "s"} we found for ${name}, and what each one did`, { compact: true }) : ""}</div>`; }
   renderMaker();
   mountComments($("[data-kp-comments]"), "kol:" + id.key.replace(/[^a-z0-9_.-]/gi, "-").slice(0, 60), { title: `The community on ${name}` });
   scrollTo({ top: el.getBoundingClientRect().top + scrollY - 76, behavior: "smooth" });

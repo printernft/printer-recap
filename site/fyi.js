@@ -147,7 +147,7 @@ async function home() {
   if (!/^\/(recap|coin)\//.test(location.pathname)) document.title = 'Printer.fyi | Printer Recap 2026 and the public record for Printer';
   main.innerHTML = `
   ${quickBlock()}
-  <section class="sec" aria-labelledby="h-rewards"><div class="sec-head"><h2 id="h-rewards">Holder rewards</h2><span data-chip></span><a class="more" href="/t/printer" data-link>$Printer page</a></div><div data-stats class="loading">Reading the reward record...</div></section>
+  <section class="sec" aria-labelledby="h-rewards"><div class="sec-head"><h2 id="h-rewards">Holder rewards</h2><span data-chip></span><a class="more" href="/printer" data-link>$Printer page</a></div><div data-stats class="loading">Reading the reward record...</div></section>
   <div class="cols sec">
     <section aria-labelledby="h-status"><div class="sec-head"><h2 id="h-status">Status</h2></div>${soon('Live status', 'Every Printer app and every hourly payout, checked live in one place.', { rows: 4 })}</section>
     <section aria-labelledby="h-apps"><div class="sec-head"><h2 id="h-apps">The Printer apps</h2></div><div class="panel">${appsBlock()}</div></section>
@@ -160,7 +160,7 @@ async function home() {
   </section>
   <section class="sec" aria-labelledby="h-launches"><div class="sec-head"><h2 id="h-launches">Launches</h2><a class="more" href="https://printerlaunch.com/explore">Explore on printerlaunch.com</a></div>
     ${soon('A page for every launch', 'Every coin and collection launched on Printer gets its own page: price, holder rewards and receipts. $Printer has its page already.', { size: 'wide', rows: 3 })}
-    <p class="sec-note">See it on <a href="/t/printer" data-link>$Printer's page</a>.</p>
+    <p class="sec-note">See it on <a href="/printer" data-link>$Printer's page</a>.</p>
   </section>
   <section class="sec" aria-labelledby="h-log"><div class="sec-head"><h2 id="h-log">What changed</h2><a class="more" href="/log" data-link>Full changelog</a></div>${logBlock(4)}</section>`;
 
@@ -267,12 +267,15 @@ function route() {
   const p = location.pathname.replace(/\/+$/, '') || '/';
   document.querySelectorAll('[data-nav]').forEach(a => a.toggleAttribute('aria-current', false));
   const nav = document.querySelector(`[data-nav="${p.slice(1)}"]`); if (nav) nav.setAttribute('aria-current', 'page');
-  const isHome = p === '/' || /^\/(recap|coin|kol)\//.test(p) || ['/recap', '/kols', '/top-kols', '/coins', '/map', '/ecosystem', '/shillrr'].includes(p);
+  const isHome = p === '/' || /^\/(recap|coin|kol)\//.test(p) || /^\/(printer|t\/printer)$/i.test(p) || ['/recap', '/kols', '/top-kols', '/coins', '/map', '/ecosystem', '/shillrr'].includes(p);
   document.getElementById('recap')?.classList.toggle('off', !isHome);
   document.querySelector('[data-eco-head]')?.classList.toggle('off', !isHome);
   if (isHome) return home();
   if (p.startsWith('/w/')) return walletPage(decodeURIComponent(p.slice(3)));
-  if (p.toLowerCase() === '/t/printer') return tokenPage();
+  // $Printer lives in the recap page now: holders, chart, rewards (printerpage.js)
+  const onPrinter = /^\/(printer|t\/printer)$/i.test(p);
+  const pp = document.querySelector('[data-printerpage]'); if (pp && !onPrinter) pp.hidden = true;
+  if (onPrinter) { window.showPrinter?.(); return; }
   if (p === '/status') return statusPage();
   if (p === '/log') return logPage();
   document.title = 'Not found | Printer.fyi';
@@ -296,7 +299,7 @@ document.addEventListener('submit', e => {
   const q = f.q.value.trim().replace(/^\$/, '');
   f.parentElement.querySelector('.form-error')?.remove();
   if (B58.test(q)) { f.q.value = ''; return go('/w/' + q); }
-  if (q.toLowerCase() === 'printer') { f.q.value = ''; return go('/t/printer'); }
+  if (q.toLowerCase() === 'printer') { f.q.value = ''; return go('/printer'); }
   const msg = 'Paste a Solana wallet address, or type $Printer. Other launches get pages in the release.';
   if (f.classList.contains('lookup')) f.insertAdjacentHTML('afterend', `<p class="form-error" role="alert">${msg}</p>`);
   else { f.q.setCustomValidity(msg); f.q.reportValidity(); f.q.addEventListener('input', () => f.q.setCustomValidity(''), { once: true }); }

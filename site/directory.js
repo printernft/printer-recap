@@ -1,5 +1,7 @@
 // Every KOL: the cross-referenced directory. Each person, every wallet tied to them with a % match,
 // and pump.fun's public callout stats with time filters.
+import { gated, lockHtml, lockIcon, me } from "./access.js";
+import { rekt, rektStamp } from "./stamp.js";
 const $ = (s, el = document) => el.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const usd = (v) => {
@@ -42,7 +44,7 @@ let sort = SORTS[0], period = "allTime", query = "", limit = 60, DATA = [];
 
 function render() {
   const q = query.trim().toLowerCase().replace(/^@/, "");
-  let list = DATA.filter((i) => !q || i.key.includes(q) || i.names.some((n) => n.toLowerCase().includes(q)) || i.wallets.some((w) => w.wallet.toLowerCase().startsWith(q)));
+  let list = DATA.filter((i) => !q || i.key.includes(q) || i.names.some((n) => n.toLowerCase().includes(q)) || i.wallets.some((w) => w.wallet?.toLowerCase().startsWith(q)));
   const val = (i) => sort.value(i, period);
   list = list.sort((a, b) => { const va = val(a), vb = val(b); if (va == null) return 1; if (vb == null) return -1; return vb - va; });
   $("[data-dir-count]").textContent = `${list.length.toLocaleString("en-US")} people, ${DATA.reduce((n, i) => n + i.wallets.length, 0).toLocaleString("en-US")} wallets`;
@@ -68,20 +70,28 @@ function render() {
     return `<li class="dir-row">
       <span class="dir-rank">${v == null ? "" : n + 1}</span>
       ${pfp ? `<img class="dir-pfp" src="${esc(pfp)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : `<span class="dir-pfp none"></span>`}
-      <div class="dir-who"><a class="dir-name" href="/kol/${encodeURIComponent(i.x || i.key)}">${esc(name)}</a>${i.x ? ` <a href="https://x.com/${esc(i.x)}" target="_blank" rel="noopener">@${esc(i.x)}</a>` : ""}
+      <div class="dir-who"><a class="dir-name" href="/kol/${encodeURIComponent(i.x || i.key)}">${esc(name)}</a>${rektStamp(rekt(i), true)}${i.x ? ` <a href="https://x.com/${esc(i.x)}" target="_blank" rel="noopener">@${esc(i.x)}</a>` : ""}
         <div class="dir-soc">${socialsHtml(i.socials)}</div>
         <div class="dir-sub">${i.followers ? `${i.followers.toLocaleString("en-US")} followers · ` : ""}${c?.calls ? `${c.calls} calls, ${Math.round(c.twoX ?? 0)}% hit 2x${c.tailPnl24h != null ? `, followers ${c.tailPnl24h < 0 ? "lost" : "made"} ${usd(Math.abs(c.tailPnl24h))}` : ""}` : "no callouts seen"}</div></div>
       <div class="dir-val ${sort.tone === "bad" && v != null ? "bad" : ""}">${v == null ? "" : esc(sort.show(v))}${sort.unit && v != null ? `<small>${esc(sort.unit)}</small>` : ""}</div>
-      <div class="dir-wallets">${i.wallets.slice(0, 6).map((w) => `<a class="wchip m${w.match >= 85 ? "hi" : w.match >= 60 ? "mid" : "lo"}" href="/recap/${w.wallet}" title="${esc(`${w.match}% match from ${w.sources.map((s) => SRC[s] || s).join(" + ")}${w.notes.length ? ". " + w.notes.join("; ") : ""}${w.disputed ? ". Also claimed for @" + w.disputed.join(", @") : ""}. Click to print this wallet.`)}">${short(w.wallet)} <b>${w.match}%</b>${w.disputed ? " ⚠" : ""}</a>`).join("")}${i.wallets.length > 6 ? `<span class="wmore">+${i.wallets.length - 6}</span>` : ""}</div>
+      <div class="dir-wallets">${i.wallets.slice(0, 6).map((w) => `${w.locked ? `<button type="button" class="wchip locked" data-signin title="Holders only: a wallet found by ${esc((w.sources || []).map((x) => SRC[x] || x).join(" + "))}">${lockIcon} hidden <b>${w.match}%</b></button>` : `<a class="wchip m${w.match >= 85 ? "hi" : w.match >= 60 ? "mid" : "lo"}" href="/recap/${w.wallet}" title="${esc(`${w.match}% match from ${w.sources.map((s) => SRC[s] || s).join(" + ")}${w.notes.length ? ". " + w.notes.join("; ") : ""}${w.disputed ? ". Also claimed for @" + w.disputed.join(", @") : ""}. Click to print this wallet.`)}">${short(w.wallet)} <b>${w.match}%</b>${w.disputed ? " ⚠" : ""}</a>`}`).join("")}${i.wallets.length > 6 ? `<span class="wmore">+${i.wallets.length - 6}</span>` : ""}</div>
     </li>`;
   }).join("");
   $("[data-dir-more]").hidden = list.length <= limit;
 }
 
 export async function initDirectory() {
-  const j = await fetch("/data/identities.json").then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  const g = await gated("/data/identities.json", "/data/identities-public.json");
+  const j = g.data;
   if (!j) return;
   DATA = j.identities;
+  // free visitors: the found wallets are locked; whales: the raw data, ready to download
+  let note = document.querySelector("[data-dir-lock]");
+  if (!note) { note = document.createElement("div"); note.setAttribute("data-dir-lock", ""); }
+  $("[data-dir-list]").before(note);
+  const m = await me();
+  if (g.locked) note.innerHTML = lockHtml(g.locked, `${DATA.reduce((n, i) => n + i.wallets.filter((w) => w.locked).length, 0)} wallets we found by trading patterns and money moving`, { compact: true });
+  else if (m?.tier === "whale") note.innerHTML = `<p class="fine whale-dl">Whale access: download the raw data <a href="/data/identities.json" download>identities.json</a> · <a href="/data/hidden.json" download>hidden-wallet scan</a> · <a href="/data/graph.json" download>bubble map graph</a></p>`;
   $("[data-dir-q]").addEventListener("input", (e) => { query = e.target.value; limit = 60; render(); });
   $("[data-dir-more]").onclick = () => { limit += 120; render(); };
   render();
