@@ -11,7 +11,7 @@ const $ = (s, el = document) => el.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const usd = (v) => { const s = Math.abs(v); const t = s >= 1e6 ? (s / 1e6).toFixed(2) + "M" : s >= 1e3 ? (s / 1e3).toFixed(1) + "K" : s.toFixed(0); return (v < 0 ? "-$" : "$") + t; };
 const short = (a) => a.slice(0, 4) + "..." + a.slice(-4);
-const SRC = { pump_profile: "own pump.fun profile", kolscan: "Kolscan", cabalspy: "CabalSpy", money_link: "money both ways", trading_behaviour: "trades like them" };
+const SRC = { pump_profile: "own pump.fun profile", kolscan: "Kolscan", cabalspy: "CabalSpy", money_link: "money both ways", trading_behaviour: "trades like them", self_post: "their own post", tracker_report: "on-chain tracker report" };
 const PER = [["daily", "24h"], ["weekly", "7 days"], ["monthly", "30 days"], ["allTime", "All time"]];
 const SCENES = ["builder", "rocket", "jammed", "coinrain", "explorer", "fishing", "paperhands", "breathless", "gift", "mirror", "party", "detective", "whale", "diamond"];
 
