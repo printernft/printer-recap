@@ -61,10 +61,9 @@ export async function tokenBasic(cg, mint) {
 //   whale:   also the connections (likely linked wallets grouped with their KOL) and every top trader
 export async function tokenHolders(cg, mint, idsByWallet, pumpProfile, tier = "free") {
   if (!MINT.test(mint)) return json({ error: "not a token address" }, 400);
-  // the dev: the wallet that created the coin on pump.fun (cached a day)
-  const devP = fetch(`https://frontend-api-v3.pump.fun/coins/${mint}`, { headers: { "user-agent": "Mozilla/5.0", accept: "*/*" }, cf: { cacheTtl: 86400, cacheEverything: true } })
-    .then((r) => (r.ok ? r.json() : null)).then((c) => (c?.creator && MINT.test(c.creator) ? c.creator : null)).catch(() => null);
-  const [j, devWallet] = await Promise.all([cg(`/onchain/networks/solana/tokens/${mint}/top_traders?traders=max`), devP]);
+  // dev wallets: skipped (owner, Dec 12); no public creator source without a Solana data key
+  const devWallet = null;
+  const j = await cg(`/onchain/networks/solana/tokens/${mint}/top_traders?traders=max`);
   const traders = j?.data?.attributes?.traders || [];
   if (!traders.length) return json({ tier, traders: [], note: "No trader data from CoinGecko for this token yet." }, 200, 0);
   const rows = traders.map((t) => {

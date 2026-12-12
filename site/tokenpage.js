@@ -1,7 +1,7 @@
 // Any Solana token (printer.fyi/t/<mint>): price, market cap, holders and a 7 day chart for everyone, and for whales
 // the holder analysis: top traders with faces, which KOLs and likely linked wallets are in it, profit and who still holds.
-import { lockHtml } from "./access.js?v=0b7a4a47d4";
-import { track } from "./track.js?v=0b7a4a47d4";
+import { lockHtml } from "./access.js?v=214234749c";
+import { track } from "./track.js?v=214234749c";
 
 const $ = (s, r = document) => r.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -49,7 +49,6 @@ const FILTERS = [
   ["loss", "Losers", (r) => r.total < 0, (a, b) => a.total - b.total],
   ["hold", "Still holding", (r) => r.holding],
   ["out", "Sold out", (r) => !r.holding],
-  ["dev", "Dev", (r) => !!r.dev],
   ["kol", "KOLs", (r) => r.who?.kind === "kol"],
   ["x", "Known on X", (r) => !!(r.who?.x || r.pump?.x)],
   ["named", "Has a profile", (r) => !!(r.who || r.pump)],

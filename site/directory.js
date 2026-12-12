@@ -1,9 +1,9 @@
 // Every KOL: the cross-referenced directory. Each person, every wallet tied to them with a % match,
 // and pump.fun's public callout stats with time filters.
-import { identities, lockHtml, lockIcon, me } from "./access.js?v=0b7a4a47d4";
-import { onView } from "./nav.js?v=0b7a4a47d4";
-import { localPfps } from "./data.js?v=0b7a4a47d4";
-import { rekt, rektStamp } from "./stamp.js?v=0b7a4a47d4";
+import { identities, lockHtml, lockIcon, me } from "./access.js?v=214234749c";
+import { onView } from "./nav.js?v=214234749c";
+import { localPfps } from "./data.js?v=214234749c";
+import { rekt, rektStamp } from "./stamp.js?v=214234749c";
 const $ = (s, el = document) => el.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const usd = (v) => {
