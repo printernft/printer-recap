@@ -1,6 +1,6 @@
 // One fetch and one parse per data file per page life, and every data URL carries the build id
 // (tools/build-id.mjs writes BUILD), so a deploy never mixes old and new files and browsers can keep them.
-export const BUILD = "fb2377c6d8";
+export const BUILD = "8361befd36";
 export const v = (u) => (BUILD && u.startsWith("/data/") ? u + (u.includes("?") ? "&" : "?") + "v=" + BUILD : u);
 const seen = new Map();
 // shared and read-only: callers copy before sorting or editing

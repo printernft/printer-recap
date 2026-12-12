@@ -1,14 +1,14 @@
 // KOL profile: printer.fyi/kol/<x handle>. Who they are, their twin, a report card anyone can read in
 // five seconds, every wallet tied to them with a % match, their callout record, a card maker to share
 // any of it, and the community's comments.
-import { mountComments } from "./community.js?v=fb2377c6d8";
-import { mountMissed } from "./missed.js?v=fb2377c6d8";
-import { rekt, rektStamp } from "./stamp.js?v=fb2377c6d8";
-import { identities, lockHtml, lockIcon, me } from "./access.js?v=fb2377c6d8";
-import { socialsHtml } from "./directory.js?v=fb2377c6d8";
-import { cardSvg, playCard, svgToPng, sceneUri, imgUri, pfpUri, loadAssets, themed, THEMES, screenSvg } from "./recap.js?v=fb2377c6d8";
-import { getJSON, localPfps } from "./data.js?v=fb2377c6d8";
-import { track } from "./track.js?v=fb2377c6d8";
+import { mountComments } from "./community.js?v=8361befd36";
+import { mountMissed } from "./missed.js?v=8361befd36";
+import { rekt, rektStamp } from "./stamp.js?v=8361befd36";
+import { identities, lockHtml, lockIcon, me } from "./access.js?v=8361befd36";
+import { socialsHtml } from "./directory.js?v=8361befd36";
+import { cardSvg, playCard, svgToPng, sceneUri, imgUri, pfpUri, loadAssets, themed, THEMES, screenSvg } from "./recap.js?v=8361befd36";
+import { getJSON, localPfps } from "./data.js?v=8361befd36";
+import { track } from "./track.js?v=8361befd36";
 
 const $ = (s, el = document) => el.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -167,9 +167,11 @@ const STAT_OPTIONS = [
 // a pump.fun profile that is not on the KOL list: their profile plus their live recap, shown like a KOL
 const PERSONA = { speedrunner: ["Speedrunner", "breathless"], whale: ["Whale", "whale"], fisherman: ["Fisherman", "fishing"], degen: ["Degen", "coinrain"], diamond: ["Diamond", "diamond"], discoverer: ["Discoverer", "explorer"], builder: ["Builder", "builder"] };
 async function pumpIdentity(key) {
-  const user = await fetch(`/api/pump-user/${encodeURIComponent(key)}`).then((r) => r.json()).then((j) => j.user).catch(() => null);
+  let user = await fetch(`/api/pump-user/${encodeURIComponent(key)}`).then((r) => r.json()).then((j) => j.user).catch(() => null);
+  // any wallet without a pump.fun profile still gets the same profile, named by its address
+  if (!user && /^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(key)) user = { u: short(key), a: key, f: 0, p: null, x: null, bio: null, plain: true };
   if (!user) return null;
-  const p = { key: user.u.toLowerCase(), pump: true, names: [user.u], username: user.u, x: user.x, pfp: user.p, followers: user.f, bio: user.bio, address: user.a, socials: {}, wallets: [{ wallet: user.a, match: 100, sources: ["pump_profile"], notes: [] }] };
+  const p = { key: user.plain ? user.a : user.u.toLowerCase(), plain: !!user.plain, pump: true, names: [user.u], username: user.u, x: user.x, pfp: user.p, followers: user.f, bio: user.bio, address: user.a, socials: {}, wallets: [{ wallet: user.a, match: 100, sources: ["pump_profile"], notes: [] }] };
   p.recap = recapOf(user.a);
   return p;
 }
@@ -242,8 +244,8 @@ async function drawSheet(animate) {
     const t = tone ? tone(v) : "ink";
     return [label, show(v), pal[t] || pal.ink];
   });
-  const card = { kind: "custom", kindLabel: id.pump ? "PUMP.FUN CARD" : "", big: STATE.customHead || STATE.headline, cells, sceneUri: scene, caption: STATE.scene === "detective" ? "follow the money" : "" };
-  const svg = themed(STATE.theme, () => cardSvg(card, { name: id.names[0] || id.username || "", x: id.x, link: id.pump ? "kol/" + id.username : "", _pfp: STATE.pfp }));
+  const card = { kind: "custom", kindLabel: id.plain ? "WALLET CARD" : id.pump ? "PUMP.FUN CARD" : "", big: STATE.customHead || STATE.headline, cells, sceneUri: scene, caption: STATE.scene === "detective" ? "follow the money" : "" };
+  const svg = themed(STATE.theme, () => cardSvg(card, { name: id.names[0] || id.username || "", x: id.x, link: id.plain ? "kol/" + id.address.slice(0, 6) + "..." : id.pump ? "kol/" + id.username : "", _pfp: STATE.pfp }));
   STATE.svg = svg;
   const sheet = $("[data-mk-sheet]");
   sheet.innerHTML = screenSvg(svg); // STATE.svg keeps the font for the PNG
@@ -254,7 +256,7 @@ async function drawSheet(animate) {
 
 async function act(what) {
   const { id } = STATE;
-  const link = `https://printer.fyi/kol/${encodeURIComponent(id.pump ? id.username : id.x || id.key)}`;
+  const link = `https://printer.fyi/kol/${encodeURIComponent(id.plain ? id.address : id.pump ? id.username : id.x || id.key)}`;
   const text = `${STATE.customHead || STATE.headline}${id.x ? ` @${id.x}` : ""}\n\nthe on-chain record:`;
   track("maker", what);
   if (what === "replay") return drawSheet(true);
@@ -489,8 +491,8 @@ async function showPump(id, el, tok) {
     <p class="crumbs rc-crumbs"><a href="/">printer.fyi</a> / <a href="/w/${id.address}">Wallet</a> / ${esc(name)}</p>
     <div class="kp-head">
       ${id.pfp ? `<img class="kp-pfp" src="${esc(id.pfp)}" alt="" width="96" height="96" decoding="async" referrerpolicy="no-referrer">` : ""}
-      <div class="kp-who"><p class="kicker">pump.fun profile${type ? ` · Printer type: ${type}` : ""}</p><h2 class="kp-name">${esc(name)}</h2>
-        <div class="kp-line"><a class="fbtn sm kp-print" href="/recap/${id.address}">Print their 2026 recap</a>${id.x ? `<a class="fbtn x sm" href="https://x.com/intent/follow?screen_name=${esc(id.x)}" target="_blank" rel="noopener">Follow @${esc(id.x)}</a>` : ""}<a class="ghost sm" href="https://pump.fun/profile/${esc(name)}" target="_blank" rel="noopener">pump.fun</a>${id.followers ? `<span class="fine">${id.followers.toLocaleString("en-US")} followers on pump.fun</span>` : ""}</div>
+      <div class="kp-who"><p class="kicker">${id.plain ? "Wallet profile" : "pump.fun profile"}${type ? ` · Printer type: ${type}` : ""}</p><h2 class="kp-name">${esc(name)}</h2>
+        <div class="kp-line"><a class="fbtn sm kp-print" href="/recap/${id.address}">Print their 2026 recap</a>${id.x ? `<a class="fbtn x sm" href="https://x.com/intent/follow?screen_name=${esc(id.x)}" target="_blank" rel="noopener">Follow @${esc(id.x)}</a>` : ""}${id.plain ? `<a class="ghost sm" href="https://solscan.io/account/${id.address}" target="_blank" rel="noopener">Solscan</a>` : `<a class="ghost sm" href="https://pump.fun/profile/${esc(name)}" target="_blank" rel="noopener">pump.fun</a>`}${id.followers ? `<span class="fine">${id.followers.toLocaleString("en-US")} followers on pump.fun</span>` : ""}</div>
         ${id.bio ? `<p class="kp-bio">${esc(id.bio)}</p>` : ""}</div>
     </div>`;
   el.innerHTML = head("") + `<p class="loading">Reading ${esc(name)}'s trades...</p>`;
