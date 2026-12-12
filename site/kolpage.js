@@ -1,14 +1,14 @@
 // KOL profile: printer.fyi/kol/<x handle>. Who they are, their twin, a report card anyone can read in
 // five seconds, every wallet tied to them with a % match, their callout record, a card maker to share
 // any of it, and the community's comments.
-import { mountComments } from "./community.js?v=3938071f3a";
-import { mountMissed } from "./missed.js?v=3938071f3a";
-import { rekt, rektStamp } from "./stamp.js?v=3938071f3a";
-import { identities, lockHtml, lockIcon, me } from "./access.js?v=3938071f3a";
-import { socialsHtml } from "./directory.js?v=3938071f3a";
-import { cardSvg, playCard, svgToPng, sceneUri, imgUri, pfpUri, loadAssets, themed, THEMES, screenSvg } from "./recap.js?v=3938071f3a";
-import { getJSON, localPfps } from "./data.js?v=3938071f3a";
-import { track } from "./track.js?v=3938071f3a";
+import { mountComments } from "./community.js?v=a66b59524e";
+import { mountMissed } from "./missed.js?v=a66b59524e";
+import { rekt, rektStamp } from "./stamp.js?v=a66b59524e";
+import { identities, lockHtml, lockIcon, me } from "./access.js?v=a66b59524e";
+import { socialsHtml } from "./directory.js?v=a66b59524e";
+import { cardSvg, playCard, svgToPng, sceneUri, imgUri, pfpUri, loadAssets, themed, THEMES, screenSvg } from "./recap.js?v=a66b59524e";
+import { getJSON, localPfps } from "./data.js?v=a66b59524e";
+import { track } from "./track.js?v=a66b59524e";
 
 const $ = (s, el = document) => el.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -391,6 +391,10 @@ function winsBox(s, name) {
   const w = s?.topWins || [], g = s?.gate || {};
   return `<div class="kp-box pf-box"><h3>Best wins${g.wins ? ` <span class="pf-count">${g.wins}</span>` : ""}</h3>${w.length ? `<ol class="pf-list">${w.map((t, i) => coinRow(t, "+" + usd(t.usd), i === 0 ? "best of 2026" : "", "pos")).join("")}${moreLock("holder", (g.wins || 0) - w.length, `wins: every coin ${name} printed on`)}</ol>` : `<p class="fine">No winning sells we can read for ${esc(name)} yet.</p>`}</div>`;
 }
+function lossBox(s, name) {
+  const w = s?.topLosses || [], g = s?.gate || {};
+  return `<div class="kp-box pf-box"><h3>Biggest losses${g.losses ? ` <span class="pf-count">${g.losses}</span>` : ""}</h3>${w.length ? `<ol class="pf-list">${w.map((t, i) => coinRow(t, usd(t.usd), i === 0 ? "worst of 2026" : "", "neg")).join("")}${moreLock("holder", (g.losses || 0) - w.length, `losses: every coin ${name} lost money on`)}</ol>` : `<p class="fine">No losing sells we can read for ${esc(name)}.</p>`}</div>`;
+}
 function holdBox(s, name) {
   const h = s?.held || [], g = s?.gate || {};
   return `<div class="kp-box pf-box"><h3>Still holding${g.held ? ` <span class="pf-count">${g.held}</span>` : ""}</h3>${h.length ? `<ol class="pf-list">${h.map((t) => coinRow(t, usd(t.usd), t.unrealized != null && Math.abs(t.unrealized) >= 1 ? `<span class="${t.unrealized < 0 ? "neg" : "pos"}">${t.unrealized < 0 ? "down " + usd(-t.unrealized) : "up " + usd(t.unrealized)}</span>` : "")).join("")}${moreLock("holder", (g.held || 0) - h.length, `bags: what else ${name} is holding and how each is doing`)}</ol>` : `<p class="fine">${esc(name)} holds no coins worth a dollar right now.</p>`}</div>`;
@@ -457,7 +461,7 @@ function mountExtras(box, addr, name, sumP, id = null) {
   box.innerHTML = `<p class="loading">Reading ${esc(name)}'s wins and bags...</p>`;
   Promise.resolve(sumP).then((s) => {
     if (!box.isConnected) return;
-    box.innerHTML = `<div data-pf-pc></div><div class="kp-grid pf-grid">${winsBox(s, name)}${holdBox(s, name)}</div>${linksBox(s, name)}<div data-pf-comm></div>`;
+    box.innerHTML = `<div data-pf-pc></div><div class="kp-grid pf-grid">${winsBox(s, name)}${lossBox(s, name)}</div><div class="kp-grid pf-grid">${holdBox(s, name)}</div>${linksBox(s, name)}<div data-pf-comm></div>`;
     prosBox(box.querySelector("[data-pf-pc]"), id, s, name);
     communityBox(box.querySelector("[data-pf-comm]"), addr, name, s);
   });

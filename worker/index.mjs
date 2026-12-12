@@ -248,8 +248,8 @@ async function tierOfReq(req, env, ctx) {
 // profile lists by tier: everyone sees the best win and the biggest bag; holders see every win and bag;
 // whales see the wallets money moves with (others keep only how many there are)
 function gateProfile(s, tier) {
-  s.gate = { tier, wins: (s.topWins || []).length, held: (s.held || []).length, linked: (s.linked || []).length };
-  if (tier === "free") { s.topWins = (s.topWins || []).slice(0, 1); s.held = (s.held || []).slice(0, 1); }
+  s.gate = { tier, losses: (s.topLosses || []).length, wins: (s.topWins || []).length, held: (s.held || []).length, linked: (s.linked || []).length };
+  if (tier === "free") { s.topWins = (s.topWins || []).slice(0, 1); s.topLosses = (s.topLosses || []).slice(0, 1); s.held = (s.held || []).slice(0, 1); }
   if (tier !== "whale") s.linked = (s.linked || []).map(() => ({ locked: true }));
 }
 

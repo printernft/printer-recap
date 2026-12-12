@@ -2,10 +2,10 @@
 // sold them, and what those sells would have been worth at the top. Numbers from /api/missed/<wallet> (lib/missed.mjs).
 // Everyone sees the total and how far each coin ran. Which coins, the market caps and the receipts are for $Printer
 // holders, any amount: the server only sends them to a signed-in wallet that holds some.
-import { cardSvg, playCard, svgToPng, sceneUri, imgUri, loadAssets } from "./recap.js?v=3938071f3a";
-import { me, toast, lockIcon } from "./access.js?v=3938071f3a";
-import { track } from "./track.js?v=3938071f3a";
-import { applyView } from "./nav.js?v=3938071f3a";
+import { cardSvg, playCard, svgToPng, sceneUri, imgUri, loadAssets } from "./recap.js?v=a66b59524e";
+import { me, toast, lockIcon } from "./access.js?v=a66b59524e";
+import { track } from "./track.js?v=a66b59524e";
+import { applyView } from "./nav.js?v=a66b59524e";
 
 const $ = (s, r = document) => r.querySelector(s);
 const WALLET = /^[1-9A-HJ-NP-Za-km-z]{32,44}$/;

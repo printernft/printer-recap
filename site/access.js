@@ -3,9 +3,9 @@
 // Free: recaps, every KOL, report cards, callout records, $Printer, comments.
 // Holder (1M+ $Printer): the found wallets, bubble maps, linked-wallet trades on coin charts.
 // Whale (10M+ $Printer): everything, including the raw scanner evidence and data downloads.
-import { getJSON, v } from "./data.js?v=3938071f3a";
-import { track } from "./track.js?v=3938071f3a";
-import { accountMenu } from "./account-menu.js?v=3938071f3a";
+import { getJSON, v } from "./data.js?v=a66b59524e";
+import { track } from "./track.js?v=a66b59524e";
+import { accountMenu } from "./account-menu.js?v=a66b59524e";
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 export const RANK = { free: 0, holder: 1, whale: 2 };
 export let TIERS = { holder: 1e6, whale: 1e7 };
