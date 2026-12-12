@@ -1,7 +1,7 @@
 // Any Solana token (printer.fyi/t/<mint>): price, market cap, holders and a 7 day chart for everyone, and for whales
 // the holder analysis: top traders with faces, which KOLs and likely linked wallets are in it, profit and who still holds.
-import { lockHtml } from "./access.js?v=5e490d5681";
-import { track } from "./track.js?v=5e490d5681";
+import { lockHtml } from "./access.js?v=fb2377c6d8";
+import { track } from "./track.js?v=fb2377c6d8";
 
 const $ = (s, r = document) => r.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -106,7 +106,7 @@ export async function showToken(mint) {
     <div><b>${t.holders?.toLocaleString("en-US") ?? "-"}</b><span>holders${top10 ? `, top 10 hold ${top10}%` : ""}</span></div>
   </div>
   <div class="pp-chart" data-tk-chart><canvas aria-label="7 day price chart"></canvas><p class="fine">7 days · hourly candles · log scale</p></div>
-  <h3 class="kp-sub">Who's in it <span class="chain-pill">Free preview · Holders see names · Whales see connections</span></h3>
+  <h3 class="kp-sub">Who's in it <span class="chain-pill">Open to everyone</span></h3>
   <div data-tk-holders><p class="loading">Checking your access...</p></div>`;
   $("[data-tk-copy]", el).onclick = async () => { try { await navigator.clipboard.writeText(t.mint); $("[data-tk-copy]", el).textContent = "Copied"; } catch {} };
   chart($("[data-tk-chart]", el), t.candles);

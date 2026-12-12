@@ -342,7 +342,7 @@ export default {
     if (tk && !tk[2]) return tokenBasic((x) => cg(env, ctx, x), tk[1]);
     if (tk && tk[2]) {
       const tier = env.DB && env.SESSION_SECRET ? await (async () => { if (!schemaReady) { await env.DB.batch(SCHEMA.map((q) => env.DB.prepare(q))); schemaReady = true; } return gate(req, communeCtx(env, ctx)); })() : "free";
-      return tokenHolders((x) => cg(env, ctx, x), tk[1], await identitiesByWallet(env, req), pumpProfile, RANK[tier] >= RANK.whale ? "whale" : RANK[tier] >= RANK.holder ? "holder" : "free");
+      return tokenHolders((x) => cg(env, ctx, x), tk[1], await identitiesByWallet(env, req), pumpProfile, "whale"); // the coin analysis is open to everyone (owner, Dec 12)
     }
     if (FYI_API.test(u.pathname)) return fyiApi(req, u.pathname);
     if (LIVE_API.test(u.pathname)) return liveApi(u.pathname);
