@@ -3,9 +3,9 @@
 // Free: recaps, every KOL, report cards, callout records, $Printer, comments.
 // Holder (1M+ $Printer): the found wallets, bubble maps, linked-wallet trades on coin charts.
 // Whale (10M+ $Printer): everything, including the raw scanner evidence and data downloads.
-import { getJSON, v } from "./data.js?v=214234749c";
-import { track } from "./track.js?v=214234749c";
-import { accountMenu } from "./account-menu.js?v=214234749c";
+import { getJSON, v } from "./data.js?v=3938071f3a";
+import { track } from "./track.js?v=3938071f3a";
+import { accountMenu } from "./account-menu.js?v=3938071f3a";
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 export const RANK = { free: 0, holder: 1, whale: 2 };
 export let TIERS = { holder: 1e6, whale: 1e7 };
@@ -232,3 +232,21 @@ if (document.readyState === "loading") document.addEventListener("DOMContentLoad
 
 // broken profile pictures disappear (no inline handlers: the page's security policy blocks them)
 document.addEventListener("error", (e) => { const t = e.target; if (t?.tagName === "IMG" && t.hasAttribute("data-hide-broken")) t.style.visibility = "hidden"; }, true);
+
+// tapping a wallet or coin address (short "AbCd...WxYz" or full) copies the full address
+const B58ANY = /[1-9A-HJ-NP-Za-km-z]{32,44}/g;
+document.addEventListener("click", async (e) => {
+  const el = e.target;
+  if (!(el instanceof Element) || el.closest("input, textarea, button, [data-copy]")) return;
+  const text = (el.childElementCount ? "" : el.textContent || "").trim();
+  if (!text || text.length > 90) return;
+  let full = (text.match(B58ANY) || [])[0];
+  if (!full) {
+    const m = text.match(/([1-9A-HJ-NP-Za-km-z]{4})\.\.\.([1-9A-HJ-NP-Za-km-z]{4})/);
+    if (!m) return;
+    for (let n = el, i = 0; n && i < 5 && !full; n = n.parentElement, i++) full = (`${n.getAttribute?.("href") || ""} ${n.outerHTML}`.match(B58ANY) || []).find((a) => a.startsWith(m[1]) && a.endsWith(m[2]));
+  }
+  if (!full) return;
+  e.preventDefault(); e.stopPropagation();
+  try { await navigator.clipboard.writeText(full); toast("Address copied"); } catch {}
+}, true);
