@@ -1,7 +1,7 @@
 // Any Solana token (printer.fyi/t/<mint>): price, market cap, holders and a 7 day chart for everyone, and for whales
 // the holder analysis: top traders with faces, which KOLs and likely linked wallets are in it, profit and who still holds.
-import { lockHtml } from "./access.js?v=8361befd36";
-import { track } from "./track.js?v=8361befd36";
+import { lockHtml } from "./access.js?v=0b7a4a47d4";
+import { track } from "./track.js?v=0b7a4a47d4";
 
 const $ = (s, r = document) => r.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -30,14 +30,17 @@ function face(r) {
   const hue = parseInt(r.wallet.slice(0, 6), 36) % 360;
   return `<span class="pp-av" style="width:36px;height:36px;--h:${hue}">${src ? `<img src="${esc(src)}" alt="" loading="lazy" referrerpolicy="no-referrer" data-hide-broken>` : ""}<i>${esc((r.who?.name || r.pump?.name || r.wallet).slice(0, 2).toUpperCase())}</i></span>`;
 }
+let PRICE = 0; // the coin's price, for what each holder's bag is worth now
+const amt = (v) => (v >= 1e9 ? (v / 1e9).toFixed(2) + "B" : v >= 1e6 ? (v / 1e6).toFixed(2) + "M" : v >= 1e3 ? (v / 1e3).toFixed(1) + "K" : v.toFixed(v < 10 ? 2 : 0));
 const sign = (v) => (v > 0 ? "+" : "") + usd(v);
 function row(r, i) {
   const nm = r.who?.name || r.pump?.name || short(r.wallet);
   const tag = r.who?.kind === "kol" ? `<a class="pp-tag t-KOL" href="/kol/${encodeURIComponent(r.who.key)}">KOL</a>` : r.who?.kind === "linked" ? `<a class="pp-tag t-day-one" href="/kol/${encodeURIComponent(r.who.key)}">linked to ${esc(r.who.name)} · ${r.who.match}%</a>` : "";
-  return `<li class="pp-row"><span class="rank">${i + 1}</span>
+  const devTag = r.dev === "dev" ? `<span class="pp-tag tk-dev">DEV</span>` : r.dev === "linked" ? `<span class="pp-tag tk-dev">linked to dev</span>` : "";
+  return `<li class="pp-row${r.dev ? " tk-devrow" : ""}"><span class="rank">${i + 1}</span>
     <a class="pp-who" href="${r.who?.key ? "/kol/" + encodeURIComponent(r.who.key) : "/w/" + r.wallet}">${face(r)}<span><b>${esc(nm)}</b><small>${r.who?.x || r.pump?.x ? "@" + esc(r.who?.x || r.pump?.x) + " · " : ""}${short(r.wallet)}</small></span></a>
-    <span class="pp-main"><b class="${r.total < 0 ? "neg" : "pos"}">${sign(r.total)}</b><small>bought ${usd(r.bought)} · sold ${usd(r.sold)}</small></span>
-    <span class="pp-tags">${tag}${r.holding ? `<span class="pp-tag t-earning-hourly">holding</span>` : `<span class="pp-tag t-left">sold out</span>`}</span></li>`;
+    <span class="pp-main"><b class="${r.total < 0 ? "neg" : "pos"}">${sign(r.total)}</b><small>bought ${usd(r.bought)} · sold ${usd(r.sold)}${r.balance > 0 ? ` · holds ${amt(r.balance)}${PRICE ? ` (${usd(r.balance * PRICE)})` : ""}` : ""}</small></span>
+    <span class="pp-tags">${devTag}${tag}${r.holding ? `<span class="pp-tag t-earning-hourly">holding</span>` : `<span class="pp-tag t-left">sold out</span>`}</span></li>`;
 }
 // one list with filter chips (no stacked lists to scroll through)
 const FILTERS = [
@@ -46,12 +49,20 @@ const FILTERS = [
   ["loss", "Losers", (r) => r.total < 0, (a, b) => a.total - b.total],
   ["hold", "Still holding", (r) => r.holding],
   ["out", "Sold out", (r) => !r.holding],
+  ["dev", "Dev", (r) => !!r.dev],
   ["kol", "KOLs", (r) => r.who?.kind === "kol"],
   ["x", "Known on X", (r) => !!(r.who?.x || r.pump?.x)],
   ["named", "Has a profile", (r) => !!(r.who || r.pump)],
   ["linked", "Linked to a KOL", (r) => r.who?.kind === "linked", null, "whale"],
   ["conn", "Connections", null, null, "whale"],
 ];
+function devBox(v) {
+  if (!v) return "";
+  const nm = v.who?.name || v.pump?.name || short(v.wallet);
+  const href = v.who?.key ? "/kol/" + encodeURIComponent(v.who.key) : "/kol/" + v.wallet;
+  return `<div class="tk-devbox"><span class="pp-tag tk-dev">DEV</span><a href="${href}"><b>${esc(nm)}</b> <small>${short(v.wallet)}${v.who || v.pump?.x ? " · " + esc(v.who?.x ? "@" + v.who.x : v.pump?.x ? "@" + v.pump.x : "") : ""}</small></a>
+    <span>${v.inTop ? `${v.holding ? "still holding" : "sold out"} · <b class="${v.total < 0 ? "neg" : "pos"}">${sign(v.total)}</b>` : "not in the top traders"}${v.linked ? ` · <b>${v.linked}</b> linked wallet${v.linked === 1 ? "" : "s"} in the top traders` : ""}</span></div>`;
+}
 function holderRows(d, sym, box) {
   const c = d.counts;
   const head = `<div class="tk-sum"><span><b>${c.traders}</b> top traders</span><span><b>${c.winners}</b> up <b class="pos">${sign(c.won)}</b></span><span><b>${c.losers}</b> down <b class="neg">${sign(c.lost)}</b></span><span><b>${c.kols}</b> KOLs</span><span><b>${c.connections}</b> connections</span><span><b>${c.holdingNow}</b> still holding</span></div>`;
@@ -73,7 +84,7 @@ function holderRows(d, sym, box) {
       body = rows.length ? `<ol class="pp-list">${rows.slice(0, n).map(row).join("")}</ol>${rows.length > n ? `<button type="button" class="fbtn tk-more" data-tk-more>Show ${Math.min(30, rows.length - n)} more</button>` : ""}` : `<p class="fine">Nobody here for this filter.</p>`;
     }
     const count = (x) => (x[0] === "conn" ? d.connections?.length ?? "" : x[4] === "whale" && d.tier !== "whale" ? "" : d.traders.filter(x[2]).length);
-    box.innerHTML = head + `<div class="tk-chips">${FILTERS.map((x) => `<button type="button" class="fchip" aria-pressed="${x[0] === f}" data-tk-f="${x[0]}">${x[4] === "whale" && d.tier !== "whale" ? "&#128274; " : ""}${x[1]} <small>${count(x)}</small></button>`).join("")}</div>${body}`;
+    box.innerHTML = head + devBox(d.dev) + `<div class="tk-chips">${FILTERS.map((x) => `<button type="button" class="fchip" aria-pressed="${x[0] === f}" data-tk-f="${x[0]}">${x[4] === "whale" && d.tier !== "whale" ? "&#128274; " : ""}${x[1]} <small>${count(x)}</small></button>`).join("")}</div>${body}`;
     box.querySelectorAll("[data-tk-f]").forEach((b) => (b.onclick = () => { f = b.dataset.tkF; n = 15; track("lookup", "coin-filter:" + f); draw(); }));
     box.querySelector("[data-tk-more]")?.addEventListener("click", () => { n += 30; draw(); });
   };
@@ -116,6 +127,7 @@ export async function showToken(mint) {
   const d = await fetch(`/api/token/${mint}/holders`).then((r) => r.json()).catch(() => null);
   if (tok !== showToken.tok) return;
   if (!d?.counts) { box.innerHTML = `<p class="fine">${esc(d?.note || "No trader data yet for this token.")}</p>`; return; }
+  PRICE = t.price || 0;
   holderRows(d, t.symbol, box);
   track("lookup", "token-holders:" + d.tier);
 }

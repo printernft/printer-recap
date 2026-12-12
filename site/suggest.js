@@ -1,8 +1,8 @@
 // Type-ahead for the header search: KOLs (name or @handle, with their face), coins ($ticker or name: the KOL coins
 // and every Printer launch), and wallets we know. Arrow keys and Enter pick one; a full wallet address still works.
-import { track } from "./track.js?v=8361befd36";
-import { identities } from "./access.js?v=8361befd36";
-import { getJSON } from "./data.js?v=8361befd36";
+import { track } from "./track.js?v=0b7a4a47d4";
+import { identities } from "./access.js?v=0b7a4a47d4";
+import { getJSON } from "./data.js?v=0b7a4a47d4";
 
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const short = (a) => a.slice(0, 4) + "..." + a.slice(-4);

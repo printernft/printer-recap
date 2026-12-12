@@ -61,7 +61,10 @@ export async function tokenBasic(cg, mint) {
 //   whale:   also the connections (likely linked wallets grouped with their KOL) and every top trader
 export async function tokenHolders(cg, mint, idsByWallet, pumpProfile, tier = "free") {
   if (!MINT.test(mint)) return json({ error: "not a token address" }, 400);
-  const j = await cg(`/onchain/networks/solana/tokens/${mint}/top_traders?traders=max`);
+  // the dev: the wallet that created the coin on pump.fun (cached a day)
+  const devP = fetch(`https://frontend-api-v3.pump.fun/coins/${mint}`, { headers: { "user-agent": "Mozilla/5.0", accept: "*/*" }, cf: { cacheTtl: 86400, cacheEverything: true } })
+    .then((r) => (r.ok ? r.json() : null)).then((c) => (c?.creator && MINT.test(c.creator) ? c.creator : null)).catch(() => null);
+  const [j, devWallet] = await Promise.all([cg(`/onchain/networks/solana/tokens/${mint}/top_traders?traders=max`), devP]);
   const traders = j?.data?.attributes?.traders || [];
   if (!traders.length) return json({ tier, traders: [], note: "No trader data from CoinGecko for this token yet." }, 200, 0);
   const rows = traders.map((t) => {
@@ -75,10 +78,20 @@ export async function tokenHolders(cg, mint, idsByWallet, pumpProfile, tier = "f
       bought: Math.round(num(t.total_buy_usd) || 0), sold: Math.round(num(t.total_sell_usd) || 0),
       realized, unrealized, total: realized + unrealized,
       buys: num(t.total_buy_count) || 0, sells: num(t.total_sell_count) || 0,
-      holding: num(t.token_balance) > 0,
+      holding: num(t.token_balance) > 0, balance: num(t.token_balance) || 0,
       bot: (num(t.total_buy_count) || 0) + (num(t.total_sell_count) || 0) > 150,
     };
   });
+  // the dev's wallet, and any top trader tied to the same person as the dev (their KOL entry or linked wallets)
+  const devId = devWallet ? idsByWallet.get(devWallet) : null;
+  for (const r of rows) {
+    if (r.wallet === devWallet) r.dev = "dev";
+    else if (devId && r.who?.key === (devId.x || devId.key)) r.dev = "linked";
+  }
+  const devRow = rows.find((r) => r.dev === "dev");
+  const dev = devWallet ? { wallet: devWallet, inTop: !!devRow, total: devRow?.total ?? null, holding: devRow?.holding ?? null, sold: devRow?.sold ?? null,
+    who: devId ? { name: devId.names?.[0] || devId.username || (devId.x ? "@" + devId.x : null), x: devId.x || null, key: devId.x || devId.key } : null, linked: rows.filter((r) => r.dev === "linked").length } : null;
+  if (dev && !dev.who) { const p = await pumpProfile(devWallet).catch(() => null); if (p?.username) dev.pump = { name: p.username, pfp: p.pfp, x: p.x }; }
   const winners = rows.filter((r) => r.total > 0).sort((a, b) => b.total - a.total);
   const losers = rows.filter((r) => r.total < 0).sort((a, b) => a.total - b.total);
   const kols = rows.filter((r) => r.who?.kind === "kol");
@@ -93,7 +106,7 @@ export async function tokenHolders(cg, mint, idsByWallet, pumpProfile, tier = "f
     traders: rows.length, holdingNow: rows.filter((r) => r.holding).length, kols: kols.length, linked: linked.length, connections: connections.length,
     winners: winners.length, losers: losers.length, won: winners.reduce((s, r) => s + r.total, 0), lost: losers.reduce((s, r) => s + r.total, 0),
   };
-  const base = { tier, counts, checkedAt: new Date().toISOString() };
+  const base = { tier, counts, dev, checkedAt: new Date().toISOString() };
   if (tier === "free") return json({ ...base, preview: { topWin: winners[0]?.total ?? null, topLoss: losers[0]?.total ?? null } });
   // faces for the unnamed ones that will be shown (pump.fun profile), a few at a time
   const unnamed = [...winners.slice(0, 15), ...losers.slice(0, 10), ...rows].filter((r, i, a) => !r.who && a.indexOf(r) === i).slice(0, 30);

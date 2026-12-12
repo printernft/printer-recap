@@ -1,14 +1,14 @@
 // KOL profile: printer.fyi/kol/<x handle>. Who they are, their twin, a report card anyone can read in
 // five seconds, every wallet tied to them with a % match, their callout record, a card maker to share
 // any of it, and the community's comments.
-import { mountComments } from "./community.js?v=8361befd36";
-import { mountMissed } from "./missed.js?v=8361befd36";
-import { rekt, rektStamp } from "./stamp.js?v=8361befd36";
-import { identities, lockHtml, lockIcon, me } from "./access.js?v=8361befd36";
-import { socialsHtml } from "./directory.js?v=8361befd36";
-import { cardSvg, playCard, svgToPng, sceneUri, imgUri, pfpUri, loadAssets, themed, THEMES, screenSvg } from "./recap.js?v=8361befd36";
-import { getJSON, localPfps } from "./data.js?v=8361befd36";
-import { track } from "./track.js?v=8361befd36";
+import { mountComments } from "./community.js?v=0b7a4a47d4";
+import { mountMissed } from "./missed.js?v=0b7a4a47d4";
+import { rekt, rektStamp } from "./stamp.js?v=0b7a4a47d4";
+import { identities, lockHtml, lockIcon, me } from "./access.js?v=0b7a4a47d4";
+import { socialsHtml } from "./directory.js?v=0b7a4a47d4";
+import { cardSvg, playCard, svgToPng, sceneUri, imgUri, pfpUri, loadAssets, themed, THEMES, screenSvg } from "./recap.js?v=0b7a4a47d4";
+import { getJSON, localPfps } from "./data.js?v=0b7a4a47d4";
+import { track } from "./track.js?v=0b7a4a47d4";
 
 const $ = (s, el = document) => el.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
