@@ -1,10 +1,10 @@
 // Printer Recap 2026: cards, the print animation, KOL board, bubble map, share.
-import { gated, lockHtml, lockIcon, identities, me } from "./access.js?v=5123c4f33c";
-import { openDesk, closeDesk } from "./desk.js?v=5123c4f33c";
-import { mountComments } from "./community.js?v=5123c4f33c";
-import { onView, navigate } from "./nav.js?v=5123c4f33c";
-import { getJSON } from "./data.js?v=5123c4f33c";
-import { track } from "./track.js?v=5123c4f33c";
+import { gated, lockHtml, lockIcon, identities, me } from "./access.js?v=98751869d8";
+import { openDesk, closeDesk } from "./desk.js?v=98751869d8";
+import { mountComments } from "./community.js?v=98751869d8";
+import { onView, navigate } from "./nav.js?v=98751869d8";
+import { getJSON } from "./data.js?v=98751869d8";
+import { track } from "./track.js?v=98751869d8";
 const $ = (s, el = document) => el.querySelector(s);
 const W = 1200, H = 675;
 const C = { paper: "#fffcf5", ink: "#1d2327", muted: "#59646f", line: "#e6dece", hole: "#efe7d4", blue: "#2f4bff", gold: "#d9a93a", bad: "#b3261e", sunk: "#f6f1e6", card: "#ffffff" };
@@ -34,7 +34,7 @@ async function dataUri(url, type) {
 let assetsP = null;
 function loadAssets() {
   return (assetsP ||= Promise.all([
-    dataUri("/assets/Geist.woff2?v=5123c4f33c", "font/woff2"),
+    dataUri("/assets/Geist.woff2?v=98751869d8", "font/woff2"),
     dataUri("/assets/lil-printer-builder.webp", "image/webp"), // same art as the png, a quarter of the size
     dataUri("/assets/printer-wordmark.svg", "image/svg+xml"),
     // CoinGecko's own "coingecko API" logo from their brand kit (CGAPI-Lockup.svg, unaltered), per their attribution guide
@@ -758,11 +758,23 @@ function dataSpan() {
   return all.length ? `${new Date(all[0]).toLocaleDateString(undefined, { month: "short", day: "numeric" })} to ${new Date(all.at(-1)).toLocaleDateString(undefined, { month: "short", day: "numeric" })}` : "";
 }
 
+// What each KOL's followers made or lost 24h after their calls: whales only (tails.json, merged into the directory's callouts by
+// access.js), joined to the board's KOLs by their main wallet the way the map does it.
+let boardTier = "free", boardIds = null;
+const CALLOUT_PERIOD = { "24h": "daily", "7d": "weekly", "30d": "monthly", "2026": "allTime" };
+const tailOf = (s) => boardIds?.get(s.address)?.callouts?.[CALLOUT_PERIOD[period.id]]?.tailPnl24h ?? null;
+async function loadBoardFollowers() {
+  boardTier = (await me().catch(() => null))?.tier || "free";
+  if (boardTier === "whale" && !boardIds) boardIds = await mapIdentities();
+}
+
 // The fun stats. value() returns null when there is nothing to rank; low = smaller is better.
 const firstOutBy = (name) => COINS?.summary.firstOut.find((x) => x.name === name)?.n || 0;
 const METRICS = [
   { id: "profit", label: "Most profit", value: (s) => s.realized, show: (v) => (v >= 0 ? "+" : "") + usd(v), unit: "realized profit, all time", note: "Realized profit on CoinGecko, all time." },
   { id: "extracted", label: "Sold after the KOL bought", periods: true, value: (s) => extractedIn(s), show: (v) => usd(v), unit: "sold by likely linked wallets after the KOL bought", tone: "down", note: "What likely linked wallets sold within 30 min of the KOL's buy." },
+  { id: "followers_lost", whale: true, label: "Followers lost most", periods: true, value: (s) => { const t = tailOf(s); return t < 0 ? -t : null; }, show: (v) => "-" + usd(v), unit: "lost by the people who bought their calls, 24h later", tone: "down", note: "What the people who bought after each call were down a day later, from pump.fun's own numbers." },
+  { id: "followers_made", whale: true, label: "Followers made most", periods: true, value: (s) => { const t = tailOf(s); return t > 0 ? t : null; }, show: (v) => "+" + usd(v), unit: "made by the people who bought their calls, 24h later", note: "What the people who bought after each call were up a day later, from pump.fun's own numbers." },
   { id: "side", label: "Most linked wallets", value: (s) => s.linked.length || null, show: (v) => String(v), unit: "likely linked wallets", tone: "down", note: "Wallets that move money with the KOL or trade like them." },
   { id: "firstout", label: "Sold first most", value: (s) => firstOutBy(s.name) || null, show: (v) => v + "x", unit: "sold a shared coin first while other KOLs still bought", tone: "down", note: "How often they sold first while other KOLs still bought." },
   { id: "clip", label: "Biggest one clip", value: (s) => s.clip?.usd || null, show: (v) => usd(v), unit: "out of one coin in a single sell", note: "Their largest single sell of one coin, on Solana." },
@@ -776,9 +788,10 @@ let metric = METRICS[0];
 function renderFilters() {
   $("[data-filters]").replaceChildren(...METRICS.map((m) => {
     const b = document.createElement("button");
-    b.type = "button"; b.className = "fchip"; b.setAttribute("role", "tab");
+    const locked = m.whale && boardTier !== "whale";
+    b.type = "button"; b.className = locked ? "fchip gold" : "fchip"; b.setAttribute("role", "tab");
     b.setAttribute("aria-selected", String(m === metric));
-    b.textContent = m.label;
+    if (locked) { b.innerHTML = `${lockIcon}<span>${esc(m.label)}</span>`; b.title = "Whales only (10M $Printer)"; } else b.textContent = m.label;
     b.onclick = () => { metric = m; boardLimit = 24; renderFilters(); renderBoard(); window.syncMapFromBoard?.(m.id, period.id); };
     return b;
   }));
@@ -793,11 +806,17 @@ function renderFilters() {
       return b;
     }));
   }
-  $("[data-filter-note]").textContent = metric.note + (metric.periods && dataSpan() ? ` ${dataSpan()}.` : "");
+  $("[data-filter-note]").textContent = metric.note + (metric.id === "extracted" && dataSpan() ? ` ${dataSpan()}.` : "");
 }
 
 let boardLimit = 24;
 function renderBoard() {
+  if (metric.whale && boardTier !== "whale") {
+    const more = $("[data-board-more]"); if (more) { more.hidden = true; more.style.display = "none"; }
+    $("[data-board]").innerHTML = `<div class="board-lock">${lockHtml("whale", "the KOLs ranked by what their followers made or lost 24h after each call")}</div>`;
+    return;
+  }
+  if (metric.whale && !boardIds) { $("[data-board]").innerHTML = `<p class="fine">Loading what their followers made and lost...</p>`; loadBoardFollowers().then(() => { renderFilters(); renderBoard(); }); return; }
   const val = (r) => metric.value(r.summary);
   const sorted = [...KOLS].sort((a, b) => {
     const va = val(a), vb = val(b);
@@ -807,7 +826,7 @@ function renderBoard() {
   });
   const shown = sorted.slice(0, boardLimit);
   const more = $("[data-board-more]");
-  if (more) { more.hidden = sorted.length <= boardLimit; more.textContent = `Show more (${sorted.length - boardLimit} more KOLs)`; more.onclick = () => { boardLimit += 24; renderBoard(); }; }
+  if (more) { more.style.display = ""; more.hidden = sorted.length <= boardLimit; more.textContent = `Show more (${sorted.length - boardLimit} more KOLs)`; more.onclick = () => { boardLimit += 24; renderBoard(); }; }
   $("[data-board]").replaceChildren(...shown.map((r, i) => {
     const s = r.summary;
     const b = document.createElement("button");
@@ -1560,7 +1579,7 @@ const MAP_STATS = [
   { id: "followers", label: "Most followers", periods: false, show: (v) => (v >= 1000 ? Math.round(v / 1000) + "K" : String(v)) },
 ];
 const MAP_PERIODS = [["24h", "24h", 864e5, "daily"], ["7d", "7 days", 7 * 864e5, "weekly"], ["30d", "30 days", 30 * 864e5, "monthly"], ["2026", "All of 2026", null, "allTime"]];
-const BOARD_TO_MAP = { profit: "profit", extracted: "extracted", side: "wallets", followers: "followers" };
+const BOARD_TO_MAP = { profit: "profit", extracted: "extracted", side: "wallets", followers_lost: "followers_lost", followers_made: "followers_made", followers: "followers" };
 const DIR_TO_MAP = { wallets: "wallets", extracted: "extracted", followers_lost: "followers_lost", followers_made: "followers_made", calls: "calls", followers: "followers" };
 const DIR_PERIOD = { daily: "24h", weekly: "7d", monthly: "30d", allTime: "2026" };
 let mapSel = { id: "profit", period: "2026" }, mapGraph = null, mapIds = null;
@@ -1601,7 +1620,7 @@ function drawMapChips() {
   if (!el) return;
   const stat = MAP_STATS.find((s) => s.id === mapSel.id) || MAP_STATS[0];
   const locked = (s) => s.whale && mapTier !== "whale";
-  el.innerHTML = `<div class="map-chips">${MAP_STATS.map((s) => `<button type="button" class="fchip" aria-pressed="${s.id === stat.id}" data-ms="${s.id}">${locked(s) ? lockIcon + " " : ""}${s.label}</button>`).join("")}</div>
+  el.innerHTML = `<div class="map-chips">${MAP_STATS.map((s) => `<button type="button" class="fchip${locked(s) ? " gold" : ""}" aria-pressed="${s.id === stat.id}" data-ms="${s.id}"${locked(s) ? ' title="Whales only (10M $Printer)"' : ""}>${locked(s) ? lockIcon : ""}${locked(s) ? `<span>${s.label}</span>` : s.label}</button>`).join("")}</div>
     ${locked(stat) ? lockHtml("whale", "the map sized by what each KOL's followers made or lost 24h after the call", { compact: true }) : ""}
     ${stat.periods ? `<div class="map-chips per">${MAP_PERIODS.map(([id, l]) => `<button type="button" class="pchip" aria-pressed="${id === mapSel.period}" data-mp="${id}">${l}</button>`).join("")}</div>` : ""}`;
   el.querySelectorAll("[data-ms]").forEach((b) => (b.onclick = () => { track("map", "chip:" + b.dataset.ms); setMapStat(b.dataset.ms, mapSel.period); }));
@@ -1717,7 +1736,7 @@ async function boot() {
   COINS = c;
   isReady = true; readyResolve();
   renderChips();
-  onView("kols", () => { renderFilters(); renderBoard(); });
+  onView("kols", () => { renderFilters(); renderBoard(); loadBoardFollowers().then(() => { renderFilters(); if (metric.whale) renderBoard(); }); });
   onView("coins", renderCoins);
 }
 boot();

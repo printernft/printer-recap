@@ -1,8 +1,8 @@
 // Type-ahead for the header search: KOLs (name or @handle, with their face), coins ($ticker or name: the KOL coins
 // and every Printer launch), and wallets we know. Arrow keys and Enter pick one; a full wallet address still works.
-import { track } from "./track.js?v=5123c4f33c";
-import { identities } from "./access.js?v=5123c4f33c";
-import { getJSON } from "./data.js?v=5123c4f33c";
+import { track } from "./track.js?v=98751869d8";
+import { identities } from "./access.js?v=98751869d8";
+import { getJSON } from "./data.js?v=98751869d8";
 
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const short = (a) => a.slice(0, 4) + "..." + a.slice(-4);
@@ -61,6 +61,7 @@ function remote(q) {
 async function remoteFetch(q) {
   const raw = q.trim(), s = raw.replace(/^[@$]/, "");
   const jobs = [];
+  if (B58.test(raw)) jobs.push(fetch(`/api/kind/${raw}`).then((r) => r.json()).then((k) => (k.token ? [{ kind: "coin", first: true, symbol: k.symbol, name: k.name, image: k.image, href: "/t/" + raw, note: "Coin: holders, KOLs, winners" }] : [])).catch(() => []));
   if (!raw.startsWith("$") && /^[A-Za-z0-9_.]{3,32}$/.test(s)) jobs.push(fetch(`/api/pump-user/${encodeURIComponent(s)}`).then((r) => r.json()).then((j) => (j.user ? [{ kind: "pump", name: j.user.u, a: j.user.a, x: j.user.x, pfp: j.user.p, followers: j.user.f, live: true }] : [])).catch(() => []));
   if (!raw.startsWith("@") && s.length >= 2) jobs.push(fetch(`/api/token-search?q=${encodeURIComponent(s)}`).then((r) => r.json()).then((j) => (j.tokens || []).map((t) => ({ kind: "coin", symbol: t.symbol, name: t.name, href: "/t/" + t.mint, image: t.image, note: `${t.liquidity >= 1000 ? "$" + Math.round(t.liquidity / 1000) + "K" : "$" + t.liquidity} in the pool` }))).catch(() => []));
   return (await Promise.all(jobs)).flat();
@@ -112,7 +113,7 @@ function attach(form) {
       if (mine !== seq) return;
       const seen = new Set(list.map((r) => r.href || r.a || r.key));
       const add = more.filter((r) => !seen.has(r.href || r.a));
-      const merged = [...list, ...add].slice(0, 12);
+      const merged = [...add.filter((r) => r.first), ...list, ...add.filter((r) => !r.first)].slice(0, 12);
       if (!merged.length) { box.innerHTML = `<p class="sg-none">No match. Try a full pump.fun username, a $ticker or a wallet address.</p>`; return; }
       draw(merged);
     }, 150);

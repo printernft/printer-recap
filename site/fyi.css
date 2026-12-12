@@ -1,4 +1,4 @@
-@font-face { font-family: Geist; src: url('/assets/Geist.woff2?v=5123c4f33c') format('woff2'); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: Geist; src: url('/assets/Geist.woff2?v=98751869d8') format('woff2'); font-weight: 100 900; font-display: swap; }
 
 :root {
   color-scheme: light;
@@ -377,11 +377,12 @@ span.app { display: flex; align-items: center; gap: 14px; flex: 1; min-width: 0;
 .map-locked > .lockbox .lock-acts { grid-column: 1 / -1; }
 .chip2.locked, .tag.locked { cursor: pointer; border-style: dashed; font: inherit; }
 /* rank-by pills (KOL directory and the like): one row of even pills, the whale-only ones in gold with a small lock */
-[data-dir-sorts] { align-items: center; }
+[data-dir-sorts], [data-filters], .map-chips { align-items: center; }
+.board > .board-lock { grid-column: 1 / -1; }
 .fchip .lk { width: 13px; height: 13px; flex: none; fill: none; stroke: currentColor; stroke-width: 2.4; vertical-align: -2px; margin-right: 5px; }
-[data-dir-sorts] .fchip.gold { display: inline-flex; align-items: center; border-color: var(--gold); background: #fff7e3; color: #8a6414; }
-[data-dir-sorts] .fchip.gold:hover { border-color: #b88a22; background: #ffefc6; }
-[data-dir-sorts] .fchip.gold[aria-pressed="true"] { background: var(--gold); border-color: var(--gold); color: #1d2327; }
+.rc .fchip.gold, [data-dir-sorts] .fchip.gold, .map-chips .fchip.gold { display: inline-flex; align-items: center; border-color: var(--gold); background: #fff7e3; color: #8a6414; }
+.rc .fchip.gold:hover, [data-dir-sorts] .fchip.gold:hover, .map-chips .fchip.gold:hover { border-color: #b88a22; background: #ffefc6; }
+.rc .fchip.gold[aria-pressed="true"], .rc .fchip.gold[aria-selected="true"], [data-dir-sorts] .fchip.gold[aria-pressed="true"], .map-chips .fchip.gold[aria-pressed="true"] { background: var(--gold); border-color: var(--gold); color: #1d2327; }
 .chip2 .lk, .tag .lk { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 2.4; vertical-align: -2px; }
 .holder-b { font-style: normal; font-size: 10.5px; font-weight: 900; text-transform: uppercase; letter-spacing: .05em; background: #fff4d6; color: #8a6514; border: 1px solid #ecd6a0; border-radius: 999px; padding: 1px 6px; }
 .cm-noface { display: inline-block; width: 36px; height: 36px; border-radius: 50%; background: #f6f1e6; }

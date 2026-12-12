@@ -1,7 +1,7 @@
 // Any Solana token (printer.fyi/t/<mint>): price, market cap, holders and a 7 day chart for everyone, and for whales
 // the holder analysis: top traders with faces, which KOLs and likely linked wallets are in it, profit and who still holds.
-import { lockHtml, me } from "./access.js?v=5123c4f33c";
-import { track } from "./track.js?v=5123c4f33c";
+import { lockHtml } from "./access.js?v=98751869d8";
+import { track } from "./track.js?v=98751869d8";
 
 const $ = (s, r = document) => r.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -30,16 +30,25 @@ function face(r) {
   const hue = parseInt(r.wallet.slice(0, 6), 36) % 360;
   return `<span class="pp-av" style="width:36px;height:36px;--h:${hue}">${src ? `<img src="${esc(src)}" alt="" loading="lazy" referrerpolicy="no-referrer" data-hide-broken>` : ""}<i>${esc((r.who?.name || r.pump?.name || r.wallet).slice(0, 2).toUpperCase())}</i></span>`;
 }
-function holderRows(d) {
-  return `<div class="tk-sum"><span><b>${d.kols}</b> KOLs</span><span><b>${d.linked}</b> likely linked wallets</span><span><b>${d.holdingNow}</b> of ${d.traders.length} top traders still holding</span></div>
-  <ol class="pp-list">${d.traders.map((r, i) => {
-    const nm = r.who?.name || r.pump?.name || short(r.wallet);
-    const tag = r.who?.kind === "kol" ? `<a class="pp-tag t-KOL" href="/kol/${encodeURIComponent(r.who.key)}">KOL</a>` : r.who?.kind === "linked" ? `<a class="pp-tag t-day-one" href="/kol/${encodeURIComponent(r.who.key)}">likely linked to ${esc(r.who.name)} · ${r.who.match}%</a>` : "";
-    return `<li class="pp-row"><span class="rank">${i + 1}</span>
-      <a class="pp-who" href="/w/${r.wallet}">${face(r)}<span><b>${esc(nm)}</b><small>${r.who?.x || r.pump?.x ? "@" + esc(r.who?.x || r.pump?.x) + " · " : ""}${short(r.wallet)}</small></span></a>
-      <span class="pp-main"><b class="${r.realized < 0 ? "neg" : "pos"}">${r.realized >= 0 ? "+" : ""}${usd(r.realized)}</b><small>bought ${usd(r.bought)} · sold ${usd(r.sold)}</small></span>
-      <span class="pp-tags">${tag}${r.holding ? `<span class="pp-tag t-earning-hourly">holding</span>` : `<span class="pp-tag t-left">sold out</span>`}${r.bot ? `<span class="pp-tag">bot-like</span>` : ""}</span></li>`;
-  }).join("")}</ol>`;
+const sign = (v) => (v > 0 ? "+" : "") + usd(v);
+function row(r, i) {
+  const nm = r.who?.name || r.pump?.name || short(r.wallet);
+  const tag = r.who?.kind === "kol" ? `<a class="pp-tag t-KOL" href="/kol/${encodeURIComponent(r.who.key)}">KOL</a>` : r.who?.kind === "linked" ? `<a class="pp-tag t-day-one" href="/kol/${encodeURIComponent(r.who.key)}">linked to ${esc(r.who.name)} · ${r.who.match}%</a>` : "";
+  return `<li class="pp-row"><span class="rank">${i + 1}</span>
+    <a class="pp-who" href="${r.who?.key ? "/kol/" + encodeURIComponent(r.who.key) : "/w/" + r.wallet}">${face(r)}<span><b>${esc(nm)}</b><small>${r.who?.x || r.pump?.x ? "@" + esc(r.who?.x || r.pump?.x) + " · " : ""}${short(r.wallet)}</small></span></a>
+    <span class="pp-main"><b class="${r.total < 0 ? "neg" : "pos"}">${sign(r.total)}</b><small>bought ${usd(r.bought)} · sold ${usd(r.sold)}</small></span>
+    <span class="pp-tags">${tag}${r.holding ? `<span class="pp-tag t-earning-hourly">holding</span>` : `<span class="pp-tag t-left">sold out</span>`}</span></li>`;
+}
+const list = (title, rows, empty) => `<div class="kp-box"><h3>${title}</h3>${rows.length ? `<ol class="pp-list">${rows.map(row).join("")}</ol>` : `<p class="fine">${empty}</p>`}</div>`;
+function holderRows(d, sym) {
+  const c = d.counts;
+  const head = `<div class="tk-sum"><span><b>${c.traders}</b> top traders</span><span><b>${c.winners}</b> up <b class="pos">${sign(c.won)}</b></span><span><b>${c.losers}</b> down <b class="neg">${sign(c.lost)}</b></span><span><b>${c.kols}</b> KOLs</span><span><b>${c.connections}</b> connections</span><span><b>${c.holdingNow}</b> still holding</span></div>`;
+  if (d.tier === "free") return head + `<div class="kp-grid"><div class="kp-box"><h3>Biggest winner</h3><p class="tk-big pos">${d.preview.topWin != null ? sign(d.preview.topWin) : "-"}</p></div><div class="kp-box"><h3>Biggest loser</h3><p class="tk-big neg">${d.preview.topLoss != null ? sign(d.preview.topLoss) : "-"}</p></div></div>`
+    + lockHtml("holder", `who they are: the KOLs in $${sym}, the top 10 winners and losers`);
+  let out = head + `<div class="kp-grid">${list("Biggest winners", d.winners, "Nobody is up yet.")}${list("Biggest losers", d.losers, "Nobody is down yet.")}</div>` + list(`KOLs in $${esc(sym)}`, d.kols, "No known KOL in the top traders.");
+  if (d.tier !== "whale") return out + lockHtml("whale", `the connections (wallets likely linked to each KOL in $${sym}) and every top trader`);
+  out += `<div class="kp-box"><h3>Connections</h3>${d.connections.length ? `<ul class="tk-conn">${d.connections.map((g) => `<li><a href="/kol/${encodeURIComponent(g.key)}"><b>${esc(g.name)}</b> · ${g.wallets.length} wallet${g.wallets.length === 1 ? "" : "s"} · <span class="${g.total < 0 ? "neg" : "pos"}">${sign(g.total)}</span></a><small>${g.wallets.map((w) => `${short(w.wallet)} ${w.who.kind === "kol" ? "(theirs)" : `(linked ${w.who.match}%)`} ${sign(w.total)}`).join(" · ")}</small></li>`).join("")}</ul>` : `<p class="fine">No linked wallet groups in the top traders.</p>`}</div>`;
+  return out + list("Every top trader", d.traders, "");
 }
 
 let shownMint = null;
@@ -68,23 +77,18 @@ export async function showToken(mint) {
     <div><b>${t.holders?.toLocaleString("en-US") ?? "-"}</b><span>holders${top10 ? `, top 10 hold ${top10}%` : ""}</span></div>
   </div>
   <div class="pp-chart" data-tk-chart><canvas aria-label="7 day price chart"></canvas><p class="fine">7 days · hourly candles · log scale</p></div>
-  <h3 class="kp-sub">Holder analysis <span class="chain-pill">Whales only</span></h3>
+  <h3 class="kp-sub">Who's in it <span class="chain-pill">Free preview · Holders see names · Whales see connections</span></h3>
   <div data-tk-holders><p class="loading">Checking your access...</p></div>`;
   $("[data-tk-copy]", el).onclick = async () => { try { await navigator.clipboard.writeText(t.mint); $("[data-tk-copy]", el).textContent = "Copied"; } catch {} };
   chart($("[data-tk-chart]", el), t.candles);
   track("lookup", "token:" + t.symbol);
   const box = $("[data-tk-holders]", el);
-  const m = await me();
+  box.innerHTML = `<p class="loading">Reading the top traders of $${esc(t.symbol)}...</p>`;
+  const d = await fetch(`/api/token/${mint}/holders`).then((r) => r.json()).catch(() => null);
   if (tok !== showToken.tok) return;
-  if (m?.tier !== "whale") { box.innerHTML = lockHtml("whale", `the holder analysis for $${t.symbol}: top traders with faces, the KOLs and likely linked wallets in it, and who still holds`); return; }
-  box.innerHTML = `<p class="loading">Analyzing the top traders of $${esc(t.symbol)}...</p>`;
-  const r = await fetch(`/api/token/${mint}/holders`);
-  const d = await r.json().catch(() => null);
-  if (tok !== showToken.tok) return;
-  if (r.status === 403) { box.innerHTML = lockHtml("whale", "the holder analysis"); return; }
-  if (!d?.traders?.length) { box.innerHTML = `<p class="fine">${esc(d?.note || "No trader data yet for this token.")}</p>`; return; }
-  box.innerHTML = holderRows(d);
-  track("lookup", "token-holders:" + t.symbol, d.traders.length);
+  if (!d?.counts) { box.innerHTML = `<p class="fine">${esc(d?.note || "No trader data yet for this token.")}</p>`; return; }
+  box.innerHTML = holderRows(d, t.symbol);
+  track("lookup", "token-holders:" + d.tier);
 }
 window.showToken = showToken;
 // /t/<mint> by link (search results, Missed Brrr rows), Back/Forward or a direct load

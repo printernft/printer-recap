@@ -1,7 +1,7 @@
 // printer.fyi front end. Routes: /, /w/<wallet>, /t/printer, /status, /log
-import { navigate } from './nav.js?v=5123c4f33c';
-import { identities } from './access.js?v=5123c4f33c';
-import { getJSON } from './data.js?v=5123c4f33c';
+import { navigate } from './nav.js?v=98751869d8';
+import { identities } from './access.js?v=98751869d8';
+import { getJSON } from './data.js?v=98751869d8';
 const main = document.getElementById('main');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const B58 = /^[1-9A-HJ-NP-Za-km-z]{32,44}$/;
@@ -216,6 +216,7 @@ async function home() {
 }
 
 async function walletPage(addr) {
+  fetch('/api/kind/' + addr).then(r => r.json()).then(k => { if (k.token && location.pathname === '/w/' + addr) go('/t/' + addr); }).catch(() => {});
   document.title = 'Wallet ' + fmt.short(addr) + ' | Printer.fyi';
   main.innerHTML = `<p class="crumbs"><a href="/" data-link>printer.fyi</a> / Wallet</p>
   <div class="page-head"><div><h1>Wallet ${esc(fmt.short(addr))}</h1><p class="sub"><span class="addr">${esc(addr)}</span> <button class="copy" type="button" data-copy="${esc(addr)}">Copy</button></p></div>
@@ -253,7 +254,7 @@ async function walletPage(addr) {
     if (!h) return;
     h.insertAdjacentHTML('beforebegin', `<a class="w-pump" href="/kol/${encodeURIComponent(p.u)}">${p.p ? `<img src="${esc(p.p)}" alt="" width="44" height="44" referrerpolicy="no-referrer" data-hide-broken>` : ''}<span><b>${esc(p.u)}</b><small>${p.x ? '@' + esc(p.x) + ' · ' : ''}${fmt.int(p.f || 0)} followers on pump.fun</small></span><i>Profile and card</i></a>`);
   }).catch(() => {});
-  import('/missed.js?v=5123c4f33c').then(m => m.mountMissed(main.querySelector('[data-w-missed]'), addr)).catch(() => {});
+  import('/missed.js?v=98751869d8').then(m => m.mountMissed(main.querySelector('[data-w-missed]'), addr)).catch(() => {});
   const hEl = main.querySelector('[data-holdings]');
   try {
     const h = await getJ('/api/holdings/' + encodeURIComponent(addr));
@@ -392,7 +393,7 @@ document.addEventListener('submit', async e => {
     if (kol) { f.q.value = ''; f.q.blur(); go('/kol/' + encodeURIComponent(kol.x || kol.key)); return; }
   }
   f.parentElement.querySelector('.form-error')?.remove();
-  if (B58.test(q)) { f.q.value = ''; f.q.blur(); return go('/w/' + q); }
+  if (B58.test(q)) { f.q.value = ''; f.q.blur(); const k = await fetch('/api/kind/' + q).then(r => r.json()).catch(() => ({})); return go((k.token ? '/t/' : '/w/') + q); }
   if (q.toLowerCase() === 'printer') { f.q.value = ''; return go('/printer'); }
   const msg = 'Paste a Solana wallet, a KOL name or @handle, or a $ticker (like $Printer).';
   if (f.classList.contains('lookup')) f.insertAdjacentHTML('afterend', `<p class="form-error" role="alert">${msg}</p>`);

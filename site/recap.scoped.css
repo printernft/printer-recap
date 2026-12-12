@@ -1,5 +1,5 @@
 /* generated from recap.css by tools/scope-css.py: edit recap.css */
-@font-face { font-family: Geist; src: url('/assets/Geist.woff2?v=5123c4f33c') format('woff2'); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: Geist; src: url('/assets/Geist.woff2?v=98751869d8') format('woff2'); font-weight: 100 900; font-display: swap; }
 .rc h1, .rc h2, .rc h3, .rc p { margin: 0; }
 .rc button, .rc input { font: inherit; color: inherit; }
 .rc .hero { display: grid; grid-template-columns: 1.15fr .85fr; gap: 32px; align-items: center; padding: 56px 0 40px; }
@@ -642,3 +642,8 @@
 .rc .kp-print { background: var(--blue, #2f4bff) !important; color: #fff !important; border-color: var(--blue, #2f4bff) !important; }
 .rc .vs-peek .vs-hidden a { cursor: pointer; }
 .rc .vs-peek .vs-hidden b.vs-blur { color: var(--ink); filter: blur(5px); }
+.rc .tk-big { font-size: 34px; font-weight: 900; margin: 4px 0; }
+.rc .tk-conn { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.rc .tk-conn li { display: grid; gap: 2px; padding: 8px 10px; border: 1.5px solid var(--line, #e6dece); border-radius: 12px; background: #fff; }
+.rc .tk-conn a { color: var(--ink); text-decoration: none; }
+.rc .tk-conn small { color: var(--muted); font-size: 12px; }

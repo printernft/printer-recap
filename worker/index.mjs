@@ -16,7 +16,7 @@ import * as SSO from "../lib/sso-core.mjs";
 import { fyiApi, FYI_API } from "./fyi-api.mjs";
 import { liveApi, LIVE_API } from "./fyi-live.mjs";
 import { beacon, recordLoad } from "./stats.mjs";
-import { pumpUser, tokenSearch, tokenBasic, tokenHolders } from "./token.mjs";
+import { pumpUser, tokenSearch, tokenBasic, tokenHolders, isToken } from "./token.mjs";
 import { versus } from "./versus.mjs";
 import { BUILD, VIEW_SCRIPT_HASH } from "./build-id.mjs"; // written by tools/build-id.mjs (the wrangler build step)
 
@@ -328,12 +328,21 @@ export default {
     const pu = u.pathname.match(/^\/api\/pump-user\/([^/]+)$/);
     if (pu) return pumpUser(decodeURIComponent(pu[1]));
     if (u.pathname === "/api/token-search") return tokenSearch((x) => cg(env, ctx, x), u.searchParams.get("q"));
+    // token or wallet? (search and wallet pages ask; the answer is cached for a day either way)
+    const kd = u.pathname.match(/^\/api\/kind\/([1-9A-HJ-NP-Za-km-z]{32,44})$/);
+    if (kd) {
+      const key = new Request("https://kind.local/" + kd[1]);
+      const hit = await caches.default.match(key);
+      if (hit) return new Response(hit.body, { headers: { "content-type": "application/json", "cache-control": "public, max-age=3600" } });
+      const body = JSON.stringify(await isToken((x) => cg(env, ctx, x), kd[1]));
+      ctx.waitUntil(caches.default.put(key, new Response(body, { headers: { "content-type": "application/json", "cache-control": "public, max-age=86400" } })));
+      return new Response(body, { headers: { "content-type": "application/json", "cache-control": "public, max-age=3600" } });
+    }
     const tk = u.pathname.match(/^\/api\/token\/([1-9A-HJ-NP-Za-km-z]{32,44})(\/holders)?$/);
     if (tk && !tk[2]) return tokenBasic((x) => cg(env, ctx, x), tk[1]);
     if (tk && tk[2]) {
       const tier = env.DB && env.SESSION_SECRET ? await (async () => { if (!schemaReady) { await env.DB.batch(SCHEMA.map((q) => env.DB.prepare(q))); schemaReady = true; } return gate(req, communeCtx(env, ctx)); })() : "free";
-      if (RANK[tier] < RANK.whale) return json({ locked: "whale", tier, need: communeCtx(env, ctx).whaleMin }, 403);
-      return tokenHolders((x) => cg(env, ctx, x), tk[1], await identitiesByWallet(env, req), pumpProfile);
+      return tokenHolders((x) => cg(env, ctx, x), tk[1], await identitiesByWallet(env, req), pumpProfile, RANK[tier] >= RANK.whale ? "whale" : RANK[tier] >= RANK.holder ? "holder" : "free");
     }
     if (FYI_API.test(u.pathname)) return fyiApi(req, u.pathname);
     if (LIVE_API.test(u.pathname)) return liveApi(u.pathname);

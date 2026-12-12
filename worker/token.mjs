@@ -55,30 +55,59 @@ export async function tokenBasic(cg, mint) {
   }, 200, 60);
 }
 
-// whales only (checked by the caller)
-export async function tokenHolders(cg, mint, idsByWallet, pumpProfile) {
+// The coin's people, from CoinGecko's top traders labelled with the KOL directory, cut by the visitor's tier:
+//   free:    the counts, and how much the biggest winner and the biggest loser made or lost (no wallets)
+//   holder:  the KOLs in it, the top 10 winners and the top 10 losers, with faces
+//   whale:   also the connections (likely linked wallets grouped with their KOL) and every top trader
+export async function tokenHolders(cg, mint, idsByWallet, pumpProfile, tier = "free") {
   if (!MINT.test(mint)) return json({ error: "not a token address" }, 400);
   const j = await cg(`/onchain/networks/solana/tokens/${mint}/top_traders?traders=max`);
   const traders = j?.data?.attributes?.traders || [];
-  if (!traders.length) return json({ traders: [], kols: [], note: "No trader data from CoinGecko for this token yet." }, 200, 120);
+  if (!traders.length) return json({ tier, traders: [], note: "No trader data from CoinGecko for this token yet." }, 200, 0);
   const rows = traders.map((t) => {
     const id = idsByWallet.get(t.address);
     const w = id?.wallets.find((x) => x.wallet === t.address);
     const kind = !id ? null : (w?.sources || []).some((s) => ["kolscan", "cabalspy", "pump_profile", "self_post", "tracker_report"].includes(s)) ? "kol" : "linked";
+    const realized = Math.round(num(t.realized_pnl_usd) || 0), unrealized = Math.round(num(t.unrealized_pnl_usd) || 0);
     return {
       wallet: t.address,
       who: id ? { name: id.names?.[0] || id.username || (id.x ? "@" + id.x : null), x: id.x || null, key: id.x || id.key, pfp: id.pfp || id.pumpPfp || null, kind, match: w?.match ?? null } : null,
       bought: Math.round(num(t.total_buy_usd) || 0), sold: Math.round(num(t.total_sell_usd) || 0),
-      realized: Math.round(num(t.realized_pnl_usd) || 0), unrealized: Math.round(num(t.unrealized_pnl_usd) || 0),
+      realized, unrealized, total: realized + unrealized,
       buys: num(t.total_buy_count) || 0, sells: num(t.total_sell_count) || 0,
-      holding: num(t.token_balance) > 0, balance: num(t.token_balance),
+      holding: num(t.token_balance) > 0,
       bot: (num(t.total_buy_count) || 0) + (num(t.total_sell_count) || 0) > 150,
     };
   });
-  // faces for the unnamed ones (pump.fun profile), a few at a time
-  const unnamed = rows.filter((r) => !r.who).slice(0, 20);
-  await Promise.all(unnamed.map(async (r) => { const p = await pumpProfile(r.wallet).catch(() => null); if (p?.username) r.pump = { name: p.username, pfp: p.pfp, x: p.x }; }));
+  const winners = rows.filter((r) => r.total > 0).sort((a, b) => b.total - a.total);
+  const losers = rows.filter((r) => r.total < 0).sort((a, b) => a.total - b.total);
   const kols = rows.filter((r) => r.who?.kind === "kol");
   const linked = rows.filter((r) => r.who?.kind === "linked");
-  return json({ traders: rows, kols: kols.length, linked: linked.length, holdingNow: rows.filter((r) => r.holding).length, checkedAt: new Date().toISOString() }, 200, 120);
+  // connections: every KOL identity with more than one wallet in this coin (their own plus likely linked ones)
+  const groups = new Map();
+  for (const r of rows) if (r.who) { const g = groups.get(r.who.key) || { key: r.who.key, name: r.who.name, x: r.who.x, pfp: r.who.pfp, wallets: [] }; g.wallets.push(r); groups.set(r.who.key, g); }
+  const connections = [...groups.values()].filter((g) => g.wallets.length > 1 || g.wallets.some((w) => w.who.kind === "linked"))
+    .map((g) => ({ ...g, total: g.wallets.reduce((s, w) => s + w.total, 0), bought: g.wallets.reduce((s, w) => s + w.bought, 0), sold: g.wallets.reduce((s, w) => s + w.sold, 0) }))
+    .sort((a, b) => Math.abs(b.total) - Math.abs(a.total));
+  const counts = {
+    traders: rows.length, holdingNow: rows.filter((r) => r.holding).length, kols: kols.length, linked: linked.length, connections: connections.length,
+    winners: winners.length, losers: losers.length, won: winners.reduce((s, r) => s + r.total, 0), lost: losers.reduce((s, r) => s + r.total, 0),
+  };
+  const base = { tier, counts, checkedAt: new Date().toISOString() };
+  if (tier === "free") return json({ ...base, preview: { topWin: winners[0]?.total ?? null, topLoss: losers[0]?.total ?? null } });
+  // faces for the unnamed ones that will be shown (pump.fun profile), a few at a time
+  const shown = new Set([...winners.slice(0, 10), ...losers.slice(0, 10), ...(tier === "whale" ? rows : [])]);
+  const unnamed = [...shown].filter((r) => !r.who).slice(0, 24);
+  await Promise.all(unnamed.map(async (r) => { const p = await pumpProfile(r.wallet).catch(() => null); if (p?.username) r.pump = { name: p.username, pfp: p.pfp, x: p.x }; }));
+  const out = { ...base, kols, winners: winners.slice(0, 10), losers: losers.slice(0, 10) };
+  if (tier === "whale") Object.assign(out, { connections, traders: rows });
+  return json(out);
+}
+
+// is this address a token? (cached both ways by the caller)
+export async function isToken(cg, addr) {
+  if (!MINT.test(addr)) return { token: false };
+  const t = await cg(`/onchain/networks/solana/tokens/${addr}`).catch(() => null);
+  const a = t?.data?.attributes;
+  return a ? { token: true, symbol: String(a.symbol || "").replace(/^\$+/, ""), name: a.name || "", image: a.image_url && a.image_url !== "missing.png" ? a.image_url : null } : { token: false };
 }
