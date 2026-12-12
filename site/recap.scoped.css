@@ -1,5 +1,5 @@
 /* generated from recap.css by tools/scope-css.py: edit recap.css */
-@font-face { font-family: Geist; src: url('/assets/Geist.woff2?v=98751869d8') format('woff2'); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: Geist; src: url('/assets/Geist.woff2?v=5e490d5681') format('woff2'); font-weight: 100 900; font-display: swap; }
 .rc h1, .rc h2, .rc h3, .rc p { margin: 0; }
 .rc button, .rc input { font: inherit; color: inherit; }
 .rc .hero { display: grid; grid-template-columns: 1.15fr .85fr; gap: 32px; align-items: center; padding: 56px 0 40px; }
@@ -647,3 +647,12 @@
 .rc .tk-conn li { display: grid; gap: 2px; padding: 8px 10px; border: 1.5px solid var(--line, #e6dece); border-radius: 12px; background: #fff; }
 .rc .tk-conn a { color: var(--ink); text-decoration: none; }
 .rc .tk-conn small { color: var(--muted); font-size: 12px; }
+.rc .tk-chips { display: flex; gap: 6px; overflow-x: auto; padding: 2px 0 10px; margin: 6px 0 4px; scrollbar-width: none; }
+.rc .tk-chips .fchip { white-space: nowrap; flex: none; }
+.rc .tk-chips .fchip small { opacity: .6; font-weight: 700; margin-left: 2px; }
+.rc .tk-chips [aria-disabled="true"] { opacity: .45; }
+.rc .tk-peek { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 8px 0; }
+.rc .tk-peek div { border: 2px solid var(--ink); border-radius: 14px; padding: 10px 14px; display: grid; }
+.rc .tk-peek small { font-weight: 800; font-size: 12px; text-transform: uppercase; letter-spacing: .05em; }
+.rc .tk-peek b { font-size: 30px; font-weight: 900; }
+.rc .tk-more { width: 100%; margin-top: 8px; }

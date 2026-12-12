@@ -96,11 +96,11 @@ export async function tokenHolders(cg, mint, idsByWallet, pumpProfile, tier = "f
   const base = { tier, counts, checkedAt: new Date().toISOString() };
   if (tier === "free") return json({ ...base, preview: { topWin: winners[0]?.total ?? null, topLoss: losers[0]?.total ?? null } });
   // faces for the unnamed ones that will be shown (pump.fun profile), a few at a time
-  const shown = new Set([...winners.slice(0, 10), ...losers.slice(0, 10), ...(tier === "whale" ? rows : [])]);
-  const unnamed = [...shown].filter((r) => !r.who).slice(0, 24);
+  const unnamed = [...winners.slice(0, 15), ...losers.slice(0, 10), ...rows].filter((r, i, a) => !r.who && a.indexOf(r) === i).slice(0, 30);
   await Promise.all(unnamed.map(async (r) => { const p = await pumpProfile(r.wallet).catch(() => null); if (p?.username) r.pump = { name: p.username, pfp: p.pfp, x: p.x }; }));
-  const out = { ...base, kols, winners: winners.slice(0, 10), losers: losers.slice(0, 10) };
-  if (tier === "whale") Object.assign(out, { connections, traders: rows });
+  // holders: every top trader, but the likely linked labels are whale data
+  const out = { ...base, traders: tier === "whale" ? rows : rows.map((r) => (r.who?.kind === "linked" ? { ...r, who: null } : r)) };
+  if (tier === "whale") out.connections = connections;
   return json(out);
 }
 

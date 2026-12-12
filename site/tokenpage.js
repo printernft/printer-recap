@@ -1,7 +1,7 @@
 // Any Solana token (printer.fyi/t/<mint>): price, market cap, holders and a 7 day chart for everyone, and for whales
 // the holder analysis: top traders with faces, which KOLs and likely linked wallets are in it, profit and who still holds.
-import { lockHtml } from "./access.js?v=98751869d8";
-import { track } from "./track.js?v=98751869d8";
+import { lockHtml } from "./access.js?v=5e490d5681";
+import { track } from "./track.js?v=5e490d5681";
 
 const $ = (s, r = document) => r.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -39,16 +39,45 @@ function row(r, i) {
     <span class="pp-main"><b class="${r.total < 0 ? "neg" : "pos"}">${sign(r.total)}</b><small>bought ${usd(r.bought)} · sold ${usd(r.sold)}</small></span>
     <span class="pp-tags">${tag}${r.holding ? `<span class="pp-tag t-earning-hourly">holding</span>` : `<span class="pp-tag t-left">sold out</span>`}</span></li>`;
 }
-const list = (title, rows, empty) => `<div class="kp-box"><h3>${title}</h3>${rows.length ? `<ol class="pp-list">${rows.map(row).join("")}</ol>` : `<p class="fine">${empty}</p>`}</div>`;
-function holderRows(d, sym) {
+// one list with filter chips (no stacked lists to scroll through)
+const FILTERS = [
+  ["all", "All", () => true],
+  ["win", "Winners", (r) => r.total > 0, (a, b) => b.total - a.total],
+  ["loss", "Losers", (r) => r.total < 0, (a, b) => a.total - b.total],
+  ["hold", "Still holding", (r) => r.holding],
+  ["out", "Sold out", (r) => !r.holding],
+  ["kol", "KOLs", (r) => r.who?.kind === "kol"],
+  ["x", "Known on X", (r) => !!(r.who?.x || r.pump?.x)],
+  ["named", "Has a profile", (r) => !!(r.who || r.pump)],
+  ["linked", "Linked to a KOL", (r) => r.who?.kind === "linked", null, "whale"],
+  ["conn", "Connections", null, null, "whale"],
+];
+function holderRows(d, sym, box) {
   const c = d.counts;
   const head = `<div class="tk-sum"><span><b>${c.traders}</b> top traders</span><span><b>${c.winners}</b> up <b class="pos">${sign(c.won)}</b></span><span><b>${c.losers}</b> down <b class="neg">${sign(c.lost)}</b></span><span><b>${c.kols}</b> KOLs</span><span><b>${c.connections}</b> connections</span><span><b>${c.holdingNow}</b> still holding</span></div>`;
-  if (d.tier === "free") return head + `<div class="kp-grid"><div class="kp-box"><h3>Biggest winner</h3><p class="tk-big pos">${d.preview.topWin != null ? sign(d.preview.topWin) : "-"}</p></div><div class="kp-box"><h3>Biggest loser</h3><p class="tk-big neg">${d.preview.topLoss != null ? sign(d.preview.topLoss) : "-"}</p></div></div>`
-    + lockHtml("holder", `who they are: the KOLs in $${sym}, the top 10 winners and losers`);
-  let out = head + `<div class="kp-grid">${list("Biggest winners", d.winners, "Nobody is up yet.")}${list("Biggest losers", d.losers, "Nobody is down yet.")}</div>` + list(`KOLs in $${esc(sym)}`, d.kols, "No known KOL in the top traders.");
-  if (d.tier !== "whale") return out + lockHtml("whale", `the connections (wallets likely linked to each KOL in $${sym}) and every top trader`);
-  out += `<div class="kp-box"><h3>Connections</h3>${d.connections.length ? `<ul class="tk-conn">${d.connections.map((g) => `<li><a href="/kol/${encodeURIComponent(g.key)}"><b>${esc(g.name)}</b> · ${g.wallets.length} wallet${g.wallets.length === 1 ? "" : "s"} · <span class="${g.total < 0 ? "neg" : "pos"}">${sign(g.total)}</span></a><small>${g.wallets.map((w) => `${short(w.wallet)} ${w.who.kind === "kol" ? "(theirs)" : `(linked ${w.who.match}%)`} ${sign(w.total)}`).join(" · ")}</small></li>`).join("")}</ul>` : `<p class="fine">No linked wallet groups in the top traders.</p>`}</div>`;
-  return out + list("Every top trader", d.traders, "");
+  if (d.tier === "free") {
+    box.innerHTML = head + `<div class="tk-peek"><div><small>Biggest winner</small><b class="pos">${d.preview.topWin != null ? sign(d.preview.topWin) : "-"}</b></div><div><small>Biggest loser</small><b class="neg">${d.preview.topLoss != null ? sign(d.preview.topLoss) : "-"}</b></div></div>`
+      + `<div class="tk-chips">${FILTERS.map(([, l]) => `<span class="fchip" aria-disabled="true">${l}</span>`).join("")}</div>`
+      + lockHtml("holder", `who they are: every top trader of $${sym} with filters (winners, losers, holders, KOLs, known on X)`);
+    return;
+  }
+  let f = "all", n = 15;
+  const draw = () => {
+    const [id, , test, sort, need] = FILTERS.find((x) => x[0] === f);
+    const locked = need === "whale" && d.tier !== "whale";
+    let body;
+    if (locked) body = lockHtml("whale", "the wallets likely linked to each KOL in this coin, grouped together");
+    else if (id === "conn") body = d.connections.length ? `<ul class="tk-conn">${d.connections.map((g) => `<li><a href="/kol/${encodeURIComponent(g.key)}"><b>${esc(g.name)}</b> · ${g.wallets.length} wallet${g.wallets.length === 1 ? "" : "s"} · <span class="${g.total < 0 ? "neg" : "pos"}">${sign(g.total)}</span></a><small>${g.wallets.map((w) => `${short(w.wallet)} ${w.who.kind === "kol" ? "(theirs)" : `(linked ${w.who.match}%)`} ${sign(w.total)}`).join(" · ")}</small></li>`).join("")}</ul>` : `<p class="fine">No linked wallet groups in the top traders.</p>`;
+    else {
+      const rows = d.traders.filter(test).sort(sort || (() => 0));
+      body = rows.length ? `<ol class="pp-list">${rows.slice(0, n).map(row).join("")}</ol>${rows.length > n ? `<button type="button" class="fbtn tk-more" data-tk-more>Show ${Math.min(30, rows.length - n)} more</button>` : ""}` : `<p class="fine">Nobody here for this filter.</p>`;
+    }
+    const count = (x) => (x[0] === "conn" ? d.connections?.length ?? "" : x[4] === "whale" && d.tier !== "whale" ? "" : d.traders.filter(x[2]).length);
+    box.innerHTML = head + `<div class="tk-chips">${FILTERS.map((x) => `<button type="button" class="fchip" aria-pressed="${x[0] === f}" data-tk-f="${x[0]}">${x[4] === "whale" && d.tier !== "whale" ? "&#128274; " : ""}${x[1]} <small>${count(x)}</small></button>`).join("")}</div>${body}`;
+    box.querySelectorAll("[data-tk-f]").forEach((b) => (b.onclick = () => { f = b.dataset.tkF; n = 15; track("lookup", "coin-filter:" + f); draw(); }));
+    box.querySelector("[data-tk-more]")?.addEventListener("click", () => { n += 30; draw(); });
+  };
+  draw();
 }
 
 let shownMint = null;
@@ -87,7 +116,7 @@ export async function showToken(mint) {
   const d = await fetch(`/api/token/${mint}/holders`).then((r) => r.json()).catch(() => null);
   if (tok !== showToken.tok) return;
   if (!d?.counts) { box.innerHTML = `<p class="fine">${esc(d?.note || "No trader data yet for this token.")}</p>`; return; }
-  box.innerHTML = holderRows(d, t.symbol);
+  holderRows(d, t.symbol, box);
   track("lookup", "token-holders:" + d.tier);
 }
 window.showToken = showToken;

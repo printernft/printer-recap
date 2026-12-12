@@ -1,4 +1,4 @@
-@font-face { font-family: Geist; src: url('/assets/Geist.woff2?v=98751869d8') format('woff2'); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: Geist; src: url('/assets/Geist.woff2?v=5e490d5681') format('woff2'); font-weight: 100 900; font-display: swap; }
 
 :root {
   color-scheme: light;
@@ -692,3 +692,13 @@ h1 em { font-style: normal; color: var(--blue); display: inline-block; animation
 .tk-conn li { display: grid; gap: 2px; padding: 8px 10px; border: 1.5px solid var(--line, #e6dece); border-radius: 12px; background: #fff; }
 .tk-conn a { color: var(--ink); text-decoration: none; }
 .tk-conn small { color: var(--muted); font-size: 12px; }
+
+.tk-chips { display: flex; gap: 6px; overflow-x: auto; padding: 2px 0 10px; margin: 6px 0 4px; scrollbar-width: none; }
+.tk-chips .fchip { white-space: nowrap; flex: none; }
+.tk-chips .fchip small { opacity: .6; font-weight: 700; margin-left: 2px; }
+.tk-chips [aria-disabled="true"] { opacity: .45; }
+.tk-peek { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 8px 0; }
+.tk-peek div { border: 2px solid var(--ink); border-radius: 14px; padding: 10px 14px; display: grid; }
+.tk-peek small { font-weight: 800; font-size: 12px; text-transform: uppercase; letter-spacing: .05em; }
+.tk-peek b { font-size: 30px; font-weight: 900; }
+.tk-more { width: 100%; margin-top: 8px; }
